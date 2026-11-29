@@ -17,6 +17,7 @@ Work on one project: `npm run dev -w ronin`.
 | [clause](clause) | CLAUSE® |
 | [obsidian](obsidian) | OBSIDIAN |
 | [marionette](marionette) | Lachesis |
+| [surface](site/surface) | Beyond the Surface |
 
 ## Add a hero
 
