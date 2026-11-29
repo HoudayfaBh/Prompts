@@ -9,3 +9,4 @@ dist/
 # Heavy source art, never shipped. The scripts beside it are kept.
 /art/*/*.png
 /art/*/*.glb
+/art/*/*.mp4
