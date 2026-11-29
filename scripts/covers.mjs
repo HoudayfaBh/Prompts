@@ -1,12 +1,14 @@
-// Photographs each built project with headless Chrome. Needs `npm start` running.
-// npm run covers            all projects
+// Photographs each hero with headless Chrome. Needs `npm run dev` running.
+// npm run covers            all heroes
 // npm run covers -- abyss   just one
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { projects, root } from './projects.mjs';
+import { fileURLToPath } from 'node:url';
+import { heroes } from '../heroes.mjs';
 
+const root = fileURLToPath(new URL('..', import.meta.url));
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const site = process.env.SITE ?? 'http://localhost:4100';
 const settle = 20_000; // long enough for every intro to finish
@@ -17,7 +19,7 @@ const profile = mkdtempSync(join(tmpdir(), 'covers-'));
 const chrome = spawn(CHROME, ['--headless=new', '--use-angle=metal', '--hide-scrollbars', '--no-first-run',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1600,1000', 'about:blank']);
 
-mkdirSync(join(root, 'portal/covers'), { recursive: true });
+mkdirSync(join(root, 'site/public/covers'), { recursive: true });
 const closed = new Promise((r) => chrome.on('close', r));
 try {
   const endpoint = await new Promise((ok, fail) => {
@@ -27,7 +29,7 @@ try {
     chrome.stderr.on('data', (d) => { log += d; const m = log.match(/ws:\/\/(127\.0\.0\.1:\d+)\//); if (m) ok(m[1]); });
   });
 
-  for (const { slug } of projects) {
+  for (const { slug } of heroes()) {
     if (only.length && !only.includes(slug)) continue;
     const tab = await (await fetch(`http://${endpoint}/json/new`, { method: 'PUT' })).json();
     const ws = new WebSocket(tab.webSocketDebuggerUrl);
@@ -49,7 +51,7 @@ try {
       const { data } = await send('Page.captureScreenshot', {
         format: 'webp', quality: 82, clip: { x: 0, y: 0, width: 1600, height: 1000, scale },
       });
-      writeFileSync(join(root, 'portal/covers', name), Buffer.from(data, 'base64'));
+      writeFileSync(join(root, 'site/public/covers', name), Buffer.from(data, 'base64'));
     };
     await send('Runtime.enable');
     await send('Network.enable');
