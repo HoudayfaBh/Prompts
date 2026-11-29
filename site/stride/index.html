@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STRIDE — Trail shoes for the hours before light</title>
+  <meta name="description" content="A trail running shoe made for the dark. Your cursor is the headlamp. Scroll to climb, and take the shoe apart layer by layer.">
+  <meta name="theme-color" content="#07090b">
+  <link rel="icon" href="/stride/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <svg id="wire" aria-hidden="true"><path/><circle r="3.5"/></svg>
+
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="Stride, back to the trailhead"><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1.5c6.6 0 11 5 10.6 11.6-.3 5-2.6 8.2-3 11.4M15 1.5C8.600 1.500 4.200 6.300 4.400 12.800c.2 4.900 2.700 8 3 11.700M15 6.500c3.800 0 6.200 3 6 7-.3 4-2.600 6.600-6 6.600s-5.900-2.700-6.100-6.700c-.1-4 2.300-6.900 6.100-6.900ZM15 11.300c1.500 0 2.300 1.200 2.200 2.600-.1 1.300-.9 2.200-2.200 2.200s-2.200-.9-2.300-2.300c0-1.400.9-2.500 2.300-2.500ZM8.300 28.500c-.4 5.700 2.400 10 6.700 10s7.100-4.300 6.700-10M12 28.500c-.3 3.400.9 6 3 6s3.300-2.600 3-6"/></svg><span>Stride</span></a>
+    <nav aria-label="Main"><a href="#build" data-gait>Build</a><a href="#shoes" data-gait>Shoes</a><a href="#layers" data-gait>Layers</a><a href="#ask" data-gait>Questions</a></nav>
+    <button class="sound" type="button" aria-pressed="false" data-gait>Sound off</button>
+    <button class="bag" type="button" data-bag><span data-gait>Bag</span><b>0</b></button>
+  </header>
+
+  <aside class="climb" aria-hidden="true"><i></i><div><b>412</b><span>m</span></div></aside>
+
+  <main>
+    <section class="hero" id="top">
+      <h1 class="sr">Stride. Trail shoes for the hours before light.</h1>
+      <p class="l" data-in>Built for the<br>hours before light.</p>
+      <p class="r" data-in>Glass beads in every rib.<br>Aim your lamp at them.</p>
+      <div class="foot">
+        <ul data-in><li><b>218</b> g</li><li><b>6</b> mm drop</li><li><b>5</b> mm lugs</li></ul>
+        <div class="buy" data-in><button class="go" type="button" data-add="nadir"><span data-gait>Nadir, €240</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></button></div>
+        <p class="hold" data-in><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="p" cx="20" cy="20" r="17" pathLength="1"/></svg><span>Press and hold the shoe<br>to load the foam</span></p>
+      </div>
+    </section>
+
+    <section class="build" id="build">
+      <div class="copy">
+        <h2 data-rise><span>Nothing on it</span><span>is decoration.</span></h2>
+        <p data-in>Every line on the shoe carries load, sheds water or sends light back. Point at one to turn the shoe to it.</p>
+        <button class="go" type="button" data-to="#layers"><span data-gait>Take it apart</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></button>
+      </div>
+      <ol class="details"></ol>
+    </section>
+
+    <section class="shoes" id="shoes">
+      <header><h2 data-rise><span>One last,</span><span>four grounds.</span></h2><p data-in>Same shape, same plate, same foam. The rubber, the lining and the colour change with what you run on.</p></header>
+      <div class="rack"></div>
+    </section>
+
+    <section class="layers" id="layers">
+      <div class="pin">
+        <h2 data-rise><span>Six layers,</span><span>218 grams.</span></h2>
+        <p class="lead" data-in>From the outside in, the way the mountain reaches you. Scroll to lift them apart.</p>
+        <ol class="notes"></ol>
+        <div class="scale" aria-hidden="true"></div>
+        <p class="sum" aria-hidden="true"><b>218</b> of 218 g</p>
+      </div>
+    </section>
+
+    <section class="ask" id="ask">
+      <div class="col">
+        <h2 data-rise><span>Before</span><span>you go up.</span></h2>
+        <div class="qa"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="word" role="img" aria-label="Stride"></div>
+      <div class="base">
+        <form class="mail" novalidate><label for="em">We write four times a year, when a shoe is ready.</label><div><input id="em" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><button type="submit" data-gait>Sign up</button></div><p aria-live="polite"></p></form>
+        <nav aria-label="Footer"><a href="#build" data-gait>Build</a><a href="#shoes" data-gait>Shoes</a><a href="#layers" data-gait>Layers</a><a href="#ask" data-gait>Questions</a></nav>
+        <p class="fine">Stride is a concept brand. Nothing here is for sale, and figures are invented.</p>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="bag" aria-labelledby="bt">
+    <header><h2 id="bt">Bag</h2><button type="button" class="shut" aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></header>
+    <ul class="items"></ul>
+    <p class="none">Nothing in it yet.</p>
+    <footer><p><span>Total</span><b>€0</b></p><button type="button" class="pay">Check out</button><small aria-live="polite"></small></footer>
+  </dialog>
+  <div id="veil" aria-hidden="true"><svg viewBox="0 0 30 40"><path d="M15 1.500c6.600 0 11 5 10.600 11.600-.3 5-2.600 8.200-3 11.400M15 1.500C8.600 1.500 4.200 6.300 4.400 12.800c.2 4.900 2.700 8 3 11.700M8.300 28.500c-.4 5.700 2.400 10 6.700 10s7.100-4.300 6.700-10" pathLength="1"/></svg></div>
+  <noscript><style>#veil{display:none}</style></noscript>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
