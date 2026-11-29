@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060403" />
+  <title>Lachesis</title>
+  <meta name="description" content="A house for things that move. Puppetry, figures and motion, made by hand." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="is-loading" data-phase="intro">
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header>
+    <a class="mark" href="#top">Lachesis</a>
+    <nav aria-label="Main"><a href="#figures">Figures</a><a href="#house">House</a><a href="#commission">Commission</a></nav>
+    <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6H44" /></svg><span>Sound off</span></button>
+  </header>
+
+  <main id="top">
+    <h1 aria-live="polite">
+      <span class="sr">Nothing moves by itself.</span>
+      <span class="half left" aria-hidden="true"><span class="a"><i>Nothing</i><i>moves</i></span><span class="b"><i>Until</i></span></span>
+      <span class="half right" aria-hidden="true"><span class="a"><i>by</i><i>itself.</i></span><span class="b"><i>it does.</i></span></span>
+    </h1>
+    <button class="act" type="button"><span class="cut">Move to pull. Click to cut.</span><span class="tap">Drag to pull. Tap to cut.</span><span class="tie">Tie it back</span></button>
+  </main>
+
+  <div class="loader" role="status" aria-label="Loading"><i></i></div>
+  <noscript><p class="noscript">This piece is drawn live in the browser and needs JavaScript.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

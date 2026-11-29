@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+*.local
+.env*
+*.tsbuildinfo
+
+# The root lockfile covers every workspace.
+/*/package-lock.json
+
+# Heavy source art, never shipped. The scripts beside it are kept.
+/*/art/*.png
+/*/art/*.glb

@@ -1,0 +1,30 @@
+# Promptinspo
+
+Live hero sections in one repo, with a front page to find them.
+
+```bash
+npm install
+npm run build     # every project + the portal, into dist/
+npm start         # http://localhost:4100
+```
+
+Work on one project: `npm run dev -w ronin`.
+
+| Folder | Hero |
+| --- | --- |
+| [ronin](ronin) | The Crimson Ronin |
+| [abyss](abyss) | ABYSS |
+| [clause](clause) | CLAUSE® |
+| [obsidian](obsidian) | OBSIDIAN |
+| [marionette](marionette) | Lachesis |
+
+## Add a hero
+
+1. Put the Vite project in its own folder and add it to `workspaces` in `package.json`. That list is also the order on the front page.
+2. Give its `index.html` a `<title>`, a `description` and a `theme-color`. The card is made from them.
+3. Load files from `public/` through `import.meta.env.BASE_URL`, not `/`, so they work inside a subfolder.
+4. `npm install && npm run build && npm start`, then in another terminal `npm run covers -- <folder>` (Google Chrome required), then `npm run portal`.
+
+`dist/` is plain static files with relative links, so it can be hosted anywhere, including under a subpath.
+
+Source images and uncompressed meshes in `*/art/` are not in git.

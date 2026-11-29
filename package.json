@@ -1,0 +1,19 @@
+{
+  "name": "promptinspo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "ronin",
+    "abyss",
+    "clause",
+    "obsidian",
+    "marionette"
+  ],
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "portal": "node scripts/build.mjs --portal",
+    "start": "node scripts/serve.mjs",
+    "covers": "node scripts/covers.mjs"
+  }
+}
