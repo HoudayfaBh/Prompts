@@ -2,7 +2,7 @@
 // Name, description and colour come from site/<hero>/index.html.
 import { readFileSync } from 'node:fs';
 
-export const slugs = ['ronin', 'abyss', 'clause', 'obsidian', 'marionette'];
+export const slugs = ['ronin', 'abyss', 'clause', 'obsidian', 'marionette', 'surface'];
 
 export const heroes = () => slugs.map((slug) => {
   const html = readFileSync(new URL(`site/${slug}/index.html`, import.meta.url), 'utf8');
