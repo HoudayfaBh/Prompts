@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TERRA — A retreat cut into the canyon</title>
+  <meta name="description" content="A desert retreat cut into a sandstone canyon. Scroll from first light to the last star, in one unbroken shot.">
+  <meta name="theme-color" content="#1a0f0a">
+  <link rel="icon" href="/terra/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="veil" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="mark" href="#arrival" aria-label="Terra, back to first light"></a>
+    <nav aria-label="Main">
+      <a href="#rooms"><span>Rooms</span></a><a href="#passage"><span>The passage</span></a><a href="#table"><span>The table</span></a><a href="#night"><span>The night</span></a>
+    </nav>
+    <div class="dial" role="img" aria-label="Time of day">
+      <svg viewBox="0 0 84 34" aria-hidden="true"><path class="arc" d="M6 28A36 36 0 0 1 78 28"/><path class="done" d="M6 28A36 36 0 0 1 78 28" pathLength="1"/><path class="line" d="M0 28H84"/><circle r="3.6"/></svg>
+      <time>05:30</time>
+    </div>
+    <button class="sound" type="button" aria-pressed="false">Sound off</button>
+    <button class="book" type="button" data-reserve><span>Reserve</span></button>
+  </header>
+
+  <main>
+    <section class="scene hero" id="arrival">
+      <h1 class="sr">Terra</h1>
+      <p class="say" data-lines>A retreat cut into<br>the canyon wall.</p>
+      <p class="aside" data-lines>Thirty-one rooms, one long pool,<br>and fourteen hours of light moving<br>across stone. Scroll to spend a day.</p>
+      <ul class="facts">
+        <li><b>31</b><span>rooms in<br>the east wall</span></li>
+        <li><b>40 m</b><span>of sandstone<br>overhead</span></li>
+        <li><b>2 h</b><span>from the nearest<br>paved road</span></li>
+        <li><b>−11°</b><span>cooler inside<br>at noon</span></li>
+      </ul>
+    </section>
+
+    <section class="scene rooms" id="rooms">
+      <div class="copy">
+        <h2><span class="ln"><span>The canyon</span></span><span class="ln"><span>did most</span></span><span class="ln"><span>of the work.</span></span></h2>
+        <p>We took two thousand tonnes of sandstone out of the cliff and put it back as walls. Your room is made of what used to be there.</p>
+        <button class="go" type="button" data-reserve><span>Rooms and rates</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></button>
+      </div>
+      <div class="cards">
+        <button class="card" type="button" data-reserve="slot"><i><img alt="A low bed against raw sandstone, morning sun through a tall slot window" data-src="s1.webp"></i><b>Slot Room</b><span>from €640</span></button>
+        <button class="card" type="button" data-reserve="cistern"><i><img alt="A plunge pool under a circular opening, light falling through steam" data-src="s2.webp"></i><b>Cistern Suite</b><span>from €980</span></button>
+        <button class="card" type="button" data-reserve="rim"><i><img alt="An open courtyard room with a small pool at the canyon rim" data-src="s3.webp"></i><b>Rim House</b><span>from €1,480</span></button>
+      </div>
+    </section>
+
+    <section class="scene passage" id="passage">
+      <h2 class="sr">Twelve metres of shade, sixty steps of quiet</h2>
+      <p>At noon the passage is eleven degrees cooler than the canyon. Most guests cross it slowly. Some sit down.</p>
+    </section>
+
+    <section class="scene table" id="table">
+      <div class="copy">
+        <h2><span class="ln"><span>Supper starts when</span></span><span class="ln"><span>the sun meets the butte.</span></span></h2>
+        <p>One table, eight seats, bread from the hearth. No menu, and nobody hurries you out.</p>
+      </div>
+      <figure><img alt="A long walnut table under a rock overhang, laid for eight, hearth burning" data-src="s4.webp"></figure>
+    </section>
+
+    <section class="scene night" id="night">
+      <h2 class="sr">Aether</h2>
+      <p class="close"><span class="ln"><span>Then we put</span></span><span class="ln"><span>the lamps out.</span></span></p>
+      <div class="end">
+        <p>Terra is open October to May.<br>Five nights is about right.</p>
+        <button class="big" type="button" data-reserve><span>Reserve a room</span></button>
+        <a class="again" href="#arrival">Back to first light</a>
+      </div>
+    </section>
+  </main>
+  <div id="track" aria-hidden="true"></div>
+
+  <dialog id="reserve" aria-labelledby="rt">
+    <form method="dialog">
+      <header><h2 id="rt">Reserve</h2><button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button></header>
+      <div class="body">
+        <fieldset class="pick"><legend>Room</legend></fieldset>
+        <div class="cal"><div class="cal-h"><button type="button" class="prev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button><b aria-live="polite"></b><button type="button" class="next" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button></div><div class="grid"></div><p class="hint" aria-live="polite"></p></div>
+        <div class="guests"><span id="gl">Guests</span><div role="group" aria-labelledby="gl"><button type="button" class="less" aria-label="Fewer guests">−</button><output>2</output><button type="button" class="more" aria-label="More guests">+</button></div></div>
+        <label class="mail"><span>Where should we write back?</span><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+      </div>
+      <footer><p class="sum" aria-live="polite"></p><button type="submit" class="send">Request these nights</button></footer>
+      <div class="thanks" hidden><p></p><small>This is a concept site, so nothing has been sent.</small><button type="button" class="shut">Return to the canyon</button></div>
+    </form>
+  </dialog>
+  <noscript><style>#veil{display:none}</style></noscript>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

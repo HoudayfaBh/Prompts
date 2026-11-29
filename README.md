@@ -18,6 +18,7 @@ Work on one project: `npm run dev -w ronin`.
 | [obsidian](obsidian) | OBSIDIAN |
 | [marionette](marionette) | Lachesis |
 | [surface](site/surface) | Beyond the Surface |
+| [terra](site/terra) | TERRA |
 
 ## Add a hero
 
