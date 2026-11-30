@@ -1,0 +1,45 @@
+:root { --ink: #11181d; --paper: #f3ead8; --vermilion: #e5452b; --fg: var(--paper); --m: clamp(12px, 1.4vw, 22px); color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #14796f; }
+body { font: 400 19px/1.32 'IM Fell Double Pica', Georgia, serif; color: var(--ink); overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#stage { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; touch-action: pan-y; }
+.drawing #stage { touch-action: none; cursor: none; } .pointing #stage { cursor: crosshair; }
+#run { position: relative; pointer-events: none; }
+
+/* the neatline: a chart's border, and how far you have come along it */
+.frame { position: fixed; inset: var(--m); z-index: 3; pointer-events: none; color: var(--fg); transition: color .5s, opacity .5s; }
+.frame i { position: absolute; border: 1px solid currentColor; --s: 48px; }
+.frame .t, .frame .b { left: 0; right: 0; height: 6px; background: repeating-linear-gradient(90deg, currentColor 0 var(--s), transparent 0 calc(var(--s) * 2)); }
+.frame .l, .frame .r { top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(0deg, currentColor 0 var(--s), transparent 0 calc(var(--s) * 2)); }
+.frame .t { top: 0; } .frame .b { bottom: 0; } .frame .l { left: 0; } .frame .r { right: 0; }
+.frame .made { position: absolute; right: 0; top: 0; width: 6px; height: 100%; background: var(--vermilion); transform: scaleY(var(--p, 0)); transform-origin: 50% 0; }
+body.chart .frame { opacity: 0; }
+
+header { position: fixed; z-index: 4; inset: calc(var(--m) + 18px) calc(var(--m) + 24px) auto; display: flex; justify-content: space-between; align-items: baseline; color: var(--fg); transition: color .5s, opacity .5s; pointer-events: none; }
+.mark { font: 400 19px/1 'Young Serif', serif; color: inherit; text-decoration: none; pointer-events: auto; opacity: 0; transition: opacity .5s; padding: 6px 0; }
+.pos { opacity: 0; transition: opacity .5s; } .away .mark, .away .pos { opacity: 1; } .pos { font-style: italic; font-size: 18px; white-space: nowrap; }
+body.chart header { opacity: 0; } body.chart .mark { pointer-events: none; }
+.plates { position: fixed; z-index: 4; right: calc(var(--m) + 18px); top: 50%; transform: translateY(-50%); color: var(--fg); transition: color .5s, opacity .5s; }
+.plates ol { list-style: none; } .plates button { display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 26px; min-width: 26px; width: 100%; }
+.plates button::after { content: ''; width: 10px; height: 1px; background: currentColor; transition: width .3s, background .3s, height .3s; }
+.plates span { font-size: 16px; line-height: 1; padding: 5px 8px 6px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .2s; pointer-events: none; white-space: nowrap; }
+.plates button:hover span, .plates button:focus-visible span { opacity: 1; transform: none; } .plates button:hover::after { width: 22px; } .plates [aria-current]::after { width: 22px; height: 3px; background: var(--vermilion); } body.chart .plates { opacity: 0; pointer-events: none; }
+
+.slips p, .end, .idle button, .after button { background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.slips p { position: fixed; z-index: 2; left: 0; top: 0; padding: .68em .95em .78em; font-size: clamp(18px, 1.35vw, 23px); will-change: transform; visibility: hidden; text-wrap: pretty; pointer-events: none; }
+.big { position: fixed; z-index: 2; left: 50%; bottom: 7vh; width: 100%; text-align: center; font: 400 clamp(44px, 8.4vw, 148px)/1 'Young Serif', serif; letter-spacing: -.015em; color: var(--paper); visibility: hidden; pointer-events: none; translate: -50% 0; white-space: nowrap; }
+.big[data-k=heading] { font-size: clamp(34px, 5.4vw, 96px); bottom: calc(var(--m) + 4.2vh); } .big[data-k=lat] { left: auto; right: 7vw; width: auto; translate: none; top: 34vh; bottom: auto; font-variant-numeric: tabular-nums; font-size: clamp(54px, 9.5vw, 168px); }
+.fathoms span { position: fixed; z-index: 1; left: 0; top: 0; font: 400 clamp(90px, 21vw, 340px)/.8 'Young Serif', serif; color: #2f9585; mix-blend-mode: lighten; letter-spacing: -.03em; visibility: hidden; pointer-events: none; white-space: nowrap; will-change: transform; } .fathoms span:last-child { font-size: clamp(54px, 13vw, 220px); }
+.cue { position: fixed; z-index: 2; left: 0; right: 0; bottom: calc(var(--m) + 20px); text-align: center; color: var(--paper); font-style: italic; font-size: 21px; pointer-events: none; transition: opacity .5s; opacity: 0; } .ready .cue { opacity: 1; } .ready.away .cue { opacity: 0; } .cue span { display: inline-block; animation: nod 2.6s ease-in-out infinite; } @keyframes nod { 50% { transform: translateY(5px); } }
+
+.ring { position: fixed; z-index: 5; left: 0; top: 0; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); display: grid; place-items: center; pointer-events: none; opacity: 0; scale: .4; transition: opacity .25s, scale .35s cubic-bezier(.2, 1.4, .4, 1); font-size: 16px; line-height: 1.05; text-align: center; } .ring.on { opacity: 1; scale: 1; } .ring.down { scale: .82; } .ring svg { position: absolute; inset: 4px; width: calc(100% - 8px); fill: none; stroke: var(--vermilion); stroke-width: 4; rotate: -90deg; } .ring circle { stroke-dasharray: 233; stroke-dashoffset: calc(233 * (1 - var(--k, 0))); } .ring span { width: 62px; }
+.after, .idle { position: fixed; z-index: 4; bottom: calc(var(--m) + 26px); right: calc(var(--m) + 62px); visibility: hidden; opacity: 0; transition: opacity .4s, visibility 0s .4s; } .after.on, .idle.on { visibility: visible; opacity: 1; transition: opacity .4s; } .after button, .idle button, .end button { padding: .5em .95em .62em; font-size: 19px; transition: background .2s, color .2s; } .after button:hover, .idle button:hover, .end button:hover { background: var(--ink); color: var(--paper); }
+.end { position: fixed; z-index: 4; left: 50%; bottom: calc(var(--m) + 10px); translate: -50% 0; display: flex; gap: 26px; align-items: center; padding: 8px 8px 8px 22px; visibility: hidden; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .6s cubic-bezier(.2, .8, .2, 1), visibility 0s .6s; white-space: nowrap; } .end.on { visibility: visible; opacity: 1; transform: none; transition: opacity .5s, transform .6s cubic-bezier(.2, .8, .2, 1); } .end p { font-size: 21px; } .end div { display: flex; gap: 8px; } .end button { border: 1.5px solid var(--ink); } .end .keep { background: var(--vermilion); color: #fff8ea; border-color: var(--vermilion); }
+
+.load { position: fixed; inset: 0; z-index: 9; background: #14796f; display: grid; place-items: center; transition: opacity .7s, visibility 0s .7s; opacity: 0; visibility: hidden; pointer-events: none; } .is-loading .load { opacity: 1; visibility: visible; transition: none; } .load i { width: min(320px, 60vw); height: 8px; border: 1px solid var(--paper); background: linear-gradient(90deg, var(--vermilion) calc(var(--k, 0) * 1%), transparent 0), repeating-linear-gradient(90deg, var(--paper) 0 20px, transparent 0 40px); } .is-loading { overflow: hidden; }
+.plain { position: fixed; inset: auto 0 12vh; z-index: 10; text-align: center; color: var(--paper); padding: 0 24px; }
+@media (max-width: 700px) { .plates { display: none; } .frame i { --s: 30px; } .slips p { font-size: 18px; max-width: 76vw; } .end { flex-direction: column; gap: 10px; padding: 14px; width: calc(100vw - 2 * var(--m) - 24px); white-space: normal; text-align: center; } .end p { font-size: 19px; } .big[data-k=lat] { right: 8vw; top: auto; bottom: 8vh; } .big[data-k=heading] { font-size: 9.5vw; } .after, .idle { right: calc(var(--m) + 20px); } header { inset: calc(var(--m) + 14px) calc(var(--m) + 16px) auto; } .pos { font-size: 16px; } .ring { width: 78px; height: 78px; margin: -39px 0 0 -39px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .cue span { animation: none; } }
