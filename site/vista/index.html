@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VISTA — Goggles for the days nobody photographs</title>
+  <meta name="description" content="A ski goggle for flat light. Move over the lens to see the mountain it is hiding, click to put it on, and watch the cold take it.">
+  <meta name="theme-color" content="#8f9fb3">
+  <link rel="icon" href="/vista/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="Vista, back to the top"><span aria-hidden="true">VIST<i>V</i></span></a>
+    <nav aria-label="Main"><a href="#one">Goggle</a><a href="#parts">Build</a><a href="#lenses">Lenses</a><a href="#out">Reserve</a></nav>
+    <p class="station" aria-hidden="true"><span>Col du Midi</span><b>3 532 m</b><b class="deg">−14°</b></p>
+    <a class="pill" href="#out">Reserve <span>€289</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="lead">
+        <p class="tag" data-in><i></i><span class="was">Flat light, 08:12</span></p>
+        <h1 data-lines>See what flat<br>light is hiding.</h1>
+        <button class="hint" type="button" data-in><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle class="d" cx="12" cy="12" r="2.5"/></svg><span class="mouse">Move over the lens. Click to put it on.</span><span class="finger">Touch the lens. Tap again to put it on.</span></button>
+      </div>
+      <div class="side">
+        <p data-in>Vista One is a toric goggle ground for the days nobody photographs. Outside the lens, flat light. Inside it, the mountain.</p>
+        <dl class="vis" data-in aria-live="polite"><dt>Contrast</dt><dd><span class="off">Flat</span><span class="on">+64%</span></dd></dl>
+      </div>
+    </section>
+
+    <section class="fly" aria-hidden="true"><p>Put them on.</p></section>
+
+    <section class="one" id="one">
+      <div class="pin">
+        <h2 class="a" data-lines>Every contour,</h2>
+        <h2 class="b" data-lines>before you drop in.</h2>
+        <p class="no" data-in>01<span>Vista One</span></p>
+        <div class="copy">
+          <p data-in>Cloud turns snow into one white sheet. The Ember lens takes out the blue that does it, so rollers, wind lips and ice show up three turns sooner. Rest your hand on it: at −14° it frosts in seconds, and sheds it as soon as you let go.</p>
+          <a class="go" href="#out" data-in>Reserve yours<span>€289</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="parts" id="parts">
+      <div class="pin">
+        <h2 data-lines>Four parts.<br>No tools.</h2>
+        <p class="no" data-in>02<span>Build</span></p>
+        <ol class="calls"></ol>
+        <svg class="wires" aria-hidden="true"></svg>
+        <ul class="facts" data-in><li><b>118</b> g</li><li><b>6×4</b> base curve</li><li><b>100%</b> UV 400</li></ul>
+      </div>
+    </section>
+
+    <section class="lenses" id="lenses">
+      <div class="pin">
+        <div class="col">
+          <p class="no" data-in>03<span>Lenses</span></p>
+          <h2 data-lines>One frame,<br>three kinds of light.</h2>
+          <div class="rack" role="radiogroup" aria-label="Lens"></div>
+          <p class="note" data-in aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="out" id="out">
+      <div class="pin">
+        <div class="trio" role="radiogroup" aria-label="Lens"></div>
+        <div class="end">
+          <h2 data-lines>Clear all the way up.</h2>
+          <p class="sub" data-in>Choose the light you ride in most. The other two lenses fit the same frame, and the first run ships in November.</p>
+          <form class="mail" novalidate data-in><label class="sr" for="em">Email</label><input id="em" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Reserve <b class="which">Ember</b><span>€289</span></button><p aria-live="polite"></p></form>
+        </div>
+        <footer>
+          <span class="mark" aria-hidden="true">VIST<i>V</i></span>
+          <nav aria-label="Footer"><a href="#one">Goggle</a><a href="#parts">Build</a><a href="#lenses">Lenses</a><a href="#top">Back to the mountain</a></nav>
+          <p class="fine">Vista is a concept brand. Nothing here is for sale, and figures are invented.</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div id="veil" aria-hidden="true"><span class="mark">VIST<i>V</i></span><b></b></div>
+  <noscript><style>#veil{display:none}</style></noscript>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
