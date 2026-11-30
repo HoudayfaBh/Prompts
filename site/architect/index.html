@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Architect — Ashlar</title>
+  <meta name="description" content="A hand of marble and a hand of liquid chrome wait either side of a sphere in pieces. Come closer and they set it, part by part. Touch it, and it becomes its own drawing.">
+  <meta name="theme-color" content="#0e0e0f">
+  <link rel="icon" href="/architect/favicon.svg" type="image/svg+xml">
+</head>
+<body class="is-loading" data-state="apart">
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header>
+    <a class="mark" href="#top">Ashlar</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#studio">Studio</a><a href="#method">Method</a><a href="#contact">Contact</a></nav>
+    <button class="sound" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Sound off</span></button>
+  </header>
+
+  <main id="top">
+    <h1>
+      <span class="sr">Every part in its place.</span>
+      <span class="set" aria-hidden="true"><span class="l">Every part</span><span class="l it">in its place.</span></span>
+    </h1>
+    <p class="lede">A design studio for objects, identities and rooms. We cut each part until it fits the next, and stop when nothing is left over.</p>
+    <div class="status">
+      <p class="hint"><span class="mouse">Bring your hand to the work</span><span class="touch">Touch and hold the work</span></p>
+      <p class="count" aria-hidden="true"><b>00</b><span>/ <i>20</i> parts set</span></p>
+      <p class="done"><span class="mouse">Whole. Click it to see how it was made.</span><span class="touch">Whole. Let go to see how it was made.</span></p>
+      <button class="hold" type="button" aria-pressed="false">Assemble the sphere</button>
+      <button class="draw" type="button">See how it was made</button>
+    </div>
+  </main>
+
+  <section id="sheet" inert aria-label="The drawing of the sphere">
+    <svg class="lead" aria-hidden="true"></svg>
+    <div class="words">
+      <p data-s="0">The sphere, as it was cut. Turn it in your hand. The glass shows the stone under the line.</p>
+      <p data-s="1">Ten of marble, four of travertine, six of chrome. No pins and no glue: every part is held by its neighbours. Choose one to take it out.</p>
+      <p data-s="2">Its skin, laid out flat. In this projection a straight cut through a sphere is always a perfect circle. Drag, and they stay circles.</p>
+      <article class="part" aria-live="polite"><h3></h3><dl></dl><button class="put" type="button">Put it back</button></article>
+    </div>
+    <h2 aria-live="polite">
+      <span data-s="0"><span class="l">One</span><span class="l it">sphere.</span></span>
+      <span data-s="1"><span class="l">Twenty</span><span class="l it">parts.</span></span>
+      <span data-s="2"><span class="l">Nineteen</span><span class="l it">cuts.</span></span>
+    </h2>
+    <ol class="cuts" aria-label="The cuts"></ol>
+    <p class="cut-tag" aria-hidden="true"></p>
+    <p class="tag" aria-hidden="true"></p>
+    <div class="ways" role="group" aria-label="How to see it"><i aria-hidden="true"></i><button type="button" data-s="0">Whole</button><button type="button" data-s="1">Apart</button><button type="button" data-s="2">Unrolled</button></div>
+    <button class="return" type="button">Back to the hands</button>
+  </section>
+
+  <div class="cursor" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19"/><circle class="arc" cx="22" cy="22" r="19" pathLength="100"/></svg></div>
+  <div class="loader" role="status" aria-label="Loading"><i></i></div>
+  <noscript><p class="plain">This piece is drawn live in the browser and needs JavaScript.</p></noscript>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

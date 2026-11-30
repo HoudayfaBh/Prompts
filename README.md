@@ -21,6 +21,7 @@ Work on one project: `npm run dev -w ronin`.
 | [terra](site/terra) | TERRA |
 | [stride](site/stride) | STRIDE |
 | [vista](site/vista) | VISTA |
+| [architect](site/architect) | The Architect |
 
 ## Add a hero
 
