@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Unwritten</title>
+  <meta name="description" content="Socrates wrote nothing. Four people wrote him down and none of them agree. Gather the pieces into the book he never wrote, open it, and add a fifth hand.">
+  <meta name="theme-color" content="#efa094">
+  <link rel="icon" href="/unwritten/favicon.svg" type="image/svg+xml">
+</head>
+<body class="is-loading" data-mode="loose" data-spread="0">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <svg class="notes" aria-hidden="true"></svg>
+  <div class="edge l" aria-hidden="true"><i>a</i><i>b</i><i>c</i><i>d</i><i>e</i></div>
+  <div class="edge r" aria-hidden="true"><i>5</i><i>10</i><i>15</i><i>20</i><i>25</i></div>
+
+  <header>
+    <button class="mark" type="button">The Unwritten</button>
+    <button class="sound" type="button" aria-pressed="false">Sound off</button>
+  </header>
+
+  <main>
+    <h1 class="sr">The Unwritten</h1>
+    <section class="poster" aria-label="The portrait">
+      <div class="foot">
+        <p class="lede">Socrates wrote nothing. Four people wrote him down, and no two of them met the same man.</p>
+        <ul class="hands" aria-label="Show the portrait in one hand"></ul>
+        <button class="hold" type="button"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="arc" cx="32" cy="32" r="29" pathLength="100"/></svg><span>Hold to bind him</span></button>
+      </div>
+      <div class="bound">
+        <p class="q l">Writing is strangely like painting. Its figures stand there as if alive, but ask them anything and they keep a solemn silence.<cite>Plato, Phaedrus 275d</cite></p>
+        <div class="q r"><p>This is the book he never wrote. One place in it is still blank.</p><button class="open" type="button">Open the book</button><button class="loose" type="button">Let it come apart</button></div>
+      </div>
+    </section>
+
+    <section class="room" aria-label="The book" inert>
+      <div class="caption"><p class="no"></p><p class="say"></p><p class="src"></p></div>
+      <div class="side"><p class="tell" aria-live="polite"></p><p class="hint"></p>
+        <form class="own"><label class="sr" for="own">One true sentence</label><input id="own" type="text" maxlength="90" autocomplete="off" spellcheck="false" placeholder="Write here"><button type="submit">Sign it</button></form></div>
+      <nav aria-label="Pages"><button class="prev" type="button">Back</button><ol></ol><button class="next" type="button">Turn the page</button><button class="shut" type="button">Close the book</button></nav>
+    </section>
+  </main>
+  <p class="thought" aria-hidden="true"><span></span></p>
+  <div class="load" aria-hidden="true"><span>The Unwritten</span></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
