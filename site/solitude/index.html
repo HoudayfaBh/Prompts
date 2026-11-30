@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solitude</title>
+  <meta name="description" content="One night alone, told in seven pictures and a single small light. Leave the noise at the door and sit a while.">
+  <meta name="theme-color" content="#0a4a68">
+  <link rel="icon" href="/solitude/favicon.svg" type="image/svg+xml">
+</head>
+<body class="dusk">
+  <div class="frame" aria-hidden="true"><canvas id="stage"></canvas></div>
+  <div class="edge" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="mark" href="#drift">Solitude</a>
+    <nav aria-label="Scenes">
+      <a href="#leave">Leave</a><a href="#wander">Wander</a><a href="#notice">Notice</a><a href="#remember">Remember</a><a href="#see">See</a><a href="#return">Return</a>
+    </nav>
+    <div class="right">
+      <button type="button" class="sound" aria-pressed="false">Sound <span>off</span></button>
+      <button type="button" class="pill sit">Sit a while</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="drift" data-scene="0"><div class="words">
+      <h1><b>Drift</b> until the world <b>goes quiet.</b></h1>
+      <p>A small place for the hours that belong to no one else. Bring nothing. Stay as long as you like.</p>
+      <a class="pill big" href="#leave">Begin the evening</a>
+    </div></section>
+
+    <section id="leave" data-scene="1"><div class="words">
+      <h2><b>Leave the noise</b> <i>at the door.</i></h2>
+      <p>The messages, the meetings, the news from everywhere else. None of it fits through. Whatever you set down out here will still be here in the morning.</p>
+    </div></section>
+
+    <section id="wander" data-scene="2"><div class="words">
+      <h2><b>Let the mind</b> <i>wander off.</i></h2>
+      <p>It doesn’t need directions. Left alone for an hour, it goes back to the places it loves and comes home with its arms full.</p>
+    </div></section>
+
+    <section id="notice" data-scene="3" class="dark">
+      <h2><b>In the dark, small things</b> <i>grow large.</i></h2>
+      <figure class="plate garden"><div class="pic"></div>
+        <figcaption>Nothing here is in a hurry. Move slowly over the picture, and it will show you what it has been keeping.</figcaption></figure>
+      <div class="pair">
+        <figure class="plate sill"><div class="pic"></div></figure>
+        <div class="notes">
+          <div><h3>An hour with a lamp</h3><p>A letter you meant to answer. Tea going cold. Moths, who have only ever wanted one thing. A room gets bigger when there is one light in it.</p></div>
+          <div><h3>Nobody is waiting</h3><p>You can read the same line twice. You can look out of the window for no reason. This is not lost time. It is the part you get to keep.</p></div>
+        </div>
+      </div>
+      <figure class="plate hands"><div class="pic"></div>
+        <figcaption><span>Hold it lightly</span> <i>and it stays.</i></figcaption></figure>
+    </section>
+
+    <section id="remember" data-scene="4"><div class="words">
+      <h2><b>Still water</b> <i>remembers.</i></h2>
+      <p>The house isn’t on the shore any more. But sit long enough, look down instead of across, and every window is lit.</p>
+    </div></section>
+
+    <section id="see" data-scene="5"><div class="words">
+      <h2><b>And then</b> <i>you can see for miles.</i></h2>
+      <p>Not an answer, exactly. Just the thing you came in carrying, seen from far enough away to have edges.</p>
+    </div></section>
+
+    <section id="return" data-scene="6"><div class="words">
+      <h2><b>Carry the quiet</b> <i>home.</i></h2>
+      <p>It weighs almost nothing. Before you go, there is one minute left over, and no one has asked for it.</p>
+      <button type="button" class="pill big sit">Sit a while</button>
+    </div></section>
+  </main>
+
+  <div class="minute" role="dialog" aria-modal="true" aria-label="One quiet minute" hidden>
+    <p class="say" aria-live="polite"></p>
+    <div class="thread" aria-hidden="true"><i></i></div>
+    <button type="button" class="pill rise">Get up</button>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

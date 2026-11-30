@@ -10,3 +10,5 @@ dist/
 /art/*/*.png
 /art/*/*.glb
 /art/*/*.mp4
+/art/*/*.mp3
+/art/solitude/unused/

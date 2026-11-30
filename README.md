@@ -24,6 +24,7 @@ Work on one project: `npm run dev -w ronin`.
 | [architect](site/architect) | The Architect |
 | [unwritten](site/unwritten) | The Unwritten |
 | [cartographia](site/cartographia) | Cartographia |
+| [solitude](site/solitude) | Solitude |
 
 ## Add a hero
 
