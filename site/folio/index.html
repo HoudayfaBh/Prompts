@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Houdayfa — Websites that feel alive</title>
+  <meta name="description" content="The portfolio of Houdayfa, who designs and builds websites that feel alive. A fish swims through it, from the first line to the last.">
+  <meta name="theme-color" content="#16050f">
+  <link rel="icon" href="/folio/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to the work</a>
+  <canvas id="ground" aria-hidden="true"></canvas>
+  <canvas id="water" aria-hidden="true"></canvas>
+
+  <header class="bar" data-tone="dark">
+    <a class="pill mark" href="#top" aria-label="Houdayfa, home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12C8 11 11 6 13 2c-1 5 0 8-10 10Z"/><path d="M3 12c6-1 11-3.600 15.500-7.200C15.500 9.800 11 12 3 12Z"/><path d="M3 12c6 0 12.500-.900 18-.900v1.800C15.500 12.900 9 12 3 12Z"/><path d="M3 12c8 0 12.500 2.200 15.500 7.200C14 15.600 9 13 3 12Z"/><path d="M3 12c10 2 9 5 10 10-2-4-5-9-10-10Z"/></svg><span>Houdayfa</span></a>
+    <nav class="pill links" aria-label="Sections">
+      <a href="#about">About</a><a href="#approach">Approach</a><a href="#work">Work</a><a href="#services">Services</a>
+    </nav>
+    <a class="pill home" href="#work" data-home>All work</a>
+    <a class="pill cta" href="#contact">Start a project</a>
+    <button class="pill burger" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </header>
+  <div class="sheet" id="sheet" hidden><a href="#about">About</a><a href="#approach">Approach</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+
+  <main id="top">
+    <section class="hero window" data-tone="dark">
+      <div class="pane" aria-hidden="true"></div>
+      <h1 data-type="now">Websites that <br>feel alive</h1>
+      <ul class="figures over" data-rise>
+        <li><b>14</b><span>sites, all live</span></li>
+        <li><b>15k</b><span>lines of code in them</span></li>
+        <li><b>1</b><span>pair of hands</span></li>
+      </ul>
+      <p class="hint over" aria-hidden="true"><i></i>Move, and it follows</p>
+      <div class="lead over" data-rise>
+        <p class="strong">I’m Houdayfa. I design and build websites that behave like places, objects and characters.</p>
+        <p>Concept, art direction, 3D, motion and code, made by one person and running live in your browser.</p>
+        <p class="acts"><a class="btn light" href="#work">See the work</a><a class="line" href="#about">About me</a></p>
+      </div>
+    </section>
+
+    <section class="names" data-tone="light" aria-label="Projects"><div class="belt"></div><div class="belt back"></div></section>
+
+    <section class="about" id="about" data-tone="light">
+      <p class="tag">About</p>
+      <h2 class="state" data-scrub>I make the kind of site <i class="chip" role="presentation"></i> people stay on just to see what it does next</h2>
+      <div class="bento three">
+        <article class="card pic" data-card><img src="/folio/vessel.webp" width="1100" height="1375" alt="" loading="lazy"><div class="note"><b>14</b><p>Finished pieces in this portfolio. Each one opens and runs. None of them is a mockup.</p></div></article>
+        <article class="card mist" data-card><h3>This page, right now</h3><p class="huge"><b id="fps">60</b></p><canvas id="pulse" aria-hidden="true"></canvas><p>Frames a second on your screen, with a fish of <span id="tris">40,000</span> triangles in it.</p></article>
+        <div class="stack">
+          <article class="card cobalt" data-card><p class="huge"><b>1:1</b></p><p>You talk to the person who draws it, codes it and answers for it.</p></article>
+          <article class="card ink" data-card><h3>Made with</h3><p class="made">TypeScript, Three.js, GLSL</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="approach" data-tone="light">
+      <div class="pin">
+        <div class="strip" aria-hidden="true"><img src="/folio/look.webp" alt=""><img src="/folio/shape.webp" alt=""><img src="/folio/build.webp" alt=""><img src="/folio/tune.webp" alt=""></div>
+        <div class="say"><h2 data-type>Careful craft behind every detail</h2><a class="btn ghost" href="#services">What I can do for you</a></div>
+        <ol class="steps">
+          <li><button type="button"><h3>Look <br>closely</h3><p>Find the one true thing about the subject, and the image only it could own.</p></button></li>
+          <li><button type="button"><h3>Give it <br>a shape</h3><p>Type, colour, layout and an object at the centre that people want to touch.</p></button></li>
+          <li><button type="button"><h3>Build it <br>for real</h3><p>Straight into the browser, early. What you see on day three is the real site.</p></button></li>
+          <li><button type="button"><h3>Tune it <br>till it breathes</h3><p>Timing, weight, light and sound, until it stops feeling like a page.</p></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="work window" id="work" data-tone="dark">
+      <div class="pin">
+        <div class="pane" aria-hidden="true"></div>
+        <h2 data-type>Selected work</h2>
+        <a class="hit" href="#/work/architect" tabindex="-1" aria-hidden="true"></a>
+        <div class="left over" aria-live="polite"><p class="count"><b>01</b> / 07</p><h3></h3><p class="line1"></p></div>
+        <a class="btn glass open over" href="#/work/architect">View project</a>
+      </div>
+    </section>
+
+    <section class="index" id="index" data-tone="light">
+      <header><h2 data-type>Everything so far</h2><p data-rise>Fourteen pieces, each with its own idea, its own hand and its own rules.</p></header>
+      <ol class="rows"></ol>
+      <div class="peek" aria-hidden="true"><div></div></div>
+    </section>
+
+    <section class="vow window" data-tone="dark">
+      <div class="pin">
+        <div class="pane" aria-hidden="true"></div>
+        <h2 class="tl" data-type>Made to be <br>explored,</h2>
+        <p class="bl over" data-rise>Attention is not won by asking for it. It is won by making something that answers when you touch it.</p>
+        <h2 class="br" data-type>not just <br>scrolled past</h2>
+      </div>
+    </section>
+
+    <section class="services" id="services" data-tone="light">
+      <header><h2 data-type>What I can do for you</h2><a class="btn dark" href="#contact" data-rise>Start a project</a></header>
+      <div class="bento svc">
+        <article class="card fan" data-card><img src="/folio/fan.webp" width="1800" height="1195" alt="" loading="lazy"><h3>Concept and art direction</h3><p>One strong idea, then the identity, type, colour and imagery that carry it. You get a site nobody could mistake for another.</p></article>
+        <article class="card tank" data-card><h3>3D and WebGL</h3><p>Objects and characters with weight, built and lit for the browser.</p><button class="btn glass over" type="button" id="mesh" aria-pressed="false">Show the mesh</button></article>
+        <article class="card curve" data-card><h3>Motion and interaction</h3><div class="ease over"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="grid" d="M0 200H200M0 0H200"/><path class="arm a"/><path class="arm b"/><path class="bez"/><circle class="knob a" r="7" tabindex="0" role="slider" aria-label="First handle"/><circle class="knob b" r="7" tabindex="0" role="slider" aria-label="Second handle"/></svg><i class="ball" aria-hidden="true"></i></div><p>Drag the handles. The ball, and half of this page, move on curves like this one.</p></article>
+        <article class="card mist code" data-card><h3>Front-end</h3><p>Hand-written, light on dependencies, and looked after past launch.</p><ul><li>Phones, tablets, trackpads</li><li>Keyboard and reduced motion</li><li>Runs from any static host</li></ul></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" data-tone="light">
+      <h2 data-type>Tell me what you’re making. One sentence is enough to start.</h2>
+      <form novalidate>
+        <label><span>Name</span><input name="name" autocomplete="name" required></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <fieldset><legend>It’s a</legend>
+          <label><input type="radio" name="kind" value="Website" checked><span>Website</span></label><label><input type="radio" name="kind" value="Product launch"><span>Product launch</span></label><label><input type="radio" name="kind" value="3D piece"><span>3D piece</span></label><label><input type="radio" name="kind" value="Something stranger"><span>Something stranger</span></label>
+        </fieldset>
+        <label class="wide"><span>The idea</span><textarea name="idea" rows="1" required></textarea></label>
+        <p class="send"><button class="btn dark" type="submit">Send</button><output role="status"></output></p>
+      </form>
+    </section>
+
+    <footer class="end window" data-tone="dark">
+      <div class="pane" aria-hidden="true"></div>
+      <h2 data-type>Have something in mind?</h2>
+      <a class="btn light over" href="#contact" data-rise>Say hello</a>
+      <div class="foot over">
+        <div><h3>Houdayfa</h3><p>Websites that feel alive</p></div>
+        <nav aria-label="Footer"><h3>Site</h3><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a></nav>
+        <div><h3>Contact</h3><p class="mail"></p></div>
+        <div><h3>Elsewhere</h3><p class="else"></p></div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="case" hidden></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

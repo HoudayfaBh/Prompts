@@ -26,6 +26,7 @@ Work on one project: `npm run dev -w ronin`.
 | [cartographia](site/cartographia) | Cartographia |
 | [solitude](site/solitude) | Solitude |
 | [hive](site/hive) | HIVE |
+| [folio](site/folio) | Houdayfa (the portfolio) |
 
 ## Add a hero
 
