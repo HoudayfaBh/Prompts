@@ -27,6 +27,7 @@ Work on one project: `npm run dev -w ronin`.
 | [solitude](site/solitude) | Solitude |
 | [hive](site/hive) | HIVE |
 | [folio](site/folio) | Houdayfa (the portfolio) |
+| [forma](site/forma) | FORMA |
 
 ## Add a hero
 

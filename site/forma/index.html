@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FORMA — Painted slowly, emptied often</title>
+  <meta name="description" content="Hand-painted maiolica from a workshop in Faenza. One plate travels through the whole shop, changing its glaze as it goes.">
+  <meta name="theme-color" content="#1b2a86">
+  <link rel="icon" href="/forma/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/forma/plate-saltimbanco.webp" fetchpriority="high">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#shop">Skip to the shop</a>
+  <div class="ground" aria-hidden="true"><i></i><i></i></div>
+  <div class="veil" aria-hidden="true"></div>
+  <canvas id="plate" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="logo" href="#top" aria-label="FORMA, home">F<i aria-hidden="true"></i>RMA</a>
+    <nav aria-label="Main"><a href="#collections">Collections</a><a href="#choose">The plate</a><a href="#wheel">Paint your own</a><a href="#underside">Care</a><a href="#shop">Shop</a></nav>
+    <a class="mini" href="#shop">Shop</a>
+    <button class="bag" type="button" aria-haspopup="dialog"><span>Bag</span><b data-count>0</b></button>
+  </header>
+
+  <main id="top">
+    <section class="hero" data-view="hero">
+      <canvas class="wall" aria-hidden="true"></canvas>
+      <canvas class="stems" aria-hidden="true"></canvas>
+      <div class="head">
+        <h1 class="display"><span><b>Painted slowly,</b></span><span><b>emptied often</b></span></h1>
+        <p class="lede">Maiolica from Faenza, in the five pigments the old workshops had. <a class="line" href="#shop">Shop all twenty pieces</a></p>
+      </div>
+      <nav class="buds" aria-label="The five collections"></nav>
+    </section>
+
+    <section class="stage" aria-label="The plate">
+      <div class="pin">
+        <h2 class="sr">A plate is the only painting in the house you may eat from.</h2>
+        <div class="words display" aria-hidden="true"></div>
+
+        <canvas class="mural" aria-hidden="true"></canvas>
+        <div class="worlds"></div>
+
+        <div class="index" data-layer>
+          <div class="ring" aria-hidden="true"></div>
+          <div class="who">
+            <p class="aside" data-creature></p>
+            <h2 class="display" data-name></h2>
+            <p data-text></p>
+          </div>
+          <div class="pick" role="radiogroup" aria-label="Collection"></div>
+          <div class="buy">
+            <p class="cm"><b data-cm>27</b><span>cm across</span></p>
+            <div class="sizes" role="radiogroup" aria-label="Size"></div>
+            <button class="add" type="button" data-add><span>Add to bag</span><b data-price></b></button>
+          </div>
+        </div>
+
+        <div class="under" data-layer>
+          <h2 class="display"><b>Turn it</b> <b>over</b></h2>
+          <svg aria-hidden="true"><path/><path/><path/><path/></svg>
+          <div class="note n1"><h3>Every piece is signed</h3><p>The sign belongs to whoever held the brush. The number is yours alone, and we keep a record of it.</p></div>
+          <div class="note n2"><h3>Fired twice</h3><p>Once at 980° for strength, then at 1280° for the glaze. No lead, no cadmium, safe with lemon and vinegar.</p></div>
+          <div class="note n3"><h3>The foot is left bare</h3><p>It is ground smooth so it will not mark a table. Dishwasher at 60°, microwave, and an oven up to 200°.</p></div>
+          <div class="note n4"><h3>If it breaks</h3><p>Send us the pieces. We mend it along the cracks for €12, or paint you its successor at half price.</p></div>
+        </div>
+
+        <div class="atelier" data-layer>
+          <div class="say">
+            <h2 class="display">Now you</h2>
+            <p>The wheel is turning. Press and hold on the plate, and a still hand makes a perfect ring.</p>
+            <p class="acts"><button class="text" type="button" data-undo>Undo</button><button class="text" type="button" data-clear>Wipe clean</button></p>
+          </div>
+          <div class="tray">
+            <div class="pots" role="radiogroup" aria-label="Pigment"></div>
+            <div class="brushes" role="radiogroup" aria-label="Brush"></div>
+            <button class="add" type="button" data-order disabled><span>Order this plate</span><b>€96</b></button>
+            <p class="fine">We copy it stroke for stroke and fire it within three weeks.</p>
+          </div>
+        </div>
+        <div class="brush" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="making" data-view="making">
+      <figure><img alt="A decorator’s hand laying one blue band on a plate that turns on a banding wheel" width="1120" height="1400" loading="lazy" data-src="painter.webp"></figure>
+      <div>
+        <p class="display">The brush holds still. <i>The plate does the moving.</i></p>
+        <p>Raw glaze drinks the colour the moment it is touched, so nothing can be corrected. A painter at FORMA spends a year on bands and leaves before they are trusted with an animal.</p>
+        <p>We are eleven people on one courtyard in Faenza. Each plate goes through six of us, and the last one signs it.</p>
+      </div>
+    </section>
+
+    <section class="shop" id="shop" data-view="shop">
+      <div class="top">
+        <h2 class="display">Twenty pieces</h2>
+        <div class="filters">
+          <div class="by" role="group" aria-label="Filter by collection" data-lines></div>
+          <div class="by" role="group" aria-label="Filter by kind" data-kinds></div>
+        </div>
+      </div>
+      <ul class="grid"></ul>
+      <p class="sr" aria-live="polite" data-status></p>
+    </section>
+
+    <section class="table" id="table" data-view="table">
+      <img alt="A linen-covered table from above, laid with painted plates, figs, lemons, bread and a grilled fish" width="2560" height="1440" loading="lazy" data-src="table.webp">
+      <div class="set">
+        <h2 class="display">Lay the whole table</h2>
+        <p>For each person a dinner plate, a side plate and a pasta bowl, and one long platter between you. Twelve per cent less than piece by piece.</p>
+        <div class="count"><button type="button" data-less aria-label="One person fewer">−</button><p><b data-people>4</b> <span>people</span></p><button type="button" data-more aria-label="One person more">+</button></div>
+        <button class="add" type="button" data-set><span>Add the table</span><b></b></button>
+      </div>
+    </section>
+
+    <footer class="end" data-view="end">
+      <div class="upper">
+        <canvas class="wall" aria-hidden="true"></canvas>
+        <form class="letter" novalidate>
+          <label class="display" for="mail">Four kilns a year</label>
+          <p>We write when one is opened, and not otherwise.</p>
+          <div><input id="mail" name="mail" type="email" autocomplete="email" placeholder="Your email" required><button type="submit" aria-label="Sign up">→</button></div>
+          <p class="reply" role="status"></p>
+        </form>
+      </div>
+      <p class="mark" aria-label="FORMA"><b>F</b><i></i><b>R</b><b>M</b><b>A</b></p>
+      <div class="last"><p>Corte dei Vasai 9, Faenza</p><p>Open to visitors on Saturdays</p><p><a href="#shop">Shop</a> <a href="#underside">Care and repair</a></p><p>A concept shop. Nothing is charged or sent.</p></div>
+    </footer>
+  </main>
+
+  <dialog class="piece" aria-label="Piece"></dialog>
+  <dialog class="drawer" aria-label="Your bag"></dialog>
+  <p class="toast" role="status" aria-live="polite"></p>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
