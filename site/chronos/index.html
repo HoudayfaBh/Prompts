@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CHRONOS — One second, made by hand</title>
+  <meta name="description" content="Four watches from a workshop of four people. Follow one second through every part of the movement, then choose the temperature of your dial.">
+  <meta name="theme-color" content="#c0cbbb">
+  <link rel="icon" href="/chronos/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#watches">Skip to the watches</a>
+  <header class="bar">
+    <a class="logo" href="#top">Chronos</a>
+    <nav aria-label="Main"><a href="#second">The second</a><a href="#parts">The parts</a><a href="#force">The force</a><a href="#dial">The dial</a><a href="#watches">The watches</a></nav>
+    <p class="time" aria-hidden="true"><b>00</b><i></i><b>00</b><i></i><b>00</b></p>
+    <button class="listen" type="button" aria-pressed="false"><span>Listen</span></button>
+    <button class="bag" type="button" aria-haspopup="dialog"><span>Bag</span> <b data-count>0</b></button>
+  </header>
+
+  <main id="top">
+    <section class="stage" aria-label="One second">
+      <div class="pin">
+        <div class="night" aria-hidden="true"></div>
+        <canvas class="track" aria-hidden="true"></canvas>
+        <canvas id="gl" aria-hidden="true"></canvas>
+
+        <div class="scene" data-s="hero">
+          <h1 class="display under"><span><b>One second,</b></span> <span><b>made by hand</b></span></h1>
+          <div class="t lede"><p>A Chronos is <span data-total>131</span> parts and seven weeks of one person’s work.</p><p><a class="line" href="#watches">See the four watches</a></p></div>
+          <p class="t hint"><span class="fine">Click any part to look closer</span><span class="coarse">Tap any part to look closer</span></p>
+          <p class="tag" aria-live="polite"><b></b><span></span></p>
+        </div>
+
+        <div class="scene" data-s="second" id="second">
+          <div class="t cut one"><h2 class="display">The hour was cut into sixty small parts.</h2><p>Pars minuta prima. We kept the middle word, and called it a minute.</p></div>
+          <div class="t cut two"><h2 class="display">Then each was cut a second time.</h2><p>Pars minuta secunda. Of that one we kept the end.</p></div>
+        </div>
+
+        <div class="scene" data-s="inside">
+          <div class="t flight"><h2 class="display">One second is long enough for this.</h2></div>
+          <figure class="bird" aria-label="A heron in flight, photographed five times in one second"><canvas></canvas></figure>
+          <p class="t marey">In 1882 Étienne-Jules Marey built a camera that took twelve pictures a second, and pointed it at birds. He called the result chronophotography, and left a clock running in the corner of the plate.</p>
+          <p class="t stamp" aria-hidden="true"><b>0.00</b> s</p>
+        </div>
+
+        <div class="scene" data-s="movement">
+          <div class="t unseen"><h2 class="display">Nobody will see most of this.</h2><p>The underside of a bridge is finished like the top. It can only be judged by moving a light across it, so move the light.</p></div>
+          <p class="note" aria-live="polite"><b></b><span></span></p>
+        </div>
+
+        <div class="scene" data-s="parts" id="parts">
+          <div class="t count"><h2 class="display"><span data-total>131</span> parts</h2><p>We make <span data-made>96</span> of them. The springs, the rubies, the crystals and the leather come from people who make nothing else.</p></div>
+          <p class="name" aria-live="polite"></p>
+        </div>
+
+        <div class="scene" data-s="force" id="force">
+          <div class="t springs"><h2 class="display">A watch is an argument between two springs.</h2></div>
+          <p class="t spring a">The mainspring wants to let go at once. Left to itself it would spend three days of force in four seconds.</p>
+          <p class="t spring b">The hairspring allows it a fifth of a second at a time. Everything between them is a negotiation, made of brass.</p>
+        </div>
+
+        <div class="stations"></div>
+
+        <div class="scene" data-s="dial" id="dial">
+          <p class="t degrees under display" aria-hidden="true"><b data-deg>0</b><sup>°</sup></p>
+          <div class="t cutting"><h2 class="display">First it is cut.</h2><p>The disc is steel. A rose engine from 1908 turns it against a fixed blade, one groove at a time, with nobody’s hand on it but ours. The first slip ends it.</p></div>
+          <div class="t heating"><h2 class="display">Then it is heated.</h2><p>There is no paint. As steel warms, a skin of oxide grows on it, and the thickness of the skin is the colour. It stays this blue for about four seconds. Then it is grey, and we start again.</p></div>
+          <p class="t hue" aria-hidden="true"><b></b></p>
+        </div>
+
+        <div class="scene" data-s="choose" id="watches">
+          <div class="t which">
+            <h2 class="display"><span data-name>Secunda</span></h2>
+            <p class="lead" data-line></p><p data-text></p>
+          </div>
+          <div class="t pick">
+            <fieldset class="models"><legend>Hands</legend><div role="radiogroup" aria-label="Number of hands"></div></fieldset>
+            <fieldset class="straps"><legend>Strap <span data-strap></span></legend><div role="radiogroup" aria-label="Strap"></div></fieldset>
+            <div class="buy"><p class="price" data-price></p><button class="add" type="button" data-add>Reserve this watch</button><p class="small" data-when></p></div>
+          </div>
+          <div class="t temper"><label for="heat">Temperature of the dial</label><output for="heat"><b>304 °C</b> <span>blue</span></output><input id="heat" type="range" min="212" max="336" step="1" value="304"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="maker" id="makers" data-view>
+      <figure><img alt="A watchmaker’s hands at a green bench, setting a wheel with brass tweezers" width="1200" height="1500" loading="lazy" decoding="async" data-src="maker.webp"></figure>
+      <div class="words">
+        <h2 class="display">One person makes it.</h2>
+        <p>Each watch is built by one watchmaker from the first pivot to the last screw, and signed on the inside of the barrel, where only the next watchmaker will look. There are four of us, at four benches. Choose who makes yours, or take whoever is free first.</p>
+        <div class="benches" role="radiogroup" aria-label="Watchmaker"></div>
+      </div>
+    </section>
+
+    <section class="tests" id="tests" data-view>
+      <div class="top"><h2 class="display">Tried in six positions</h2><p>Gravity pulls the balance a little differently each way up. Every watch spends three days in each, on a machine that listens to it and prints a dot for every beat. A level line keeps time.</p></div>
+      <canvas class="strip" aria-hidden="true"></canvas>
+      <div class="row" role="radiogroup" aria-label="Position of the watch"></div>
+    </section>
+
+    <section class="worn" data-view><figure><img alt="The Secunda on a wrist, its dial turning from blue to purple" width="2560" height="1440" loading="lazy" decoding="async" data-src="worn.webp"></figure><p class="display">Every six years it comes home to the person who made it.</p></section>
+
+    <section class="shop" id="shop" data-view>
+      <div class="top"><h2 class="display">For the bench and the wrist</h2><p>The straps fit every watch we have made. The tools are the ones we use.</p></div>
+      <div class="wear"><figure></figure><div><div><h3>A strap</h3><p>Calf, tanned in oak bark for eleven months, cut and sewn by one saddler in Échallens. Twenty millimetres at the lugs.</p></div><div><div class="sw" role="radiogroup" aria-label="Leather"></div><div class="row"><p><span data-wear>Tobacco calf</span>, CHF 260</p><button type="button" class="line" data-strapadd>Add to bag</button></div></div></div></div>
+      <ul class="goods"></ul>
+      <p class="sr" aria-live="polite" data-status></p>
+    </section>
+
+    <footer class="end" data-view>
+      <canvas class="ring" aria-hidden="true"></canvas>
+      <p class="display since">You have been here for <b data-stay>0 seconds</b>. It has beaten <b data-beats>0</b> times.</p>
+      <p class="face" aria-hidden="true"><b>00:00</b><span>00</span></p>
+      <form class="letter" novalidate><label for="mail">We write when a bench comes free.</label><div><input id="mail" name="mail" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Send</button></div><p class="reply" role="status"></p></form>
+      <div class="last"><p>Chronos, Chemin des Établis 4, Le Brassus</p><p>Visits on the first Saturday of the month</p><p><a href="#watches">The watches</a> <a href="#shop">The shop</a></p><p>A concept. Nothing is charged or sent.</p></div>
+    </footer>
+  </main>
+
+  <dialog class="drawer" aria-label="Your bag"></dialog>
+  <p class="toast" role="status" aria-live="polite"></p>
+  <script type="module" src="./boot.ts"></script>
+</body>
+</html>
