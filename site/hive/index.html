@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HIVE — AI colony</title>
+  <meta name="description" content="An AI colony. Give it one job, and many small agents split it, work it, check it and carry it home, the way ants do.">
+  <meta name="theme-color" content="#e9e7df">
+  <link rel="icon" href="/hive/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="HIVE, back to top"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M4 0h1v1h1v2h1V2h1v1h1v1H6v1h2v1h1v1H7V6H6v2H5v1H4V8H3V6H2v1H0V6h1V5h2V4H0V3h1V2h1v1h1V1h1z"/></svg>Hive</a>
+    <nav aria-label="Sections"><a href="#trails">Trails</a><a href="#castes">Castes</a><a href="#run">A job</a><a href="#bridge">Tools</a><a href="#nest">Memory</a><a href="#quorum">Trust</a><a href="#plans">Plans</a></nav>
+    <a class="go" href="#start">Start a colony</a>
+    <time class="now" aria-hidden="true">00:00</time>
+  </header>
+
+  <main>
+    <section id="top">
+      <div class="pin">
+        <div class="words">
+          <h1 class="big" data-build aria-label="HIVE AI colony"><span aria-hidden="true">Hive<br>AI colony</span></h1>
+          <p>Give it one job. Many small agents split it up, work every part at once, check each other and carry the finished thing back to you.</p>
+          <div class="acts"><a class="btn" href="#start">Start a colony</a><a class="link" href="#run">Watch one work <span aria-hidden="true">›</span></a></div>
+          <p class="foot">Six castes <i></i> One brief <i></i> No manager</p>
+        </div>
+        <div class="bubble" aria-hidden="true"><span></span><b></b></div>
+      </div>
+    </section>
+
+    <section id="trails" data-len="4.6">
+      <div class="pin">
+        <canvas class="ants" aria-hidden="true"></canvas>
+        <div class="words" data-wall>
+          <h2 data-build>No ant<br>knows<br>the plan</h2>
+          <p>A colony has no manager and no map. Each ant leaves a scent behind it, and the others lean toward whatever smells strongest. HIVE agents work the same way, on one shared board.</p>
+        </div>
+        <ol class="steps" data-wall>
+          <li><h3>They spread out</h3><p>Nobody was told where the food is. A job starts the same way: scouts try many small approaches at once, since the first idea is rarely the best one.</p></li>
+          <li><h3>One leaves a mark</h3><p>An ant that finds something marks the way home. An agent that finds something posts it, source attached, where every other agent can see it.</p></li>
+          <li><h3>Good routes grow</h3><p>A road that works gets walked, and walking makes it stronger. Useful findings draw more agents in. Dead ends fade by themselves.</p></li>
+          <li><h3>Block it, they go around</h3><p>A wall just came down on the busiest road. When a site is offline or a file is wrong, the job bends around it and nobody has to restart it.</p></li>
+        </ol>
+        <p class="tally"><b>0</b> crumbs carried home</p>
+      </div>
+    </section>
+
+    <section id="castes" data-len="7">
+      <div class="pin">
+        <div class="head"><h2 data-build>Six castes</h2><p>Each agent is small, does one kind of work, and may do nothing else.</p></div>
+        <ul class="pick" aria-label="Castes"></ul>
+        <article class="card" aria-live="polite"><h3></h3><p class="wild"></p><p class="here"></p><dl><div><dt>Does</dt><dd class="does"></dd></div><div><dt>May</dt><dd class="may"></dd></div></dl></article>
+      </div>
+    </section>
+
+    <section id="run">
+      <div class="desk">
+        <div class="deskhead"><h2 data-build>Watch one work</h2><p>Three recorded jobs, played back faster than they ran. Drag the tape to any point. Where a soldier sends work back, ants turn orange.</p></div>
+        <div class="tabs" role="tablist" aria-label="Recorded jobs"></div>
+        <div class="win brief"><h3><span>Brief</span></h3><div><p></p></div></div>
+        <div class="win map"><h3><span class="file">Job</span></h3><div class="board"><canvas aria-hidden="true"></canvas><div class="boxes"></div></div></div>
+        <div class="win log"><h3><span>Trail</span></h3><ol></ol></div>
+        <div class="win paper-doc"><h3><span>Carried home</span></h3><div><h4></h4><ul></ul><em class="stamp">Quorum</em></div></div>
+        <div class="win tape"><button type="button" class="play">Pause</button><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Position in the recording"><span class="clock">00:00:00</span><span class="busy">1 agent</span><span class="spend">$0.00</span></div>
+      </div>
+    </section>
+
+    <section id="bridge" data-len="2.6">
+      <div class="pin">
+        <div class="words">
+          <h2 data-build>They become<br>the bridge</h2>
+          <p>Army ants cross a gap by holding on to each other until the road is made of ants. When two of your tools have no connection, agents carry the work across, each of them holding one small step.</p>
+        </div>
+        <dl class="ways">
+          <div><dt>API</dt><dd>Where a tool has one, they use it.</dd></div>
+          <div><dt>MCP</dt><dd>Your own servers, exactly as they are.</dd></div>
+          <div><dt>Browser</dt><dd>A signed-in window you can watch or close.</dd></div>
+          <div><dt>Files</dt><dd>Folders, exports, and the PDF someone scanned sideways.</dd></div>
+        </dl>
+        <span class="bank l">Your inbox</span><span class="bank r">Your ledger</span>
+      </div>
+    </section>
+
+    <section id="nest" data-len="5">
+      <div class="pin">
+        <div class="words">
+          <h2 data-build>It remembers<br>like a nest</h2>
+          <p>This is an ant nest, cast in aluminium. Each chamber was dug by ants who never met the ones using it now. HIVE keeps what a job learned in the same way, so the next one starts further along.</p>
+        </div>
+        <ol class="rooms">
+          <li data-at=".27" data-m=".26" data-x=".66" data-side="r"><h3>Trails</h3><p>Routes that worked, and how well. The next job starts on them.</p></li>
+          <li data-at=".43" data-m=".38" data-x=".15" data-side="l"><h3>Sources</h3><p>What was read, when, and whether it held up.</p></li>
+          <li data-at=".455" data-m=".5" data-x=".7" data-side="r"><h3>House rules</h3><p>Your formats, prices, names and tone of voice.</p></li>
+          <li data-at=".685" data-m=".63" data-x=".19" data-side="l"><h3>Mistakes</h3><p>What was sent back, by whom, and why. Nobody makes one twice.</p></li>
+          <li data-at=".735" data-m=".76" data-x=".66" data-side="r"><h3>Seeds</h3><p>Good briefs, kept, ready to plant again.</p></li>
+          <li data-at=".945" data-m=".95" data-x=".34" data-side="l"><h3>The drain</h3><p>Whatever goes unused evaporates. You can read, edit or empty every chamber yourself.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="quorum">
+      <div class="pin">
+        <div class="votes" aria-hidden="true"></div>
+        <div class="words">
+          <h2 data-build>Nothing<br>leaves until<br>they agree</h2>
+          <p>House-hunting ants move only once enough of them stand in the same doorway. A HIVE result ships only once enough agents have reached it on their own. You set how many.</p>
+          <div class="set" role="radiogroup" aria-label="Quorum"><button type="button" role="radio" data-q="4">Draft <b>4/10</b></button><button type="button" role="radio" data-q="7">Standard <b>7/10</b></button><button type="button" role="radio" data-q="10">Critical <b>10/10</b></button></div>
+          <p class="says" aria-live="polite"></p>
+          <dl class="guards">
+            <div><dt>Receipts</dt><dd>Every claim links to where it came from.</dd></div>
+            <div><dt>Spending cap</dt><dd>At the limit, work stops and asks.</dd></div>
+            <div><dt>Permissions</dt><dd>Only carriers touch your tools, and only those you open.</dd></div>
+            <div><dt>Recall</dt><dd>One button. Every agent drops what it holds.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="pin">
+        <div class="head"><h2 data-build>Pay by<br>the job</h2><p>Seats make no sense for ants. Invite everyone.</p></div>
+        <ul class="tiers">
+          <li><h3>Minor</h3><p class="cost">$0</p><p>For trying it on something real.</p><ul><li>3 jobs a month</li><li>Up to 20 agents a job</li><li>Draft and Standard quorum</li><li>30 days of memory</li></ul><a class="btn" href="#start">Start free</a></li>
+          <li><h3>Media</h3><p class="cost">$49 <small>a month</small></p><p>For a team with work piling up.</p><ul><li>60 jobs a month</li><li>Up to 200 agents a job</li><li>All quorum levels</li><li>Memory that never expires</li></ul><a class="btn" href="#start">Start a colony</a></li>
+          <li><h3>Major</h3><p class="cost">Ask</p><p>For work that has to stay in the building.</p><ul><li>Jobs without a ceiling</li><li>Your cloud or your own machines</li><li>Audit log and single sign-on</li><li>A person who knows your nest</li></ul><a class="btn" href="#start">Talk to us</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="pin">
+        <div class="words">
+          <h2 class="big" data-build>Consider<br>it done<span class="dot">.</span></h2>
+          <form><label for="job">What needs doing?</label><div class="field"><span aria-hidden="true">&gt;</span><input id="job" type="text" autocomplete="off" maxlength="120" placeholder="Find forty cafés that should sell our coffee"><button class="btn" type="submit">Release</button></div><p class="reply" aria-live="polite"></p></form>
+        </div>
+        <footer><p>HIVE is a concept. No ants were managed.</p><nav aria-label="Footer"><a href="#trails">Trails</a><a href="#castes">Castes</a><a href="#run">A job</a><a href="#nest">Memory</a><a href="#quorum">Trust</a><a href="#plans">Plans</a></nav></footer>
+      </div>
+    </section>
+  </main>
+  <canvas id="crew" aria-hidden="true"></canvas>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

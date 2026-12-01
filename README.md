@@ -25,6 +25,7 @@ Work on one project: `npm run dev -w ronin`.
 | [unwritten](site/unwritten) | The Unwritten |
 | [cartographia](site/cartographia) | Cartographia |
 | [solitude](site/solitude) | Solitude |
+| [hive](site/hive) | HIVE |
 
 ## Add a hero
 
