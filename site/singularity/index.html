@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SINGULARITY — Someone goes to look</title>
+  <meta name="description" content="Someone leaves a chair to look at the strangest thing in the sky. A single unbroken shot through a black hole, the dark and a wormhole, and back to wonder.">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="/singularity/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/singularity/script.webp" as="image" type="image/webp" media="(min-width: 760px)">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <header class="bar"><a class="mark" href="#top">Singularity</a><nav aria-label="Main"><button class="open" type="button" aria-haspopup="dialog">Notes</button><button class="sound" type="button" aria-pressed="false">Sound</button></nav></header>
+  <div class="rule" aria-hidden="true"><i></i></div>
+
+  <main id="top">
+    <h1 class="sr">Singularity</h1>
+    <p class="x deck">The more we see of the universe, the more there is to wonder&nbsp;at.</p>
+
+    <p class="x big infinity" aria-hidden="true">infinity</p>
+    <p class="x t b1">There is a place where every equation we have gives the same answer.</p>
+    <p class="x t b2">It is not a number. It only marks the place where our knowledge ends.</p>
+
+    <img class="x world" src="/singularity/paper.webp" alt="" aria-hidden="true">
+    <p class="x big forever" aria-hidden="true">for ever</p>
+    <div class="x ghosts" aria-hidden="true"></div>
+    <img class="x obs" src="/singularity/observer.webp" alt="A person in a long coat on a wooden chair, seen from behind">
+    <img class="x seat" src="/singularity/chair.webp" alt="">
+    <div class="x man"><img src="/singularity/faller.webp" alt="The same person, falling backwards through space"><img class="red" src="/singularity/faller-red.webp" alt=""></div>
+    <div class="x tide" aria-hidden="true"></div>
+    <p class="x t c1">So someone goes to look.</p>
+    <div class="x clock a" aria-hidden="true"><p>Their clock</p><b data-tau>0 d 00 h</b></div>
+    <div class="x clock b" aria-hidden="true"><p>Your clock</p><b data-t>0 d 00 h</b></div>
+    <p class="x t c2">From where you sit, the fall seems to stop. The light of every moment is still on its way to you.</p>
+    <p class="x cap c2h"><span class="fine">Move across to pull the moments apart</span></p>
+    <p class="x t c3">From where they are, it is over by evening.</p>
+
+    <p class="x big d1">Nothing happened.</p>
+    <p class="x t d1b">They crossed the line an hour ago. There was no wall there and no mark. It is a line that can only be crossed once.</p>
+    <p class="x big d3">It is tonight.</p>
+    <img class="x match" src="/singularity/match.webp" alt="A hand holding a match that has just gone out, smoke rising from it">
+    <p class="x t d2">In here the centre is not a place they are going to. It is a time.</p>
+    <p class="x cap d0"><span class="fine">Move your hand to light the way</span></p>
+
+    <p class="x t e1">An equation can have two ends.</p>
+    <p class="x t e2">No one has ever found the other. Imagine it.</p>
+
+    <p class="x cap ink f1h"><span class="fine">Open the coat</span><span class="coarse">Draw on the coat</span></p>
+    <p class="x t ink f2">You went to the far end of the sky and found a human being. Even the iron in your blood came down from the stars.</p>
+    <p class="x t ink f3">Thirteen billion years, so that some of it could sit down and</p>
+
+    <p class="x t ink g2">Two paths begun <b data-gap>0.000127</b> apart. By that much, everything differs. <span class="fine">Click anywhere to draw them again.</span><span class="coarse">Touch anywhere to draw them again.</span></p>
+
+    <p class="x t h1">You do not have to be a scientist to wonder. You only have to look up.</p>
+    <p class="x big h2">The chair is yours.</p>
+    <button class="x sit" type="button">Sit down</button>
+    <div class="track" aria-hidden="true"></div>
+  </main>
+
+  <dialog class="notes" aria-labelledby="nt">
+    <div>
+      <h2 id="nt">The science</h2>
+      <p>The hole is computed for every point of every frame: light is followed backwards through the curved space Karl Schwarzschild worked out in 1915. The teal side is coming toward you and the red side is leaving. The colours are stronger than they would be.</p>
+      <p>The two clocks are the exact solution for a fall from rest into M87*, a hole of 6.5 billion suns. Twelve hours pass between the line and the centre. Seen from outside, the line is never reached.</p>
+      <p>In 1935 Einstein and Nathan Rosen showed that the equations allow two regions to be joined by a bridge. In 1962 Fuller and Wheeler showed that it closes before even light can cross. The inside of ours is invented.</p>
+      <p>The line that makes the moth is Edward Lorenz’s, from 1963. In 1961 he restarted a model of the weather from 0.506 instead of 0.506127, went for coffee, and came back to different weather.</p>
+      <p>“The black hole teaches us that space can be crumpled like a piece of paper into an infinitesimal dot, that time can be extinguished like a blown-out flame.” John Archibald Wheeler, 1998.</p>
+      <button class="shut" type="button">Close</button>
+    </div>
+  </dialog>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

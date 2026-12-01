@@ -29,6 +29,7 @@ Work on one project: `npm run dev -w ronin`.
 | [folio](site/folio) | Houdayfa (the portfolio) |
 | [forma](site/forma) | FORMA |
 | [chronos](site/chronos) | CHRONOS |
+| [singularity](site/singularity) | SINGULARITY |
 
 ## Add a hero
 
