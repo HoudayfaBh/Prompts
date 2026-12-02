@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LINEA — Every seat, before you sit in it</title>
+  <meta name="description" content="A high-speed train crossing a lake at dawn, cut open so you can see every seat. Lift a carriage out, choose a seat by its view, then sit in it and watch the Alps go by.">
+  <meta name="theme-color" content="#141b30">
+  <link rel="icon" href="/linea/favicon.svg" type="image/svg+xml">
+</head>
+<body data-stage="intro">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="veil" aria-hidden="true"><span class="veil-mark">Linea</span><i class="veil-line"></i></div>
+
+  <header class="top">
+    <a class="brand" href="#" aria-label="Linea, back to the whole train">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9"/><path d="M7 19.5h18M7 13h11"/></svg>
+      <span>Linea</span>
+    </a>
+    <div class="trip">
+      <p class="trip-route"><b>Zürich HB</b><span class="trip-time">08:32</span><i aria-hidden="true"></i><b>Milano Centrale</b><span class="trip-time">11:49</span></p>
+      <p class="trip-meta">Thu 17 Dec · 3 h 17 · 1 adult</p>
+    </div>
+    <ol class="steps" aria-label="Booking steps">
+      <li data-step="train">Carriage</li>
+      <li data-step="car">Seat</li>
+      <li data-step="seat">View</li>
+      <li data-step="hold">Hold</li>
+    </ol>
+  </header>
+
+  <main>
+    <!-- the whole train -->
+    <section class="panel intro" aria-labelledby="h-intro">
+      <p class="intro-k mono">Thu 17 Dec · 08:32 — 11:49</p>
+      <h1 id="h-intro" class="intro-title"><span>Zürich</span><i aria-hidden="true"></i><span>Milano</span></h1>
+      <p class="intro-s">Through the Gotthard, 3 h 17. Every seat open to see before you choose it.</p>
+    </section>
+    <div class="labels" aria-hidden="true"></div>
+
+    <nav class="consist" aria-label="Carriages">
+      <ol class="consist-cars"></ol>
+    </nav>
+
+    <div class="tip" role="status" aria-live="polite"></div>
+
+    <!-- one car -->
+    <section class="panel carhead" aria-live="polite">
+      <button class="back" type="button" data-to="train"><span aria-hidden="true">←</span> All carriages</button>
+      <p class="carhead-n"></p>
+      <h2 class="carhead-name display"></h2>
+      <p class="carhead-note"></p>
+      <div class="carhead-nav">
+        <button type="button" class="round" data-car-step="1" aria-label="Previous carriage, towards Zürich"><span aria-hidden="true">←</span></button>
+        <button type="button" class="round" data-car-step="-1" aria-label="Next carriage, towards Milano"><span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <div class="filters" role="group" aria-label="Show seats that are">
+      <button type="button" class="chip" data-f="window" aria-pressed="false">Window</button>
+      <button type="button" class="chip" data-f="aisle" aria-pressed="false">Aisle</button>
+      <button type="button" class="chip" data-f="forward" aria-pressed="false">Facing forward</button>
+      <button type="button" class="chip" data-f="table" aria-pressed="false">Table</button>
+      <button type="button" class="chip" data-f="lake" aria-pressed="false">Lake side</button>
+      <button type="button" class="chip" data-f="mountain" aria-pressed="false">Mountain side</button>
+      <button type="button" class="chip" data-f="solo" aria-pressed="false">Solo</button>
+    </div>
+    <p class="legend" aria-hidden="true"><span><i class="free"></i>Free</span><span><i class="taken"></i>Taken</span><span><i class="mine"></i>Yours</span></p>
+
+    <p class="tag side-lake" aria-hidden="true">Lake side</p>
+    <p class="tag side-mtn" aria-hidden="true">Mountain side</p>
+    <p class="tag side-dir" aria-hidden="true">Milano <span>→</span></p>
+
+    <!-- one seat -->
+    <div class="seatbar" aria-live="polite">
+      <button class="back" type="button" data-to="car"><span aria-hidden="true">←</span> <span class="back-car">Back to the carriage</span></button>
+      <div class="seatbar-main">
+        <div class="seatbar-id"><p class="mono seatbar-car"></p><p class="seatbar-seat display"></p></div>
+        <ul class="seatbar-tags"></ul>
+        <div class="route">
+          <p class="route-now"><b></b><span class="mono"></span></p>
+          <div class="route-track">
+            <input type="range" min="0" max="1000" value="150" aria-label="Preview the view along the journey">
+            <ol class="route-stops"></ol>
+            <i class="route-tunnel" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="seatbar-buy"><p class="seatbar-price display"></p><button type="button" class="cta" data-hold>Hold this seat</button></div>
+      </div>
+
+    </div>
+
+    <div class="hop" role="group" aria-label="Try another free seat">
+      <button type="button" class="round" data-hop="row-1" aria-label="Free seat behind you"><span aria-hidden="true">↓</span></button>
+      <button type="button" class="round" data-hop="col-1" aria-label="Free seat to your left"><span aria-hidden="true">←</span></button>
+      <button type="button" class="round" data-hop="col1" aria-label="Free seat to your right"><span aria-hidden="true">→</span></button>
+      <button type="button" class="round" data-hop="row1" aria-label="Free seat in front of you"><span aria-hidden="true">↑</span></button>
+    </div>
+    <p class="look-hint"><span class="fine">Drag to look around · arrow keys try the next free seat</span><span class="coarse">Drag to look around</span></p>
+
+    <!-- held -->
+    <aside class="ticket" aria-labelledby="h-ticket">
+      <div class="ticket-card">
+        <p class="ticket-kicker mono">Held for <b class="ticket-clock">10:00</b></p>
+        <h2 id="h-ticket" class="display ticket-seat"></h2>
+        <p class="ticket-car"></p>
+        <div class="ticket-route">
+          <div><p class="mono">08:32</p><p>Zürich HB</p></div>
+          <i aria-hidden="true"></i>
+          <div><p class="mono">11:49</p><p>Milano Centrale</p></div>
+        </div>
+        <dl class="ticket-facts"></dl>
+        <svg class="ticket-plan" aria-hidden="true"></svg>
+        <div class="ticket-sum"><span>Total</span><b class="display ticket-price"></b></div>
+        <button type="button" class="cta wide" data-pay>Continue to payment</button>
+        <button type="button" class="ghost wide" data-to="car">Change seat</button>
+        <p class="ticket-note">A concept. No payment is taken and no seat is held.</p>
+      </div>
+    </aside>
+  </main>
+
+  <noscript><p class="nojs">Linea needs JavaScript and WebGL to show the train.</p></noscript>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
