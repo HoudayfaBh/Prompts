@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BELOW — The deep-sea explorers</title>
+  <meta name="description" content="An antique brass diving helmet hangs in petrol-blue water, printed in four inks under the caustic light of the surface. It turns to look at you, your hand stirs ripples through the whole picture, and further down, where daylight runs out, your hand becomes the lamp.">
+  <meta name="theme-color" content="#0b2f37">
+  <link rel="icon" href="/below/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="load" aria-hidden="true"><i class="load-line"></i></div>
+
+  <header class="bar">
+    <a class="mark" href="#" aria-label="Below, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><circle cx="14" cy="14" r="7.2"/><path d="M14 1.5v5.3M14 21.2v5.3M1.5 14h5.3M21.2 14h5.3"/></svg>
+      <span>Below</span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="#">Expeditions</a>
+      <a href="#">Instruments</a>
+      <a href="#">Archive</a>
+      <a href="#">Journal</a>
+    </nav>
+    <div class="end">
+      <button class="sound" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Sound</span></button>
+      <a class="cta" href="#">Join a descent</a>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="sr">Below, the deep-sea explorers</h1>
+    <section class="copy copy--shallow" data-act="0">
+      <p class="say">Most of the ocean<br>has never been <em>seen.</em></p>
+      <p class="lede">A society of deep-sea explorers, founded 1872.<br>We go down to look, and come back with what we saw.</p>
+    </section>
+    <section class="copy copy--deep" data-act="1" aria-hidden="true">
+      <p class="say">No daylight reaches<br>past a thousand <em>metres.</em></p>
+      <p class="lede">From here on, the only light is the one you bring.</p>
+    </section>
+
+    <aside class="gauge" aria-label="Dive readings">
+      <div class="scale" aria-hidden="true"></div>
+      <div class="reading">
+        <i></i>
+        <dl>
+          <div><dt>Depth</dt><dd data-r="depth">38 m</dd></div>
+          <div><dt>Pressure</dt><dd data-r="bar">4.8 bar</dd></div>
+          <div><dt>Water</dt><dd data-r="temp">12.6 °C</dd></div>
+          <div><dt>Daylight</dt><dd data-r="light">42 %</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <section class="log" aria-label="The logbook">
+      <header class="log-head" data-on="0"><span>The logbook</span><span>What we have seen, 1934 – 2022</span></header>
+      <article class="entry"><p class="entry-meta"><b>Exp. 07</b> · 1934 · 1,450 m</p><h2>Black seadevil</h2><p>A lantern in the dark that was not ours. She had been fishing with it long before we came.</p></article>
+      <article class="entry"><p class="entry-meta"><b>Exp. 12</b> · 1951 · 2,100 m</p><h2>Vampire squid</h2><p>When the lamp found it, it pulled its cloak over its head and waited for us to leave.</p></article>
+      <article class="entry"><p class="entry-meta"><b>Exp. 19</b> · 1968 · 3,300 m</p><h2>Dumbo octopus</h2><p>Flew past the glass on two soft ears, unhurried, as if we were the strange ones.</p></article>
+      <article class="entry"><p class="entry-meta"><b>Exp. 23</b> · 1979 · 4,700 m</p><h2>The bell of the <em>Meridian</em></h2><p>Lost with her barque in 1887. It still swings when the light touches it.</p></article>
+      <article class="entry"><p class="entry-meta"><b>Exp. 29</b> · 2022 · 8,336 m</p><h2>Hadal snailfish</h2><p>The deepest fish ever filmed. It came to the light, and stayed.</p></article>
+    </section>
+
+    <section class="surface" data-on="0" aria-label="Expeditions">
+      <p class="surface-kicker">Back at the surface</p>
+      <h2 class="surface-say">Come down <em>with us.</em></h2>
+      <ol class="trips">
+        <li><span class="trip-no">Exp. 31</span><span class="trip-where">Puerto Rico Trench</span><span class="trip-depth">8,376 m</span><span class="trip-when">June 2027</span></li>
+        <li><span class="trip-no">Exp. 32</span><span class="trip-where">Romanche Trench</span><span class="trip-depth">7,760 m</span><span class="trip-when">September 2027</span></li>
+        <li><span class="trip-no">Exp. 33</span><span class="trip-where">Molloy Deep</span><span class="trip-depth">5,550 m</span><span class="trip-when">March 2028</span></li>
+      </ol>
+      <a class="cta cta--big" href="#">Apply for a place</a>
+      <p class="foot"><span>Below · Society for Deep Exploration</span><span>Est. 1872</span><span>North Atlantic</span></p>
+    </section>
+
+    <p class="coords" aria-hidden="true"><span>N 48°51′</span><span>W 26°17′</span><span>North Atlantic</span></p>
+    <a class="descend" href="#deep"><span>Descend</span><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1v15M1.5 11.5 6 16l4.5-4.5"/></svg></a>
+  </main>
+  <div class="track" aria-hidden="true"><div id="deep" class="track-end"></div></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
