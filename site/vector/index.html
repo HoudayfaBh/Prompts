@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VECTOR — The shortest line between two points</title>
+  <meta name="description" content="VECTOR One, a machined coaxial laser meter for architects, engineers and designers. Point it at your cursor, follow one pulse through the lens, take it apart along its own axis, and watch it measure a room into a plan.">
+  <meta name="theme-color" content="#0b0c0d">
+  <link rel="icon" href="/vector/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#intro" aria-label="VECTOR, back to the top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.3"/><path d="M6.8 17.2 19 5M12.2 5H19v6.8"/></svg>
+      <span>VECTOR</span>
+    </a>
+    <div class="pill-wrap">
+      <button class="pill" aria-haspopup="true" aria-expanded="false">
+        <span class="pill-n mono">01</span><i></i><span class="pill-t">Introduction</span>
+        <svg class="pill-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h10M3 8h10M3 11h10"/></svg>
+      </button>
+      <nav class="menu" aria-label="Sections">
+        <a href="#intro" data-sec="0"><span class="mono">01</span>Introduction</a>
+        <a href="#instrument" data-sec="1"><span class="mono">02</span>Instrument</a>
+        <a href="#instrument" data-sec="2" data-at="6.4"><span class="mono">03</span>Space</a>
+        <a href="#formats" data-sec="3"><span class="mono">04</span>Formats</a>
+        <a href="#spec" data-sec="4"><span class="mono">05</span>Specification</a>
+        <a href="#order" data-sec="5"><span class="mono">06</span>Order</a>
+      </nav>
+    </div>
+    <div class="nav-r">
+      <div class="units" role="group" aria-label="Units">
+        <button data-u="mm" class="on">mm</button><button data-u="in">in</button>
+      </div>
+      <a class="btn btn-ink btn-sm" href="#order">Pre-order</a>
+    </div>
+  </header>
+
+  <!-- live labels pinned to points on the 3D instrument -->
+  <div class="tags" aria-hidden="true"></div>
+  <div class="reading" aria-hidden="true"><i class="reading-t"></i><b class="mono reading-v">0.0</b><span class="mono reading-u">mm</span></div>
+
+  <main>
+    <!-- 01 · the page is the drawing board, the instrument lies on it -->
+    <section id="intro" class="intro" data-name="Introduction">
+      <div class="frame" aria-hidden="true">
+        <i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i>
+        <div class="ruler"></div>
+        <span class="micro m1 mono">SCALE 1:1 · CALIBRATED AT 20 °C</span>
+        <span class="micro m2 mono">DATUM A</span>
+      </div>
+      <div class="intro-head">
+        <h1 class="h1 reveal">The Shortest Line<br>Between Two Points</h1>
+        <div class="intro-cta">
+          <a class="btn btn-ink" href="#order">Pre-order <span class="mono">€590</span></a>
+          <a class="btn btn-ghost" href="#instrument">See it measure</a>
+        </div>
+        <p class="note mono"><i class="dot"></i>Ships March 2027 · 30-day returns</p>
+      </div>
+      <div class="intro-lede">
+        <p class="label mono">/ Laser distance meter</p>
+        <p class="lede reveal">A machined instrument that reads any distance from 5&nbsp;cm to 120&nbsp;m to within half a millimetre, then turns your readings into a drawing you can build from.</p>
+      </div>
+      <div class="intro-cards">
+        <a class="card" href="#instrument" data-finish="graphite">
+          <img src="/vector/thumb-graphite.webp" alt="" width="96" height="64">
+          <span><em class="mono">FINISH</em><b>Graphite</b></span><i class="card-a">↗</i>
+        </a>
+        <a class="card" href="#instrument" data-finish="bone">
+          <img src="/vector/thumb-bone.webp" alt="" width="96" height="64">
+          <span><em class="mono">FINISH</em><b>Bone</b></span><i class="card-a">↗</i>
+        </a>
+      </div>
+    </section>
+
+    <!-- 02 + 03 · one continuous shot: instrument, axis, inside, ring, then the room -->
+    <section id="instrument" class="track" data-name="Instrument">
+      <div class="pin">
+        <div class="beat b-hero" data-beat="hero">
+          <h2 class="giant reveal">VECTOR One<br>Coaxial Laser<br><span class="mono-ish">520 nm</span></h2>
+          <div class="finish">
+            <p class="mono small">Finish: <b class="finish-name">Graphite</b></p>
+            <div class="swatches">
+              <button class="sw on" data-finish="graphite" aria-label="Graphite"></button>
+              <button class="sw" data-finish="bone" aria-label="Bone"></button>
+            </div>
+          </div>
+          <dl class="specs mono">
+            <div><dt>Range</dt><dd><span data-mm="50">50</span> – <span data-m="120">120 m</span></dd></div>
+            <div><dt>Accuracy</dt><dd>±<span data-mm="0.5">0.5</span> (ISO 16331-1)</dd></div>
+            <div><dt>Reading</dt><dd>0.3 s</dd></div>
+            <div><dt>Body</dt><dd>6061-T6, bead-blasted</dd></div>
+            <div><dt>Weight</dt><dd>148 g</dd></div>
+            <div><dt>Battery</dt><dd>3 600 readings, USB-C</dd></div>
+          </dl>
+          <div class="badges">
+            <p><i class="badge-i">◎</i><span><b>Calibrated in Copenhagen</b><em>Every unit, by hand, at 20 °C</em></span></p>
+            <p><i class="badge-i">▣</i><span><b>IP65</b><em>Dust-tight, splash-proof</em></span></p>
+          </div>
+        </div>
+
+        <div class="beat b-axis" data-beat="axis">
+          <h2 class="h2 reveal">One Axis,<br>Out and Back</h2>
+          <p class="sub">No parallax, even at 5 cm</p>
+          <p class="body">Most meters fire from one window and listen through another. VECTOR sends its pulse out through the centre of the lens and takes the echo back through the rest of it, on the same line. Near or far, it measures exactly where it points.</p>
+        </div>
+
+        <div class="beat b-time" data-beat="time">
+          <h2 class="h2 reveal">Light, Timed to<br>the Picosecond</h2>
+          <p class="body">Light crosses a metre in 3.3 nanoseconds. The VX-1 timing core counts each round trip in 9-picosecond steps and averages four thousand pulses, so a reading settles in 0.3 s.</p>
+          <div class="panel tof">
+            <div class="tabs mono"><span class="on">1 m</span><span>10 m</span><span>120 m</span></div>
+            <p class="tof-v"><b class="mono tof-n">6.67</b><span class="mono">ns</span></p>
+            <p class="mono tiny tof-l">ROUND TRIP AT 1 M</p>
+            <div class="tof-bars" aria-hidden="true"></div>
+            <ul class="mono tiny">
+              <li><i></i>4 000 pulses averaged</li>
+              <li><i></i>9 ps timing step</li>
+              <li><i></i>0.3 s per reading</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="beat b-inside" data-beat="inside">
+          <h2 class="h2 reveal">Forty-One Parts,<br>One Axis</h2>
+          <p class="body">The optic, the laser, the receiver and the timing core sit in a line, held by a machined spine. Nothing floats, so nothing drifts out of true.</p>
+          <p class="count mono"><b class="count-n">00</b> / 41</p>
+        </div>
+
+        <div class="beat b-ring" data-beat="ring">
+          <h2 class="h2 reveal">Turn to Change<br>What You Measure</h2>
+          <p class="body">Four detents on a knurled steel ring. Distance, area, volume or angle, chosen by feel without looking down.</p>
+          <ol class="modes mono">
+            <li data-mode="0"><i></i><span>Distance</span><b>4 271.6 mm</b></li>
+            <li data-mode="1"><i></i><span>Area</span><b>38.72 m²</b></li>
+            <li data-mode="2"><i></i><span>Volume</span><b>119.88 m³</b></li>
+            <li data-mode="3"><i></i><span>Angle</span><b>12.4°</b></li>
+          </ol>
+        </div>
+
+        <div class="beat b-room" data-beat="room">
+          <h2 class="h2 reveal">A Tape Reads a Line.<br>VECTOR Reads the Room.</h2>
+          <p class="body small">Set it on a tripod, turn it once, and every surface it touches lands on the same plan.</p>
+          <div class="stats mono">
+            <p><b>6</b><span>surfaces</span></p>
+            <p><b>14 s</b><span>whole room</span></p>
+            <p><b>±0.5</b><span>mm each</span></p>
+          </div>
+        </div>
+        <div class="beat b-compare" data-beat="room">
+          <p class="cmp cmp-a"><b>VECTOR</b><span class="mono">Plan, areas and volume</span></p>
+          <p class="cmp cmp-b"><b>Tape measure</b><span class="mono">One line at a time</span></p>
+        </div>
+        <div class="beat b-plan" data-beat="plan">
+          <h2 class="h2 reveal">Measured<br>Is Drawn</h2>
+          <p class="body small">Each reading lands on a dimensioned plan in the VECTOR app, ready to send to the office.</p>
+          <p class="export mono"><i></i>plan_studio-04.dxf <span>· PDF · IFC</span></p>
+        </div>
+        <svg class="room" aria-hidden="true"></svg>
+        <div class="pager" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- 04 · a curved wall of formats -->
+    <section id="formats" class="formats" data-name="Formats">
+      <div class="pin">
+        <p class="formats-k label mono">/ VECTOR app · iOS, Android, desktop</p>
+        <div class="wall"><div class="strip"></div></div>
+        <div class="chips mono" role="list">
+          <span class="chips-t">Disciplines</span>
+          <button role="listitem" data-d="all" class="on">All</button>
+          <button role="listitem" data-d="arch">Architecture</button>
+          <button role="listitem" data-d="eng">Engineering</button>
+          <button role="listitem" data-d="int">Interiors</button>
+          <button role="listitem" data-d="survey">Survey</button>
+        </div>
+        <div class="formats-foot">
+          <h2 class="h1 reveal">Works With<br>Your Drawing</h2>
+          <p class="body small">Readings sync to the VECTOR app as you take them and leave as the file your office already opens. Ten formats, no conversion, no retyping.</p>
+          <p class="formats-n mono"><b class="fmt-i">01</b> / 10</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · the drawing sheet -->
+    <section id="spec" class="spec" data-name="Specification">
+      <div class="sheet">
+        <header class="sheet-head">
+          <p class="label mono">/ Drawing No. VX1-001 · Rev C</p>
+          <h2 class="h2 reveal">Every Dimension<br>We Machine To</h2>
+        </header>
+        <div class="sheet-body">
+          <svg class="drawing" aria-label="Engineering drawing of VECTOR One in three views with dimensions"></svg>
+          <aside class="sheet-side">
+            <table class="spec-t mono">
+              <tbody>
+                <tr data-dim="len"><th>Length</th><td><span data-mm="132">132</span></td></tr>
+                <tr data-dim="dia"><th>Diameter</th><td>Ø <span data-mm="28">28</span></td></tr>
+                <tr data-dim="flat"><th>Across flats</th><td><span data-mm="23">23</span></td></tr>
+                <tr data-dim="disp"><th>Display</th><td><span data-mm="60">60</span> OLED, 1 400 nit</td></tr>
+                <tr data-dim="lens"><th>Optic</th><td>Ø <span data-mm="15.6">15.6</span>, f/1.4, coaxial</td></tr>
+                <tr data-dim="ring"><th>Mode ring</th><td><span data-mm="17.7">17.7</span>, 4 detents</td></tr>
+                <tr><th>Range</th><td><span data-mm="50">50</span> – <span data-m="120">120 m</span></td></tr>
+                <tr><th>Accuracy</th><td>±<span data-mm="0.5">0.5</span>, 2σ</td></tr>
+                <tr><th>Laser</th><td>520 nm, Class 2, &lt; 1 mW</td></tr>
+                <tr><th>Sensors</th><td>APD, 3-axis tilt ±0.1°</td></tr>
+                <tr><th>Weight</th><td>148 g</td></tr>
+                <tr><th>Battery</th><td>1 600 mAh, USB-C, 2 h</td></tr>
+                <tr><th>Sealing</th><td>IP65</td></tr>
+              </tbody>
+            </table>
+            <div class="title-block mono">
+              <p><span>Material</span><b>AL 6061-T6</b></p>
+              <p><span>Finish</span><b>Bead-blast, anodised</b></p>
+              <p><span>Scale</span><b>1:1 at 96 dpi</b></p>
+              <p><span>Drawn</span><b>VECTOR Instruments</b></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · the instrument stands up on its datum and draws one line -->
+    <section id="order" class="order" data-name="Order">
+      <div class="pin">
+        <div class="order-l">
+          <p class="label mono">/ VECTOR One</p>
+          <h2 class="h1 reveal">Start With<br>a Line</h2>
+          <p class="body">Ships in March 2027 in Graphite and Bone. Each unit is calibrated by hand in Copenhagen and arrives with its own certificate.</p>
+        </div>
+        <div class="order-r">
+          <p class="price"><b>€590</b><span class="mono">incl. VAT · case, strap, USB-C cable</span></p>
+          <div class="finish">
+            <p class="mono small">Finish: <b class="finish-name">Graphite</b></p>
+            <div class="swatches">
+              <button class="sw on" data-finish="graphite" aria-label="Graphite"></button>
+              <button class="sw" data-finish="bone" aria-label="Bone"></button>
+            </div>
+          </div>
+          <a class="btn btn-ink btn-lg" href="#order">Pre-order VECTOR One</a>
+          <p class="note mono"><i class="dot"></i>Reserved with €50, refundable until it ships</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-mark">VECTOR</div>
+      <div class="foot-cols">
+        <div><p class="mono">Product</p><a href="#instrument">VECTOR One</a><a href="#spec">Specification</a><a href="#formats">Formats</a></div>
+        <div><p class="mono">Support</p><a href="#spec">Calibration</a><a href="#spec">Warranty</a><a href="#spec">Manuals</a></div>
+        <div><p class="mono">Studio</p><a href="#intro">About</a><a href="#intro">Journal</a><a href="#intro">Contact</a></div>
+      </div>
+      <p class="foot-legal mono">© 2026 VECTOR Instruments · Laser Class 2, do not stare into the beam · A concept site</p>
+    </footer>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
