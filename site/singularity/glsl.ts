@@ -1,5 +1,5 @@
 /** Every fragment shader. Lengths in the hole are in Schwarzschild radii; in the tunnel, the wall is about 1.25 from the middle. */
-const BASE = `in vec2 uv;out vec4 o;uniform vec2 uRes;uniform float uTime;
+export const BASE = `in vec2 uv;out vec4 o;uniform vec2 uRes;uniform float uTime;
 #define PI 3.14159265
 #define TAU 6.2831853
 const vec3 BONE=vec3(.915,.894,.842),TEAL=vec3(.22,.74,.86),CORAL=vec3(1.,.36,.2);

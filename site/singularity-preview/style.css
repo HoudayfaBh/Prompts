@@ -1,0 +1,5 @@
+/* The preview reuses SINGULARITY's stylesheet; only what differs is here. */
+.track{height:855vh}
+.title{left:50%;translate:-50% 0;bottom:calc(2.6vh + env(safe-area-inset-bottom));width:max-content;font-size:20vw;text-transform:uppercase;transform-origin:50% 60%;will-change:transform,opacity}
+@media (max-aspect-ratio:1/1){.track{height:855vh}.title{bottom:calc(6vh + env(safe-area-inset-bottom))}}
+.plain .title{font-size:16vw}
