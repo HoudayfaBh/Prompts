@@ -33,6 +33,7 @@ Work on one project: `npm run dev -w ronin`.
 | [passage](site/passage) | PASSAGE |
 | [linea](site/linea) | LINEA |
 | [pigment](site/pigment) | PIGMENT |
+| [unknown](site/unknown) | THE UNKNOWN |
 | [vector](site/vector) | VECTOR |
 
 ## Add a hero
