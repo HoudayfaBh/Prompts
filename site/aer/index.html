@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STUDIO AER — Visual identity, art direction and digital experiences</title>
+  <meta name="description" content="A studio site told as a descent through the air, from 9 000 m to the ground. A translucent creature with silk arms swims behind everything, the striped AER wordmark parts around it like wind, pictures unfurl like silk, a night band makes it glow, and real-looking glass bends the page at every step down to a glass slab at ground level.">
+  <meta name="theme-color" content="#eceef0">
+  <link rel="icon" href="/aer/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <svg class="leaders" aria-hidden="true">
+    <g class="leader" data-i="0"><path pathLength="1"/><circle r="3.5"/></g>
+    <g class="leader" data-i="1"><path pathLength="1"/><circle r="3.5"/></g>
+    <g class="leader" data-i="2"><path pathLength="1"/><circle r="3.5"/></g>
+    <g class="leader" data-i="3"><path pathLength="1"/><circle r="3.5"/></g>
+  </svg>
+
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Studio Aer, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path class="brand-bell" d="M5 17.5C5 10.6 9.9 5.5 16 5.5S27 10.6 27 17.5"/><path class="brand-air" d="M8.5 21.5h15M11 25.5h10"/></svg>
+      <span>Studio Aer</span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="#work"><sup>01</sup>Work</a>
+      <a href="#practice"><sup>02</sup>Practice</a>
+      <a href="#lab"><sup>03</sup>Lab</a>
+      <a href="#studio"><sup>04</sup>Studio</a>
+      <a href="#index"><sup>05</sup>Index</a>
+    </nav>
+    <a class="glassbtn" href="#contact" data-glass="pill">Start a project <i aria-hidden="true">↘</i></a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <h1 class="sr">Studio Aer</h1>
+      <div class="hero-copy">
+        <p class="mono">Lisbon, 38.72° N</p>
+        <p class="hero-title">Brand worlds<br>that linger<br>in the air.</p>
+      </div>
+      <div class="hero-side">
+        <p class="hero-lede">An independent studio for visual identity, art direction and digital experiences. Nine people, one room, work in twenty-six countries.</p>
+        <a class="link" href="#work">See selected work <i aria-hidden="true">↓</i></a>
+        <div class="now">
+          <span class="chip chip--now" data-img="work/p1" data-glass="chip"></span>
+          <div><p class="mono">Now in the studio</p><p>Halde, Paris · identity and film</p></div>
+        </div>
+      </div>
+      <div class="glyph glyph--word" data-glyph="aer" aria-hidden="true"></div>
+    </section>
+
+    <section class="manifesto" id="manifesto">
+      <p class="mono">What we believe</p>
+      <p class="big">We shape identities <span class="chip" data-img="work/p2" data-glass="chip"></span> direct the images around them <span class="chip" data-img="lab/l5" data-glass="chip"></span> and build the digital places <span class="chip" data-img="lab/l3" data-glass="chip"></span> where people meet them, so a brand can move like air and stay like a memory.</p>
+      <div class="marquee" aria-label="Selected clients">
+        <div class="marquee-track">
+          <span>Halde</span><span>Vela</span><span>Saline</span><span>Field Hours</span><span>Museu do Ar</span><span>Ostra</span><span>Norte Cerâmica</span><span>Prisma Records</span><span>Kiln &amp; Co</span><span>Atlas Sleep</span>
+          <span aria-hidden="true">Halde</span><span aria-hidden="true">Vela</span><span aria-hidden="true">Saline</span><span aria-hidden="true">Field Hours</span><span aria-hidden="true">Museu do Ar</span><span aria-hidden="true">Ostra</span><span aria-hidden="true">Norte Cerâmica</span><span aria-hidden="true">Prisma Records</span><span aria-hidden="true">Kiln &amp; Co</span><span aria-hidden="true">Atlas Sleep</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <header class="head">
+        <p class="mono">Selected work</p>
+        <h2>Work that moves<br>without shouting.</h2>
+        <p class="head-note">Four of forty-one projects, 2024 to 2026. Each one started with a single image we could not stop looking at.</p>
+      </header>
+      <div class="projects">
+        <article class="project p1" data-i="0">
+          <a href="#work" aria-label="Halde, perfume house">
+            <div class="media" data-img="work/p1"><img src="/aer/work/p1.webp" alt="A glass perfume bottle wrapped in floating coral silk" loading="lazy"></div>
+            <div class="cap"><span class="mono">01</span><h3>Halde</h3><span class="mono yr">2026</span><p>A perfume house in Paris, dressed in silk that never lands.</p><p class="tags">Identity · Packaging · Film</p></div>
+          </a>
+        </article>
+        <article class="project p2" data-i="1">
+          <a href="#work" aria-label="Vela, botanical archive">
+            <div class="media" data-img="work/p2"><img src="/aer/work/p2.webp" alt="A violet flower whose petals look like blown glass" loading="lazy"></div>
+            <div class="cap"><span class="mono">02</span><h3>Vela</h3><span class="mono yr">2025</span><p>A botanical archive that treats every specimen like glass.</p><p class="tags">Identity · Art direction</p></div>
+          </a>
+        </article>
+        <article class="project p3" data-i="2">
+          <a href="#work" aria-label="Saline, mineral skincare">
+            <div class="media" data-img="work/p3"><img src="/aer/work/p3.webp" alt="A ribbon of aqua water frozen in the air around a gold pearl" loading="lazy"></div>
+            <div class="cap"><span class="mono">03</span><h3>Saline</h3><span class="mono yr">2025</span><p>Mineral skincare, photographed as water that forgot to fall.</p><p class="tags">Art direction · Campaign</p></div>
+          </a>
+        </article>
+        <article class="project p4" data-i="3">
+          <a href="#work" aria-label="Field Hours, sound festival">
+            <div class="media" data-img="work/p4"><img src="/aer/work/p4.webp" alt="Hundreds of silk threads hanging in a gallery, magenta to chartreuse" loading="lazy"></div>
+            <div class="cap"><span class="mono">04</span><h3>Field Hours</h3><span class="mono yr">2024</span><p>A sound festival whose identity is three thousand threads of silk.</p><p class="tags">Identity · Digital · Spatial</p></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="practice" id="practice">
+      <div class="pin">
+        <div class="practice-col">
+          <header class="head">
+            <p class="mono">Practice</p>
+            <h2>One organism,<br>four parts.</h2>
+          </header>
+          <ol class="parts">
+            <li class="part" data-part="0"><i class="tick" aria-hidden="true"></i><span class="num">01</span><div><h3>Visual identity</h3><p class="organ">The bell</p><p class="what">Marks, type and colour that keep their shape from a favicon to a façade.</p></div><span class="time">6–10 weeks</span></li>
+            <li class="part" data-part="1"><i class="tick" aria-hidden="true"></i><span class="num">02</span><div><h3>Art direction</h3><p class="organ">The colour within</p><p class="what">Shoots, sets and imagery with one point of view running through them.</p></div><span class="time">Per project</span></li>
+            <li class="part" data-part="2"><i class="tick" aria-hidden="true"></i><span class="num">03</span><div><h3>Motion</h3><p class="organ">The pulse</p><p class="what">Logo animation, titles, and the way a brand behaves when it moves.</p></div><span class="time">4–8 weeks</span></li>
+            <li class="part" data-part="3"><i class="tick" aria-hidden="true"></i><span class="num">04</span><div><h3>Digital experiences</h3><p class="organ">The reach</p><p class="what">Websites and installations people would rather stay inside.</p></div><span class="time">8–14 weeks</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab night" id="lab">
+      <div class="lab-pin">
+        <header class="head lab-head">
+          <p class="mono">Lab</p>
+          <h2>Things we make<br>when nobody asks.</h2>
+          <p class="head-note">Six experiments in material, light and motion. A few became identities. Most just taught us something.</p>
+        </header>
+        <div class="lab-track">
+          <figure class="exp"><div class="media media--lab" data-img="lab/l1"></div><figcaption><span class="mono">Exp. 031</span><span>Liquid chrome</span><span class="mono">2026</span></figcaption></figure>
+          <figure class="exp"><div class="media media--lab" data-img="lab/l2"></div><figcaption><span class="mono">Exp. 028</span><span>Pigment in air</span><span class="mono">2026</span></figcaption></figure>
+          <figure class="exp"><div class="media media--lab" data-img="lab/l3"></div><figcaption><span class="mono">Exp. 024</span><span>Soft geometry</span><span class="mono">2025</span></figcaption></figure>
+          <figure class="exp"><div class="media media--lab" data-img="lab/l4"></div><figcaption><span class="mono">Exp. 019</span><span>Caustics study</span><span class="mono">2025</span></figcaption></figure>
+          <figure class="exp"><div class="media media--lab" data-img="lab/l5"></div><figcaption><span class="mono">Exp. 014</span><span>Silk weather</span><span class="mono">2024</span></figcaption></figure>
+          <figure class="exp"><div class="media media--lab" data-img="lab/l6"></div><figcaption><span class="mono">Exp. 009</span><span>Night bloom</span><span class="mono">2024</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio night" id="studio">
+      <div class="studio-grid">
+        <div class="studio-quote">
+          <p class="mono">Studio</p>
+          <blockquote class="quote">
+            <p>They didn’t redesign our brand. They gave it a pulse, and now it moves on its own.</p>
+            <footer><span class="rule" aria-hidden="true"></span>Tomás Reyes, founder of Halde</footer>
+          </blockquote>
+        </div>
+        <ul class="stats">
+          <li><p class="mono">Years</p><div class="glyph glyph--num" data-glyph="n0" aria-hidden="true"></div><span class="sr">11</span><p>Drifting between disciplines since 2015.</p></li>
+          <li><p class="mono">Identities</p><div class="glyph glyph--num" data-glyph="n1" aria-hidden="true"></div><span class="sr">140</span><p>From one-room shops to national museums.</p></li>
+          <li><p class="mono">Countries</p><div class="glyph glyph--num" data-glyph="n2" aria-hidden="true"></div><span class="sr">26</span><p>Our work has travelled further than we have.</p></li>
+          <li><p class="mono">People</p><div class="glyph glyph--num" data-glyph="n3" aria-hidden="true"></div><span class="sr">9</span><p>One room, no account managers.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="index" id="index">
+      <header class="head">
+        <p class="mono">Index</p>
+        <h2>Everything,<br>briefly.</h2>
+      </header>
+      <div class="table" role="table" aria-label="Projects">
+        <div class="row row--head" role="row"><span>No.</span><span>Client</span><span>Sector</span><span>Discipline</span><span>City</span><span>Year</span></div>
+        <div class="row" role="row" data-img="work/p1"><span>01</span><span>Halde</span><span>Perfume</span><span>Identity, film</span><span>Paris</span><span>2026</span></div>
+        <div class="row" role="row" data-img="work/p2"><span>02</span><span>Vela</span><span>Botanical archive</span><span>Identity, art direction</span><span>Lisbon</span><span>2025</span></div>
+        <div class="row" role="row" data-img="work/p3"><span>03</span><span>Saline</span><span>Skincare</span><span>Campaign</span><span>Copenhagen</span><span>2025</span></div>
+        <div class="row" role="row" data-img="lab/l5"><span>04</span><span>Museu do Ar</span><span>Museum of flight</span><span>Wayfinding, digital</span><span>Lisbon</span><span>2024</span></div>
+        <div class="row" role="row" data-img="work/p4"><span>05</span><span>Field Hours</span><span>Sound festival</span><span>Identity, spatial</span><span>Porto</span><span>2024</span></div>
+        <div class="row" role="row" data-img="lab/l6"><span>06</span><span>Ostra</span><span>Seafood bar</span><span>Identity, interiors</span><span>Lisbon</span><span>2023</span></div>
+        <div class="row" role="row" data-img="lab/l2"><span>07</span><span>Norte Cerâmica</span><span>Ceramics</span><span>Art direction</span><span>Porto</span><span>2023</span></div>
+        <div class="row" role="row" data-img="lab/l1"><span>08</span><span>Prisma Records</span><span>Music label</span><span>Motion, identity</span><span>Berlin</span><span>2023</span></div>
+        <div class="row" role="row" data-img="lab/l4"><span>09</span><span>Kiln &amp; Co</span><span>Glassworks</span><span>Identity, packaging</span><span>Marinha Grande</span><span>2022</span></div>
+        <div class="row" role="row" data-img="lab/l3"><span>10</span><span>Atlas Sleep</span><span>Bedding</span><span>Identity, digital</span><span>London</span><span>2022</span></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="slab" data-glass="slab">
+        <p class="mono">Ground level</p>
+        <h2>Give it air.</h2>
+        <p class="slab-lede">Tell us what you are building. We answer every note within two working days, with a first thought attached.</p>
+        <div class="slab-actions">
+          <a class="btn btn--ink" href="mailto:hello@studio-aer.com?subject=A%20new%20project">Start a project <i aria-hidden="true">→</i></a>
+          <button class="btn btn--line copy" type="button" data-email="hello@studio-aer.com"><span class="copy-text">hello@studio-aer.com</span><span class="copy-done" aria-live="polite"></span></button>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>Studio Aer · Rua da Boavista 12, Lisbon</span>
+        <nav aria-label="Elsewhere"><a href="#contact">Instagram</a><a href="#contact">Are.na</a><a href="#contact">LinkedIn</a></nav>
+        <span class="mono">© 2026</span>
+      </footer>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

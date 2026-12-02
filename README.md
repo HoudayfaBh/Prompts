@@ -38,6 +38,7 @@ Work on one project: `npm run dev -w ronin`.
 | [below](site/below) | BELOW |
 | [singularity-preview](site/singularity-preview) | SINGULARITY PREVIEW |
 | [prism](site/prism) | PRISM |
+| [aer](site/aer) | STUDIO AER |
 
 ## Add a hero
 
