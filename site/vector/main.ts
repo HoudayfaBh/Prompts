@@ -270,6 +270,13 @@ const aim = { yaw: Math.PI / 2 - 0.42, vel: 0, on: 0, target: new THREE.Vector3(
 const REST_YAW = Math.PI / 2 - 0.42;
 const tilt = { x: 0, y: 0 };
 
+// ---------- measuring rings on the paper: labels (the lines are drawn in the composite) ----------
+const ringLabels = [10, 15, 20, 25].map((r) => ({ r, a: 24, deg: false, el: document.createElement('span') }))
+  .concat([0, 45, 135, 180, 225, 270, 315].map((d) => ({ r: 29.2, a: d, deg: true, el: document.createElement('span') })));
+const introHead = $('.intro-head');
+ringLabels.forEach((l) => { l.el.className = l.deg ? 'deg' : ''; $('.rings-l').append(l.el); });
+let ringUnit = '';
+
 // ---------- state ----------
 let S = 0, lastT = performance.now(), time = 0;
 let renderScale = lite ? 0.8 : (q.has('rs') ? +q.get('rs')! : 0.85);
@@ -412,6 +419,30 @@ function frame(now: number) {
     }
     dev.setLaser(Math.max(laser, l > -0.3 && l < 7.6 ? 0.25 : 0) );
 
+    // measuring rings round the pivot, on the paper (they scroll away with it)
+    {
+      const [cx, cy] = project(tmp.set(0, -1.2, 0));
+      const [ex] = project(tmp.set(10, -1.2, 0));
+      const pxcm = Math.abs(ex - cx) / 10;
+      const cyS = cy - lenis.scroll;
+      U.uHero.value = heroK > 0 ? 1 - smooth(0, 0.9, S) : 0;
+      U.uCenter.value.set(cx, cyS); U.uPxCm.value = pxcm;
+      const hr = introHead.getBoundingClientRect();
+      U.uQuiet.value.set(hr.left + hr.width / 2, hr.top + hr.height / 2, hr.width * 0.62, hr.height * 0.72);
+      if (heroK > 0.001) {
+        const [dx, dyp] = project(dot.mesh.position);
+        U.uLive.value = Math.hypot(dx - cx, dyp - cy); U.uLiveK.value = laser;
+      } else U.uLiveK.value = 0;
+      const show = U.uHero.value > 0.001;
+      if (unit !== ringUnit) { ringUnit = unit; ringLabels.forEach((l) => (l.el.textContent = l.deg ? `${l.a}°` : unit === 'mm' ? `R${l.r * 10}` : `R${(l.r / 2.54).toFixed(1)}″`)); }
+      for (const l of ringLabels) {
+        if (!show) { l.el.style.opacity = '0'; continue; }
+        const rad = (l.a * Math.PI) / 180, rr = l.r * pxcm + (l.deg ? 0 : 4);
+        const x = cx + Math.cos(rad) * rr, y = cyS - Math.sin(rad) * rr;
+        l.el.style.opacity = String(U.uHero.value);
+        l.el.style.transform = `translate(${(x - (l.deg ? 8 : 0)).toFixed(1)}px, ${(y - (l.deg ? 6 : 12) + lenis.scroll).toFixed(1)}px)`;
+      }
+    }
     // background: paper above the rising edge, dark below
     U.uEdge.value = vh * (1 - clamp(S));
     U.uScroll.value = lenis.scroll;
@@ -510,6 +541,7 @@ function frame(now: number) {
     dev.setLaser(fire);
     dev.display.draw(fire > 0.5 ? 'distance' : 'idle', 2841.0, fire);
     U.uEdge.value = 1e5; U.uSpotK.value = 0;
+    U.uHero.value = 0;
     U.uScroll.value = lenis.scroll;
     U.uGrid.value = 1;
     // order text

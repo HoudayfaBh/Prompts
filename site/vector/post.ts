@@ -57,6 +57,11 @@ uniform float uBloom; uniform float uExposure; uniform float uTime; uniform floa
 uniform vec2 uSpot; uniform float uSpotK; uniform float uVignette;
 uniform float uGrid;        // drawing-sheet grid on paper
 uniform float uScroll;
+uniform float uHero;        // 0..1, the instrument's measuring rings and light pool on the paper
+uniform vec2 uCenter;       // css px from the top-left, the instrument's pivot on the paper
+uniform float uPxCm;        // css px per centimetre on the paper
+uniform float uLive; uniform float uLiveK;
+uniform vec4 uQuiet;        // ellipse (cx, cy, rx, ry) in css px kept clear for the headline   // radius (css px) of the circle through the laser dot
 varying vec2 vUv;
 
 vec3 toLinear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
@@ -87,6 +92,34 @@ void main() {
     vec2 g1 = abs(fract(vec2(px.x, yTop + uScroll) / 40.0 + 0.5) - 0.5) * 40.0;
     float major = 1.0 - smoothstep(0.0, 0.8, min(g1.x, g1.y));
     paper *= 1.0 - uGrid * 0.035 * major;
+  }
+  if (uHero > 0.001) {
+    vec2 q = vec2(px.x, yTop) - uCenter;
+    float d = length(q), rcm = d / uPxCm;
+    float aa = uPxCm * 0.02 + 0.6;                       // line half-width in px
+    // studio light: a soft pool round the instrument, falling off to the corners
+    float H = uRes.y / uDpr;
+    paper *= mix(1.0, 0.9 + 0.12 * exp(-pow(d / (H * 0.62), 2.0)), uHero);
+    // range rings every 5 cm, from 10 to 30 cm
+    float fr = abs(fract(rcm / 5.0 + 0.5) - 0.5) * 5.0 * uPxCm;
+    float ring = (1.0 - smoothstep(aa * 0.4, aa, fr)) * smoothstep(9.0, 9.8, rcm) * (1.0 - smoothstep(25.3, 26.0, rcm));
+    float fine = (1.0 - smoothstep(aa * 0.3, aa * 0.8, abs(fract(rcm + 0.5) - 0.5) * uPxCm)) * smoothstep(9.0, 10.0, rcm) * (1.0 - smoothstep(24.0, 25.5, rcm));
+    // protractor band outside the last ring: a tick every 2°, longer every 10°
+    float ang = degrees(atan(-q.y, q.x));
+    float t2 = abs(fract(ang / 2.0 + 0.5) - 0.5) * 2.0 * 0.017453 * d;
+    float t10 = abs(fract(ang / 10.0 + 0.5) - 0.5) * 10.0 * 0.017453 * d;
+    float band = smoothstep(25.9, 26.1, rcm) * (1.0 - smoothstep(26.8, 27.0, rcm));
+    float bandL = smoothstep(25.9, 26.1, rcm) * (1.0 - smoothstep(27.8, 28.0, rcm));
+    float tick = max((1.0 - smoothstep(0.35, 0.95, t2)) * band, (1.0 - smoothstep(0.4, 1.1, t10)) * bandL);
+    // a slow sweep brightens the ticks it passes
+    float sw = fract(ang / 360.0 - uTime / 16.0);
+    float glow = exp(-sw * 9.0) + exp(-(1.0 - sw) * 60.0);
+    vec3 ink = toLinear(vec3(0.06, 0.065, 0.07));
+    vec2 qz = (vec2(px.x, yTop) - uQuiet.xy) / max(uQuiet.zw, vec2(1.0));
+    float quiet = smoothstep(0.75, 1.35, length(qz));
+    paper = mix(paper, ink, uHero * quiet * (ring * 0.12 + fine * 0.022 + tick * (0.15 + 0.32 * glow)));
+    vec3 green = toLinear(vec3(0.04, 0.54, 0.25));
+    paper = mix(paper, green, uHero * uLiveK * 0.5 * mix(0.25, 1.0, quiet) * (1.0 - smoothstep(aa * 0.5, aa * 1.6, abs(d - uLive))));
   }
   vec3 dark = toLinear(uDark);
   vec2 sp = (vUv - uSpot) * vec2(uRes.x / uRes.y, 1.0);
@@ -130,7 +163,7 @@ export class Post {
       tScene: { value: this.scene.texture }, tBloom: { value: null }, uRes: { value: new THREE.Vector2() }, uDpr: { value: 1 },
       uPaper: { value: new THREE.Color(0.906, 0.902, 0.886) }, uDark: { value: new THREE.Color(0.043, 0.047, 0.051) },
       uEdge: { value: 99999 }, uBloom: { value: 0.9 }, uExposure: { value: 1.0 }, uTime: { value: 0 }, uGrain: { value: 0.018 },
-      uSpot: { value: new THREE.Vector2(0.5, 0.5) }, uSpotK: { value: 1 }, uVignette: { value: 0.9 }, uGrid: { value: 1 }, uScroll: { value: 0 },
+      uSpot: { value: new THREE.Vector2(0.5, 0.5) }, uSpotK: { value: 1 }, uVignette: { value: 0.9 }, uGrid: { value: 1 }, uScroll: { value: 0 }, uHero: { value: 0 }, uCenter: { value: new THREE.Vector2() }, uPxCm: { value: 20 }, uLive: { value: 0 }, uLiveK: { value: 0 }, uQuiet: { value: new THREE.Vector4(0, 0, 1, 1) },
     });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.pre);
     this.quad.frustumCulled = false;
