@@ -5,7 +5,7 @@ import Lenis from 'lenis';
 import * as THREE from 'three';
 import { prismGeometry, rng, shardGeometry } from './geometry';
 import * as S from './shaders';
-import { card, DISPLAY, indexPic, marquee, statement, wordmark, words } from './type';
+import { card, CARD_PIC, DISPLAY, indexPic, marquee, statement, wordmark, words } from './type';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as T[];
@@ -30,7 +30,7 @@ if (import.meta.hot) import.meta.hot.on('vite:beforeFullReload', (p: { path?: st
 
 // ---------------------------------------------------------------- timeline (in screens of scroll)
 // hero -> (portal) -> the angle: sentence, then practice cards -> (column sweeps) -> four plates -> index -> studio
-const T = { portal0: 0.08, portal1: 1.45, angle1: 4.15, prac: 3.5, sweep: 1.0, hold: 0.85, index: 2.6, finale: 1.3 };
+const T = { portal0: 0.08, portal1: 1.45, angle1: 4.15, prac: 4.0, sweep: 1.0, hold: 0.85, index: 2.6, finale: 1.3 };
 const PR0 = T.angle1, PR1 = PR0 + T.prac;
 const SEQ = ['angle', 'p0', 'p1', 'p2', 'p3', 'index', 'studio'] as const;
 const HOLD: Record<string, number> = { p0: T.hold, p1: T.hold, p2: T.hold, p3: T.hold, index: T.index };
@@ -46,7 +46,7 @@ type World = (typeof WORLDS)[number];
 const lifeOf = (w: World) => { const k = SEQ.indexOf(w as never); return [SW[k - 1], k < SEQ.length - 1 ? SW[k] + T.sweep : END]; };
 const ALIGN = T.portal1 + (T.angle1 - T.portal1) * 0.5;
 const STOPS: Record<string, number> = {
-  top: 0, perspective: ALIGN, practice: PR0 + 1.0, work: SW[0] + T.sweep + 0.35, index: SW[4] + T.sweep + 1.1, contact: END,
+  top: 0, perspective: ALIGN, practice: PR0 + 1.05, work: SW[0] + T.sweep + 0.35, index: SW[4] + T.sweep + 1.1, contact: END,
 };
 
 // ---------------------------------------------------------------- renderer
@@ -126,13 +126,18 @@ const PRACTICE = [
   ['04', 'Motion', 'Identity in time: the moment the light changes direction.'],
 ] as const;
 const CARD = { w: 1.5, h: 2.0, ring: 2.05 };
+// the print inside each card, in card units (matches the canvas layout in type.ts)
+const PIC = (() => {
+  const m = CARD_PIC.m * CARD.w, ph = CARD_PIC.h * CARD.h;
+  return new THREE.Vector4(0, CARD.h / 2 - m - ph / 2, CARD.w / 2 - m, ph / 2);
+})();
 const ring = new THREE.Group();
 ring.userData.dy = 0;
 angleBg.scene.add(ring);
 const cards = PRACTICE.map((_, i) => {
   const material = new THREE.ShaderMaterial({
     vertexShader: S.cardVert, fragmentShader: S.cardFrag, side: THREE.DoubleSide, transparent: true, depthTest: false, depthWrite: false,
-    uniforms: { uTex: { value: null }, uSize: { value: new THREE.Vector2(CARD.w, CARD.h) }, uKey: { value: new THREE.Vector3(-0.5, 0.6, 0.7) }, uFocus: { value: 1 }, uRes: { value: res }, uYaw: { value: 0 }, ...marqU },
+    uniforms: { uTex: { value: null }, uSize: { value: new THREE.Vector2(CARD.w, CARD.h) }, uKey: { value: new THREE.Vector3(-0.5, 0.6, 0.7) }, uFocus: { value: 1 }, uTurn: { value: 0 }, uRes: { value: res }, uYaw: { value: 0 }, uPic: { value: PIC }, uPicR: { value: CARD_PIC.r * CARD.w }, ...marqU },
   });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(CARD.w, CARD.h), material);
   const a = (i * Math.PI) / 2;
@@ -436,11 +441,12 @@ const studioUniforms = (time: number) => {
 const A_YAW = 0.92;
 /** Where the turning ring stands: 0..3, resting on each card and turning between them. */
 const cardIndex = (s: number) => {
-  const c = clamp((s - PR0 - 0.75) / 0.62, 0, 4);
-  const k = Math.min(3, Math.floor(c));
-  return Math.min(3, k + smooth(0.5, 1, c - k));
+  // the ring has settled by PR0 + 0.8; the first card then holds for half a screen before the turning starts
+  const c = clamp((s - PR0 - 1.3) / 0.72, 0, 3);
+  return c - (Math.sin(c * Math.PI * 2) / (Math.PI * 2)) * 0.82;
 };
-const angleCam = (s: number) => {
+let ringYaw = 0, ringT = -1;
+const angleCam = (s: number, time = 0) => {
   const g = (s - T.portal1) / (T.angle1 - T.portal1); // 0..1 across the sentence
   const x = Math.min(g * 2 - 1, 1);
   const ax = Math.abs(x);
@@ -477,9 +483,16 @@ const angleCam = (s: number) => {
   if (ring.visible) {
     const idx = cardIndex(s) + Math.max(0, s - PR1) * 0.35;
     ring.position.y = lerp(-3.4, 0, intro) + ring.userData.dy;
-    ring.rotation.set(-mouse.y * 0.08, yaw - (idx * Math.PI) / 2 - (1 - intro) * 1.4 + mouse.x * 0.18, 0);
+    // a little inertia on top of the smooth scroll, so the turn settles instead of stopping
+    const target = yaw - (idx * Math.PI) / 2 - (1 - intro) * 1.4 + mouse.x * 0.18;
+    const dt = clamp(time - ringT, 0, 0.1);
+    ringT = time;
+    ringYaw = pinned !== null || Math.abs(target - ringYaw) > 1.5 ? target : damp(ringYaw, target, 6, dt);
+    ring.rotation.set(-mouse.y * 0.08, ringYaw, 0);
     cards.forEach((m) => {
-      const rel = m.userData.a + ring.rotation.y - yaw;
+      const rel0 = m.userData.a + ring.rotation.y - yaw;
+      const rel = Math.atan2(Math.sin(rel0), Math.cos(rel0));
+      (m.material as THREE.ShaderMaterial).uniforms.uTurn.value = rel;
       const cu = (m.material as THREE.ShaderMaterial).uniforms;
       cu.uFocus.value = Math.pow(Math.max(0, Math.cos(rel)), 3);
       cu.uYaw.value = yb;
@@ -508,7 +521,7 @@ const renderWorld = (w: World, target: THREE.WebGLRenderTarget, s: number, time:
   renderer.clear();
   if (w === 'hero') { hero.material.uniforms.uTime.value = time; renderer.render(hero.scene, ortho); }
   else if (w === 'angle') {
-    angleCam(s);
+    angleCam(s, time);
     shards.position.x = 0;
     C0.set(0, 0, R_B);
     angleBg.material.uniforms.uTime.value = time;
@@ -710,7 +723,7 @@ const boot = async () => {
   ]);
   imgs.forEach((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; plateTex.push(t); });
   const canvasTex = (c: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  cards.forEach((m, i) => { const [n, title, line] = PRACTICE[i]; (m.material as THREE.ShaderMaterial).uniforms.uTex.value = canvasTex(card(cardImgs[i], n, title, line, lite ? 720 : 960, lite ? 960 : 1280)); });
+  cards.forEach((m, i) => { const [, title, line] = PRACTICE[i]; (m.material as THREE.ShaderMaterial).uniforms.uTex.value = canvasTex(card(cardImgs[i], title, line, lite ? 720 : 960, lite ? 960 : 1280)); });
   marqU.uMarqAsp.value = marquee(marqCanvas, PRACTICE.map((p) => p[1]), lite ? 260 : 360);
   marqTex.needsUpdate = true;
   const r = rng(5);

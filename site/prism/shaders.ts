@@ -455,42 +455,72 @@ ${common}
 ${angleBg}
 uniform sampler2D uTex;
 uniform vec2 uSize;
+uniform vec4 uPic;      // the print: centre xy and half size xy, in card units
+uniform float uPicR;
 uniform vec3 uKey;
 uniform float uFocus;
+uniform float uTurn;    // how far this card is turned from facing you (radians)
 varying vec2 vUv;
 varying vec3 vN;
 varying vec3 vW;
 float sdRound(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+// the room seen through frosted glass: a small golden-angle blur of the background
+vec3 frost(vec2 uv) {
+  vec3 c = vec3(0.0);
+  vec2 a = vec2(uRes.y / uRes.x, 1.0);
+  for (int i = 0; i < 8; i++) {
+    float t = float(i) * 2.39996;
+    float r = 0.010 + 0.018 * fract(float(i) * 0.618);
+    c += angleBg(uv + vec2(cos(t), sin(t)) * r * a);
+  }
+  return c / 8.0;
+}
 void main() {
   vec2 p = (vUv - 0.5) * uSize;
-  float d = sdRound(p, uSize * 0.5, 0.09);
+  float d = sdRound(p, uSize * 0.5, 0.11);
   float aa = fwidth(d);
   if (d > aa) discard;
+  bool front = gl_FrontFacing;
   vec3 N = normalize(vN);
   vec3 V = normalize(cameraPosition - vW);
-  if (!gl_FrontFacing) N = -N;
+  if (!front) N = -N;
   float ndv = clamp(dot(N, V), 0.0, 1.0);
   vec2 suv = gl_FragCoord.xy / uRes;
+  vec3 Nv = (viewMatrix * vec4(N, 0.0)).xyz;
 
-  // the glass edge: a band that bends the room (and the marquee) outwards, split into colour
-  float rimW = 0.075;
-  float rim = smoothstep(-rimW, 0.0, d);
+  // the slab: frosted in the middle, clear and refracting towards the edge
+  float rim = smoothstep(-0.1, 0.0, d);
   vec2 g = vec2(dFdx(d), dFdy(d));
   g = g / max(length(g), 1e-5);
-  vec2 off = g * rim * rim * 0.07 + (viewMatrix * vec4(N, 0.0)).xy * 0.03;
-  vec3 glass = vec3(angleBg(suv - off * 0.85).r, angleBg(suv - off).g, angleBg(suv - off * 1.18).b);
-  glass = glass * 1.15 + 0.015;
+  vec2 off = g * rim * rim * 0.06 + Nv.xy * 0.025;
+  vec3 body = frost(suv - off * 0.5) * 0.92 + s2l(vec3(0.56, 0.58, 0.68)) * 0.05;
+  vec3 clear = vec3(angleBg(suv - off * 0.85).r, angleBg(suv - off).g, angleBg(suv - off * 1.2).b) * 1.08 + 0.008;
+  body = mix(body, clear, smoothstep(0.3, 1.0, rim));
 
-  vec3 img = gl_FrontFacing ? texture2D(uTex, vUv).rgb : texture2D(uTex, vec2(1.0 - vUv.x, vUv.y)).rgb * 0.22 + angleBg(suv) * 0.8;
-  img *= mix(0.42, 1.0, uFocus);
-  vec3 col = mix(img, glass, smoothstep(0.45, 0.95, rim));
-  // a fine bright line where the glass ends, and a sheen that travels as the ring turns
-  col += vec3(0.75, 0.8, 0.9) * (1.0 - smoothstep(0.0, aa * 2.0, -d)) * 0.55;
+  // the print, and the soft shadow it throws into the glass just below it
+  vec2 pp = front ? p : vec2(-p.x, p.y);
+  float dp = sdRound(pp - uPic.xy, uPic.zw, uPicR);
+  float dsh = sdRound(pp - uPic.xy + vec2(0.0, 0.035), uPic.zw, uPicR);
+  body *= 1.0 - 0.38 * (1.0 - smoothstep(-0.02, 0.07, dsh)) * step(0.0, dp);
+  vec4 t = texture2D(uTex, front ? vUv : vec2(1.0 - vUv.x, vUv.y));
+  float ta = t.a * (front ? 1.0 : 0.22);
+  vec3 col = mix(body, t.rgb, ta);
+  // a fine bevel where the print meets the glass, brighter along its top
+  float bev = 1.0 - smoothstep(0.0, fwidth(dp) * 1.6, abs(dp));
+  col += vec3(0.85, 0.9, 1.0) * bev * (0.18 + 0.3 * smoothstep(-uPic.w, uPic.w, pp.y - uPic.y)) * (front ? 1.0 : 0.3);
+
+  // the slab's own edge: a bright line, and a darker band of thickness just inside it
+  col *= 1.0 - 0.16 * smoothstep(-0.11, -0.05, d) * (1.0 - smoothstep(-0.05, -0.015, d));
+  col += vec3(0.78, 0.83, 0.95) * (1.0 - smoothstep(0.0, aa * 2.0, -d)) * 0.65;
+
+  // a sheen that crosses the card only while it turns
+  float sw = vUv.x * 0.8 + vUv.y * 0.45 + abs(uTurn) * 1.15 - 1.62;
+  col += vec3(1.0, 0.99, 0.97) * (exp(-pow(sw / 0.08, 2.0)) * 0.16 + exp(-pow((sw - 0.17) / 0.025, 2.0)) * 0.08);
   vec3 h = normalize(normalize(uKey) + V);
-  col += vec3(1.0, 0.98, 0.95) * pow(max(dot(N, h), 0.0), 90.0) * 0.55;
-  col += vec3(0.9, 0.93, 1.0) * pow(1.0 - ndv, 4.0) * 0.25;
-  float a = 1.0 - smoothstep(-aa, aa, d);
-  gl_FragColor = vec4(col, a);
+  col += vec3(1.0, 0.98, 0.95) * pow(max(dot(N, h), 0.0), 120.0) * 0.4;
+  col += vec3(0.9, 0.93, 1.0) * pow(1.0 - ndv, 4.0) * 0.18;
+  col *= mix(0.5, 1.0, uFocus);
+  gl_FragColor = vec4(col, 1.0 - smoothstep(-aa, aa, d));
 }
 `;
 

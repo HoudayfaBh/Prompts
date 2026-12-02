@@ -75,49 +75,56 @@ export function statement(canvas: HTMLCanvasElement, lines: string[], maxW = 204
 
 const MONO = '"Martian Mono", ui-monospace, monospace';
 
-/** One practice card: the picture, a number, a title and a line, as it is printed inside the glass. */
-export function card(img: HTMLImageElement | ImageBitmap, n: string, title: string, line: string, W = 960, H = 1280) {
+/** Where the print sits on a card, as fractions of the card width (m, r) and height (h). */
+export const CARD_PIC = { m: 0.065, h: 0.665, r: 0.042 };
+
+/**
+ * One practice card, as it is printed inside the glass: a photograph inset with rounded
+ * corners, and under it the title and one line. Everything else stays transparent, so the
+ * shader shows frosted glass there.
+ */
+export function card(img: HTMLImageElement | ImageBitmap, title: string, line: string, W = 960, H = 1280) {
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const x = c.getContext('2d')!;
+  const m = W * CARD_PIC.m, pw = W - 2 * m, ph = H * CARD_PIC.h, r = W * CARD_PIC.r;
+  x.save();
+  x.beginPath();
+  x.roundRect(m, m, pw, ph, r);
+  x.clip();
   const iw = img.width, ih = img.height;
-  const k = Math.max(W / iw, H / ih);
-  x.drawImage(img, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
-  let g = x.createLinearGradient(0, H * 0.45, 0, H);
-  g.addColorStop(0, 'rgba(6,6,10,0)'); g.addColorStop(0.55, 'rgba(6,6,10,.55)'); g.addColorStop(1, 'rgba(6,6,10,.86)');
-  x.fillStyle = g; x.fillRect(0, 0, W, H);
-  g = x.createLinearGradient(0, 0, 0, H * 0.2);
-  g.addColorStop(0, 'rgba(6,6,10,.45)'); g.addColorStop(1, 'rgba(6,6,10,0)');
-  x.fillStyle = g; x.fillRect(0, 0, W, H * 0.2);
-  const pad = W * 0.075;
-  x.fillStyle = '#f4f4f6';
+  const k = Math.max(pw / iw, ph / ih);
+  x.drawImage(img, m + (pw - iw * k) / 2, m + (ph - ih * k) / 2, iw * k, ih * k);
+  // a breath of shade at the foot of the print, so it sits in the glass
+  const g = x.createLinearGradient(0, m + ph * 0.8, 0, m + ph);
+  g.addColorStop(0, 'rgba(6,6,10,0)'); g.addColorStop(1, 'rgba(6,6,10,.28)');
+  x.fillStyle = g; x.fillRect(m, m, pw, ph);
+  x.restore();
+
   x.textBaseline = 'alphabetic';
-  void n; // no small corner labels on the cards
-  // title, one or two lines, as large as fits
-  const words = title.split(' ');
-  const lines = words.length > 1 && title.length > 11 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [title];
-  let size = W * 0.135;
+  let size = W * 0.092;
   x.font = `700 ${size}px ${DISPLAY}`;
-  const widest = Math.max(...lines.map((l) => x.measureText(l).width));
-  if (widest > W - pad * 2) size *= (W - pad * 2) / widest;
+  const tw = tracked(x, title, 0, 0, size, -0.035, false);
+  if (tw > pw) size *= pw / tw;
   x.font = `700 ${size}px ${DISPLAY}`;
-  const lead = size * 0.92;
-  // the line under the title, wrapped
-  x.font = `500 ${W * 0.036}px ${DISPLAY}`;
-  const words2 = line.split(' ');
-  const sub: string[] = [];
-  let cur = '';
-  for (const w of words2) { const t = cur ? `${cur} ${w}` : w; if (x.measureText(t).width > W - pad * 2.2) { sub.push(cur); cur = w; } else cur = t; }
-  if (cur) sub.push(cur);
-  const subLead = W * 0.048;
-  const bottom = H - pad;
-  x.fillStyle = 'rgba(244,244,246,.74)';
-  sub.forEach((l, i) => x.fillText(l, pad, bottom - (sub.length - 1 - i) * subLead));
   x.fillStyle = '#f4f4f6';
-  x.font = `700 ${size}px ${DISPLAY}`;
-  if ('letterSpacing' in x) (x as unknown as { letterSpacing: string }).letterSpacing = `${-size * 0.04}px`;
-  const top = bottom - (sub.length - 1) * subLead - W * 0.075;
-  lines.forEach((l, i) => x.fillText(l, pad - size * 0.04, top - (lines.length - 1 - i) * lead));
+  const ty = m + ph + H * 0.098;
+  tracked(x, title, m - size * 0.03, ty, size, -0.035);
+
+  const fs = W * 0.032;
+  x.font = `500 ${fs}px ${DISPLAY}`;
+  x.fillStyle = 'rgba(244,244,246,.66)';
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of line.split(' ')) { const t = cur ? `${cur} ${w}` : w; if (x.measureText(t).width > pw * 0.92) { lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur);
+  // no lonely last word: pull one down from the line above
+  if (lines.length > 1 && !lines[lines.length - 1].includes(' ')) {
+    const prev = lines[lines.length - 2].split(' ');
+    lines[lines.length - 1] = `${prev.pop()} ${lines[lines.length - 1]}`;
+    lines[lines.length - 2] = prev.join(' ');
+  }
+  lines.forEach((l, i) => x.fillText(l, m, ty + H * 0.056 + i * fs * 1.36));
   return c;
 }
 
