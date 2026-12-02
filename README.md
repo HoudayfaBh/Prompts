@@ -30,6 +30,7 @@ Work on one project: `npm run dev -w ronin`.
 | [forma](site/forma) | FORMA |
 | [chronos](site/chronos) | CHRONOS |
 | [singularity](site/singularity) | SINGULARITY |
+| [passage](site/passage) | PASSAGE |
 
 ## Add a hero
 

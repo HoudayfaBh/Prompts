@@ -11,5 +11,6 @@ dist/
 /art/*/*.glb
 /art/*/*.mp4
 /art/*/*.mp3
+/art/*/sound/*.mp3
 /art/solitude/unused/
 /art/singularity/v1/

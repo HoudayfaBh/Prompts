@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PASSAGE — The Golden Age of Travel</title>
+  <meta name="description" content="A night train to the sea, told in Art Deco posters, a punched ticket, a stamped passport and four postcards. One continuous journey from the terminus to the shore.">
+  <meta name="theme-color" content="#16203a">
+  <link rel="icon" href="/passage/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/passage/img/hall.webp" as="image" type="image/webp" media="(min-width: 760px)">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="loader" aria-hidden="true">
+    <p class="loader-mark">Passage</p>
+    <div class="loader-rail"><i></i></div>
+    <p class="loader-note">Boarding</p>
+  </div>
+
+  <div class="proof" aria-hidden="true">
+    <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+    <svg class="reg reg-l" viewBox="-15 -15 30 30"><g class="r-n"><circle r="8"/><circle r="3.2"/><path d="M-14 0H14M0-14V14"/></g><g class="r-g"><circle r="8"/><circle r="3.2"/><path d="M-14 0H14M0-14V14"/></g><g class="r-c"><circle r="8"/><circle r="3.2"/><path d="M-14 0H14M0-14V14"/></g></svg><svg class="reg reg-r" viewBox="-15 -15 30 30"><g class="r-n"><circle r="8"/><circle r="3.2"/><path d="M-14 0H14M0-14V14"/></g><g class="r-g"><circle r="8"/><circle r="3.2"/><path d="M-14 0H14M0-14V14"/></g><g class="r-c"><circle r="8"/><circle r="3.2"/><path d="M-14 0H14M0-14V14"/></g></svg><svg class="reg reg-b" viewBox="-15 -15 30 30"><g class="r-n"><circle r="8"/><circle r="3.2"/><path d="M-14 0H14M0-14V14"/></g><g class="r-g"><circle r="8"/><circle r="3.2"/><path d="M-14 0H14M0-14V14"/></g><g class="r-c"><circle r="8"/><circle r="3.2"/><path d="M-14 0H14M0-14V14"/></g></svg>
+    <div class="swatch"><i style="--c:#c9963f"></i><i style="--c:#c63a5a"></i><i style="--c:#1b2446"></i><i style="--c:#e3a95a"></i><i style="--c:#8f3a55"></i><i style="--c:#56607a"></i></div>
+    <p class="proof-note">Proof Nº 1 · three inks on cream · Passage Night Express</p>
+  </div>
+
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="Passage, back to the start">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><path d="M20 4v32M8 26h24M11 20h18M14 14h12"/></svg>
+      <span>Passage</span>
+    </a>
+    <nav class="route" aria-label="The route">
+      <ol></ol>
+      <i class="route-train" aria-hidden="true"></i>
+    </nav>
+    <button class="sound" type="button" aria-pressed="false"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button>
+  </header>
+
+  <main id="top">
+    <h1 class="sr">Passage — The Golden Age of Travel</h1>
+
+    <!-- The terminus -->
+    <section class="hero" aria-label="The terminus">
+      <p class="kicker">The Golden Age of Travel</p>
+      <p class="title" aria-hidden="true"><span>P</span><span>A</span><span>S</span><span>S</span><span>A</span><span>G</span><span>E</span></p>
+      <p class="sub">A night train to the sea. <span>Departs 19:40 from platform one.</span></p>
+    </section>
+
+    <div class="ticket" role="button" tabindex="0" aria-label="Your ticket. Click to have it punched."></div>
+
+    <!-- The engine -->
+    <div class="gauge" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><circle class="g-face" cx="60" cy="60" r="54"/><circle class="g-ring" cx="60" cy="60" r="46"/><path class="g-red" d="M 92.5 92.5 A 46 46 0 0 0 106 60"/><g class="g-ticks"></g><line class="g-needle" x1="60" y1="60" x2="60" y2="22"/><circle class="g-hub" cx="60" cy="60" r="5"/></svg>
+      <p>Pressure</p>
+    </div>
+    <button class="hold" type="button"><span>Hold to raise steam</span></button>
+
+    <!-- The frontier -->
+    <div class="passport" aria-label="Your passport, open at the visa page">
+      <div class="pp-book">
+        <div class="pp-page pp-left">
+          <p class="pp-h">Laissez-passer</p>
+          <div class="pp-photo"><img src="/passage/img/traveller-s.webp" alt="The bearer, seen from behind"></div>
+          <dl>
+            <dt>Bearer</dt><dd>The traveller</dd>
+            <dt>Bound for</dt><dd>The sea</dd>
+            <dt>Carriage</dt><dd>Seven, berth twelve</dd>
+          </dl>
+        </div>
+        <div class="pp-leaf">
+          <div class="pp-page pp-right">
+            <p class="pp-h">Visas</p>
+            <div class="pp-stamps"></div>
+          </div>
+          <div class="pp-cover" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Postcards -->
+    <div class="cards" aria-label="Postcards from the journey"></div>
+
+    <!-- Luggage tags carry the few words -->
+    <div class="tag" data-in="2.95" data-out="4.7" style="--x: 7vw; --y: 22vh"><p>Seven forty. The engine has been breathing since noon.</p></div>
+    <div class="tag" data-in="6.75" data-out="8.9" style="--x: 6vw; --y: 18vh"><p>Dinner is cleared at ten. After that, a whole country goes by in the dark.</p></div>
+    <div class="tag" data-in="10.9" data-out="12.9" style="--x: 6vw; --y: 16vh"><p>Midnight at the frontier. Papers, please.</p></div>
+    <div class="tag" data-in="15.35" data-out="16.8" style="--x: 7vw; --y: 62vh"><p>Morning comes all at once.</p></div>
+    <div class="tag" data-in="21.5" data-out="22.65" style="--x: 6vw; --y: 14vh"><p>The next evening, the line runs out of land.</p></div>
+
+    <div class="tag" data-in="23.8" data-out="25.55" style="--x: 6vw; --y: 12vh"><p>The ship sails at eight. Throw a streamer to someone on deck.</p></div>
+    <div class="finale">
+      <p>Until the next departure.</p>
+      <button class="again" type="button">Travel again</button>
+    </div>
+  </main>
+
+  <div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg><span></span></div>
+  <div class="track" aria-hidden="true"></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
