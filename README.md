@@ -31,6 +31,7 @@ Work on one project: `npm run dev -w ronin`.
 | [chronos](site/chronos) | CHRONOS |
 | [singularity](site/singularity) | SINGULARITY |
 | [passage](site/passage) | PASSAGE |
+| [pigment](site/pigment) | PIGMENT |
 
 ## Add a hero
 

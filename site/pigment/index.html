@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PIGMENT — The origins of colour</title>
+  <meta name="description" content="Where colour came from before it came in tubes. A painting traced back to its pigments: lapis ground from a mountain, ochre dug from the earth, red harvested from insects and purple from the sea, blue made in fire.">
+  <meta name="theme-color" content="#1d2c7a">
+  <link rel="icon" href="/pigment/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-10 10h10z" fill="#c8923a"/><path d="M12 2a10 10 0 0 1 10 10H12z" fill="#2a44b8"/><path d="M22 12a10 10 0 0 1-10 10V12z" fill="#b3162f"/><path d="M12 22A10 10 0 0 1 2 12h10z" fill="#2d8fb8"/></symbol>
+  </svg>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="load" aria-hidden="true">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <p class="load-n"><span data-load>0</span>%</p>
+    <p class="load-t">Grinding the colours</p>
+  </div>
+
+  <header class="bar">
+    <ol class="index" aria-label="Chapters">
+      <li><a href="#table" data-go="0">The table</a></li>
+      <li><a href="#ground" data-go="3.95">I&ensp;Ground</a></li>
+      <li><a href="#dug" data-go="7.35">II&ensp;Dug</a></li>
+      <li><a href="#harvested" data-go="10.5">III&ensp;Harvested</a></li>
+      <li><a href="#fired" data-go="15.4">IV&ensp;Fired</a></li>
+      <li><a href="#palette" data-go="20.45">The palette</a></li>
+      <li><a href="#back" data-go="22.3">Back to the table</a></li>
+    </ol>
+    <a class="mark" href="#table" data-go="0" aria-label="Pigment, back to the top"><svg><use href="#mark"/></svg><span>PIGMENT</span></a>
+    <nav aria-label="Main">
+      <a class="pill line" href="#palette" data-go="20.45">The palette</a>
+      <a class="pill fill" href="#back" data-go="24.7">The painting</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+
+    <!-- 0. The table, then the fall into the blue -->
+    <section class="act" id="table" data-i="0">
+      <div class="hero-text">
+        <p class="lede fx" data-in="-1" data-out="99">Before colour came in tubes, it was <em>dug, ground, harvested</em> and <em>fired</em>. This is where it came from.</p>
+        <h1 class="hero-h fx rise" data-in="-1" data-out="99"><span class="ln"><span class="sw"><span data-sub>Every colour</span> was once</span></span> <span class="ln"><em class="sw"><span data-obj>something else.</span></em></span></h1>
+        <aside class="label fx" data-in="-1" data-out="99">
+          <p class="k">No. 01&ensp;·&ensp;Oil on oak panel</p>
+          <h2>The Colourman’s Table</h2>
+          <p class="sub">An apprentice grinding colours, after the Dutch manner. Six pigments, six origins.</p>
+          <ul class="trace" aria-label="Trace a pigment in the painting">
+            <li><button type="button" data-pig="1" style="--c:#2a44b8"><i></i><b>Ultramarine</b><span>Ground</span></button></li>
+            <li><button type="button" data-pig="2" style="--c:#d63a28"><i></i><b>Vermilion</b><span>Fired</span></button></li>
+            <li><button type="button" data-pig="3" style="--c:#c8923a"><i></i><b>Ochre</b><span>Dug</span></button></li>
+            <li><button type="button" data-pig="4" style="--c:#3e9886"><i></i><b>Verdigris</b><span>Fired</span></button></li>
+            <li><button type="button" data-pig="0" style="--c:#ede6d6"><i></i><b>Lead white</b><span>Fired</span></button></li>
+            <li><button type="button" data-pig="5" style="--c:#3a332d"><i></i><b>Bone black</b><span>Harvested</span></button></li>
+          </ul>
+          <p class="hint">Hover a pigment, or the painting, to trace it through the picture.</p>
+        </aside>
+        <p class="cue fx" data-in="-1" data-out="99">Scroll to look closer</p>
+      </div>
+      <p class="mag fx" data-in="0.55" data-out="2.9"><span class="mx">×</span><span data-mag>1</span><small data-magcap>The painting</small></p>
+      <h2 class="big fx rise c-grains" data-in="2.3" data-out="99"><span class="ln"><span class="sw">Colour is made</span></span> <span class="ln"><span class="sw">of <em>grains.</em></span></span></h2>
+      <p class="note fx n-grains" data-in="2.4" data-out="99">Under a microscope every grain is a splinter of stone. This blue came from a single valley.</p>
+      <p class="tag" aria-hidden="true"></p>
+    </section>
+
+    <!-- I. Ground: ultramarine -->
+    <section class="act" id="ground" data-i="1">
+      <div class="col fx" data-in="3.5" data-out="4.75">
+        <p class="kick">I&ensp;·&ensp;Ground</p>
+        <h2 class="h2 rise fx" data-in="3.55" data-out="4.75"><span class="ln"><span class="sw">From <em>beyond</em></span></span> <span class="ln"><span class="sw">the sea.</span></span></h2>
+        <p class="body">Ultramarine means ‘beyond the sea’. Its stone, lapis lazuli, was cut from the mountains of Badakhshan and carried for months along the caravan roads to the painters of Venice.</p>
+      </div>
+      <dl class="card fx" data-in="3.6" data-out="5.35">
+        <div><dt>Specimen</dt><dd>Lapis lazuli</dd></div>
+        <div><dt>Mine</dt><dd>Sar-i Sang, Badakhshan</dd></div>
+        <div><dt>Worked for</dt><dd>Over 6,000 years</dd></div>
+        <div><dt>First painted</dt><dd>Bamiyan, 6th century</dd></div>
+      </dl>
+      <p class="prompt fx p-grind" data-in="3.85" data-out="5.3"><span class="ring"></span><span data-touch="Keep scrolling to grind it">Move over the stone to grind it</span></p>
+      <div class="col right fx" data-in="5.55" data-out="99">
+        <h2 class="h2 rise fx" data-in="5.55" data-out="99"><span class="ln"><span class="sw">Dearer</span></span> <span class="ln"><span class="sw">than <em>gold.</em></span></span></h2>
+        <p class="body">Ground, kneaded into wax and washed in lye, most of the stone is lost. Only the bluest grains survive, and painters paid for them by the ounce.</p>
+      </div>
+    </section>
+
+    <!-- II. Dug: ochre -->
+    <section class="act" id="dug" data-i="2">
+      <div class="col fx" data-in="6.95" data-out="99">
+        <p class="kick">II&ensp;·&ensp;Dug</p>
+        <h2 class="h2 rise fx" data-in="7.0" data-out="99"><span class="ln"><span class="sw">The oldest colour</span></span> <span class="ln"><span class="sw">is <em>earth.</em></span></span></h2>
+        <p class="body">Ochre is clay coloured by iron: yellow as it comes out of the ground, red once it has been through the fire. People painted with it long before writing, and still do.</p>
+      </div>
+      <dl class="card fx" data-in="7.05" data-out="99">
+        <div><dt>Specimen</dt><dd>Ochre</dd></div>
+        <div><dt>Source</dt><dd>Iron-rich clay</dd></div>
+        <div><dt>Found</dt><dd>On every inhabited continent</dd></div>
+        <div><dt>Burnt</dt><dd>Yellow turns red near 250 °C</dd></div>
+      </dl>
+      <p class="prompt fx p-torch" data-in="7.1" data-out="9.4"><span class="ring"></span>Your cursor is the torch</p>
+    </section>
+
+    <!-- III. Harvested: carmine and purple -->
+    <section class="act" id="harvested" data-i="3">
+      <div class="col fx c-red" data-in="10.1" data-out="10.7">
+        <p class="kick">III&ensp;·&ensp;Harvested</p>
+        <h2 class="h2 rise fx" data-in="10.15" data-out="10.7"><span class="ln"><span class="sw">Red came</span></span> <span class="ln"><span class="sw">from an <em>insect.</em></span></span></h2>
+        <p class="body">Cochineal feed on prickly pear in the valleys of Oaxaca. About seventy thousand, dried and crushed, make a pound of carmine. Of all that Spain shipped home from the Americas, only silver was worth more.</p>
+      </div>
+      <div class="col fx c-purple" data-in="12.3" data-out="99">
+        <h2 class="h2 rise fx" data-in="12.35" data-out="99"><span class="ln"><span class="sw">Purple came</span></span> <span class="ln"><span class="sw">from the <em>sea.</em></span></span></h2>
+        <p class="body">On the shore at Tyre, dyers broke open murex snails one by one. Twelve thousand of them gave 1.4 grams of dye: enough for the trim of a single garment.</p>
+      </div>
+      <p class="count fx" data-in="12.3" data-out="99"><span data-shells>0</span><small>murex shells</small></p>
+    </section>
+
+    <!-- IV. Fired: Egyptian blue, then the laboratory -->
+    <section class="act" id="fired" data-i="4">
+      <div class="col fx" data-in="14.95" data-out="17.15">
+        <p class="kick">IV&ensp;·&ensp;Fired</p>
+        <h2 class="h2 rise fx" data-in="15.0" data-out="17.15"><span class="ln"><span class="sw">The first colour</span></span> <span class="ln"><span class="sw">ever <em>made.</em></span></span></h2>
+        <p class="body">Sand, copper, lime and natron, held in the fire at about 850 °C. Egyptian painters were making this blue over four thousand years ago.</p>
+      </div>
+      <p class="temp fx" data-in="15.05" data-out="17.15"><span data-temp>20</span><small>°C in the furnace</small></p>
+      <div class="col fx c-blue" data-in="17.2" data-out="17.95">
+        <p class="kick">Cooled, it is</p>
+        <h2 class="h2 rise fx" data-in="17.25" data-out="17.95"><span class="ln"><span class="sw">Egyptian</span></span> <span class="ln"><span class="sw"><em>blue.</em></span></span></h2>
+        <p class="body">The first pigment anyone ever made. It still glows faintly under infrared light, which is how it is found today on tomb walls and temple stones.</p>
+      </div>
+      <div class="after fx" data-in="18.2" data-out="99">
+        <h2 class="h2 rise fx" data-in="18.2" data-out="99"><span class="ln"><span class="sw">Then the fire</span></span> <span class="ln"><span class="sw"><em>took over.</em></span></span></h2>
+        <ol class="later">
+          <li style="--c:#d63a28;--d:0"><i class="stroke s1"></i><b>Vermilion</b><span>Middle Ages</span><p>Mercury and sulphur, heated in a sealed flask until they rise as red.</p></li>
+          <li style="--c:#1c3655;--d:1"><i class="stroke s2"></i><b>Prussian blue</b><span>Berlin, 1706</span><p>A colour-maker trying for a red got a deep blue instead.</p></li>
+          <li style="--c:#8d4386;--d:2"><i class="stroke s3"></i><b>Mauve</b><span>London, 1856</span><p>An eighteen-year-old chasing a cure for malaria made the first dye out of coal tar.</p></li>
+        </ol>
+        <p class="body after-note">After that, colour came from laboratories and was cheap. The old ones were made by hand.</p>
+      </div>
+    </section>
+
+    <!-- V. The palette wheel -->
+    <section class="act paper" id="palette" data-i="5">
+      <div class="wheel-wrap">
+        <div class="w-head fx" data-in="19.95" data-out="99">
+          <p class="kick">V&ensp;·&ensp;The palette</p>
+          <h2 class="h2 rise fx" data-in="20.0" data-out="99"><span class="ln"><span class="sw">Twenty-four colours,</span></span> <span class="ln"><span class="sw"><em>four ways</em> to make them.</span></span></h2>
+        </div>
+        <div class="reading fx" data-in="20.05" data-out="99" aria-live="polite">
+          <p class="w-no"><span data-wno></span><small>/ 24</small></p>
+          <div class="w-swap empty">
+            <h3 class="w-name" data-wname>Pick one.</h3>
+            <p class="w-way"><em data-wway>Hover any colour on the wheel.</em></p>
+            <dl class="w-facts">
+              <div><dt>Made from</dt><dd data-wfrom></dd></div>
+              <div><dt>Where</dt><dd data-wplace></dd></div>
+              <div><dt>Since</dt><dd data-wwhen></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="wheel fx" data-in="20.0" data-out="99"><div class="disc"></div></div>
+        <p class="w-hint fx" data-in="20.2" data-out="99">Hover a colour to read it · click to turn the wheel to it</p>
+      </div>
+    </section>
+
+    <!-- VI. Back to the table: the painting sorted into powder, put back together by the scroll -->
+    <section class="act" id="back" data-i="6">
+      <div class="b-head fx" data-in="22" data-out="22.95">
+        <p class="kick">VI&ensp;·&ensp;Back to the table</p>
+        <h2 class="h2 rise fx" data-in="22.05" data-out="22.95"><span class="ln"><span class="sw">Seven heaps of powder.</span></span> <span class="ln"><span class="sw"><em>One painting.</em></span></span></h2>
+        <p class="body">The Colourman’s Table, sorted back into the pigments it was painted with. Keep scrolling to put them back.</p>
+      </div>
+      <ul class="heaps fx" data-in="22.10" data-out="22.80" aria-label="The pigments of the painting"></ul>
+      <div class="b-end">
+        <h2 class="b-h fx rise" data-in="24.15" data-out="99"><span class="ln"><span class="sw">Every painting</span></span> <span class="ln"><em class="sw">is a map.</em></span></h2>
+        <p class="b-sub fx" data-in="24.30" data-out="99">Badakhshan, Oaxaca, Tyre, Almadén, Montpellier: one table in Holland held colour from half the world.</p>
+        <p class="b-hint fx" data-in="24.40" data-out="99">Move over the painting: the grains part under your hand.</p>
+        <footer class="foot fx" data-in="24.50" data-out="99">
+          <p><b>PIGMENT</b>&ensp;The origins of colour. Paintings and specimens made for this study; facts from conservation science and the history of art.</p>
+          <a href="#table" data-go="0">Back to the beginning ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- notes pinned to things on the canvas -->
+  <div class="pins" aria-hidden="true">
+    <div class="pin" data-obj="paint" data-at="0.2,0.42" data-off="-150,-90" data-in="0.55" data-out="1.45"><p><b>Ultramarine</b><span>The sleeve · lapis lazuli</span></p></div>
+    <div class="pin" data-obj="paint" data-at="0.73,0.69" data-off="170,-60" data-in="0.65" data-out="1.45"><p><b>Lead white</b><span>The heap · lead and vinegar</span></p></div>
+    <div class="pin" data-obj="paint" data-at="0.55,0.9" data-off="190,30" data-in="0.75" data-out="1.45"><p><b>Vermilion</b><span>The cloth · mercury and sulphur</span></p></div>
+    <div class="pin" data-obj="stone" data-at="0.8,0.6" data-off="150,60" data-in="3.7" data-out="4.75" data-grind><p><b>Lazurite</b><span>The blue itself</span></p></div>
+    <div class="pin" data-obj="stone" data-at="0.6,0.28" data-off="170,-80" data-in="3.8" data-out="4.75" data-grind><p><b>Pyrite</b><span>Flecks of fool’s gold</span></p></div>
+    <div class="pin" data-obj="stone" data-at="0.22,0.62" data-off="-170,70" data-in="3.9" data-out="4.75" data-grind><p><b>Calcite</b><span>White veins, washed away</span></p></div>
+    <div class="pin" data-obj="cave" data-at="0.5,0.36" data-off="-190,-70" data-in="7.75" data-out="9.4"><p><b>A stencil</b><span>Ochre blown round a hand, through a hollow bone</span></p></div>
+    <div class="pin dark" data-obj="cactus" data-at="0.66,0.39" data-off="150,-90" data-in="10.3" data-out="10.75"><p><b>Dactylopius coccus</b><span>The female, about 5 mm</span></p></div>
+    <div class="pin dark" data-obj="cactus" data-at="0.4,0.37" data-off="-150,-110" data-in="10.4" data-out="10.75"><p><b>White wax</b><span>A coat against the sun</span></p></div>
+    <div class="pin dark" data-obj="cactus" data-at="0.5,0.52" data-off="-170,110" data-in="10.45" data-out="10.75"><p><b>Carminic acid</b><span>A fifth of its dry weight</span></p></div>
+    <div class="pin big" data-obj="vial" data-at="0.75,0.62" data-off="150,10" data-in="13.85" data-out="14.45"><p><b>1.4 g</b><span>of Tyrian purple</span></p></div>
+    <div class="pin" data-obj="crucible" data-at="0.45,0.22" data-off="-190,-90" data-in="15.4" data-out="16.65"><p><b>Quartz sand</b><span>Silica, the body of the glass</span></p></div>
+    <div class="pin" data-obj="crucible" data-at="0.66,0.2" data-off="180,-80" data-in="15.5" data-out="16.65"><p><b>Copper</b><span>Filings, for the blue</span></p></div>
+    <div class="pin" data-obj="crucible" data-at="0.3,0.28" data-off="-200,40" data-in="15.6" data-out="16.65"><p><b>Lime and natron</b><span>To make it melt</span></p></div>
+    <div class="pin" data-obj="crucible" data-at="0.55,0.25" data-off="200,40" data-in="16.95" data-out="17.95"><p><b>Cuprorivaite</b><span>Calcium copper silicate, fused at 850 °C</span></p></div>
+  </div>
+
+  <img class="muller" src="" alt="" aria-hidden="true">
+  <div class="spacer"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
