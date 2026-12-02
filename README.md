@@ -35,6 +35,7 @@ Work on one project: `npm run dev -w ronin`.
 | [pigment](site/pigment) | PIGMENT |
 | [unknown](site/unknown) | THE UNKNOWN |
 | [vector](site/vector) | VECTOR |
+| [singularity-preview](site/singularity-preview) | SINGULARITY PREVIEW |
 
 ## Add a hero
 

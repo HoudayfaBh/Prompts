@@ -1,4 +1,4 @@
-import { BASE } from '../singularity/glsl';
+import { BASE } from './glsl';
 
 /**
  * The opening. The dark of SINGULARITY's fourth scene, with the crumpled page of equations in it: the hand is the light for

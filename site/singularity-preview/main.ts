@@ -1,10 +1,10 @@
-import '../singularity/style.css';
+import './base.css';
 import './style.css';
 import Lenis from 'lenis';
-import { Stage } from '../singularity/stage';
-import { Tex } from '../singularity/gl';
-import { $, $$, asset, clamp, damp, hump, lerp, lite, load, part, query, ramp, Spring, still, touch, zoom } from '../singularity/util';
-import { Sound } from '../singularity/sound';
+import { Stage } from './stage';
+import { Tex } from './gl';
+import { $, $$, asset, clamp, damp, hump, lerp, lite, load, part, query, ramp, Spring, still, touch, zoom } from './util';
+import { Sound } from './sound';
 import { HERO } from './hero';
 
 /**

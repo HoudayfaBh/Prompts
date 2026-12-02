@@ -85,11 +85,4 @@ export class Stage {
   showSheet() { this.print(this.page, null, { uFlat: 1, uVig: 0, uGrain: .05 }); }
   trails(u: { pole: [number, number]; hor: number; open: number; chairH: number; chairY: number; gone: number; tear: number }) { this.run('trails', { uPole: u.pole, uHor: u.hor, uOpen: u.open, uChairH: u.chairH, uChair: [this.tex.man.w / this.tex.man.h, u.chairY], uGone: u.gone, tChair: this.tex.chair, tMan: this.tex.man }); this.print(this.scene, this.lite ? null : this.glow(.6), { uGlow: this.lite ? 0 : .12, uVig: .8, uTear: u.tear }); }
   black() { const g = this.c.gl; g.bindFramebuffer(g.FRAMEBUFFER, null); g.clearColor(.022, .022, .022, 1); g.clear(g.COLOR_BUFFER_BIT); }
-
-  /* For pages built from this one (singularity-preview): one more scene, drawn and printed like the dark. */
-  add(name: string, fs: string) { this.p[name] = this.c.program(fs); }
-  /** A point in CSS pixels from the top left, in the scene's pixels from the bottom left. */
-  at(x: number, y: number): [number, number] { return [x * this.k, (this.h - y) * this.k]; }
-  get px() { return this.k; }
-  draw(name: string, u: U, look: U = {}) { this.run(name, u); this.print(this.scene, this.lite ? null : this.glow(.6), { uGlow: this.lite ? 0 : .09, ...look }); }
 }
