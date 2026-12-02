@@ -37,6 +37,7 @@ Work on one project: `npm run dev -w ronin`.
 | [vector](site/vector) | VECTOR |
 | [below](site/below) | BELOW |
 | [singularity-preview](site/singularity-preview) | SINGULARITY PREVIEW |
+| [prism](site/prism) | PRISM |
 
 ## Add a hero
 

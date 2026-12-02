@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PRISM — Studio for identity, art direction and digital experiences</title>
+  <meta name="description" content="A creative studio told through one piece of glass. A real-time prism bends the wordmark into a spectrum, then turns end-on to open a dark room. There a sentence only lines up from one angle, and glass practice cards turn over a refracted marquee. The prism stands up as a column, sweeps through project plates and into an index the camera flies through, and settles in a dark studio, throwing a spectrum that follows the cursor.">
+  <meta name="theme-color" content="#eeeff1">
+  <link rel="icon" href="/prism/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="#top" data-go="top" aria-label="PRISM, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 4 26.5h24z" fill="currentColor" opacity=".22"/><path d="M16 4 4 26.5 16 19.6z" fill="currentColor"/><path d="M16 4l12 22.5L16 19.6z" fill="currentColor" opacity=".55"/></svg>
+      <span>Prism</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#perspective" data-go="perspective">Perspective</a>
+      <a href="#practice" data-go="practice">Practice</a>
+      <a href="#work" data-go="work">Work</a>
+      <a href="#index" data-go="index">Index</a>
+      <a href="#contact" data-go="contact">Contact</a>
+    </nav>
+    <a class="cta" href="#contact" data-go="contact"><span>Start a project</span><i aria-hidden="true"></i></a>
+  </header>
+
+  <div class="spacer" aria-hidden="true"></div>
+
+  <main>
+    <section class="layer hero" data-w="hero" id="top">
+      <h1 class="sr">PRISM</h1>
+      <div class="hero-foot">
+        <p class="lede"><span>A studio for identity, art direction</span> <span>and digital experiences.</span></p>
+        <div class="cue" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <section class="layer angle" data-w="angle" id="perspective">
+      <h2 class="sr">Change the angle, change the light.</h2>
+      <p class="note"><span><span>We turn an idea until one angle makes it clear.</span></span> <span><span>Then we build everything from there.</span></span></p>
+      <div id="practice">
+        <h2 class="sr">Practice: identity, art direction, digital experiences, motion</h2>
+        <p class="pnote"><span><span>Four ways of bending light,</span></span> <span><span>one studio holding the glass.</span></span></p>
+      </div>
+    </section>
+
+    <section class="layer plate" data-w="p0" id="work">
+      <div class="cap">
+        <h2>Aurel</h2>
+        <p class="meta mono"><span>Glass atelier</span><span>Identity, spatial graphics</span><span>2026</span></p>
+      </div>
+    </section>
+    <section class="layer plate" data-w="p1">
+      <div class="cap">
+        <h2>Nocturne</h2>
+        <p class="meta mono"><span>Light installation</span><span>Art direction, experience</span><span>2025</span></p>
+      </div>
+    </section>
+    <section class="layer plate" data-w="p2">
+      <div class="cap">
+        <h2>Meridian</h2>
+        <p class="meta mono"><span>Architecture publisher</span><span>Art direction, editorial</span><span>2025</span></p>
+      </div>
+    </section>
+    <section class="layer plate" data-w="p3">
+      <div class="cap">
+        <h2>Halcyon</h2>
+        <p class="meta mono"><span>Menswear</span><span>Campaign, digital</span><span>2026</span></p>
+      </div>
+    </section>
+
+    <section class="layer index" data-w="index" id="index">
+      <h2 class="sr">We bend light for a living.</h2>
+      <p class="inote"><span><span>Nine of forty-one,</span></span> <span><span>2019 to 2026.</span></span></p>
+    </section>
+
+    <section class="layer studio" data-w="studio" id="contact">
+      <div class="contact">
+        <h2><span><span>Let’s find</span></span> <span><span>your angle.</span></span></h2>
+        <p class="lead"><span><span>Taking on new identities, campaigns and digital work from spring 2027.</span></span></p>
+        <a class="mail" href="mailto:hello@prism.studio"><span>hello@prism.studio</span><i aria-hidden="true"></i></a>
+      </div>
+      <footer class="foot mono">
+        <span>© 2026 Prism Studio</span>
+        <span class="links"><a href="#contact">Instagram</a><a href="#contact">Are.na</a><a href="#contact">LinkedIn</a></span>
+        <a href="#top" data-go="top">Back to the first light</a>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
