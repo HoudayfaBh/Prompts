@@ -8,7 +8,6 @@ import { Stage } from './gl';
 import { Ticket } from './ticket';
 import { Quay, type Anchor } from './quay';
 import { stamp, visas, postmark, inks } from './stamps';
-import { Sound } from './sound';
 
 // ———————————————————————————————————————————— helpers
 const $ = <T extends Element = HTMLElement>(q: string, r: ParentNode = document) => r.querySelector(q) as T;
@@ -57,7 +56,6 @@ try { st = new Stage(canvas, small ? 1.25 : 1.5); } catch (e) {
   document.documentElement.classList.add('no-gl');
   throw e;
 }
-const sound = new Sound();
 const track = $('.track');
 let unit = innerHeight;
 const setTrack = () => { track.style.height = `${(LEN + 1) * unit}px`; };
@@ -85,13 +83,12 @@ ticketEl.addEventListener('click', (e) => {
   if (!p || userPunches >= 9) return;
   const h = { x: p.x, y: p.y, die: 0, rot: 0 };
   ticket.punch(h); ticket.chad(h); userPunches++;
-  sound.play('punch', .9, .95 + Math.random() * .1);
   ticketEl.classList.remove('clack'); void ticketEl.offsetWidth; ticketEl.classList.add('clack');
 });
 ticketEl.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault();
   const h = { x: 60 + userPunches * 26, y: 100 + (userPunches % 2) * 30, die: 0, rot: 0 };
-  ticket.punch(h); ticket.chad(h); userPunches++; sound.play('punch');
+  ticket.punch(h); ticket.chad(h); userPunches++;
 });
 // ———————————————————————————————————————————— the title, set in the picture so the traveller can stand in front of it
 type Letter = { uv: number[]; w: number; h: number; adv: number };
@@ -155,7 +152,6 @@ const gauge = $('.gauge'), needle = $<SVGLineElement>('.g-needle'), holdBtn = $(
 const inEngine = () => S > 2.85 && S < 5.05 && !blown;
 const blow = () => {
   if (blown) return; blown = true; blast = 1; blownAt = T; holding = false;
-  sound.play('whistle', 1);
   scrollTo(Math.max(S, 6.45), 3.4);
 };
 holdBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); if (inEngine()) holding = true; });
@@ -164,19 +160,18 @@ holdBtn.addEventListener('keyup', () => { holding = false; });
 
 // ———————————————————————————————————————————— the compartment lamp
 let lampOn = true, lampK = 1, lampAt = { x: -999, y: -999, r: 60 };
-const toggleLamp = () => { lampOn = !lampOn; sound.play('punch', .35, .55); };
+const toggleLamp = () => { lampOn = !lampOn; };
 
 // ———————————————————————————————————————————— the passport
 const pp = $('.passport'), ppBook = $('.pp-book'), ppRight = $('.pp-right'), ppStamps = $('.pp-stamps');
 let stamped = 0;
 const autoSpots = [[.28, .3, -8], [.68, .52, 6], [.36, .76, -3]];
-function stampAt(fx: number, fy: number, rot: number, quiet = false) {
+function stampAt(fx: number, fy: number, rot: number) {
   const k = visas[stamped % visas.length];
   const cv = stamp(k, DATE, stamped + 3);
   cv.className = 'visa';
   cv.style.left = `${fx * 100}%`; cv.style.top = `${fy * 100}%`; cv.style.setProperty('--r', `${rot}deg`);
   ppStamps.append(cv); stamped++;
-  if (!quiet) sound.play('stamp', 1, .9 + Math.random() * .2);
   ppRight.classList.remove('thump'); void ppRight.offsetWidth; ppRight.classList.add('thump');
 }
 ppRight.addEventListener('click', (e) => {
@@ -214,7 +209,7 @@ const cards = postcards.map((p, i) => {
     </div></div>`;
   const pm = postmark(p.town, DATE, p.ink, i + 11, 220);
   pm.className = 'cb-mark'; $('.card-back', el).append(pm);
-  const flip = () => { el.classList.toggle('flipped'); sound.play('flip', 1, .9 + Math.random() * .2); };
+  const flip = () => { el.classList.toggle('flipped'); };
   el.addEventListener('click', flip);
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
   el.addEventListener('pointermove', (e) => {
@@ -243,18 +238,12 @@ routeOl.innerHTML = stops.map((p, i) => `<li><button type="button" data-i="${i}"
 const routeBtns = $$<HTMLButtonElement>('.route button');
 routeBtns.forEach((b) => b.addEventListener('click', () => scrollTo(stops[+b.dataset.i!].s + .01, small ? 0 : 1.8)));
 const trainDot = $('.route-train');
-const soundBtn = $('.sound');
-soundBtn.addEventListener('click', () => {
-  sound.set(!sound.on);
-  soundBtn.setAttribute('aria-pressed', String(sound.on));
-  $('.sound-label', soundBtn).textContent = sound.on ? 'Sound on' : 'Sound off';
-});
 $('.mark').addEventListener('click', (e) => { e.preventDefault(); scrollTo(0, small ? 0 : 2.5); });
 $('.again').addEventListener('click', () => { scrollTo(0, 0); resetJourney(); pressed = false; pressAt = T; });
 
 function resetJourney() {
   blown = false; pressure = 0; blast = 0; lampOn = true;
-  quay.clear(); seeded = false; hornAt = -1;
+  quay.clear(); seeded = false;
   cards.forEach((c) => c.classList.remove('flipped'));
 }
 
@@ -321,7 +310,7 @@ const pt = (r: { x: number; y: number; w: number; h: number }, u: number, v: num
 // ———————————————————————————————————————————— the quay
 const quay = new Quay();
 const finale = $('.finale');
-let seeded = false, hornAt = -1;
+let seeded = false;
 const inQuay = () => S > 23.5 && S < 25.9;
 const railV = (u: number) => (u < .19 ? .6 : u < .82 ? .557 : .645);
 const HB = { sun: [.275, .556], horizon: .618 };
@@ -650,7 +639,7 @@ function layout(dt: number) {
   finale.style.opacity = String(fin); finale.style.visibility = fin > 0 ? 'visible' : 'hidden';
   finale.style.transform = `translateY(${(1 - fin) * 18}px)`;
   const want = Math.floor(range(s, 11.55, 12.75) * 3.01);
-  while (stamped < want && stamped < 3) { const a = autoSpots[stamped]; stampAt(a[0], a[1], a[2], false); }
+  while (stamped < want && stamped < 3) { const a = autoSpots[stamped]; stampAt(a[0], a[1], a[2]); }
 
   // postcards
   cards.forEach((el, i) => {
@@ -714,7 +703,7 @@ function tick(dt: number) {
   if (pressure >= 1 && !blown) blow();
   if (S < 2.4 && blown && T - blownAt > 4) { blown = false; }
   blast = Math.max(0, blast - dt * .45);
-  if (!blown && S > 5.25 && S < 6) { blown = true; blownAt = T; sound.play('whistle', .8); }
+  if (!blown && S > 5.25 && S < 6) { blown = true; blownAt = T; }
 
   // the train's speed and everything it moves
   const target = S < 5.3 ? 0 : S < 9.1 ? 1 : S < 9.9 ? 1 - (S - 9.1) / .8 : S > 13.2 && S < 20.5 ? 1 : 0;
@@ -727,12 +716,10 @@ function tick(dt: number) {
   if (loaded.done && S > 22.8) {
     Q = quayPose(S, still ? [0, 0] : [pm.x, pm.y]);
     if (!seeded && S > 23.45) { seeded = true; for (let i = 0; i < (small ? 14 : 26); i++) setTimeout(() => { if (Q && S < 25.6) throwAt(Math.random() * W); }, 90 * i); }
-    if (S > 23.5 && hornAt < 0) { hornAt = T; sound.play('horn', .9); }
-    if (S > 25.7 && hornAt > 0) { hornAt = 0; sound.play('horn', 1, .92); }
     const drift = ds > 0 && S > 25.6 && S < 27.8 ? clamp(ds / Math.max(dt, 1e-3)) : 0;
     quay.step(dt, place, H / 900, Q.scale, Q.water, drift);
     if (S > 26.9) quay.rain(W, Math.random() < dt * (small ? 18 : 36) ? 1 : 0, H / 900);
-  } else if (S < 22.5 && seeded) { quay.clear(); seeded = false; hornAt = -1; }
+  } else if (S < 22.5 && seeded) { quay.clear(); seeded = false; }
 
   // the press: one roller prints the sheet, then the plates follow the hand (and the scroll) out of register and back
   if (loaded.done && pressAt < 0) pressAt = T;
@@ -757,7 +744,6 @@ function tick(dt: number) {
   const settling = !skipPress && pT < 1.9;           // critically damped while the sheet is printing, lively afterwards
   plates3.gold.step(g[0], g[1], dt, settling ? 9 : 150, settling ? 6 : 11); plates3.crim.step(c[0], c[1], dt, settling ? 9 : 150, settling ? 6 : 11); plates3.navy.step(n[0], n[1], dt, settling ? 9 : 170, settling ? 6 : 13);
 
-  sound.follow(S, pressure + blast, speed);
   if (loaded.done) draw(dt);
   layout(dt);
 }
@@ -803,7 +789,7 @@ boot().catch((e) => { console.error(e); document.documentElement.classList.add('
 
 if (query.has('debug') || manual) Object.assign(window, {
   passage: {
-    st, sound, get s() { return S; },
+    st, get s() { return S; },
     press: () => { pressed = false; pressAt = T; },
     get plates() { return [plates3.navy, plates3.gold, plates3.crim].map((p) => Math.hypot(p.x, p.y).toFixed(1)).join(" "); },
     wiggle: (dx: number, dy: number) => { plates3.gold.vx += dx * 30; plates3.gold.vy += dy * 30; plates3.crim.vx -= dx * 24; plates3.crim.vy -= dy * 18; plates3.navy.vx += dx * 6; },

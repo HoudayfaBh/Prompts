@@ -76,13 +76,6 @@ main > * { pointer-events: none; }
 .route-train { position: absolute; top: 50%; left: 22px; right: 22px; height: 0; pointer-events: none; }
 .route-train::after { content: ''; position: absolute; left: calc(var(--f, 0) * 100%); top: -1px; width: 18px; height: 2px; margin-left: -9px; background: var(--brass); box-shadow: 0 0 8px rgba(201,150,63,.8); }
 
-.sound { justify-self: end; display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; padding: 10px 4px; text-shadow: 0 1px 12px rgba(10,14,30,.6); }
-.sound-bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
-.sound-bars i { width: 2px; height: 3px; background: var(--cream); transition: height .3s; }
-.sound[aria-pressed='true'] .sound-bars i { animation: bars 1.1s ease-in-out infinite; }
-.sound[aria-pressed='true'] .sound-bars i:nth-child(2) { animation-delay: -.4s; }
-.sound[aria-pressed='true'] .sound-bars i:nth-child(3) { animation-delay: -.75s; }
-@keyframes bars { 0%, 100% { height: 3px; } 50% { height: 12px; } }
 
 /* ——— the terminus */
 .hero { position: absolute; inset: 0; text-align: center; will-change: transform, opacity; }
@@ -242,14 +235,13 @@ main > * { pointer-events: none; }
 .swatch { position: absolute; left: var(--x0); bottom: calc(var(--y1) / 2 - 6px); display: flex; gap: 3px; }
 .swatch i { width: 12px; height: 12px; background: var(--c); }
 .proof-note { position: absolute; right: var(--x1); bottom: calc(var(--y1) / 2 - 7px); margin: 0; font-family: var(--cond); font-weight: 600; font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; }
-body.paper .mark, body.paper .sound { color: #1b2446; text-shadow: none; }
-body.paper .sound-bars i { background: #1b2446; }
+body.paper .mark { color: #1b2446; text-shadow: none; }
 body.paper .route { background: rgba(27,36,70,.07); backdrop-filter: none; -webkit-backdrop-filter: none; }
 body.paper .route ol::before { background: rgba(27,36,70,.35); }
 body.paper .route button i { background: var(--cream); border-color: rgba(27,36,70,.5); }
 body.paper .route button.here i { background: var(--brass); border-color: var(--brass); }
 body.paper .route button span { color: #1b2446; text-shadow: none; }
-.bar .mark, .bar .sound, .route button span { transition: color .5s; }
+.bar .mark, .route button span { transition: color .5s; }
 
 /* ——— the hand */
 .badge {
@@ -273,7 +265,6 @@ body.paper .route button span { color: #1b2446; text-shadow: none; }
   .route { justify-self: center; padding: 8px 14px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(14,20,38,.6); }
   .route ol { gap: 16px; }
   .route button span { display: none; }
-  .sound-label { display: none; }
   .kicker { top: 15vh; font-size: 10px; letter-spacing: .4em; }
   .kicker::before, .kicker::after { width: 18px; margin: 0 10px; }
   .sub { top: 40vh; font-size: 14px; padding: 0 24px; }

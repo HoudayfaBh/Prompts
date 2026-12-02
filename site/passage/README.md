@@ -9,7 +9,7 @@ The Golden Age of Travel: one night train from a city terminus to the sea, 28 sc
 5. **the tunnel**: stepped Deco arches, tiled walls, lamps, and the day at the end of it, which becomes the sun behind a viaduct. The train crosses car by car along the curve of the deck.
 6. **The South.** Four postcards land one by one, and each time the world opens out of the card. Turn them over: a line in ink on each, a postmark of today.
 7. **The sea.** The compartment blind comes down and goes up on the shore, where the line runs out of land.
-8. **The quay.** A whip pan, streaked like the shutter of a camera, along the front to the harbour. A liner towers over a waving crowd. Click to throw paper streamers: each unrolls through the air, catches on the rail and hangs, with a burst of confetti. Scrolling, the horn sounds and the ship pulls away toward the sun; the streamers stretch and snap, one half hanging from a hand, the other trailing from the ship over the water. BON VOYAGE rises over the sea as confetti comes down.
+8. **The quay.** A whip pan, streaked like the shutter of a camera, along the front to the harbour. A liner towers over a waving crowd. Click to throw paper streamers: each unrolls through the air, catches on the rail and hangs, with a burst of confetti. Scrolling, the ship pulls away toward the sun; the streamers stretch and snap, one half hanging from a hand, the other trailing from the ship over the water. BON VOYAGE rises over the sea as confetti comes down.
 
 Each act has its own interaction and its own way out: light, steam, glass, crest, flash, card, blind, the whip pan.
 
@@ -17,13 +17,13 @@ Each act has its own interaction and its own way out: light, steam, glass, crest
 - `gl.ts` one WebGL2 canvas drawn into a scene target, then printed by `post` (zoom blur, paper tooth, grain, vignette, flash). Steam is drawn at half size (`soft`).
 - `glsl.ts` every shader: `printFS` splits a picture into navy, gold and crimson (by optical density, so the inks add like ink) and offsets each plate; pictures (with water that wobbles and glitters), steam, light and rays, snow, telegraph poles, mist, the tunnel, the blind, the veil behind words.
 - `ticket.ts` the ticket, printed in SVG, holes cut from a mask.
-- `quay.ts` the streamers: verlet ropes in screen pixels, pinned to a hand and to the rail, that only pull (paper does not push), snap when stretched, float on the sea, and are drawn as twisting paper ribbons with the confetti. `stamps.ts` rubber stamps and postmarks in canvas, worn. `sound.ts` beds and one-shots.
+- `quay.ts` the streamers: verlet ropes in screen pixels, pinned to a hand and to the rail, that only pull (paper does not push), snap when stretched, float on the sea, and are drawn as twisting paper ribbons with the confetti. `stamps.ts` rubber stamps and postmarks in canvas, worn.
 - `index.html`, `style.css` the words and the paper.
 
-Sound is off until asked: station hall, steam, wheels, snow, tunnel, morning air, sea, a whistle, a punch, a stamp, a page, a tear. No music.
+There is no sound.
 
 Phones get smaller pictures, a lower resolution and no hover; holding and tapping still work. Without WebGL the first poster stands still behind the words.
 
 `?s=12` starts that many screens in. A reload comes back to the same place (kept in `sessionStorage`); the browser's own scroll restoring is off because it fights the smooth scroll. `?debug` puts `passage` on `window` (`jump(s)`, `step(n)`, `set('lamp', false)`, `press()` runs the roller again, `plates` gives the ink offsets); `?manual` stops the clock.
 
-Pictures and sounds come from `art/passage`.
+Pictures come from `art/passage`.
