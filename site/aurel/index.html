@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AUREL — Publishers of art, letters and the slow book</title>
+  <meta name="description" content="An independent publishing house told as one painted night, from dusk to dawn over the same lake. Loose folded sheets fly like a flock through a lapis night and a moonlit arcade whose arches open onto the worlds of three new books, then land at dawn and nest into an open, sewn book.">
+  <meta name="theme-color" content="#1a1d4a">
+  <link rel="icon" href="/aurel/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- The mark: an open book laid face down is an A; it is also a bird. -->
+    <symbol id="mark" viewBox="0 0 48 40"><path d="M24 5.5C19.6 13.5 12.6 25.4 3.5 33.6c6.9-1.6 13.8-1.3 20.5 1.4 6.7-2.7 13.6-3 20.5-1.4C35.4 25.4 28.4 13.5 24 5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M24 5.5V35M14.4 24.6c3.4-.5 6.6-.1 9.6 1.3 3-1.4 6.2-1.8 9.6-1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="veil" aria-hidden="true"><svg><use href="#mark"/></svg><p>Opening the house</p></div>
+
+  <header class="bar">
+    <a class="brand" href="#top" data-go="0" aria-label="Aurel, to the top"><svg><use href="#mark"/></svg><span>AUREL</span></a>
+    <nav aria-label="Main">
+      <a href="#house" data-go="house">The House</a>
+      <a href="#list" data-go="list">Autumn List</a>
+      <a href="#craft" data-go="craft">Craft</a>
+      <a href="#letters" data-go="end">Letters</a>
+      <button class="sound" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound</span></button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <h1 class="sr">Aurel, publishers of art, letters and the slow book</h1>
+
+    <!-- 1. Dusk -->
+    <section class="x hero" data-at="hero" aria-label="Aurel">
+      <p class="kicker">Publishers of art, letters &amp; the slow book<span>Trieste, since 1994</span></p>
+      <p class="word" aria-hidden="true"><span>A</span><span>U</span><span>R</span><span>E</span><span>L</span></p>
+      <p class="say"><span>Every page wants to fly.</span><em>We bind the ones worth keeping.</em></p>
+    </section>
+    <p class="x foot-l" data-at="hero-l">Autumn list 2026<br><b>Three new books</b></p>
+    <p class="x cue" data-at="cue" aria-hidden="true">Scroll into the night<i></i></p>
+
+    <!-- 2. Night -->
+    <section class="x house" id="house" data-at="house" aria-label="The house">
+      <p class="kicker">The House</p>
+      <h2 class="head">Four books a year.<em>Never more.</em></h2>
+      <p class="t">We publish slowly: art, letters and stories we would keep for a lifetime. Each one is chosen, edited and made in one small house above the harbour in Trieste.</p>
+    </section>
+
+    <!-- 3. The arcade -->
+    <section class="x list-h" id="list" data-at="list" aria-label="Autumn list">
+      <p class="kicker">Autumn List, 2026</p>
+      <h2 class="head">Three doors this season.</h2>
+    </section>
+    <ol class="x doors" data-at="doors" aria-label="The three books">
+      <li data-i="0"><span class="n">I</span><b>The Lemon Year</b><span class="by">Matteo Rinaldi · a novel</span><span class="d">One summer on the terraces above Minori, and a grandfather who counts lemons instead of words.</span></li>
+      <li data-i="1"><span class="n">II</span><b>Letters from Vardø</b><span class="by">Henrik Aas · poems</span><span class="d">Forty winter letters from the northernmost harbour in Norway, written by lamplight.</span></li>
+      <li data-i="2"><span class="n">III</span><b>A Grammar of Sand</b><span class="by">Youssef Amrani · essays</span><span class="d">On walking the Erg Chebbi with salt caravans, and on what the desert does to language.</span></li>
+    </ol>
+
+    <!-- 4. The water -->
+    <section class="x craft" id="craft" data-at="craft" aria-label="Craft">
+      <p class="kicker">Made the slow way</p>
+      <h2 class="head">Every book is sewn,<em>so it opens flat and lasts.</em></h2>
+      <ul class="facts">
+        <li><b>Cotton paper</b><span>Mould-made in Amalfi, it yellows gently, never browns.</span></li>
+        <li><b>Metal type</b><span>Set by hand, a line at a time, in the house on Via dei Capitelli.</span></li>
+        <li><b>Sewn signatures</b><span>Folded sheets nested at the spine and stitched with linen thread.</span></li>
+      </ul>
+    </section>
+
+    <!-- 5. Dawn -->
+    <section class="x end" id="letters" data-at="end" aria-label="Letters">
+      <h2 class="head">Read until it’s light.</h2>
+      <p class="t">One letter each season: the new books, a few pages from each, and news from the house.</p>
+      <a class="cta" href="mailto:letters@aurel.example?subject=The%20seasonal%20letter">Write to the house</a>
+    </section>
+    <footer class="x foot" data-at="foot">
+      <span>AUREL Editions · Via dei Capitelli 7, 34121 Trieste</span>
+      <span class="links"><a href="#top" data-go="0">Instagram</a><a href="#top" data-go="0">Booksellers</a><a href="#top" data-go="0">Submissions</a></span>
+      <span>© 2026</span>
+    </footer>
+  </main>
+
+  <div class="spacer" aria-hidden="true"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
