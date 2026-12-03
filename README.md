@@ -40,6 +40,7 @@ Work on one project: `npm run dev -w ronin`.
 | [prism](site/prism) | PRISM |
 | [aer](site/aer) | STUDIO AER |
 | [aurel](site/aurel) | AUREL |
+| [sumi](site/sumi) | SUMI |
 
 ## Add a hero
 

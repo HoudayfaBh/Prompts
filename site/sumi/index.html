@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SUMI — Ink, thrown with intent</title>
+  <meta name="description" content="An independent Kyoto studio for illustration, art direction and visual identity, told as one ink painting. A dragon moves through a crimson storm, one great brushstroke turns the page to ink, the work is shown inside living strokes, vermilion bleeds in, and at the end the whole site hangs in an alcove as a single scroll and is sealed.">
+  <meta name="theme-color" content="#3a0c0b">
+  <link rel="icon" href="/sumi/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="veil" aria-hidden="true"><i></i></div>
+
+  <header class="bar">
+    <a class="brand" href="#top" data-go="top" aria-label="Sumi, to the top"><b>墨</b><span>SUMI</span></a>
+    <nav aria-label="Main">
+      <a href="#practice" data-go="practice">Practice</a>
+      <a href="#work" data-go="work">Work</a>
+      <a href="#studio" data-go="studio">Studio</a>
+      <a href="#contact" data-go="contact">Contact</a>
+    </nav>
+    <button class="sound" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Sound</span></button>
+  </header>
+
+  <main id="top">
+    <h1 class="sr">Sumi, an independent studio for illustration, art direction and visual identity in Kyoto</h1>
+
+    <!-- 1. The storm -->
+    <section class="x hero" data-k="hero" aria-label="Sumi">
+      <p class="say">Ink, thrown<br>with intent.</p>
+    </section>
+    <p class="x hero-r" data-k="heroR">An independent studio for illustration, art direction and visual identity.<span>Kyoto · since 2012</span></p>
+    <p class="x cue" data-k="cue" aria-hidden="true"><i></i></p>
+
+    <!-- 2. The stroke -->
+    <section class="x state" id="practice" data-k="state" aria-label="Practice">
+      <h2 class="big">One breath.<br>One stroke.</h2>
+      <p class="t">Sumi forgives nothing: once the brush touches the paper, the mark stays. So we decide before we draw, and then we draw without hesitation.</p>
+    </section>
+    <ol class="practice" aria-label="What we do">
+      <li class="x" data-k="p0"><span class="n">01</span><b>Illustration</b><span class="d">Posters, books and murals, painted by hand and finished by hand.</span></li>
+      <li class="x" data-k="p1"><span class="n">02</span><b>Art direction</b><span class="d">Campaigns, films and exhibitions that speak with one voice.</span></li>
+      <li class="x" data-k="p2"><span class="n">03</span><b>Visual identity</b><span class="d">Marks and whole systems drawn from a single gesture.</span></li>
+    </ol>
+
+    <!-- 3. Work -->
+    <section class="x work-h" id="work" data-k="workH" aria-label="Selected work">
+      <p class="kick">Selected work<span>2024 — 2026</span></p>
+    </section>
+    <ol class="works" aria-label="Three projects">
+      <li class="x" data-k="w0"><span class="n">Illustration · 2026</span><b>Kumadori</b><span class="d">Season posters for a kabuki theatre in Tokyo.</span></li>
+      <li class="x" data-k="w1"><span class="n">Identity · 2025</span><b>Kaji</b><span class="d">A mark and a world for a knife forge in Sakai.</span></li>
+      <li class="x" data-k="w2"><span class="n">Art direction · 2025</span><b>Karasu</b><span class="d">Key art for a feature film set in a Hokkaido winter.</span></li>
+    </ol>
+
+    <!-- 4. Vermilion -->
+    <section class="x mantra" id="studio" data-k="mantra" aria-label="Studio">
+      <h2 class="big">Black and vermilion.<br>Nothing in between.</h2>
+    </section>
+    <ul class="x facts" data-k="facts" aria-label="The studio">
+      <li><b>2012</b><span>Founded in a machiya in Higashiyama, Kyoto</span></li>
+      <li><b>7</b><span>Painters, designers and one calligrapher</span></li>
+      <li><b>毎朝</b><span>Ink ground by hand, every morning</span></li>
+    </ul>
+
+    <!-- 5. The seal -->
+    <p class="x sign" data-k="sign">Every painting<br>ends with a name.</p>
+    <section class="x end" id="contact" data-k="end" aria-label="Contact">
+      <h2 class="big">Commission<br>a painting.</h2>
+      <a class="cta" href="mailto:studio@sumi.example?subject=A%20commission">studio@sumi.example</a>
+      <p class="addr">12 Shinmonzen-dori, Higashiyama<br>Kyoto 605-0088, Japan</p>
+    </section>
+    <footer class="x foot" data-k="foot">
+      <span>© 2026 SUMI Studio</span>
+      <span class="links"><a href="#top" data-go="top">Instagram</a><a href="#top" data-go="top">Behance</a><a href="#top" data-go="top">Journal</a></span>
+    </footer>
+  </main>
+
+  <div class="spacer" aria-hidden="true"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
