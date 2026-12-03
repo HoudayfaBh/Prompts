@@ -43,6 +43,7 @@ Work on one project: `npm run dev -w ronin`.
 | [sumi](site/sumi) | SUMI |
 | [tideline](site/tideline) | TIDELINE |
 | [other](site/other) | OTHER |
+| [calea](site/calea) | CALÉA |
 
 ## Add a hero
 

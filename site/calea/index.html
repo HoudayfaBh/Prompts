@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CALÉA — Coastal residences on the Pacific</title>
+  <meta name="description" content="Twelve long, low houses of rammed earth and travertine on a Pacific headland. The view opens from a line of horizon, a picture grows into the terrace, the coast slides past sideways with its distances drawn as a shoreline, and the same view returns at blue hour.">
+  <meta name="theme-color" content="#143a30">
+  <link rel="icon" href="/calea/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- The mark: one breeze block of the house, its opening cut as a four-petal flower. -->
+    <symbol id="mark" viewBox="0 0 40 40">
+      <rect x="1.6" y="1.6" width="36.8" height="36.8" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <g fill="currentColor">
+        <path id="petal" d="M20 18.2C16.6 14.6 16.8 9 20 5.6c3.2 3.4 3.4 9 0 12.6Z"/>
+        <use href="#petal" transform="rotate(90 20 20)"/><use href="#petal" transform="rotate(180 20 20)"/><use href="#petal" transform="rotate(270 20 20)"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="bar" data-tone="ink">
+    <a class="brand" href="#top" data-go="top" aria-label="Caléa, to the top"><svg><use href="#mark"/></svg><span>Caléa</span></a>
+    <nav aria-label="Main">
+      <a href="#concept" data-go="concept">The concept</a>
+      <a href="#coast" data-go="coast">The coast</a>
+      <a href="#homes" data-go="homes">Residences</a>
+      <a class="cta" href="#visit" data-go="visit">Private viewing</a>
+    </nav>
+    <div class="rail" aria-hidden="true"><b data-rail>01</b><i><s></s></i><span>07</span></div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Arrival: the view opens from a line of horizon. -->
+    <section class="sec s-hero" data-sec="hero" data-pin="0.9" aria-label="Caléa">
+      <div class="stage">
+        <div class="window">
+          <img data-src="hero" alt="A long infinity pool running to the Pacific beside a house of rose rammed earth and travertine, a flame tree in bloom on the left" fetchpriority="high">
+          <!-- Points on the picture, placed in picture coordinates (see main.ts). -->
+          <ul class="spots" aria-label="In the picture">
+            <li data-at="0.2,0.36"><button type="button" aria-label="Flame trees"><i></i></button><span class="tip"><b>Flame trees</b>Native to the coast, in bloom from May to July</span></li>
+            <li data-at="0.43,0.71"><button type="button" aria-label="The pool"><i></i></button><span class="tip"><b>38-metre pool</b>Its far edge is set level with the horizon</span></li>
+            <li data-at="0.69,0.6"><button type="button" aria-label="Teak louvres"><i></i></button><span class="tip"><b>Teak louvres</b>Solid screens that turn with the sun</span></li>
+            <li data-at="0.82,0.67"><button type="button" aria-label="The living room"><i></i></button><span class="tip left"><b>The living room</b>Twelve metres of glass slide away completely</span></li>
+          </ul>
+        </div>
+        <p class="conditions rv" data-rv="fade" aria-label="Today at Punta Caléa"><span>Punta Caléa <b data-now>--:--</b></span><span>Sea <b>28°</b></span><span>Sunset <b data-sunset>--:--</b></span></p>
+        <div class="hero-type">
+          <h1 class="wordmark rv" data-rv="chars" aria-label="Caléa">Caléa</h1>
+          <p class="hero-script script rv" data-rv="script">Residences by the sea</p>
+        </div>
+        <a class="avail rv" data-rv="fade" href="#homes" data-go="homes"><span class="avail-n"><b>8</b>/12</span><span>Available now<em>View the residences</em></span><i aria-hidden="true">→</i></a>
+        <aside class="feature rv" data-rv="fade" aria-label="Now releasing">
+          <button class="feature-x" type="button" aria-label="Close">×</button>
+          <div class="feature-img"><img data-src="pool" alt=""></div>
+          <div class="feature-body">
+            <p class="label">Now releasing</p>
+            <p class="feature-name">Garden House 04</p>
+            <p class="feature-meta">3 bedrooms · 300 m² · private pool</p>
+            <a class="link" href="#homes" data-go="homes">From USD 2.4M</a>
+          </div>
+        </aside>
+        <p class="hero-foot rv" data-rv="fade"><span>Twelve houses on the Pacific</span><span class="cue">Scroll</span><span></span></p>
+      </div>
+    </section>
+
+    <!-- 2. The concept, then a picture that grows into the terrace. -->
+    <section class="sec s-concept" id="concept" data-sec="concept" aria-labelledby="concept-h">
+      <div class="stage paper concept">
+        <img class="bloom b-flame" data-src="flame" alt="" aria-hidden="true">
+        <p class="label rv" data-rv="fade">The concept</p>
+        <h2 class="statement rv" id="concept-h" data-rv="lines">Caléa is a private collection of twelve houses on the Punta Caléa headland, built low against the wind and open to the garden and the sea.</h2>
+        <p class="small rv" data-rv="fade">Each house is a single long line of rammed earth and travertine, set back from the cliff so that from every room the horizon is the longest thing you see.</p>
+        <svg class="concept-mark rv" data-rv="fade" aria-hidden="true"><use href="#mark"/></svg>
+      </div>
+    </section>
+    <section class="sec s-grow" data-sec="grow" data-pin="1.5" data-join aria-label="The terrace">
+      <div class="stage paper">
+        <div class="grow"><img data-src="terrace" alt="The covered terrace: teak loungers on a stone deck, the pool edge and the ocean horizon"></div>
+        <blockquote class="quote">
+          <span class="quote-mark rv" data-rv="fade" aria-hidden="true">“</span>
+          <p class="rv" data-rv="lines">We drew each house as one long line, so that the horizon is the longest thing in every room.</p>
+          <footer class="rv" data-rv="fade"><b>Taller Marea</b>Architects of Caléa</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 3. The coast, sideways. -->
+    <section class="sec s-coast" id="coast" data-sec="coast" data-side aria-labelledby="coast-h">
+      <div class="stage paper">
+        <img class="bloom b-hibiscus" data-src="hibiscus" alt="" aria-hidden="true">
+        <div class="track">
+          <div class="panel p-title">
+            <p class="spaced">P a c i f i c</p>
+            <h2 class="stagger" id="coast-h"><span class="rv" data-rv="chars">The quiet</span><span class="rv" data-rv="chars">side of</span><span class="rv" data-rv="chars">the coast</span></h2>
+          </div>
+          <figure class="panel p-photo"><div class="ph"><img data-src="pool" alt="The pool along the rammed-earth wall and teak louvres"></div></figure>
+          <div class="panel p-text">
+            <h3 class="rv" data-rv="lines">Between the cove and the cliff</h3>
+            <p class="small rv" data-rv="fade">Punta Caléa is a headland of dry forest and grass on the Nicoya coast, reached by one unpaved road. A sheltered beach lies below the houses, the reef a short swim beyond it, and the nearest village is a twenty-minute drive.</p>
+            <a class="link rv" data-rv="fade" href="#homes" data-go="homes">See the residences</a>
+          </div>
+          <div class="panel p-route">
+            <h2 class="route-h"><span class="rv" data-rv="chars">The coast</span><span class="script rv" data-rv="script">is yours</span><span class="rv" data-rv="chars">to keep</span></h2>
+            <svg class="route" viewBox="0 0 1600 240" preserveAspectRatio="none" aria-hidden="true">
+              <path class="shore" d="M0 170 C 90 168 120 120 210 128 S 330 196 420 176 S 520 104 620 118 S 700 182 800 160 S 900 96 1000 112 S 1110 186 1210 168 S 1320 106 1410 120 S 1520 172 1600 160"/>
+            </svg>
+            <ul class="stops" aria-label="Distances"></ul>
+          </div>
+          <figure class="panel p-cove">
+            <div class="ph"><img data-src="cove" alt="The cove below Punta Caléa: pale sand, a rocky headland and clear water"></div>
+            <figcaption><b>Playa Escondida</b>Four minutes on foot from every house</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The house. -->
+    <section class="sec s-house" data-sec="house" data-pin="1" aria-labelledby="house-h">
+      <div class="stage">
+        <div class="house-photo"><img data-src="interior" alt="The living room with its glass wall slid open onto the terrace and the ocean"></div>
+        <ul class="house-list" aria-label="Every house has">
+          <li class="rv" data-rv="lines">Three or four bedrooms</li>
+          <li class="rv" data-rv="lines">A pool for every house</li>
+          <li class="rv" data-rv="lines">Rammed earth, teak, travertine</li>
+          <li class="rv" data-rv="lines">The sea from every room</li>
+          <li class="rv" data-rv="lines">A garden of native plants</li>
+        </ul>
+        <div class="house-say">
+          <p class="label rv" data-rv="fade">The house</p>
+          <h2 class="rv" id="house-h" data-rv="lines">Inside and outside are one floor of travertine. The glass slides away and the living room becomes the terrace.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Room to breathe. -->
+    <section class="sec s-breathe" data-sec="breathe" aria-labelledby="breathe-h">
+      <div class="stage paper breathe">
+        <h2 class="breathe-h" id="breathe-h"><span class="rv" data-rv="chars">Room</span><span class="rv" data-rv="chars">to</span><span class="script rv" data-rv="script">breathe</span></h2>
+        <div class="panel-green">
+          <img class="bloom b-frangipani" data-src="frangipani" alt="" aria-hidden="true">
+          <div class="ph inset"><img data-src="bedroom" alt="A bedroom with white linen, a teak louvre screen and the ocean through the glass"></div>
+        </div>
+        <div class="breathe-text">
+          <p class="statement sm rv" data-rv="lines">Every room opens to the garden on one side and the sea on the other. Nothing is spent on corridors.</p>
+          <p class="small rv" data-rv="fade">Louvres of solid teak turn with the sun, so the light inside is always filtered and the air always moving. The rammed-earth walls, half a metre thick, stay cool through the afternoon.</p>
+          <a class="link rv" data-rv="fade" href="#visit" data-go="visit">Book a private viewing</a>
+        </div>
+        <div class="ph breathe-small"><img data-src="detail" alt=""></div>
+      </div>
+    </section>
+
+    <!-- 6. Residences. -->
+    <section class="sec s-homes" id="homes" data-sec="homes" aria-label="Residences">
+      <div class="stage homes-in">
+        <div class="homes-head">
+          <p class="label rv" data-rv="fade">Residences</p>
+          <p class="small rv" data-rv="fade">Twelve houses in three kinds. Eight remain.</p>
+        </div>
+        <ul class="homes">
+          <li data-img="pool"><span class="name rv" data-rv="chars">Garden Houses</span><span class="meta"><b>Six</b>3 bedrooms<i>280–320 m²</i></span></li>
+          <li data-img="terrace"><span class="name rv" data-rv="chars">Cliff Villas</span><span class="meta"><b>Four</b>4 bedrooms<i>410 m²</i></span></li>
+          <li data-img="roof"><span class="name rv" data-rv="chars">Crown Houses</span><span class="meta"><b>Two</b>Roof garden<i>360 m²</i></span></li>
+        </ul>
+        <div class="peek" aria-hidden="true">
+          <div class="peek-in" data-k="pool"></div>
+          <div class="peek-in" data-k="terrace"></div>
+          <div class="peek-in" data-k="roof"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. At dusk, then contact. -->
+    <section class="sec s-dusk" id="visit" data-sec="dusk" data-pin="1.4" aria-labelledby="dusk-h">
+      <div class="stage">
+        <div class="dusk-photo">
+          <img class="day" data-src="hero" alt="">
+          <img class="night" data-src="dusk" alt="The same house at blue hour, its rooms and pool lit">
+        </div>
+        <div class="dusk-type">
+          <p class="label">Private viewings</p>
+          <h2 class="dusk-h" id="dusk-h"><span class="rv" data-rv="chars">Arrive</span><span class="script rv" data-rv="script">at dusk</span></h2>
+        </div>
+        <div class="visit-list">
+          <p class="label rv" data-rv="fade">Every viewing includes</p>
+          <ol>
+            <li class="rv" data-rv="lines">A walk through Garden House 04</li>
+            <li class="rv" data-rv="lines">Sunset from the Crown House roof</li>
+            <li class="rv" data-rv="lines">Supper from the garden kitchen</li>
+          </ol>
+        </div>
+        <form class="book rv" data-rv="fade" aria-label="Request a viewing">
+          <p class="label">Viewings start an hour before sunset</p>
+          <div class="book-sun">
+            <p><span data-book-day>Tonight</span><b data-book-sunset>--:--</b><em>sunset</em></p>
+            <p><span>Arrive</span><b data-book-arrive>--:--</b><em data-book-left></em></p>
+          </div>
+          <div class="days" role="radiogroup" aria-label="Choose a day"></div>
+          <a class="pill" href="mailto:viewings@calea.example" data-book-cta>Request a viewing</a>
+        </form>
+      </div>
+    </section>
+
+    <footer class="sec foot" data-sec="foot" aria-label="Contact">
+      <div class="stage foot-in">
+        <img class="bloom b-flame2" data-src="flame" alt="" aria-hidden="true">
+        <svg class="foot-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <p class="foot-phone rv" data-rv="chars"><a href="tel:+50620000000">+506 2000 0000</a></p>
+        <p class="foot-office">Sales pavilion<br>Camino a Punta Caléa, km 4<br>Guanacaste, Costa Rica</p>
+        <div class="foot-row">
+          <p><b>Caléa Residences</b>© 2026. An imagined development.<br>Images are artist's impressions.</p>
+          <p><a href="mailto:viewings@calea.example">viewings@calea.example</a><br><a href="#top" data-go="top">Back to the top</a></p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
