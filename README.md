@@ -36,6 +36,7 @@ Work on one project: `npm run dev -w ronin`.
 | [unknown](site/unknown) | THE UNKNOWN |
 | [vector](site/vector) | VECTOR |
 | [below](site/below) | BELOW |
+| [musashi](site/musashi) | MUSASHI |
 | [singularity-preview](site/singularity-preview) | SINGULARITY PREVIEW |
 | [prism](site/prism) | PRISM |
 | [aer](site/aer) | STUDIO AER |

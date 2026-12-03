@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MUSASHI — The Way of the Sword</title>
+  <meta name="description" content="Miyamoto Musashi, a statue in lacquered armour, stands in an ink painting while the camera walks around him through the five books of his Way: earth, water, fire, wind and sky. Your hand lets ink fall into the water of the painting, one sword cut turns day into dusk, and he ends where he began.">
+  <meta name="theme-color" content="#e9e2d3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='%23b4412b'/%3E%3Cpath d='M9 22c3-7 9-11 14-12' stroke='%23efe6d6' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="veil" aria-hidden="true"><span class="veil-count">0</span><i class="veil-line"></i></div>
+
+  <header class="bar">
+    <a class="mark" href="#" aria-label="Musashi, back to the top">
+      <span class="mark-k" lang="ja">武蔵</span><span class="mark-w">Musashi</span>
+    </a>
+    <p class="bar-mid"><span>Go Rin no Sho</span><span class="dim">The Book of Five Rings, 1645</span></p>
+    <p class="bar-mid bar-mid--2"><span>Niten Ichi-ryū</span><span class="dim">Two heavens as one</span></p>
+    <div class="bar-end">
+      <button class="sound" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Sound</span></button>
+      <span class="ring" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+    </div>
+  </header>
+
+  <main id="story">
+    <h1 class="sr">Musashi, the Way of the Sword</h1>
+
+    <section class="open" data-k="open">
+      <p class="open-cap">Sixty duels.<br>Never once defeated.<br><span class="dim">Then he put the sword down to write.</span></p>
+      <p class="open-name" lang="ja" aria-hidden="true">宮本武蔵</p>
+    </section>
+
+    <section class="ch" data-k="earth" data-side="left">
+      <div class="ch-text"><p class="ch-tag"><span lang="ja">地</span> I — Earth</p>
+      <p class="ch-say">The Way is<br>in training.</p></div>
+    </section>
+
+    <section class="ch" data-k="water" data-side="right">
+      <div class="ch-text"><p class="ch-tag"><span lang="ja">水</span> II — Water</p>
+      <p class="ch-say">Sometimes a trickle,<br>sometimes a wild sea.</p></div>
+      <aside class="note"><b>The book</b>Written in Reigandō, a cave west of Kumamoto, in the last weeks of his life, and given to one student seven days before he died.</aside>
+    </section>
+
+    <section class="vow" data-k="vow">
+      <p class="vow-say">Today,<br>victory over<br>yourself of<br>yesterday.</p>
+    </section>
+
+    <section class="ch" data-k="fire" data-side="left">
+      <div class="ch-text"><p class="ch-tag"><span lang="ja">火</span> III — Fire</p>
+      <p class="ch-say">There is timing<br>in everything.</p></div>
+      <aside class="note"><b>Two swords</b>Niten Ichi-ryū: he fought with the long and the short sword drawn at once, one in each hand.</aside>
+    </section>
+
+    <section class="ch ch--dusk" data-k="wind" data-side="right">
+      <div class="ch-text"><p class="ch-tag"><span lang="ja">風</span> IV — Wind</p>
+      <p class="ch-say">Do nothing<br>which is of no use.</p></div>
+    </section>
+
+    <section class="ch ch--dusk" data-k="sky" data-side="left">
+      <div class="ch-text"><p class="ch-tag"><span lang="ja">空</span> V — Sky</p>
+      <p class="ch-say">Perceive what cannot<br>be seen with the eye.</p></div>
+    </section>
+
+    <section class="end" data-k="end">
+      <p class="end-cap">The Way of the Sword<br><span class="dim">Miyamoto Musashi, 1584 — 1645</span></p>
+      <a class="end-cta" href="#">Read the Five Rings <i aria-hidden="true"></i></a>
+    </section>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
