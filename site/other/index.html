@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" class="pre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OTHER — An irregular publication</title>
+  <meta name="description" content="An independent studio for branding, digital design and art direction, presented as its own two-ink publication. A thorned display face cut for the studio, a cover that comes off the press, a manifesto corrected by hand in lime marker, departments that fill with pictures, work printed as plates that stack, and an order form you cut out with scissors.">
+  <meta name="theme-color" content="#2e3419">
+  <link rel="icon" href="/other/favicon.svg" type="image/svg+xml">
+  <noscript><style>html.pre .mast, html.pre .lead, html.pre .intro, html.pre .cover-fig, html.pre .panel, html.pre .dateline, html.pre .contents li, html.pre .stamp, html.pre .fig-cap { opacity: 1 !important; clip-path: none !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Rubber-stamp ink: lets the paper show through the stamp. -->
+      <filter id="stampink" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.62" result="m"/>
+        <feComposite in="SourceGraphic" in2="m" operator="in"/>
+      </filter>
+      <path id="circ" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0"/>
+    </defs>
+  </svg>
+
+  <!-- Press furniture: crop marks and registration targets, trimmed away once the cover is printed. -->
+  <div class="press" aria-hidden="true">
+    <i class="crop c-tl"></i><i class="crop c-tr"></i><i class="crop c-bl"></i><i class="crop c-br"></i>
+    <i class="reg t"></i><i class="reg b"></i>
+    <i class="roller"></i>
+  </div>
+
+  <header class="bar" data-tone="paper">
+    <span class="bar-l"><span>Marseille &amp; elsewhere</span></span>
+    <a class="bar-c" href="#top" data-go="top" aria-label="OTHER, back to the cover"><b>OTHER</b><i>Irregular Nº 07</i></a>
+    <span class="bar-r"><a href="#write" data-go="write">Write to us</a><button class="idx-btn" type="button" aria-expanded="false" aria-controls="index"><span>Index</span><i></i><i></i></button></span>
+  </header>
+
+  <!-- The index: a sheet that drops over the page. -->
+  <nav class="index" id="index" aria-label="In this issue" hidden>
+    <div class="index-in">
+      <p class="label">In this issue — Nº 07, Winter 2026</p>
+      <ol>
+        <li><a href="#top" data-go="top"><span class="pg">p. 01</span><b>The Cover</b><em>Not for everyone</em></a></li>
+        <li><a href="#corrections" data-go="corrections"><span class="pg">p. 02</span><b>Corrections</b><em>A first draft, fixed by hand</em></a></li>
+        <li><a href="#departments" data-go="departments"><span class="pg">p. 03</span><b>Departments</b><em>Branding, digital, art direction</em></a></li>
+        <li><a href="#plates" data-go="plates"><span class="pg">p. 04</span><b>Plates</b><em>Selected work, 2023–2026</em></a></li>
+        <li><a href="#write" data-go="write"><span class="pg">p. 05</span><b>Correspondence</b><em>Write to us, or send a crow</em></a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main>
+    <!-- p. 01 — THE COVER -->
+    <section class="s-cover" id="top" data-tone="paper" aria-label="OTHER, Irregular Nº 07">
+      <div class="dateline">
+        <span class="sort">Nº 07 — Winter 2026</span>
+        <span class="dl-c">An irregular publication of <b>OTHER</b>, a studio for branding, digital design &amp; art direction</span>
+        <span class="sort">Free · Take one</span>
+      </div>
+
+      <div class="cover">
+        <div class="panel" aria-hidden="true"></div>
+        <h1 class="mast" aria-label="OTHER">
+          <span class="plate-lime" aria-hidden="true">OTHER</span>
+          <span class="plate-ink" aria-hidden="true">OTHER</span>
+        </h1>
+        <figure class="cover-fig">
+          <img data-src="cover" alt="A man in an olive work jacket holds a sheet of newsprint in front of his face; one eye looks out through a hole cut in the paper" fetchpriority="high">
+        </figure>
+        <p class="fig-cap"><b>On the cover</b>Our creative director, who declined to be photographed.</p>
+
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="96" class="st-bg"/>
+            <circle cx="100" cy="100" r="58" class="st-ring"/>
+            <text class="st-txt"><textPath href="#circ" startOffset="0">NOT FOR EVERYONE ✶ OTHER ✶ EST. 2019 ✶ MARSEILLE ✶</textPath></text>
+            <text x="100" y="117" class="st-o" text-anchor="middle">O</text>
+          </svg>
+        </div>
+
+        <div class="cover-cols">
+          <h2 class="lead" data-rv="thorn">Not for everyone.<br>On purpose.</h2>
+          <p class="intro" data-rv="ink"><span class="drop tl">O</span>THER is an independent studio of seven designers, one editor and a very patient printer. We build identities, websites and pictures for companies that would rather be remembered than liked. We take few clients, argue kindly with all of them, and print this paper whenever we have something to say.</p>
+          <div class="contents">
+            <p class="label">In this issue</p>
+            <ol>
+              <li><a href="#corrections" data-go="corrections"><span>02</span>Corrections</a></li>
+              <li><a href="#departments" data-go="departments"><span>03</span>The Departments</a></li>
+              <li><a href="#plates" data-go="plates"><span>04</span>Plates</a></li>
+              <li><a href="#write" data-go="write"><span>05</span>Correspondence</a></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- p. 02 — CORRECTIONS: the agency sentence, corrected by hand while you scroll. -->
+    <section class="s-proof" id="corrections" data-tone="olive" aria-label="Corrections">
+      <div class="stage">
+        <div class="sec-head">
+          <span class="sh-n">§ 02</span><span class="sh-t">Corrections</span>
+          <span class="sh-x">Fig. 2 — A first draft, as written by every other agency.<br>Corrected by hand, in lime.</span>
+        </div>
+        <div class="proof" aria-label="We are a small, stubborn studio making odd, exact things for the few who ask.">
+          <p class="pl" aria-hidden="true">We are a <span class="del" data-k="0">full-service</span></p>
+          <p class="pl" aria-hidden="true"><span class="del" data-k="1">agency</span> <span class="del" data-k="2">delivering</span></p>
+          <p class="pl" aria-hidden="true"><span class="del" data-k="2">best-in-class solutions</span></p>
+          <p class="pl" aria-hidden="true">for <span class="del" data-k="3">everyone.</span></p>
+          <span class="ins" data-k="0" aria-hidden="true">small, stubborn</span>
+          <span class="ins" data-k="1" aria-hidden="true">studio</span>
+          <span class="ins" data-k="2" aria-hidden="true">making odd, exact things</span>
+          <span class="ins" data-k="3" aria-hidden="true">the few who ask.</span>
+          <svg class="marks" aria-hidden="true"></svg>
+        </div>
+        <ul class="margin" aria-hidden="true">
+          <li data-k="0">del. <i>/</i> ins.</li><li data-k="1">wrong word</li><li data-k="2">cliché — cut</li><li data-k="3">too many</li>
+        </ul>
+        <div class="bat" aria-hidden="true">
+          <div class="bat-in"><b>Bon à tirer</b><span>OK to print — OTHER · 03.12.26</span></div>
+        </div>
+        <p class="final"><b>As printed</b>We are a small, stubborn studio making odd, exact things for the few who ask.</p>
+        <img class="hand" data-src="hand" alt="" aria-hidden="true">
+      </div>
+    </section>
+
+    <!-- p. 03 — THE DEPARTMENTS -->
+    <section class="s-dept" id="departments" data-tone="paper" aria-label="The departments">
+      <div class="sec-head">
+        <span class="sh-n">§ 03</span><span class="sh-t">The Departments</span>
+        <span class="sh-x">Three departments, one rule:<br>nothing leaves the studio looking like something else.</span>
+      </div>
+      <ol class="depts">
+        <li class="dept" data-img="press">
+          <span class="dept-n">Dept.<b>01</b></span>
+          <h3 class="dept-w" data-rv="thorn">Branding</h3>
+          <div class="dept-t">
+            <p data-rv="lines">Names, marks, typefaces and the rules that hold them together. We draw our own letters more often than is sensible.</p>
+            <ul><li>Strategy &amp; naming</li><li>Identity systems</li><li>Custom type</li><li>Packaging</li></ul>
+          </div>
+        </li>
+        <li class="dept" data-img="pixels">
+          <span class="dept-n">Dept.<b>02</b></span>
+          <h3 class="dept-w" data-rv="thorn">Digital</h3>
+          <div class="dept-t">
+            <p data-rv="lines">Websites and products that behave like the brand, not like a template. Built with engineers who care about the last pixel.</p>
+            <ul><li>Websites</li><li>Product design</li><li>Motion &amp; interaction</li><li>Creative development</li></ul>
+          </div>
+        </li>
+        <li class="dept" data-img="film">
+          <span class="dept-n">Dept.<b>03</b></span>
+          <h3 class="dept-w" data-rv="thorn">Art direction</h3>
+          <div class="dept-t">
+            <p data-rv="lines">Pictures with an opinion. We direct photography, film and illustration, and politely refuse stock.</p>
+            <ul><li>Campaigns</li><li>Photography</li><li>Film</li><li>Editorial</li></ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- p. 04 — PLATES: four projects, printed as sheets that land on the pile. -->
+    <section class="s-plates" id="plates" aria-label="Selected work">
+      <div class="plates-head" data-tone="paper">
+        <div class="sec-head">
+          <span class="sh-n">§ 04</span><span class="sh-t">Plates</span>
+          <span class="sh-x">Selected work, 2023–2026.<br>Four sheets from the last print run.</span>
+        </div>
+        <h2 class="ph-w" data-rv="thorn">Selected work</h2>
+      </div>
+
+      <div class="stack">
+        <article class="plate t-lime" data-tone="lime">
+          <div class="pt-in">
+            <div class="pt-top"><span>Plate I</span><span>Branding</span><span>Kiln Radio, Lyon</span><span>2025 <em class="tag">Fresh ink</em></span></div>
+            <figure class="pt-fig" data-loupe="kiln"><img data-src="kiln" alt="Record sleeve in lime with a giant black K, a poster, a pin and cards for Kiln Radio" loading="lazy"></figure>
+            <div class="pt-body">
+              <h3 class="pt-name" data-rv="thorn">Kiln<br>Radio</h3>
+              <p class="pt-deck">An independent station that broadcasts from a former pottery. We gave it a single, very large letter.</p>
+              <div class="pt-cols"><p>The K is cut from our own condensed serif and printed in one colour only, so every sleeve, poster and pin can be made by the screen printer down the road.</p><p>The station now sounds the way it looks: loud, local and slightly overheated.</p></div>
+              <p class="pt-scope">Naming, identity, custom type and print for Kiln Radio, 2025.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate t-paper flip" data-tone="paper">
+          <div class="pt-in">
+            <div class="pt-top"><span>Plate II</span><span>Packaging</span><span>Salt Republic, Camargue</span><span>2024</span></div>
+            <figure class="pt-fig" data-loupe="salt"><img data-src="salt" alt="Salt Republic tins and a tall box with ivory labels and an olive band, on linen scattered with salt" loading="lazy"></figure>
+            <div class="pt-body">
+              <h3 class="pt-name" data-rv="thorn">Salt<br>Republic</h3>
+              <p class="pt-deck">Sea salt from the Camargue, sold like it matters. Ivory labels, a single olive band, and nothing else.</p>
+              <div class="pt-cols"><p>We removed the waves, the seagulls and the word “artisanal”. What was left was the name, set large, and a band of colour you can spot from the end of the aisle.</p><p>Sales doubled in the first winter. Nobody missed the seagulls.</p></div>
+              <p class="pt-scope">Identity, packaging and labels for Salt Republic, 2024.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate t-olive" data-tone="olive">
+          <div class="pt-in">
+            <div class="pt-top"><span>Plate III</span><span>Art direction</span><span>Northbound Cycling</span><span>2025</span></div>
+            <figure class="pt-fig" data-loupe="north"><img data-src="north" alt="A man in an olive rain jacket stands with a bicycle on a white salt flat beside a long lime flag" loading="lazy"></figure>
+            <div class="pt-body">
+              <h3 class="pt-name" data-rv="thorn">North<br>bound</h3>
+              <p class="pt-deck">A clothing campaign shot on a dry salt lake with one man, one bicycle and a very long flag.</p>
+              <div class="pt-cols"><p>No riding shots, no sweat, no sunsets. The flag shows the wind; the jacket handles it. Twelve pictures, one location, a single afternoon.</p><p>Shot on medium-format film and printed, unretouched, on the flat.</p></div>
+              <p class="pt-scope">Art direction, photography and film for Northbound, 2025.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate t-ink flip" data-tone="ink">
+          <div class="pt-in">
+            <div class="pt-top"><span>Plate IV</span><span>Digital design</span><span>The Quiet Archive</span><span>2026 <em class="tag">Fresh ink</em></span></div>
+            <figure class="pt-fig" data-loupe="archive"><img data-src="archive" alt="A dim gallery with a large screen showing The Quiet Archive website, a man in a coat looking at it" loading="lazy"></figure>
+            <div class="pt-body">
+              <h3 class="pt-name" data-rv="thorn">Quiet<br>Archive</h3>
+              <p class="pt-deck">A website for a museum of printed matter, where the collection reads like a newspaper.</p>
+              <div class="pt-cols"><p>Twelve thousand objects, one typeface and no carousels. The archive runs top to bottom, in columns, like the papers it keeps.</p><p>Also on a four-metre screen in the entrance hall, where people read it standing up.</p></div>
+              <p class="pt-scope">Website, product design and development for The Quiet Archive, 2026.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- p. 05 — CORRESPONDENCE -->
+    <section class="s-write" id="write" data-tone="paper" aria-label="Correspondence">
+      <div class="sec-head">
+        <span class="sh-n">§ 05</span><span class="sh-t">Correspondence</span>
+        <span class="sh-x">We read everything,<br>and answer within the week.</span>
+      </div>
+      <div class="write">
+        <h2 class="w-head" data-rv="thorn">Write to us.<br>Or send<br>a crow.</h2>
+        <div class="w-side">
+          <div class="coupon-wrap">
+            <img class="crow" data-src="crow" alt="An engraved crow standing on a stack of printed paper" loading="lazy">
+            <form class="coupon" action="mailto:hello@other.studio" aria-label="Order form">
+              <div class="cut-line"><svg class="cut-svg" aria-hidden="true" preserveAspectRatio="none"><line class="perf" x1="0" y1="1" x2="100%" y2="1"/><line class="slit" x1="0" y1="1" x2="0" y2="1"/></svg><button class="scissors" type="button" aria-label="Cut out the order form"><svg viewBox="0 0 40 24"><g class="bl1"><path class="blade" d="M22 12 L40 9.2 L39.6 10.6 Z"/><path d="M22 12 L13 8"/><circle cx="8" cy="6.5" r="5"/></g><g class="bl2"><path class="blade" d="M22 12 L40 14.8 L39.6 13.4 Z"/><path d="M22 12 L13 16"/><circle cx="8" cy="17.5" r="5"/></g></svg></button></div>
+              <div class="cp-in">
+                <div class="cp-top"><span>Order form</span><span>Nº 07</span></div>
+                <p class="cp-q">I would like OTHER to:</p>
+                <label><input type="checkbox" name="want" value="name my company"><i></i>Name my company</label>
+                <label><input type="checkbox" name="want" value="build my website"><i></i>Build my website</label>
+                <label><input type="checkbox" name="want" value="direct my pictures"><i></i>Direct my pictures</label>
+                <label><input type="checkbox" name="want" value="do all of the above, urgently"><i></i>All of the above, urgently</label>
+                <p class="cp-foot">Cut along the dotted line and post to <b>hello@other.studio</b></p>
+              </div>
+              <a class="post" href="mailto:hello@other.studio?subject=Order%20form%20N%C2%BA%2007">Post it <span>→</span></a>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="w-lines">
+        <a class="w-mail" href="mailto:hello@other.studio">hello@other.studio</a>
+        <p class="w-addr">12 rue des Imprimeurs, Marseille,<br>and now and then on <a href="#write">Instagram</a> and <a href="#write">Are.na</a>.</p>
+      </div>
+    </section>
+
+    <footer class="foot" data-tone="olive">
+      <div class="foot-mast" aria-hidden="true"><span class="plate-lime">OTHER</span></div>
+      <p class="colophon">Set in OTHER Display, a thorned cut of Imbue drawn for the studio, with Instrument Sans. Printed in two inks, olive and lime, on warm ivory. © OTHER 2026 — reprint freely, credit kindly.</p>
+    </footer>
+  </main>
+
+  <div class="loupe" aria-hidden="true"><i></i></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

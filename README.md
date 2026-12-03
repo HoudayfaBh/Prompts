@@ -42,6 +42,7 @@ Work on one project: `npm run dev -w ronin`.
 | [aurel](site/aurel) | AUREL |
 | [sumi](site/sumi) | SUMI |
 | [tideline](site/tideline) | TIDELINE |
+| [other](site/other) | OTHER |
 
 ## Add a hero
 
