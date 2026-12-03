@@ -45,6 +45,7 @@ Work on one project: `npm run dev -w ronin`.
 | [tideline](site/tideline) | TIDELINE |
 | [other](site/other) | OTHER |
 | [calea](site/calea) | CALÉA |
+| [offseason](site/offseason) | OFFSEASON |
 
 ## Add a hero
 
