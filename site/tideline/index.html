@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TIDELINE — An architectural retreat on the Atlantic edge</title>
+  <meta name="description" content="A coastal retreat where the photograph meets the line drawing. The tide draws back to reveal a cliff house, gannets drawn in lines hold the prologue, the house rises from the page, rooms develop out of strokes as they drift past, slow days open on hover, and a pair of gannets closes the page.">
+  <meta name="theme-color" content="#0f2830">
+  <link rel="icon" href="/tideline/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+
+  <header class="bar">
+    <nav aria-label="Main">
+      <a href="#retreat" data-go="retreat">The Retreat</a>
+      <a href="#rooms" data-go="rooms">Rooms</a>
+      <a href="#days" data-go="days">Days</a>
+    </nav>
+    <a class="logo" href="#top" data-go="top" aria-label="Tideline, to the top"><i aria-hidden="true"></i>Tideline</a>
+    <div class="right">
+      <a class="pill" href="#arrive" data-go="arrive">Reserve</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <h1 class="sr">Tideline, an architectural retreat on the Atlantic edge</h1>
+
+    <!-- 1. The house, at the waterline -->
+    <section class="layer s1" data-s="1" aria-label="Tideline">
+      <p class="lede scatter">Seven rooms on a basalt headland, built to the rhythm of the sea.</p>
+      <ul class="facts rise">
+        <li><span>Retreat</span>Atlantic edge</li>
+        <li><span>Rooms</span>Seven</li>
+        <li><span>Season</span>April — October</li>
+      </ul>
+      <a class="dial" href="#arrive" data-go="arrive">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" /><circle class="arc" cx="60" cy="60" r="58" pathLength="100" /></svg>
+        <span>Reserve<br>a stay</span>
+      </a>
+    </section>
+
+    <!-- 2. Prologue: the quote between two gannets -->
+    <section class="layer s2" id="retreat" data-s="2" aria-label="Prologue">
+      <p class="kick rise">··· Prologue ···</p>
+      <blockquote class="quote scatter">“Twice a day the sea comes up to the door, and twice a day it leaves. We built the house to keep its time.”</blockquote>
+      <p class="cta rise"><a class="pill" href="#arrive" data-go="arrive">Request the house book</a></p>
+    </section>
+
+    <!-- 2b. About: the house rises from below -->
+    <section class="layer s2b" data-s="2b" aria-label="The retreat">
+      <p class="kick rise">01 — The retreat</p>
+      <h2 class="head scatter">A house at the edge of the water</h2>
+      <div class="cols rise">
+        <div><h3>About</h3><p>Tideline is a retreat of seven rooms on a basalt headland, open from spring to autumn. It was built for slow weeks: swimming at high water, walking the flats at low water, and long suppers in between.</p></div>
+        <div><h3>Concept</h3><p>Three travertine terraces step down the rock, each one a little closer to the sea. Every room looks west across open water; the lowest terrace ends in a pool cut from the rock.</p><a class="pill" href="#rooms" data-go="rooms">See the rooms</a></div>
+      </div>
+    </section>
+
+    <!-- 3. Rooms -->
+    <section class="layer s3" id="rooms" data-s="3" aria-label="Rooms">
+      <p class="kick rise">02 — Rooms</p>
+      <h2 class="head scatter">Rooms that face the water</h2>
+      <ol class="index rise">
+        <li data-c="0"><span class="n">01</span><b>Salt Pool</b><span class="spec">Terrace</span><p>The lowest terrace, where the pool meets the swell.</p><i class="prog"><i></i></i></li>
+        <li data-c="1"><span class="n">02</span><b>The Tide Room</b><span class="spec">48 m²</span><p>A glass wall to the west and a bed facing the water.</p><i class="prog"><i></i></i></li>
+        <li data-c="2"><span class="n">03</span><b>Stone Bath</b><span class="spec">Travertine</span><p>One long window that holds only the horizon.</p><i class="prog"><i></i></i></li>
+        <li data-c="3"><span class="n">04</span><b>Long Table</b><span class="spec">Twelve seats</span><p>Supper under the cantilever, lit as the sun goes.</p><i class="prog"><i></i></i></li>
+      </ol>
+      <ol class="caps" aria-hidden="true">
+        <li data-c="0"><b>Salt Pool</b><em>Lowest terrace, facing the swell</em><i>+</i></li>
+        <li data-c="1"><b>The Tide Room</b><em>Glass wall to the west</em><i>+</i></li>
+        <li data-c="2"><b>Stone Bath</b><em>One window, only the horizon</em><i>+</i></li>
+        <li data-c="3"><b>Long Table</b><em>Supper under the cantilever</em><i>+</i></li>
+      </ol>
+    </section>
+
+    <!-- 4. Slow days -->
+    <section class="layer s4" id="days" data-s="4" aria-label="Days at Tideline">
+      <p class="kick rise">03 — Days at Tideline</p>
+      <h2 class="split"><span class="a scatter">Slow</span><span class="b scatter">days</span></h2>
+      <ul class="panels rise">
+        <li><img data-src="room-pool" alt="The pool at the lowest terrace, level with the sea"><div class="cap"><span>01</span><b>Swim at high water</b><em>The pool is level with the sea</em></div><i>+</i></li>
+        <li><img data-src="flats" alt="Channels across the sand flats at low tide, from above"><div class="cap"><span>02</span><b>Walk the flats</b><em>Sand channels at low tide</em></div><i>+</i></li>
+        <li><img data-src="room-table" alt="The long table under the concrete cantilever at dusk"><div class="cap"><span>03</span><b>Supper at the edge</b><em>One long table, lit at dusk</em></div><i>+</i></li>
+      </ul>
+    </section>
+
+    <!-- 5. Arrive -->
+    <section class="layer s5" id="arrive" data-s="5" aria-label="Reservations">
+      <p class="kick rise">··· Reservations ···</p>
+      <h2 class="head scatter">Arrive with the tide</h2>
+      <p class="cta rise"><a class="pill big" href="mailto:stay@tideline-retreat.com">Reserve a stay</a></p>
+      <p class="contact l rise"><a href="mailto:stay@tideline-retreat.com">stay@tideline-retreat.com</a></p>
+      <p class="contact r rise">Open April — October</p>
+      <footer class="foot">
+        <span class="logo"><i aria-hidden="true"></i>Tideline</span>
+        <span class="links"><a href="#top" data-go="top">Top</a><a href="#rooms" data-go="rooms">Rooms</a><a href="mailto:stay@tideline-retreat.com">Contact</a></span>
+        <span>© 2026</span>
+      </footer>
+    </section>
+  </main>
+  <div class="spacer" aria-hidden="true"></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
