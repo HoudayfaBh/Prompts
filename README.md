@@ -30,6 +30,7 @@ Work on one project: `npm run dev -w ronin`.
 | [forma](site/forma) | FORMA |
 | [chronos](site/chronos) | CHRONOS |
 | [singularity](site/singularity) | SINGULARITY |
+| [verdant](site/verdant) | VERDANT |
 | [passage](site/passage) | PASSAGE |
 | [linea](site/linea) | LINEA |
 | [pigment](site/pigment) | PIGMENT |
@@ -38,13 +39,15 @@ Work on one project: `npm run dev -w ronin`.
 | [below](site/below) | BELOW |
 | [musashi](site/musashi) | MUSASHI |
 | [singularity-preview](site/singularity-preview) | SINGULARITY PREVIEW |
-| [prism](site/prism) | PRISM |
 | [aer](site/aer) | STUDIO AER |
+| [prism](site/prism) | PRISM |
 | [aurel](site/aurel) | AUREL |
 | [sumi](site/sumi) | SUMI |
+| [calea](site/calea) | CALÉA |
 | [tideline](site/tideline) | TIDELINE |
 | [other](site/other) | OTHER |
-| [calea](site/calea) | CALÉA |
+| [afterhours](site/afterhours) | AFTER HOURS |
+| [sillage](site/sillage) | SILLAGE |
 | [offseason](site/offseason) | OFFSEASON |
 
 ## Add a hero
@@ -57,3 +60,12 @@ Work on one project: `npm run dev -w ronin`.
 `dist/` is plain static files with relative links, so it can be hosted anywhere, including under a subpath.
 
 Source images and uncompressed meshes in `*/art/` are not in git.
+
+## Prompt Inspo
+
+The front page is now the Prompt Inspo platform: the library, a viewer for each
+design (`/?d=<slug>`), pricing, sign-in, checkout, account, contact and submit.
+Each design's metadata is in `catalog/designs.mjs`, its prompt in `catalog/prompts/`,
+its preview video (optional) in `site/public/previews/<slug>.mp4`.
+See [catalog/README.md](catalog/README.md) for adding content and for what still
+needs a real backend.

@@ -1,0 +1,94 @@
+// The library's catalogue. Name, description and colour still come from each
+// design's own index.html (see heroes.mjs); this file adds what the platform
+// needs to sort, filter and gate them.
+//
+// A slug that is in heroes.mjs but not listed here still appears in the
+// library, as a Pro landing page added today, until it is given an entry.
+
+/** What kind of thing a design is. Order is the order of the tabs. */
+export const types = {
+  hero: 'Hero sections',
+  landing: 'Landing pages',
+  website: 'Websites',
+  section: 'Sections',
+};
+
+/** Singular labels, for cards and detail pages. */
+export const typeLabels = {
+  hero: 'Hero section',
+  landing: 'Landing page',
+  website: 'Website',
+  section: 'Section',
+};
+
+export const industries = {
+  studio: 'Studios & agencies',
+  product: 'Products & retail',
+  travel: 'Travel & places',
+  culture: 'Culture & stories',
+  tech: 'AI & technology',
+  portfolio: 'Portfolios',
+};
+
+export const styles = {
+  '3d': '3D & WebGL',
+  scroll: 'Scroll story',
+  cursor: 'Cursor play',
+  illustration: 'Illustration & print',
+  photo: 'Photographic',
+  editorial: 'Editorial type',
+  sound: 'Sound',
+};
+
+/** Shown in turn at the top of the library. */
+/** Designs kept out of the library (their pages still build for the folio). */
+export const hidden = [
+  'afterhours',           // removed from the library 2026-12-04
+  'surface',              // "Beyond the Surface", removed 2026-12-04
+  'singularity-preview',  // the full SINGULARITY is listed instead
+  'sillage',              // removed 2026-12-04
+];
+
+export const spotlight = ['pigment', 'chronos', 'linea', 'passage', 'singularity'];
+
+/**
+ * access: 'free' designs give their prompt and code to anyone with an account;
+ * 'pro' designs need a subscription. Everyone can watch and open every design.
+ * rank: the curated order used by the "Featured" sort (lower first).
+ * added: the day it joined the library (used by "Newest" and the New badge).
+ */
+export const designs = {
+  pigment:      { type: 'landing', industry: 'culture',   styles: ['photo', 'scroll', 'illustration'], access: 'pro',  rank: 1,  added: '2026-12-02' },
+  chronos:      { type: 'website', industry: 'product',   styles: ['3d', 'scroll', 'sound'],           access: 'pro',  rank: 2,  added: '2026-12-01' },
+  singularity:  { type: 'landing', industry: 'culture',   styles: ['3d', 'scroll', 'sound'],           access: 'pro',  rank: 3,  added: '2026-12-02' },
+  linea:        { type: 'landing', industry: 'travel',    styles: ['3d', 'scroll'],                    access: 'pro',  rank: 4,  added: '2026-12-02' },
+  passage:      { type: 'landing', industry: 'travel',    styles: ['illustration', 'scroll'],          access: 'pro',  rank: 5,  added: '2026-12-02' },
+  verdant:      { type: 'landing', industry: 'studio',    styles: ['illustration', 'photo', 'scroll', 'sound'], access: 'pro', rank: 6, added: '2026-12-02' },
+  architect:    { type: 'hero',    industry: 'studio',    styles: ['3d', 'cursor', 'sound'],           access: 'pro',  rank: 7,  added: '2026-11-30' },
+  terra:        { type: 'landing', industry: 'travel',    styles: ['photo', 'scroll', 'sound'],        access: 'pro',  rank: 8,  added: '2026-11-29' },
+  forma:        { type: 'website', industry: 'product',   styles: ['3d', 'illustration', 'scroll'],    access: 'pro',  rank: 9,  added: '2026-12-01' },
+  stride:       { type: 'landing', industry: 'product',   styles: ['3d', 'cursor', 'scroll', 'sound'], access: 'pro',  rank: 10, added: '2026-11-30' },
+  cartographia: { type: 'landing', industry: 'culture',   styles: ['illustration', 'scroll'],          access: 'free', rank: 11, added: '2026-11-30' },
+  marionette:   { type: 'hero',    industry: 'studio',    styles: ['3d', 'cursor', 'sound'],           access: 'pro',  rank: 12, added: '2026-11-29' },
+  ronin:        { type: 'hero',    industry: 'studio',    styles: ['3d', 'cursor'],                    access: 'pro',  rank: 13, added: '2026-11-29' },
+  vista:        { type: 'landing', industry: 'product',   styles: ['photo', '3d', 'cursor'],           access: 'pro',  rank: 14, added: '2026-11-30' },
+  unwritten:    { type: 'landing', industry: 'culture',   styles: ['illustration', 'editorial', 'sound'], access: 'pro', rank: 15, added: '2026-11-30' },
+  abyss:        { type: 'hero',    industry: 'studio',    styles: ['3d', 'cursor', 'sound'],           access: 'pro',  rank: 16, added: '2026-11-29' },
+  folio:        { type: 'website', industry: 'portfolio', styles: ['3d', 'scroll', 'editorial'],       access: 'pro',  rank: 17, added: '2026-12-01' },
+  hive:         { type: 'website', industry: 'tech',      styles: ['illustration', 'scroll', 'editorial'], access: 'free', rank: 18, added: '2026-12-01' },
+  surface:      { type: 'hero',    industry: 'culture',   styles: ['3d', 'cursor', 'sound'],           access: 'free', rank: 19, added: '2026-11-29' },
+  clause:       { type: 'hero',    industry: 'product',   styles: ['3d', 'cursor'],                    access: 'pro',  rank: 20, added: '2026-11-29' },
+  solitude:     { type: 'landing', industry: 'culture',   styles: ['illustration', 'scroll', 'sound'], access: 'pro',  rank: 21, added: '2026-12-01' },
+  obsidian:     { type: 'hero',    industry: 'studio',    styles: ['3d', 'cursor'],                    access: 'free', rank: 22, added: '2026-11-29' },
+  'singularity-preview': { type: 'landing', industry: 'culture', styles: ['3d', 'scroll', 'illustration', 'sound'], access: 'pro', rank: 23, added: '2026-12-02' },
+  aer:          { type: 'website', industry: 'studio',    styles: ['3d', 'scroll', 'cursor', 'photo', 'editorial'], access: 'pro', rank: 24, added: '2026-12-02' },
+  prism:        { type: 'website', industry: 'studio',    styles: ['3d', 'scroll', 'cursor', 'photo'], access: 'pro', rank: 25, added: '2026-12-02' },
+  aurel:        { type: 'landing', industry: 'culture',   styles: ['illustration', 'scroll', 'cursor', 'sound'], access: 'pro', rank: 26, added: '2026-12-02' },
+  sumi:         { type: 'website', industry: 'studio',    styles: ['illustration', 'scroll', 'cursor', 'sound'], access: 'pro', rank: 27, added: '2026-12-03' },
+  calea:        { type: 'website', industry: 'travel',    styles: ['photo', 'scroll', 'editorial', '3d'], access: 'pro', rank: 28, added: '2026-12-03' },
+  tideline:     { type: 'website', industry: 'travel',    styles: ['illustration', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 29, added: '2026-12-03' },
+  other:        { type: 'website', industry: 'studio',    styles: ['editorial', 'illustration', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 30, added: '2026-12-03' },
+  afterhours:   { type: 'landing', industry: 'culture',   styles: ['photo', '3d', 'scroll', 'cursor', 'sound'], access: 'pro', rank: 31, added: '2026-12-03' },
+  sillage:      { type: 'website', industry: 'product',   styles: ['photo', '3d', 'scroll', 'editorial'], access: 'pro', rank: 32, added: '2026-12-03' },
+  offseason:    { type: 'website', industry: 'product',   styles: ['editorial', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 33, added: '2026-12-04' },
+};

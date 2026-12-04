@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" class="pre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AFTER HOURS — A City That Never Sleeps</title>
+  <meta name="description" content="One night in an invented megacity, told as one page that only ever scrolls one way. A canyon of towers built from layers, its screens and neon answering a hologram moth that follows the cursor; the city from above in real 3D, flown over until the title painted across its rooftops lines up; the roofs lighting up in the dark; a tall window travelling down the stacks while their windows wake; three floors of shops that open one by one under their own neon; the night market opening up from behind its name with its signs switching on; and a real 3D neon street, mirrored in the wet asphalt, walked until the signs switch off at dawn.">
+  <meta name="theme-color" content="#08070b">
+  <link rel="icon" href="/afterhours/favicon.svg" type="image/svg+xml">
+  <noscript><style>html.pre .veil { display: none !important; }</style></noscript>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="veil" aria-hidden="true">
+    <span class="veil-crest" data-crest></span>
+    <b class="veil-name">AFTER HOURS</b>
+    <i class="veil-bar"><i></i></i>
+  </div>
+
+  <header class="bar">
+    <a class="mark" href="#top" data-go="0" aria-label="AFTER HOURS, back to the top"><span data-crest></span><b>AFTER HOURS</b></a>
+    <span class="bar-c" lang="ja">夜光市 <i>—</i> 眠らない街</span>
+    <button class="sound" type="button" aria-pressed="false" aria-label="Sound of the rain" hidden><span>RAIN</span><i>OFF</i></button>
+  </header>
+
+  <nav class="rail" aria-label="One night">
+    <button type="button" data-go="0"><span lang="ja">夜光</span><em>23:59</em></button>
+    <button type="button" data-go="1"><span lang="ja">上空</span><em>00:40</em></button>
+    <button type="button" data-go="2"><span lang="ja">屋上</span><em>01:30</em></button>
+    <button type="button" data-go="3"><span lang="ja">団地</span><em>02:10</em></button>
+    <button type="button" data-go="4"><span lang="ja">終夜</span><em>02:50</em></button>
+    <button type="button" data-go="5"><span lang="ja">市場</span><em>03:30</em></button>
+    <button type="button" data-go="6"><span lang="ja">夜光街</span><em>04:10</em></button>
+    <button type="button" data-go="7"><span lang="ja">夜明け</span><em>05:00</em></button>
+    <i class="rail-line"><i></i></i>
+  </nav>
+
+  <main id="top">
+    <h1 class="sr">AFTER HOURS — A City That Never Sleeps</h1>
+
+    <!-- 23:59 the canyon -->
+    <section class="s-hero" data-gl="hero" aria-label="Yako at midnight">
+      <div class="hero-foot rv"><div class="c-head ln"><span>ONE NIGHT IN YAKO</span><b>23:59</b></div><p class="c-jp ln" lang="ja">眠らない街</p></div>
+      <i class="cue" aria-hidden="true"></i>
+    </section>
+
+    <!-- the statement -->
+    <section class="s-intro rv" aria-label="The last train">
+      <p class="i-kick ln"><span lang="ja">終電</span>THE LAST TRAIN HAS LEFT</p>
+      <h2 class="i-title"><span class="ln">WHEN THE LAST</span><span class="ln">TRAIN LEAVES,</span><span class="ln">YAKO WAKES UP.</span></h2>
+      <p class="i-line ln">Forty million people, and not one light switched off. Follow one night here, from the sky over the towers down to the street, until the morning.</p>
+    </section>
+
+    <!-- 00:40 the city from above -->
+    <section class="s-above pinwrap later" aria-label="The city from above">
+      <div class="pin" data-gl="above">
+        <div class="card rv" data-show="0.1,0.9">
+          <div class="c-head ln"><span>ABOVE</span><b>00:40</b></div>
+          <div class="c-kanji ln" lang="ja">上空</div>
+          <div class="c-row ln"><span class="c-name">THE CITY FROM ABOVE</span><i class="c-rule"></i><span class="c-kj" lang="ja">上空</span></div>
+          <p class="c-line ln">From up here Yako looks asleep. It is not: every lit roof is a kitchen, a clinic or a game that has not ended.<span class="c-jp" lang="ja">眠ったふり</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01:30 the rooftops -->
+    <section class="s-roof pinwrap later" aria-label="The rooftops">
+      <div class="pin">
+        <header class="roof-head rv" data-show="-1,2">
+          <div class="c-head ln"><span>DISTRICT_01</span><b>01:30</b></div>
+          <h2 class="big ln"><span class="kj" lang="ja">屋上</span>THE ROOFTOPS</h2>
+        </header>
+        <div class="band" data-gl="rooftop"></div>
+        <div class="roof-foot rv" data-show="-1,2">
+          <p class="c-line ln">Couriers wait on the roofs for the last orders of the night. Up here the billboards are the weather, and the tower keeps the time.</p>
+          <p class="c-jp ln" lang="ja">看板が天気</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02:10 the stacks -->
+    <section class="s-stacks pinwrap later" aria-label="The stacks">
+      <div class="pin">
+        <div class="st-kanji rv" data-show="-1,2"><span class="ln" lang="ja">団地</span></div>
+        <div class="window" data-gl="stacks"></div>
+        <div class="st-words rv" data-show="-1,2">
+          <div class="c-head ln"><span>DISTRICT_02</span><b>02:10</b></div>
+          <h2 class="st-name ln">THE STACKS</h2>
+          <p class="c-line ln">Forty floors of rooms the size of a bed, stacked over the market. Ten thousand windows, and somebody is always awake.</p>
+          <p class="c-jp ln" lang="ja">眠らない窓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02:50 open all night -->
+    <section class="s-shops later" aria-label="Open all night">
+      <header class="sh-head rv">
+        <div class="sh-l">
+          <div class="c-head ln"><span>DISTRICT_03</span><b>02:50</b></div>
+          <h2 class="big ln">OPEN<br>ALL NIGHT</h2>
+        </div>
+        <div class="sh-r">
+          <p class="sh-kj ln" lang="ja">終夜営業</p>
+          <p class="c-line ln">Three floors of shops over the street, and none of them close. Noodles, repairs, a clinic for new arms, a barber at four in the morning.</p>
+        </div>
+      </header>
+      <div class="facade"></div>
+    </section>
+
+    <!-- 03:30 the night market -->
+    <section class="s-market pinwrap later" aria-label="The night market">
+      <div class="pin">
+        <div class="mk-type rv" data-show="-1,2">
+          <div class="c-head ln"><span>DISTRICT_04</span><b>03:30</b></div>
+          <div class="mk-kanji ln" lang="ja">市場</div>
+          <h2 class="mk-name ln">THE NIGHT MARKET</h2>
+          <p class="c-line ln">Under the old line the arches come alive: spare parts, steaming baskets, repairs while you wait. Nothing here closes before dawn.</p>
+        </div>
+        <div class="mk-win" data-gl="market"></div>
+      </div>
+    </section>
+
+    <!-- 04:10 the Strip, until 05:00 -->
+    <section class="s-strip pinwrap later" aria-label="The Strip">
+      <div class="pin" data-gl="strip">
+        <div class="card rv" data-show="0.14,0.6">
+          <div class="c-head ln"><span>THE STRIP</span><b>04:10</b></div>
+          <div class="c-kanji ln" lang="ja">夜光街</div>
+          <div class="c-row ln"><span class="c-name">THE STRIP</span><i class="c-rule"></i><span class="c-kj" lang="ja">夜光街</span></div>
+          <p class="c-line ln">Two kilometres of signs that are never switched off. Ramen at three, a new arm by four, and nobody asks your name.<span class="c-jp" lang="ja">消えない看板</span></p>
+        </div>
+        <div class="lockup rv" data-show="0.9,2">
+          <div class="l-top ln"><span class="l-time">05:00</span><span class="l-jp" lang="ja">夜明け</span><span class="l-en">MORNING</span></div>
+          <h2 class="l-title ln">AFTER HOURS</h2>
+          <p class="l-line ln">The city never sleeps. It just changes shifts.</p>
+          <div class="l-foot ln"><span lang="ja">[眠らない街]</span><span lang="ja">夜光市</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

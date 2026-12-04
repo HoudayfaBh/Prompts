@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-root="%root%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Submit a design · Promptinspo</title>
+  <meta name="description" content="Submit a design to the Promptinspo library.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="%root%brand/favicon.svg" type="image/svg+xml">
+  <script type="module" src="../platform/pages/submit.ts"></script>
+</head>
+<body data-page="%page%">
+<!--header-->
+<main class="wrap split">
+  <div class="aura" aria-hidden="true"></div>
+  <div class="intro-col">
+    <span class="label">Submit</span>
+    <h1 class="display">Show us what you made.</h1>
+    <p class="lede">Built something remarkable with AI? Send it in. Every submission is looked at by a person.</p>
+    <ol class="steps">
+      <li><div><strong>Send the live link</strong><span>That’s all we need. No prompt, no recording.</span></div></li>
+      <li><div><strong>We take a look</strong><span>We choose designs with an idea, real craft, and a reason to exist.</span></div></li>
+      <li><div><strong>It joins the library</strong><span>If it fits, we write its prompt and record its preview, and it goes live with your name on it.</span></div></li>
+    </ol>
+  </div>
+  <section class="panel form-card" data-card>
+    <form novalidate data-form>
+      <div class="two">
+        <div class="field"><label for="s-name">Your name</label><input class="input" id="s-name" name="name" autocomplete="name" placeholder="Your name"></div>
+        <div class="field"><label for="s-email">Email</label><input class="input" id="s-email" name="email" type="email" autocomplete="email" placeholder="you@studio.com"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="s-title">Design name</label><input class="input" id="s-title" name="title" placeholder="What is it called?"></div>
+        <div class="field"><label for="s-type">Type</label>
+          <select class="select" id="s-type" name="type"><option>Hero section</option><option>Section</option><option>Landing page</option><option>Website</option></select></div>
+      </div>
+      <div class="field"><label for="s-url">Live link</label><input class="input" id="s-url" name="url" type="url" inputmode="url" placeholder="https://"></div>
+      <label class="check"><input type="checkbox" name="own" value="yes"><span>I made this design and I have the right to share it.</span></label>
+      <button class="btn btn-primary btn-lg" type="submit" style="justify-self:start"><span>Send submission</span></button>
+    </form>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>

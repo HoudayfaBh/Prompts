@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SILLAGE — Maison de parfum</title>
+  <meta name="description" content="A niche fragrance store for four eaux de parfum. Ingredients drift along a scent trail behind a live glass flacon and refract through it, the bottle turns into each scent, fills with a photograph and opens into it, four scent worlds open as panels, and a dark studio of real 3D bottles sells each one.">
+  <meta name="theme-color" content="#2a211d">
+  <link rel="icon" href="/sillage/favicon.svg" type="image/svg+xml">
+</head>
+<body class="locked">
+  <header class="bar">
+    <a class="brand" href="#top" data-go="top" aria-label="Sillage, to the top">
+      <span class="wm">Sillage</span>
+      <small>Maison de parfum</small>
+    </a>
+    <nav class="nav-c" aria-label="Shop">
+      <a href="#shop" data-go="shop">Shop</a>
+      <a href="#scents" data-go="scents">Fragrances</a>
+      <a href="#maison" data-go="maison">Maison</a>
+      <a href="#journal" data-go="journal">Journal</a>
+    </nav>
+    <nav class="nav-r" aria-label="Account">
+      <a href="#account">Log in</a>
+      <button class="bag-btn" type="button" aria-controls="bag">Bag <b data-count>0</b></button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. The flacon, its ingredients drifting along a scent trail; then the bottle fills with a picture and opens. -->
+    <section class="sec s-hero" data-sec="hero" aria-label="Sillage">
+      <div class="stage">
+        <canvas class="gl gl-hero" aria-hidden="true"></canvas>
+        <div class="hero-intro rv-f">
+          <p>Four eaux de parfum, composed in small batches in the hills above Grasse. Made to stay close, and to linger after you.</p>
+          <a class="link" href="#scents" data-go="scents">Discover the scents <span>&rarr;</span></a>
+        </div>
+        <h1 class="hero-title rv-l">
+          <span class="lm"><span class="li"><i>T</i>he trace you</span></span>
+          <span class="lm"><span class="li">leave behind.</span></span>
+        </h1>
+        <ol class="scents" aria-label="Four scents">
+          <li><button type="button" data-i="0"><small>01</small>Brume</button></li>
+          <li><button type="button" data-i="1"><small>02</small>Racine</button></li>
+          <li><button type="button" data-i="2"><small>03</small>Ambre</button></li>
+          <li><button type="button" data-i="3"><small>04</small>Figuier</button></li>
+          <li class="track" aria-hidden="true"><i></i></li>
+        </ol>
+
+        <div class="grow" aria-label="Composed slowly, worn close">
+          <div class="grow-in"><img data-src="wide" alt="The four Sillage flacons in a row on a limestone ledge in low morning sun, coloured light from each juice falling across the stone"></div>
+          <div class="grow-txt">
+            <p class="eyebrow rv-f">The house</p>
+            <h2 class="plate-title rv-l">
+              <span class="lm"><span class="li"><i>C</i>omposed slowly,</span></span>
+              <span class="lm"><span class="li">worn close.</span></span>
+            </h2>
+            <p class="plate-note rv-f">Every batch rests for eight weeks in the cool of the atelier before it is filled, by hand, into glass poured in the Vosges.</p>
+            <a class="plate-cta link rv-f" href="#maison" data-go="maison">Our maison <span>&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Four scents, four places: tall panels, one opens on hover. -->
+    <section class="sec s-coll" data-sec="scents" id="scents" aria-label="Four scents">
+      <div class="stage">
+        <div class="coll-head">
+          <p class="eyebrow rv-f">The collection</p>
+          <h2 class="coll-title rv-l">
+            <span class="lm"><span class="li"><i>F</i>our scents,</span></span>
+            <span class="lm"><span class="li">four places.</span></span>
+          </h2>
+          <p class="coll-note rv-f">Each begins with a single material and the place where we first smelled it.</p>
+        </div>
+        <div class="panels">
+          <a class="card" href="#shop" data-scent="0" style="--pos: 72% 50%">
+            <img data-src="c-brume" alt="The Brume flacon on wet limestone beside grey-violet irises and a sliced orris root, rain in the mist">
+            <span class="c-no">01</span>
+            <span class="c-name"><i>B</i>rume.</span>
+            <span class="c-more"><span class="c-place">A limestone terrace, early rain.</span><span class="c-notes">Orris butter &middot; Violet leaf &middot; Wet stone</span><span class="link">Discover <span>&rarr;</span></span></span>
+          </a>
+          <a class="card" href="#shop" data-scent="1" style="--pos: 50% 50%">
+            <img data-src="c-racine" alt="The Racine flacon on dark earth among pale vetiver roots, smoke curling in low evening light">
+            <span class="c-no">02</span>
+            <span class="c-name"><i>R</i>acine.</span>
+            <span class="c-more"><span class="c-place">A forest floor at dusk.</span><span class="c-notes">Vetiver &middot; Cedar smoke &middot; Dark earth</span><span class="link">Discover <span>&rarr;</span></span></span>
+          </a>
+          <a class="card" href="#shop" data-scent="2" style="--pos: 50% 50%">
+            <img data-src="c-ambre" alt="The Ambre flacon on sun-bleached driftwood by the sea, amber resin and sea salt beside it at golden hour">
+            <span class="c-no">03</span>
+            <span class="c-name"><i>A</i>mbre.</span>
+            <span class="c-more"><span class="c-place">The coast at golden hour.</span><span class="c-notes">Labdanum &middot; Amber &middot; Sea salt</span><span class="link">Discover <span>&rarr;</span></span></span>
+          </a>
+          <a class="card" href="#shop" data-scent="3" style="--pos: 74% 50%">
+            <img data-src="c-figuier" alt="The Figuier flacon on a white limewashed bench under a fig tree, figs and a leaf beside it in dappled light">
+            <span class="c-no">04</span>
+            <span class="c-name"><i>F</i>iguier.</span>
+            <span class="c-more"><span class="c-place">A courtyard at noon.</span><span class="c-notes">Fig leaf &middot; Green sap &middot; White plaster</span><span class="link">Discover <span>&rarr;</span></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The shop: one dark studio. Bottles turn in the middle, a print of each at the side, the details in a column. -->
+    <section class="sec s-shop" data-sec="shop" id="shop" aria-label="Shop the scents">
+      <div class="stage">
+        <canvas class="gl gl-shop" aria-hidden="true"></canvas>
+        <p class="shop-eyebrow"><span>Shop</span><b class="count"><span class="swap"></span></b> / 04</p>
+        <figure class="photo">
+          <div class="plates">
+            <div class="plate" data-i="0"><img data-src="p-brume" alt="Brume on pale limestone with an iris in cool window light"></div>
+            <div class="plate" data-i="1"><img data-src="p-racine" alt="Racine on wet basalt with tied vetiver roots and a wisp of smoke"></div>
+            <div class="plate" data-i="2"><img data-src="p-ambre" alt="Ambre on travertine with amber resin and salt in a shaft of late sun"></div>
+            <div class="plate" data-i="3"><img data-src="p-figuier" alt="Figuier on a limewashed ledge with a halved fig in dappled leaf shade"></div>
+          </div>
+          <figcaption><span class="swap cap"></span></figcaption>
+        </figure>
+        <div class="detail" aria-live="polite">
+          <h2 class="d-name"><span class="swap"></span></h2>
+          <p class="d-desc"><span class="swap"></span></p>
+          <p class="d-notes"><span class="swap"></span></p>
+          <div class="d-buy">
+            <button class="add" type="button"><span>Add to bag</span><i></i><b class="price"><span class="swap"></span></b></button>
+            <p class="d-small">Eau de parfum &middot; 50 ml &middot; two samples included</p>
+          </div>
+        </div>
+        <nav class="names" aria-label="Scents">
+          <button type="button">Brume</button><button type="button">Racine</button><button type="button">Ambre</button><button type="button">Figuier</button>
+          <i class="bar-line" aria-hidden="true"><s></s></i>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 4. A held picture and a paragraph that darkens word by word. -->
+    <section class="s-word" id="maison" aria-label="Our maison">
+      <div class="w-pics">
+        <div class="w-hold">
+          <figure class="w-pic"><img data-src="story" alt="A perfumer's hands dipping a paper blotter into a small glass vial, rows of amber bottles behind"></figure>
+          <figure class="w-pic2"><img data-src="t-smoke" alt="A curl of smoke rising in the dark"></figure>
+          <a class="pill" href="#journal">Our story <span>&rsaquo;</span></a>
+        </div>
+      </div>
+      <div class="w-text">
+        <p class="eyebrow">The atelier</p>
+        <p class="w-para">A scent should never arrive before you. It should stay after, on wool, on skin, in the hours that follow. We work with few materials and a lot of time, so that what you wear is noticed only by the people who come close.</p>
+        <p class="w-sign"><i>Élie Varenne</i>, perfumer</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="journal">
+    <form class="news" onsubmit="return false">
+      <h2 class="news-title"><i>L</i>etters from the atelier.</h2>
+      <label><span class="sr">Your e-mail</span><input type="email" placeholder="Your e-mail" autocomplete="email"><button type="submit">Subscribe <span>&rarr;</span></button></label>
+      <p>New scents, refills and the occasional rare batch. Never more than once a month.</p>
+    </form>
+    <div class="f-cols">
+      <div><h3>Shop</h3><a href="#shop">Brume</a><a href="#shop">Racine</a><a href="#shop">Ambre</a><a href="#shop">Figuier</a><a href="#shop">Discovery set</a></div>
+      <div><h3>Maison</h3><a href="#maison">Our story</a><a href="#maison">The atelier</a><a href="#journal">Journal</a><a href="#journal">Refills</a></div>
+      <div><h3>Help</h3><a href="#journal">Shipping &amp; returns</a><a href="#journal">Samples</a><a href="#journal">Care</a><a href="#journal">Contact</a></div>
+      <div><h3>Follow</h3><a href="#journal">Instagram</a><a href="#journal">Pinterest</a></div>
+    </div>
+    <div class="f-base"><span>&copy; Sillage 2026</span><span><a href="#journal">Privacy</a> &middot; <a href="#journal">Terms</a></span></div>
+    <div class="f-word" aria-hidden="true">Sillage</div>
+  </footer>
+
+  <aside class="bag" id="bag" aria-label="Your bag" aria-hidden="true">
+    <div class="bag-veil" data-close></div>
+    <div class="bag-panel">
+      <div class="bag-head"><h2><i>Y</i>our bag</h2><button type="button" class="bag-x" data-close aria-label="Close">Close</button></div>
+      <ul class="bag-list"></ul>
+      <p class="bag-empty">Your bag is empty.<br>Each scent comes with two samples of your choice.</p>
+      <div class="bag-foot">
+        <div class="bag-sum"><span>Subtotal</span><b data-sum>€0</b></div>
+        <p>Complimentary delivery and two samples with every order.</p>
+        <button class="checkout" type="button">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-root="%root%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pricing · Promptinspo</title>
+  <meta name="description" content="Free to explore. Premium opens the prompt and the full source code of every design, for 3 months, a year, or for life.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="%root%brand/favicon.svg" type="image/svg+xml">
+  <script type="module" src="../platform/pages/pricing.ts"></script>
+</head>
+<body data-page="%page%">
+<!--header-->
+<main class="pricing-page">
+  <section class="wrap">
+    <div class="pricing-head" data-glow="tr">
+      <div class="copy">
+        <h1 class="display">Take the prompt.<br>Keep the code.</h1>
+        <p>Every design is free to explore, live. Premium opens the prompt and the full source code behind each one, for 3 months, a year, or for good.</p>
+      </div>
+      <p class="offer" data-offer></p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="plans" id="plans" data-plans></div>
+    <div class="free-line panel" data-free></div>
+  </section>
+
+
+  <section class="wrap compare">
+    <h2 class="display h2">Compare plans</h2>
+    <div class="table-wrap"><table data-compare></table></div>
+  </section>
+
+  <section class="wrap faq" id="faq">
+    <div><h2 class="display h2">Questions</h2><p class="muted" style="margin-top:14px">Something else? <a href="%root%contact/" style="color:var(--text)">Ask us</a>.</p></div>
+    <div>
+      <details open><summary>What is a prompt, exactly?</summary><p>The written brief behind a design: the idea, palette, type, motion, content and how it is built, ready to paste into Claude, Cursor, v0, Lovable or the AI builder you use. It is written to get you the same design, not a vague likeness.</p></details>
+      <details><summary>What do I get when I download the code?</summary><p>The complete design as a standalone Vite and TypeScript project, with its images, models and sound. Run <code>npm install</code> and <code>npm run dev</code> and it opens exactly as it does here.</p></details>
+      <details><summary>Can I use the designs in client work?</summary><p>Yes. With Premium, on any term, you can use prompts and code in your own and your clients' projects. What you can't do is resell or redistribute the designs themselves, or publish them as templates.</p></details>
+      <details><summary>Is there really a free plan?</summary><p>Yes. Explore and open every design live, save the ones you love, and take the prompt and code of every design marked Free.</p></details>
+      <details><summary>Can I cancel any time?</summary><p>Yes, from your account, in two clicks. You keep everything Premium opens until the end of the 3 months or year you've paid for. Lifetime has nothing to cancel: it's one payment.</p></details>
+      <details><summary>What does Lifetime include?</summary><p>Everything Premium opens, for good: every design in the library today and every one we add after, with no renewals.</p></details>
+      <details><summary>How do I pay?</summary><p>By card, Apple Pay or Google Pay. 3 months and Yearly renew at the end of each term until you cancel. Lifetime is charged once.</p></details>
+    </div>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>
