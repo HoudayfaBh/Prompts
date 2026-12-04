@@ -91,4 +91,5 @@ export const designs = {
   afterhours:   { type: 'landing', industry: 'culture',   styles: ['photo', '3d', 'scroll', 'cursor', 'sound'], access: 'pro', rank: 31, added: '2026-12-03' },
   sillage:      { type: 'website', industry: 'product',   styles: ['photo', '3d', 'scroll', 'editorial'], access: 'pro', rank: 32, added: '2026-12-03' },
   offseason:    { type: 'website', industry: 'product',   styles: ['editorial', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 33, added: '2026-12-04' },
+  underground:  { type: 'website', industry: 'product',   styles: ['illustration', 'scroll', 'cursor', 'editorial'], access: 'pro', rank: 34, added: '2026-12-04' },
 };

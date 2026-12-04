@@ -2,7 +2,7 @@
 // Name, description and colour come from site/<hero>/index.html.
 import { readFileSync } from 'node:fs';
 
-export const slugs = ['ronin', 'abyss', 'clause', 'obsidian', 'marionette', 'surface', 'terra', 'stride', 'vista', 'architect', 'unwritten', 'cartographia', 'solitude', 'hive', 'folio', 'forma', 'chronos', 'singularity', 'passage', 'verdant', 'linea', 'pigment', 'unknown', 'vector', 'below', 'musashi', 'singularity-preview', 'aer', 'prism', 'aurel', 'sumi', 'calea', 'tideline', 'other', 'afterhours', 'sillage', 'offseason'];
+export const slugs = ['ronin', 'abyss', 'clause', 'obsidian', 'marionette', 'surface', 'terra', 'stride', 'vista', 'architect', 'unwritten', 'cartographia', 'solitude', 'hive', 'folio', 'forma', 'chronos', 'singularity', 'passage', 'verdant', 'linea', 'pigment', 'unknown', 'vector', 'below', 'musashi', 'singularity-preview', 'aer', 'prism', 'aurel', 'sumi', 'calea', 'tideline', 'other', 'afterhours', 'sillage', 'offseason', 'underground'];
 
 export const heroes = () => slugs.map((slug) => {
   const html = readFileSync(new URL(`site/${slug}/index.html`, import.meta.url), 'utf8');

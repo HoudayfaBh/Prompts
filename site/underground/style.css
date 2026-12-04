@@ -1,0 +1,243 @@
+@font-face { font-family: "Dela Gothic One"; src: url("./fonts/dela-gothic-one.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("./fonts/barlow-condensed-medium.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("./fonts/barlow-condensed-semibold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("./fonts/barlow-condensed-bold.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --ink: #0c0c0d;
+  --paper: #f3efe5;
+  --yellow: #f6c500;
+  --petrol: #134958;
+  --vh: 100vh;
+  --bridge: 82vh;
+  --pad: clamp(18px, 2.6vw, 40px);
+  --fg: var(--paper);
+  --accent: var(--yellow);
+  --display: "Dela Gothic One", "Hiragino Kaku Gothic StdN", sans-serif;
+  --text: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+body {
+  color: var(--fg);
+  font-family: var(--text);
+  font-weight: 500;
+  font-size: clamp(15px, 1.12vw, 18px);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body.on-yellow { --fg: var(--ink); --accent: var(--ink); }
+body.on-paper { --fg: var(--ink); --accent: var(--ink); }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[lang="ja"] { font-family: var(--display); font-weight: 400; letter-spacing: 0; }
+
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 0; }
+main { position: relative; z-index: 1; }
+.sec { position: relative; }
+.pin { position: sticky; top: 0; height: var(--vh); overflow: hidden; }
+
+/* ------------------------------------------------------------ before the drawing arrives */
+.veil {
+  position: fixed; inset: 0; z-index: 20; background: var(--ink);
+  display: grid; place-items: center; align-content: center; gap: 22px;
+  transition: opacity 0.45s ease 0.05s, visibility 0s linear 0.5s;
+}
+body:not(.loading) .veil { opacity: 0; visibility: hidden; }
+.veil-mark { font-size: 44px; line-height: 1; color: var(--yellow); }
+.veil-bar { display: block; width: 132px; height: 6px; background: repeating-linear-gradient(90deg, #2a2a2c 0 6px, transparent 6px 12px); position: relative; }
+.veil-bar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--yellow) 0 6px, transparent 6px 12px); clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); transition: clip-path 0.2s; }
+.failed .veil-mark::after { content: " — this page needs WebGL2"; font-family: var(--text); font-size: 16px; color: var(--paper); }
+
+/* ------------------------------------------------------------ the bar */
+.nav {
+  position: fixed; z-index: 10; inset: 0 0 auto 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: clamp(12px, 1.5vw, 22px) var(--pad);
+  color: var(--paper);
+  transition: opacity 0.5s 0.6s, transform 0.5s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.loading .nav { opacity: 0; transform: translateY(-10px); }
+.nav a { pointer-events: auto; }
+.logo { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; }
+.logo span { background: var(--ink); padding: 7px 10px 6px; border-radius: 3px; }
+.logo-mark {
+  width: 30px; height: 30px; flex: none; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--ink) 0 18%, transparent 19%) 0 0 / 33.4% 33.4%, var(--yellow);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.nav nav { display: flex; gap: 5px; font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; }
+.nav nav a { display: flex; align-items: baseline; gap: 7px; position: relative; padding: 7px 12px 6px; background: var(--ink); border-radius: 3px; }
+.nav nav small { font-family: var(--display); font-size: 10px; letter-spacing: 0; color: var(--yellow); }
+.nav nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.nav nav a:hover::after { transform: scaleX(1); }
+
+/* ------------------------------------------------------------ 01 street */
+.first { position: absolute; inset: 0 0 auto 0; height: var(--vh); pointer-events: none; }
+.first > * { position: absolute; transition: opacity 0.5s 0.85s, transform 0.55s 0.85s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.loading .first > * { opacity: 0; transform: translateY(14px); }
+.drop { left: var(--pad); top: clamp(74px, 9.5vh, 110px); text-transform: uppercase; font-weight: 600; letter-spacing: 0.08em; font-size: 14px; }
+.drop b { display: inline-block; background: var(--yellow); color: var(--ink); padding: 3px 8px 2px; margin-right: 8px; font-weight: 700; }
+.tag { right: var(--pad); top: clamp(74px, 9.5vh, 110px); text-align: right; text-transform: uppercase; font-weight: 700; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.02; letter-spacing: 0.02em; }
+.jp-v { right: var(--pad); top: 31%; writing-mode: vertical-rl; font-size: clamp(15px, 1.25vw, 20px); letter-spacing: 0.5em; color: var(--yellow); }
+.cue { left: var(--pad); top: 34%; writing-mode: vertical-rl; display: flex; align-items: center; gap: 12px; text-transform: uppercase; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; }
+.cue span { font-size: 15px; letter-spacing: 0.3em; color: var(--yellow); }
+.cue i { display: block; width: 2px; height: 54px; background: linear-gradient(var(--yellow) 0 50%, transparent 50%) 0 0 / 2px 12px; animation: fall 1.1s linear infinite; }
+@keyframes fall { to { background-position: 0 12px; } }
+
+/* ------------------------------------------------------------ chapter plates: a level, a name, a line */
+.chapter { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: start; column-gap: 16px; row-gap: 12px; color: var(--fg); }
+.lvl {
+  grid-row: span 2; font-family: var(--display); font-size: clamp(20px, 1.9vw, 28px); line-height: 1;
+  background: var(--yellow); color: var(--ink); padding: 0.5em 0.42em 0.44em; border-radius: 4px;
+}
+.chapter h2 { font-weight: 400; display: grid; gap: 4px; }
+.chapter h2 span { font-size: clamp(34px, 4.3vw, 66px); line-height: 1; color: var(--yellow); }
+.chapter h2 em { font-style: normal; font-family: var(--display); text-transform: uppercase; font-size: clamp(13px, 1.1vw, 17px); letter-spacing: 0.04em; }
+.chapter .line { grid-column: 2; text-transform: uppercase; font-weight: 600; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.12; letter-spacing: 0.05em; max-width: 24em; }
+
+.descent .chapter { position: absolute; left: 0; top: calc(var(--bridge) * 0.3); z-index: 2; background: var(--ink); padding: 20px 30px 20px var(--pad); }
+.descent .chapter h2 span { font-size: clamp(44px, 6.2vw, 96px); }
+.platform .chapter { position: absolute; left: var(--pad); top: clamp(84px, 13vh, 130px); will-change: transform; }
+.platform .chapter .line { background: var(--paper); color: var(--ink); padding: 10px 14px 9px; border: 2px solid var(--ink); box-shadow: 0 0 0 3px var(--paper); transform: rotate(-1.2deg); }
+/* on a wide page the level and its name are lettered on the station's own name board, in the drawing */
+@media (min-width: 761px) {
+  .platform .chapter { display: block; }
+  .platform .chapter .lvl, .platform .chapter h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* the masthead behind the crew already says it */
+.crew .chapter h2 em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ------------------------------------------------------------ 04 the uniform */
+.crew .chapter { position: absolute; left: 53%; top: 26%; will-change: transform; }
+.crew .lvl { background: var(--ink); color: var(--yellow); }
+.crew .chapter h2 span { color: var(--ink); }
+/* a plate on the floor in front of each of them */
+.pieces { position: absolute; left: 0; right: 0; bottom: clamp(6px, 1.3vh, 14px); height: 44px; text-transform: uppercase; font-weight: 700; font-size: clamp(13px, 1.08vw, 17px); letter-spacing: 0.06em; color: var(--ink); will-change: transform; }
+.pieces li { position: absolute; bottom: 0; transform: translateX(-50%); display: grid; grid-template-columns: auto auto; align-items: center; gap: 1px 8px; white-space: nowrap; padding: 5px 11px 3px; cursor: default; transition: background 0.2s, color 0.2s; }
+.pieces b { font-family: var(--display); font-weight: 400; font-size: 0.66em; background: var(--ink); color: var(--yellow); padding: 3px 5px 2px; border-radius: 3px; transition: background 0.2s, color 0.2s; }
+.pieces span { grid-column: 1 / -1; justify-self: center; font-size: 0.6em; letter-spacing: 0.1em; }
+.pieces li.on { background: var(--ink); color: var(--yellow); }
+.pieces li.on b { background: var(--yellow); color: var(--ink); }
+
+/* ------------------------------------------------------------ 05 four pieces: a plain page, the clothes on a rail */
+.wear {
+  color: var(--ink);
+  padding: clamp(96px, 17vh, 170px) var(--pad) clamp(200px, 36vh, 340px);
+  display: grid; grid-template-columns: minmax(250px, 23vw) 1fr; column-gap: clamp(24px, 4vw, 70px); align-items: start;
+}
+.wear .chapter { position: sticky; top: clamp(92px, 16vh, 150px); color: var(--ink); }
+.wear .lvl, .close .lvl { font-size: clamp(20px, 1.9vw, 28px); }
+.wear .lvl { background: var(--ink); color: var(--yellow); }
+.wear .chapter h2 span { color: var(--ink); font-size: clamp(44px, 6.2vw, 96px); }
+.rack { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 3.2vw, 56px); row-gap: clamp(34px, 7vh, 80px); }
+.piece:nth-child(even) { margin-top: clamp(60px, 15vh, 150px); }
+/* the frame is a window: the drawing inside it is on the canvas behind the page */
+.frame { position: relative; aspect-ratio: 4 / 5; max-height: 84vh; width: 100%; cursor: default; outline: none; }
+.frame:focus-visible { outline: 3px solid var(--petrol); outline-offset: 4px; }
+.no { position: absolute; left: 4.2%; top: 4.2%; font-family: var(--display); font-weight: 400; font-size: clamp(15px, 1.5vw, 22px); line-height: 1; background: var(--ink); color: var(--yellow); padding: 0.42em 0.4em 0.36em; border-radius: 3px; }
+.kana { position: absolute; right: 4.2%; top: 4.2%; writing-mode: vertical-rl; font-size: clamp(11px, 0.95vw, 14px); letter-spacing: 0.22em; line-height: 1; background: var(--paper); padding: 0.5em 0.28em 0.3em; }
+.sides { position: absolute; left: 4.2%; bottom: 3.6%; display: flex; gap: 4px; text-transform: uppercase; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; line-height: 1; }
+.sides span { display: flex; align-items: center; gap: 6px; padding: 5px 9px 4px 7px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); transition: background 0.2s, color 0.2s; }
+/* the display face is too heavy to read this small: these two characters use the reader's own gothic */
+.sides i { font-style: normal; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", var(--display); font-weight: 700; font-size: 14px; letter-spacing: 0; }
+.piece:not(.turned) .sides span:first-child, .piece.turned .sides span:last-child { background: var(--ink); color: var(--yellow); }
+.piece figcaption { margin-top: clamp(12px, 1.2vw, 18px); display: grid; gap: 7px; max-width: 31em; }
+.piece h3 { font-weight: 700; font-size: clamp(24px, 2.3vw, 36px); line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em; }
+.piece figcaption p { font-size: clamp(16px, 1.22vw, 19px); line-height: 1.28; letter-spacing: 0.005em; }
+.piece figcaption [lang="ja"] { font-size: 0.94em; }
+
+/* ------------------------------------------------------------ 06 up close: one comic page, black gutters */
+.close { color: var(--paper); padding: clamp(120px, 22vh, 210px) var(--pad) clamp(270px, 44vh, 430px); }
+.close .chapter { color: var(--paper); margin-bottom: clamp(26px, 5vh, 52px); }
+.close .chapter h2 span { font-size: clamp(44px, 6.2vw, 96px); }
+.page { display: grid; gap: clamp(10px, 1.1vw, 18px); }
+.tier { display: flex; gap: clamp(10px, 1.1vw, 18px); }
+.cut { flex: var(--ar) 1 0; min-width: 0; position: relative; }
+.win { aspect-ratio: var(--ar); width: 100%; }
+/* a narration box sits over the corner of its panel */
+.cut figcaption {
+  position: absolute; left: -7px; bottom: clamp(12px, 1.6vw, 22px); max-width: calc(100% - 10px);
+  text-transform: uppercase; font-weight: 600; font-size: clamp(13px, 1.06vw, 16px); line-height: 1.14; letter-spacing: 0.05em;
+  background: var(--paper); color: var(--ink); padding: 8px 12px 7px; border: 2px solid var(--ink); box-shadow: 0 0 0 3px var(--paper);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.cut[data-k="snap"] figcaption, .cut[data-k="cargo"] figcaption { left: auto; right: -7px; bottom: auto; top: clamp(12px, 1.6vw, 22px); }
+.cut[data-k="quilt"] figcaption, .cut[data-k="hood"] figcaption { left: auto; right: -7px; }
+.cut.on figcaption { background: var(--yellow); box-shadow: 0 0 0 3px var(--yellow); }
+
+/* ------------------------------------------------------------ 07 exit */
+.exit { color: var(--ink); }
+.sign {
+  position: absolute; right: var(--pad); top: 33%; width: clamp(230px, 22vw, 330px);
+  background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--paper), 6px 8px 0 4px var(--ink);
+  transform: rotate(1.4deg);
+}
+.sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 4px; height: var(--hang, 14vh); background: var(--ink); }
+.sign::before { left: 16%; } .sign::after { right: 16%; }
+.sign-head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 10px; padding: 14px 16px 10px; border-bottom: 3px solid var(--ink); }
+.sign-head span { font-size: clamp(34px, 3.4vw, 52px); line-height: 0.95; }
+.sign-head em { font-style: normal; font-family: var(--display); text-transform: uppercase; font-size: 15px; padding-bottom: 3px; }
+.sign-head i { font-style: normal; font-family: var(--display); font-size: 30px; line-height: 1; }
+.sign li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 2px solid var(--ink); }
+.sign li:last-child { border-bottom: 0; }
+.sign b { font-family: var(--display); font-weight: 400; font-size: 12px; background: var(--ink); color: var(--yellow); padding: 4px 6px 3px; border-radius: 3px; }
+.sign a { display: block; padding: 11px 0 9px; text-transform: uppercase; font-weight: 700; font-size: 19px; letter-spacing: 0.06em; transition: letter-spacing 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.sign a:hover { letter-spacing: 0.16em; }
+.bye { position: absolute; left: var(--pad); top: 35%; text-transform: uppercase; font-weight: 700; font-size: clamp(22px, 2.1vw, 34px); line-height: 1; letter-spacing: 0.02em; background: var(--ink); color: var(--paper); padding: 12px 16px 10px; box-shadow: 0 0 0 4px var(--paper); transform: rotate(-1.6deg); }
+.fine { position: absolute; left: var(--pad); bottom: clamp(14px, 2.4vh, 26px); text-transform: uppercase; font-weight: 600; font-size: 12px; letter-spacing: 0.1em; background: var(--paper); padding: 5px 8px 4px; }
+
+/* ------------------------------------------------------------ narrower pages */
+@media (max-width: 1040px) {
+  .nav nav a[data-go="wear"], .nav nav a[data-go="close"] { display: none; }
+  .wear { display: block; }
+  .wear .chapter { position: static; margin-bottom: clamp(24px, 5vh, 48px); }
+}
+
+/* ------------------------------------------------------------ phones */
+@media (max-width: 760px) {
+  .wear { padding-top: 84px; padding-bottom: 240px; }
+  .rack { grid-template-columns: 1fr; row-gap: 34px; }
+  .piece:nth-child(even) { margin-top: 0; }
+  .frame { max-height: none; }
+  .no { font-size: 16px; }
+  .kana { font-size: 12px; }
+  .close { padding-top: 96px; }
+  .tier { flex-wrap: wrap; }
+  .cut[data-k="print"], .cut[data-k="label"] { flex-basis: 100%; }
+  .cut[data-k="label"] { order: 3; }
+  .cut figcaption { left: -4px; font-size: 11.5px; letter-spacing: 0.04em; padding: 6px 8px 5px; bottom: 10px; }
+  .cut[data-k="snap"] figcaption, .cut[data-k="cargo"] figcaption { top: 10px; }
+  .cut[data-k="snap"] figcaption, .cut[data-k="cargo"] figcaption, .cut[data-k="quilt"] figcaption, .cut[data-k="hood"] figcaption { right: -4px; }
+  .cut figcaption br { display: none; }
+  .nav nav a:not(:last-child) { display: none; }
+  .tag { top: auto; bottom: 17%; right: var(--pad); background: var(--ink); padding: 9px 11px 7px; font-size: 19px; }
+  .jp-v, .cue { display: none; }
+  .descent .chapter { top: calc(var(--bridge) * 0.3); }
+  .platform .chapter { left: 0; top: 70px; background: var(--ink); padding: 12px 16px 14px var(--pad); }
+  .platform .chapter .line { transform: none; margin-top: 4px; }
+  .crew .chapter { left: var(--pad); top: 74px; }
+  .pieces { left: var(--pad); right: var(--pad); bottom: 10px; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; font-size: 13px; }
+  .pieces span { display: none; }
+  .pieces li { position: static; transform: none; grid-template-columns: auto 1fr; padding: 5px 7px 4px; }
+  .sign { top: auto; bottom: 62px; left: var(--pad); right: var(--pad); width: auto; transform: none; box-shadow: 0 0 0 3px var(--paper), 4px 5px 0 3px var(--ink); }
+  .sign::before, .sign::after { display: none; }
+  .sign-head { padding: 9px 12px 6px; }
+  .sign-head span { font-size: 30px; }
+  .sign ul { display: grid; grid-template-columns: repeat(3, auto); }
+  .sign li { gap: 7px; padding: 0 9px; border-bottom: 0; border-right: 2px solid var(--ink); }
+  .sign li:last-child { border-right: 0; }
+  .sign b { font-size: 10px; padding: 3px 4px 2px; }
+  .sign a { font-size: 14px; padding: 10px 0 8px; }
+  .bye { top: 19%; font-size: 20px; padding: 9px 12px 7px; }
+  .fine { right: var(--pad); font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .cue i { animation: none; } }
