@@ -4,7 +4,6 @@ import { card } from '../card';
 import {
   bySlug, catalog, designs, emptyQuery, matches, root, run, type Design, type Query, type SortKey,
 } from '../catalog';
-import { isPro, session } from '../session';
 import { initShell } from '../shell';
 import { $, $$, esc, icon, reducedMotion, segmented } from '../ui';
 import { createViewer } from '../viewer';
@@ -399,15 +398,6 @@ addEventListener('pi:filter', (e) => {
   update();
   $('#library').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
 });
-
-/* ---------- The top band's call to action ---------- */
-
-const drawBand = () => {
-  $('[data-top-cta]').hidden = isPro();
-  $('[data-top-cta] span').textContent = session() ? 'Upgrade for unlimited access' : 'Get unlimited access';
-};
-drawBand();
-addEventListener('pi:session', drawBand);
 
 /* ---------- Viewer ---------- */
 

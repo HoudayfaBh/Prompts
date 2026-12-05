@@ -116,6 +116,10 @@ export function initShell() {
   addEventListener('pi:session', renderAccount);
   mobileMenu();
   lightAll();
+  // The band's call to action is for visitors who don't have Premium yet.
+  const cta = () => document.querySelectorAll<HTMLElement>('[data-top-cta]').forEach((a) => { a.hidden = isPro(); });
+  cta();
+  addEventListener('pi:session', cta);
   // Every page but the library opens on the pond (the library picks its band).
   document.querySelectorAll<HTMLElement>('.page-band.is-pond').forEach(createPond);
 }
