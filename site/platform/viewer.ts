@@ -105,7 +105,7 @@ export function createViewer(list: () => Design[]): Viewer {
       ? `<button class="btn btn-primary ${cls}" type="button" data-copy><span>${icon.copy}</span><span>Copy prompt</span></button>`
       : x.access === 'free'
         ? `<button class="btn btn-primary ${cls}" type="button" data-unlock><span>Sign up free</span></button>`
-        : `<button class="btn btn-primary ${cls}" type="button" data-unlock><span>${icon.sparkle}</span><span>Go Premium</span></button>`;
+        : `<button class="btn btn-primary ${cls}" type="button" data-unlock><span>Get unlimited access</span></button>`;
     info.innerHTML = `
       <h1 class="display">${esc(x.name)}</h1>
       <p class="desc">${esc(x.description)}</p>
