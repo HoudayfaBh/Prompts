@@ -1,0 +1,193 @@
+{
+ "palette": [
+  {
+   "key": "black",
+   "name": "Black",
+   "hex": "#121214"
+  },
+  {
+   "key": "white",
+   "name": "White",
+   "hex": "#efede8"
+  },
+  {
+   "key": "grey",
+   "name": "Grey",
+   "hex": "#8a8a8e"
+  },
+  {
+   "key": "red",
+   "name": "Red",
+   "hex": "#d93a2b"
+  },
+  {
+   "key": "orange",
+   "name": "Orange",
+   "hex": "#ee7a2a"
+  },
+  {
+   "key": "yellow",
+   "name": "Yellow",
+   "hex": "#e9c33f"
+  },
+  {
+   "key": "green",
+   "name": "Green",
+   "hex": "#3f9a4f"
+  },
+  {
+   "key": "teal",
+   "name": "Teal",
+   "hex": "#2aa5a1"
+  },
+  {
+   "key": "blue",
+   "name": "Blue",
+   "hex": "#2f6fd6"
+  },
+  {
+   "key": "purple",
+   "name": "Purple",
+   "hex": "#7c4fd0"
+  },
+  {
+   "key": "pink",
+   "name": "Pink",
+   "hex": "#e05b9c"
+  },
+  {
+   "key": "brown",
+   "name": "Brown",
+   "hex": "#8a5a36"
+  }
+ ],
+ "designs": {
+  "abyss": [
+   "black",
+   "teal"
+  ],
+  "aer": [
+   "white"
+  ],
+  "afterhours": [
+   "black"
+  ],
+  "architect": [
+   "black"
+  ],
+  "aurel": [
+   "blue",
+   "red",
+   "pink"
+  ],
+  "below": [
+   "teal"
+  ],
+  "calea": [
+   "blue",
+   "orange",
+   "teal"
+  ],
+  "cartographia": [
+   "teal"
+  ],
+  "chronos": [
+   "white"
+  ],
+  "clause": [
+   "grey"
+  ],
+  "folio": [
+   "red",
+   "black",
+   "orange"
+  ],
+  "forma": [
+   "white",
+   "blue"
+  ],
+  "hive": [
+   "white"
+  ],
+  "linea": [
+   "blue",
+   "red",
+   "pink"
+  ],
+  "marionette": [
+   "black"
+  ],
+  "musashi": [
+   "white"
+  ],
+  "obsidian": [
+   "black"
+  ],
+  "offseason": [
+   "white"
+  ],
+  "other": [
+   "white",
+   "yellow"
+  ],
+  "passage": [
+   "orange"
+  ],
+  "pigment": [
+   "black"
+  ],
+  "prism": [
+   "white"
+  ],
+  "ronin": [
+   "black",
+   "red"
+  ],
+  "singularity": [
+   "black"
+  ],
+  "singularity-preview": [
+   "black"
+  ],
+  "solitude": [
+   "blue",
+   "yellow"
+  ],
+  "stride": [
+   "black"
+  ],
+  "sumi": [
+   "brown"
+  ],
+  "surface": [
+   "white"
+  ],
+  "terra": [
+   "orange",
+   "brown"
+  ],
+  "tideline": [
+   "blue"
+  ],
+  "underground": [
+   "black",
+   "yellow"
+  ],
+  "unknown": [
+   "black",
+   "blue"
+  ],
+  "unwritten": [
+   "red"
+  ],
+  "vector": [
+   "white"
+  ],
+  "verdant": [
+   "brown"
+  ],
+  "vista": [
+   "grey"
+  ]
+ }
+}

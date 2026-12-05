@@ -1,0 +1,402 @@
+[
+ {
+  "design": "aurel",
+  "kind": "image",
+  "name": "Dusk lake",
+  "src": "aurel/dusk.webp",
+  "thumb": "plates/aurel-dusk.webp",
+  "w": 3200,
+  "h": 1800,
+  "kb": 278
+ },
+ {
+  "design": "aurel",
+  "kind": "image",
+  "name": "Night sky",
+  "src": "aurel/night.webp",
+  "thumb": "plates/aurel-night.webp",
+  "w": 2048,
+  "h": 2560,
+  "kb": 523
+ },
+ {
+  "design": "aurel",
+  "kind": "image",
+  "name": "Dawn mist",
+  "src": "aurel/dawn.webp",
+  "thumb": "plates/aurel-dawn.webp",
+  "w": 3200,
+  "h": 1800,
+  "kb": 366
+ },
+ {
+  "design": "calea",
+  "kind": "image",
+  "name": "Pool house",
+  "src": "calea/hero.webp",
+  "thumb": "plates/calea-hero.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 570
+ },
+ {
+  "design": "calea",
+  "kind": "image",
+  "name": "Terrace",
+  "src": "calea/terrace.webp",
+  "thumb": "plates/calea-terrace.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 726
+ },
+ {
+  "design": "calea",
+  "kind": "image",
+  "name": "Pool at dusk",
+  "src": "calea/dusk.webp",
+  "thumb": "plates/calea-dusk.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 541
+ },
+ {
+  "design": "chronos",
+  "kind": "image",
+  "name": "On the wrist",
+  "src": "chronos/worn.webp",
+  "thumb": "plates/chronos-worn.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 152
+ },
+ {
+  "design": "forma",
+  "kind": "image",
+  "name": "Blue garden",
+  "src": "forma/wall.webp",
+  "thumb": "plates/forma-wall.webp",
+  "w": 3072,
+  "h": 1728,
+  "kb": 562
+ },
+ {
+  "design": "hive",
+  "kind": "video",
+  "name": "Ant at work",
+  "src": "hive/hero.mp4",
+  "thumb": "plates/hive-hero.webp",
+  "w": 854,
+  "h": 480,
+  "kb": 869
+ },
+ {
+  "design": "hive",
+  "kind": "image",
+  "name": "Ant bridge",
+  "src": "hive/bridge.webp",
+  "thumb": "plates/hive-bridge.webp",
+  "w": 2200,
+  "h": 942,
+  "kb": 150
+ },
+ {
+  "design": "linea",
+  "kind": "image",
+  "name": "Alpine dawn",
+  "src": "linea/dawn.webp",
+  "thumb": "plates/linea-dawn.webp",
+  "w": 3840,
+  "h": 1648,
+  "kb": 230
+ },
+ {
+  "design": "linea",
+  "kind": "image",
+  "name": "Alpine lake",
+  "src": "linea/north-lake.webp",
+  "thumb": "plates/linea-north-lake.webp",
+  "w": 3149,
+  "h": 1648,
+  "kb": 672
+ },
+ {
+  "design": "musashi",
+  "kind": "image",
+  "name": "Ink mountains",
+  "src": "musashi/near.jpg",
+  "thumb": "plates/musashi-near.webp",
+  "w": 3840,
+  "h": 2009,
+  "kb": 666
+ },
+ {
+  "design": "passage",
+  "kind": "image",
+  "name": "Grand hall",
+  "src": "passage/img/hall.webp",
+  "thumb": "plates/passage-img-hall.webp",
+  "w": 3840,
+  "h": 2160,
+  "kb": 1043
+ },
+ {
+  "design": "passage",
+  "kind": "image",
+  "name": "Border crossing",
+  "src": "passage/img/border.webp",
+  "thumb": "plates/passage-img-border.webp",
+  "w": 2688,
+  "h": 1520,
+  "kb": 792
+ },
+ {
+  "design": "passage",
+  "kind": "image",
+  "name": "Viaduct",
+  "src": "passage/img/viaduct.webp",
+  "thumb": "plates/passage-img-viaduct.webp",
+  "w": 3840,
+  "h": 2160,
+  "kb": 1109
+ },
+ {
+  "design": "passage",
+  "kind": "image",
+  "name": "Riviera station",
+  "src": "passage/img/arrival.webp",
+  "thumb": "plates/passage-img-arrival.webp",
+  "w": 3840,
+  "h": 2160,
+  "kb": 1190
+ },
+ {
+  "design": "passage",
+  "kind": "image",
+  "name": "Harbour sunset",
+  "src": "passage/img/harbour.webp",
+  "thumb": "plates/passage-img-harbour.webp",
+  "w": 3840,
+  "h": 2160,
+  "kb": 1002
+ },
+ {
+  "design": "pigment",
+  "kind": "image",
+  "name": "The colourman",
+  "src": "pigment/img/hero.webp",
+  "thumb": "plates/pigment-img-hero.webp",
+  "w": 2480,
+  "h": 3312,
+  "kb": 906
+ },
+ {
+  "design": "pigment",
+  "kind": "image",
+  "name": "Valley",
+  "src": "pigment/img/valley.webp",
+  "thumb": "plates/pigment-img-valley.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 504
+ },
+ {
+  "design": "pigment",
+  "kind": "image",
+  "name": "Cave hands",
+  "src": "pigment/img/cave.webp",
+  "thumb": "plates/pigment-img-cave.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 558
+ },
+ {
+  "design": "pigment",
+  "kind": "image",
+  "name": "Furnace",
+  "src": "pigment/img/furnace.webp",
+  "thumb": "plates/pigment-img-furnace.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 338
+ },
+ {
+  "design": "pigment",
+  "kind": "image",
+  "name": "Lapis",
+  "src": "pigment/img/macro.webp",
+  "thumb": "plates/pigment-img-macro.webp",
+  "w": 1600,
+  "h": 1600,
+  "kb": 866
+ },
+ {
+  "design": "singularity",
+  "kind": "image",
+  "name": "Equations",
+  "src": "singularity/script.webp",
+  "thumb": "plates/singularity-script.webp",
+  "w": 3072,
+  "h": 1728,
+  "kb": 416
+ },
+ {
+  "design": "solitude",
+  "kind": "video",
+  "name": "Lantern field",
+  "src": "solitude/drift.mp4",
+  "thumb": "plates/solitude-drift.webp",
+  "w": 1920,
+  "h": 1080,
+  "kb": 2306
+ },
+ {
+  "design": "solitude",
+  "kind": "video",
+  "name": "Open door",
+  "src": "solitude/leave.mp4",
+  "thumb": "plates/solitude-leave.webp",
+  "w": 1920,
+  "h": 1080,
+  "kb": 1204
+ },
+ {
+  "design": "solitude",
+  "kind": "video",
+  "name": "Falling star",
+  "src": "solitude/wander.mp4",
+  "thumb": "plates/solitude-wander.webp",
+  "w": 1920,
+  "h": 1080,
+  "kb": 2156
+ },
+ {
+  "design": "solitude",
+  "kind": "video",
+  "name": "Lake house",
+  "src": "solitude/remember.mp4",
+  "thumb": "plates/solitude-remember.webp",
+  "w": 1920,
+  "h": 1080,
+  "kb": 1194
+ },
+ {
+  "design": "solitude",
+  "kind": "video",
+  "name": "Light rift",
+  "src": "solitude/see.mp4",
+  "thumb": "plates/solitude-see.webp",
+  "w": 1920,
+  "h": 1080,
+  "kb": 1430
+ },
+ {
+  "design": "solitude",
+  "kind": "video",
+  "name": "Homecoming",
+  "src": "solitude/return.mp4",
+  "thumb": "plates/solitude-return.webp",
+  "w": 1920,
+  "h": 1080,
+  "kb": 1723
+ },
+ {
+  "design": "solitude",
+  "kind": "image",
+  "name": "Night garden",
+  "src": "solitude/garden.webp",
+  "thumb": "plates/solitude-garden.webp",
+  "w": 2028,
+  "h": 1140,
+  "kb": 166
+ },
+ {
+  "design": "sumi",
+  "kind": "image",
+  "name": "Ink storm",
+  "src": "sumi/storm.webp",
+  "thumb": "plates/sumi-storm.webp",
+  "w": 2560,
+  "h": 2560,
+  "kb": 887
+ },
+ {
+  "design": "sumi",
+  "kind": "image",
+  "name": "Red ink",
+  "src": "sumi/red.webp",
+  "thumb": "plates/sumi-red.webp",
+  "w": 2048,
+  "h": 1158,
+  "kb": 337
+ },
+ {
+  "design": "terra",
+  "kind": "image",
+  "name": "Canyon house",
+  "src": "terra/poster.webp",
+  "thumb": "plates/terra-poster.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 331
+ },
+ {
+  "design": "tideline",
+  "kind": "image",
+  "name": "Cliff house",
+  "src": "tideline/hero.webp",
+  "thumb": "plates/tideline-hero.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 448
+ },
+ {
+  "design": "verdant",
+  "kind": "image",
+  "name": "Water garden",
+  "src": "verdant/garden.webp",
+  "thumb": "plates/verdant-garden.webp",
+  "w": 2560,
+  "h": 1440,
+  "kb": 779
+ },
+ {
+  "design": "verdant",
+  "kind": "image",
+  "name": "River steps",
+  "src": "verdant/river.webp",
+  "thumb": "plates/verdant-river.webp",
+  "w": 1800,
+  "h": 1195,
+  "kb": 393
+ },
+ {
+  "design": "verdant",
+  "kind": "image",
+  "name": "Roof walk",
+  "src": "verdant/roof.webp",
+  "thumb": "plates/verdant-roof.webp",
+  "w": 1800,
+  "h": 1195,
+  "kb": 410
+ },
+ {
+  "design": "verdant",
+  "kind": "image",
+  "name": "Quarry walk",
+  "src": "verdant/quarry.webp",
+  "thumb": "plates/verdant-quarry.webp",
+  "w": 1800,
+  "h": 1195,
+  "kb": 497
+ },
+ {
+  "design": "verdant",
+  "kind": "image",
+  "name": "Winter garden",
+  "src": "verdant/winter.webp",
+  "thumb": "plates/verdant-winter.webp",
+  "w": 1800,
+  "h": 1195,
+  "kb": 502
+ }
+]

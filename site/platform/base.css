@@ -401,6 +401,8 @@ a { color: inherit; text-decoration: none; }
 .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
 [data-page='library'] .nav [data-nav='library'],
 [data-page='pricing'] .nav [data-nav='pricing'],
+[data-page='backgrounds'] .nav [data-nav='backgrounds'],
+[data-page='mcp'] .nav [data-nav='mcp'],
 [data-page='submit'] .nav [data-nav='submit'],
 [data-page='contact'] .nav [data-nav='contact'] {
   color: var(--text);

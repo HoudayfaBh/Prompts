@@ -8,6 +8,8 @@ the designs. `npm run dev`, then http://localhost:4100.
 | --- | --- |
 | `catalog/designs.mjs` | Type, industry, styles, Free/Pro, featured order and date of every design. The spotlight list. |
 | `catalog/prompts/<slug>.md` | The prompt for each design. |
+| `catalog/backgrounds.json` | The Backgrounds page: pictures and films that fill a hero or a whole section of a design, with previews in `site/public/plates/`. Written by `python3 scripts/backgrounds.py` (edit its list, then run it). |
+| `catalog/colors.json` | The library's colour filter: the palette and each design's colours, measured from its cover. Written by `python3 scripts/colors.py`; run it again after adding a design or changing a cover. |
 | `catalog/plugin.mjs` | Vite plugin: the `virtual:catalog` data, header/footer partials, the stand-in API routes, the source zips. |
 | `site/index.html` | The library (`?d=<slug>` opens a design). |
 | `site/{pricing,signin,signup,checkout,account,contact,submit}/` | The other pages. |

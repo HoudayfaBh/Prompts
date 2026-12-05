@@ -22,8 +22,8 @@
     <div class="shade" aria-hidden="true"></div>
     <div class="light" aria-hidden="true"></div>
     <div class="top-copy">
-      <h1 class="display">Live websites,<br><span>and the prompts behind them.</span></h1>
-      <p>Hero sections, landing pages and complete websites. Open any of them live, copy the prompt that made it, take the code.</p>
+      <h1 class="display"><span class="l">Live websites,</span> <span class="l">and their <em>prompts</em>.</span></h1>
+      <p><span class="l">Hero sections, landing pages and full websites.</span> <span class="l">Open them live, copy the prompt, take the code.</span></p>
       <div class="actions">
         <a class="btn btn-primary btn-lg" href="%root%pricing/" data-top-cta><span>Get unlimited access</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg></a>
       </div>
@@ -32,48 +32,47 @@
   </section>
 
   <section class="library" id="library" aria-label="Library">
-    <aside class="side" data-side aria-label="Filters">
-      <div class="side-head">
-        <strong>Filters</strong>
-        <button class="icon-btn" type="button" data-f-close aria-label="Close filters"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
-      </div>
-      <div class="side-body" data-side-body></div>
-      <div class="side-foot">
-        <button class="btn btn-glass" type="button" data-f-clear>Clear</button>
-        <button class="btn btn-light" type="button" data-f-done>Show results</button>
-      </div>
-    </aside>
-
-    <div class="lib-main">
-      <div class="toolbar-wrap">
-        <div class="toolbar">
-          <label class="search">
+    <div class="toolbar-wrap">
+      <!-- Sort on the left, access on the right, and between them a small
+           search that opens into every filter. -->
+      <div class="toolbar">
+        <div class="tb tb-l"><div class="segmented sorts" role="tablist" aria-label="Sort" data-sort></div></div>
+        <div class="finder" data-finder>
+          <div class="search" data-search-box>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg>
-            <span class="sr-only">Search designs</span>
-            <input type="search" placeholder="Search designs" autocomplete="off" spellcheck="false" data-search>
-            <kbd data-kbd>/</kbd>
+            <input type="search" placeholder="Search designs" autocomplete="off" spellcheck="false" aria-label="Search designs" aria-controls="finder-panel" aria-expanded="false" data-search>
             <button class="clear" type="button" aria-label="Clear search" data-search-clear hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
-          </label>
-          <button class="btn btn-glass filters-btn" type="button" aria-expanded="false" data-filters-btn>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6h8M15.5 6h1M3.5 14h1M8.5 14h8"/><circle cx="13.5" cy="6" r="2"/><circle cx="6.5" cy="14" r="2"/></svg>
-            <span>Filters</span><span class="n"></span>
-          </button>
-          <div class="segmented sorts" role="tablist" aria-label="Sort" data-sort></div>
+            <button class="fp-reset" type="button" data-fp-clear hidden>Clear filters</button>
+            <button class="filter-pill" type="button" aria-controls="finder-panel" aria-expanded="false" data-filter-toggle><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6h8M15.5 6h1M3.5 14h1M8.5 14h8"/><circle cx="13.5" cy="6" r="2"/><circle cx="6.5" cy="14" r="2"/></svg><span class="n" data-filter-n></span></button>
+          </div>
+          <div class="finder-panel" id="finder-panel" data-panel inert>
+            <div class="fp-types" role="group" aria-label="Type" data-types></div>
+            <div class="fp-facets">
+              <section class="fp-row"><h3>Industry</h3><div class="rail"><div class="line" data-industries></div></div></section>
+              <section class="fp-row"><h3>Colour</h3><div class="rail"><div class="line" data-colors></div></div></section>
+            </div>
+          </div>
         </div>
-        <div class="segmented types-m" role="tablist" aria-label="Type" data-types-m></div>
-        <div class="active-row" data-active></div>
+        <div class="tb tb-r">
+          <div class="access-dd" data-access-dd>
+            <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" data-access-btn></button>
+            <div class="dd-menu" role="listbox" aria-label="Access" data-access-menu></div>
+          </div>
+        </div>
       </div>
+      <div class="active-row" data-active></div>
+    </div>
 
-      <ul class="grid" data-grid></ul>
+    <ul class="grid" data-grid></ul>
 
-      <div class="empty" data-empty hidden>
-        <span class="orb" aria-hidden="true"></span>
-        <h3 data-empty-q>Nothing matches</h3>
-        <p>Try a broader word, or clear the filters to see the whole library.</p>
-        <button class="btn btn-glass" type="button" data-reset>Show every design</button>
-      </div>
+    <div class="empty" data-empty hidden>
+      <span class="orb" aria-hidden="true"></span>
+      <h3 data-empty-q>Nothing matches</h3>
+      <p>Try a broader word, or clear the filters to see the whole library.</p>
+      <button class="btn btn-glass" type="button" data-reset>Show every design</button>
     </div>
   </section>
+  <div class="finder-scrim" data-scrim aria-hidden="true"></div>
 
 </main>
 <!--footer-->

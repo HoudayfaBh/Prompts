@@ -19,7 +19,7 @@ const ROOT = at('');
 const pkg = JSON.parse(readFileSync(at('package.json'), 'utf8'));
 
 /** Platform pages, each site/<page>/index.html. */
-export const pages = ['pricing', 'signin', 'signup', 'checkout', 'account', 'contact', 'submit'];
+export const pages = ['pricing', 'backgrounds', 'mcp', 'signin', 'signup', 'checkout', 'account', 'contact', 'submit', 'banners'];
 
 const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]);
@@ -58,12 +58,19 @@ function stack(slug) {
 
 const wordCount = (s) => (s.match(/\S+/g) ?? []).length;
 
+/** Each design's colours and the palette they come from (scripts/colors.py). */
+const colorData = () => {
+  const f = at('catalog/colors.json');
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : { palette: [], designs: {} };
+};
+
 /** The designs the library lists. */
 const listed = () => heroes().filter((h) => !cat.hidden.includes(h.slug));
 
 /** Everything the platform pages need to know about the library. */
 export function catalog() {
   const today = new Date().toISOString().slice(0, 10);
+  const colors = colorData().designs;
   return listed().map((h, i) => {
     const m = cat.designs[h.slug] ?? { type: 'landing', industry: 'culture', styles: [], access: 'pro', rank: 100 + i, added: today };
     const preview = ['mp4', 'webm'].filter((ext) => existsSync(at(`site/public/previews/${h.slug}.${ext}`)));
@@ -77,8 +84,17 @@ export function catalog() {
       preview,
       prompt: prompt ? { words: wordCount(prompt), lead: prompt.split('\n').slice(0, 10).join('\n').slice(0, 640) } : null,
       stack: stack(h.slug),
+      colors: colors[h.slug] ?? [],
     };
   });
+}
+
+/** The picture and film plates of listed designs (scripts/backgrounds.py). */
+export function backgrounds() {
+  const f = at('catalog/backgrounds.json');
+  if (!existsSync(f)) return [];
+  const ok = new Set(listed().map((h) => h.slug));
+  return JSON.parse(readFileSync(f, 'utf8')).filter((b) => ok.has(b.design));
 }
 
 /** A design as a standalone Vite project, zipped. Returns the zip's path. */
@@ -167,6 +183,8 @@ export function platform() {
     load: (id) => (id === RESOLVED ? `export default ${JSON.stringify({
       designs: catalog(),
       types: cat.types, typeLabels: cat.typeLabels, industries: cat.industries, styles: cat.styles, spotlight: cat.spotlight,
+      backgrounds: backgrounds(),
+      colors: colorData().palette,
     })};` : null),
     configureServer(server) {
       server.middlewares.use(api);

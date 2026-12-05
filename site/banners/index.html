@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-root="%root%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Banner · Promptinspo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="%root%brand/favicon.svg" type="image/svg+xml">
+  <!-- Headline candidates, for the font switcher on this page only. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500..900&family=Gabarito:wght@500..900&family=Outfit:wght@500..900&display=swap">
+  <script type="module" src="../platform/pages/banners.ts"></script>
+</head>
+<body data-page="%page%">
+<!--header-->
+<!-- A lab page: the chosen top band, with headline options to try on it.
+     Not linked from the site. -->
+<main class="wrap bn-page">
+  <div class="bn-intro">
+    <div>
+      <h1 class="display">Banner</h1>
+      <p class="lede">The top of the library: the painted pond, the grass, water light, or reeded glass. Move over them, and try the headline's words, case and font.</p>
+    </div>
+    <div class="bn-fonts" role="group" aria-label="Headline font" data-fonts></div>
+  </div>
+
+  <section class="bn-item">
+    <header class="bn-head"><span class="bn-k">A</span><h2>Pond</h2><p>A painted pond from above. Click the water to drop a stone; moving over it leaves faint rings.</p></header>
+    <div class="bn" data-v="pond"><canvas></canvas></div>
+  </section>
+  <section class="bn-item">
+    <header class="bn-head"><span class="bn-k">B</span><h2>Grass</h2><p>A man lying in deep blue grass, painted. A light breeze passes through it; move through it and it leans, then lets go.</p><div class="bn-wind" role="group" aria-label="Breeze" data-wind><button type="button" data-w="0.6">Softer</button><button type="button" data-w="1" aria-pressed="true">Medium</button><button type="button" data-w="1.6">Stronger</button></div></header>
+    <div class="bn" data-v="grass"><canvas></canvas></div>
+  </section>
+  <section class="bn-item">
+    <header class="bn-head"><span class="bn-k">C</span><h2>Water</h2><p>Light through rippled water, drawn into moving threads, brightest where the lamp is.</p></header>
+    <div class="bn" data-v="caustics"><canvas></canvas></div>
+  </section>
+  <section class="bn-item">
+    <header class="bn-head"><span class="bn-k">D</span><h2>Reeded glass</h2><p>Vertical glass panels, each rib a lens that bends the light behind it. Move over it.</p></header>
+    <div class="bn" data-v="reeded"><canvas></canvas></div>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>

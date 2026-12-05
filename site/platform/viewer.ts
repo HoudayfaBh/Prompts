@@ -6,8 +6,8 @@
 // poster from <slug>.webp); it plays muted and loops, like Motion Sites.
 import { card, save } from './card';
 import {
-  ambient, ambientNow, coverUrl, designs as all, formatDate, industryLabel, posterUrl, previewSources, related, root,
-  styleLabel, typeLabel, type Design,
+  LIVE_LINKS, ambient, ambientNow, coverUrl, designs as all, formatDate, industryLabel, liveUrl, posterUrl, previewSources, related, root,
+  colorName, styleLabel, typeLabel, type Design,
 } from './catalog';
 import { getPrompt } from './api';
 import { canUse, isSaved, session } from './session';
@@ -113,6 +113,7 @@ export function createViewer(list: () => Design[]): Viewer {
         ${main('btn-lg btn-block')}
         <div class="row">
           <button class="btn btn-glass btn-lg" type="button" data-code><span>${icon.download}</span><span>Download code</span></button>
+          ${LIVE_LINKS ? `<a class="icon-btn glass live-btn" href="${liveUrl(x)}" target="_blank" rel="noopener" title="Open live" aria-label="Open ${esc(x.name)} live in a new tab">${icon.arrowUpRight}</a>` : ''}
           <button class="icon-btn glass save${isSaved(x.slug) ? ' on' : ''}" type="button" data-save data-slug="${x.slug}" aria-pressed="${isSaved(x.slug)}" aria-label="Save">${isSaved(x.slug) ? icon.heartFill : icon.heart}</button>
         </div>
         <p class="note">${note}</p>
@@ -123,7 +124,8 @@ export function createViewer(list: () => Design[]): Viewer {
     $('[data-specs]', info).innerHTML = `
         <div><dt>Type</dt><dd><a href="${root}?type=${x.type}" data-filter>${esc(typeLabel(x))}</a></dd></div>
         <div><dt>Industry</dt><dd><a href="${root}?industry=${x.industry}" data-filter>${esc(industryLabel(x))}</a></dd></div>
-        <div><dt>Style</dt><dd>${x.styles.map((s) => `<a href="${root}?style=${s}" data-filter>${esc(styleLabel(s))}</a>`).join(', ')}</dd></div>
+        <div><dt>Style</dt><dd>${esc(x.styles.map(styleLabel).join(', '))}</dd></div>
+        ${x.colors.length ? `<div><dt>Colour</dt><dd>${x.colors.map((c) => `<a href="${root}?color=${c}" data-filter>${esc(colorName(c))}</a>`).join(', ')}</dd></div>` : ''}
         <div><dt>Built with</dt><dd>${esc(x.stack.join(' · '))}</dd></div>
         <div><dt>Added</dt><dd>${formatDate(x.added)}</dd></div>`;
     const dockSave = $('.v-dock [data-save]', root$);

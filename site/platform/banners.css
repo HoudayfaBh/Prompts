@@ -1,0 +1,112 @@
+/* The banner lab: top bands of glass and light, one copy block each, and a font switcher. */
+
+.bn-page { --hf: 'Inter Variable', Inter, system-ui, sans-serif; padding-top: 40px; padding-bottom: 80px; }
+.bn-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; margin-bottom: 34px; }
+.bn-intro h1 { font-family: var(--hf); font-weight: var(--hw, 620); letter-spacing: var(--hl, -0.038em); font-size: clamp(34px, 4vw, 52px); margin-bottom: 10px; }
+
+/* Headline fonts */
+.bn-fonts { display: flex; flex-wrap: wrap; gap: 6px; max-width: 900px; justify-content: flex-start; align-items: center; }
+.bn-fonts .case, .bn-wind { display: flex; gap: 2px; padding: 3px; margin-right: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.bn-fonts .case button, .bn-wind button { height: 30px; padding: 0 12px; box-shadow: none; background: none; font-size: 13px; }
+.bn-fonts .case button[aria-pressed='true'], .bn-wind button[aria-pressed='true'] { color: #0d0d0d; background: #ededed; }
+.bn-fonts button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color 0.2s, color 0.2s;
+}
+.bn-fonts button:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+.bn-fonts button[aria-pressed='true'] { color: #0d0d0d; background: #ededed; box-shadow: none; }
+.bn-fonts button small { font-size: 11px; font-weight: 500; opacity: 0.6; margin-left: 4px; }
+
+.bn-item { margin-top: 44px; }
+.bn-head { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; margin-bottom: 14px; }
+.bn-k { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--azure-ink); background: var(--glass); align-self: start; }
+.bn-head h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.bn-head p { font-size: 14px; color: var(--muted); max-width: 70ch; margin-top: 2px; }
+
+/* ---------- The band ---------- */
+
+.bn {
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  height: clamp(340px, 29vw, 420px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #090909;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  touch-action: pan-y;
+}
+.bn > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bn-copy {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 4;
+  width: min(620px, 56%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 clamp(24px, 3.6vw, 56px);
+  pointer-events: none;
+}
+.bn-copy > * { pointer-events: auto; }
+.bn-copy h1 { font-family: var(--hf); font-size: clamp(30px, 3vw, 44px); font-weight: var(--hw, 620); letter-spacing: var(--hl, -0.038em); line-height: 1.04; }
+.bn-copy h1 em { font-style: normal; }
+/* Two lines, in either case. */
+.bn-copy h1 .l { display: block; white-space: nowrap; }
+/* Caps: three short heavy lines, and the key word lit like the logo's glass. */
+.bn-page.caps .bn-copy { gap: 18px; width: min(800px, 62%); }
+.bn-page.caps .bn-copy h1 { text-transform: uppercase; font-size: calc(clamp(36px, 4vw, 60px) * var(--hs, 1)); line-height: 0.93; white-space: nowrap; }
+.bn-page.caps .bn-copy h1 .l { display: block; }
+.bn-page.caps .bn-copy h1 em {
+  background: linear-gradient(100deg, #dff6f6 0%, #a6e2e4 22%, #6bc8d9 42%, #eafafa 52%, #6bc8d9 62%, #308cb1 86%, #a6e2e4 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(107, 200, 217, 0.45));
+  text-shadow: none;
+  animation: bn-shine 7s ease-in-out infinite alternate;
+}
+@keyframes bn-shine { to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .bn-page.caps .bn-copy h1 em { animation: none; } }
+.bn-copy p { color: var(--text-2); font-size: 15.5px; line-height: 1.55; }
+/* Two lines: one sentence each. */
+.bn-copy p .l { display: block; white-space: nowrap; }
+.bn-copy .actions { margin-top: 6px; }
+
+/* A quiet zone behind the words, where the background is busy. */
+.bn-copy { text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35); }
+
+@media (max-width: 760px) {
+  .bn { height: auto; min-height: 420px; }
+  .bn-copy { position: relative; width: 100%; justify-content: flex-end; min-height: 420px; padding: 170px 18px 22px; }
+  .bn-copy h1 { font-size: 30px; }
+  .bn-copy h1 .l, .bn-copy p .l { white-space: normal; }
+  .bn-page.caps .bn-copy { width: 100%; }
+  .bn-copy p { font-size: 14px; }
+  .bn-copy { background: linear-gradient(0deg, rgba(9, 9, 9, 0.78), rgba(9, 9, 9, 0) 72%); }
+  .bn-page.caps .bn-copy h1 { font-size: calc(30px * var(--hs, 1)); white-space: normal; }
+  .bn-fonts { justify-content: flex-start; }
+}
+
+/* The breeze strength, to try on the grass. */
+.bn-wind { grid-row: 1 / span 2; grid-column: 3; align-self: center; margin-right: 0; }
+.bn-head:has(.bn-wind) { grid-template-columns: auto 1fr auto; }

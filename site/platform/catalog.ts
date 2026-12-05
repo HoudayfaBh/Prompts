@@ -2,7 +2,7 @@
 import data from 'virtual:catalog';
 
 export type Access = 'free' | 'pro';
-export type SortKey = 'featured' | 'newest' | 'az';
+export type SortKey = 'featured' | 'newest' | 'popular';
 
 export interface Design {
   slug: string;
@@ -20,6 +20,7 @@ export interface Design {
   preview: string[];
   prompt: { words: number; lead: string } | null;
   stack: string[];
+  colors: string[];
 }
 
 export interface Catalog {
@@ -29,6 +30,23 @@ export interface Catalog {
   industries: Record<string, string>;
   styles: Record<string, string>;
   spotlight: string[];
+  backgrounds: Background[];
+  colors: Swatch[];
+}
+
+/** A colour of the colour filter. */
+export interface Swatch { key: string; name: string; hex: string }
+
+/** A picture or film plate from a design, for the Backgrounds page. */
+export interface Background {
+  design: string;
+  kind: 'image' | 'video';
+  name: string;
+  src: string;
+  thumb: string;
+  w: number;
+  h: number;
+  kb: number;
 }
 
 export const catalog = data as Catalog;
@@ -44,6 +62,9 @@ export const posterUrl = (d: Design) => (d.poster ? root + d.poster : coverUrl(d
 export const coverSrcset = (d: Design) => (d.cover ? `${root}covers/${d.slug}-800.webp 800w, ${root}covers/${d.slug}.webp 1600w` : '');
 export const previewSources = (d: Design) => d.preview.map((ext) => ({ src: `${root}previews/${d.slug}.${ext}`, type: `video/${ext}` }));
 export const liveUrl = (d: Design) => `${root}${d.slug}/`;
+/** For now (while the team reviews every design): "Open live" links on cards
+ *  and in the viewer. Set to false to take them all away again. */
+export const LIVE_LINKS = true;
 export const designUrl = (d: Design) => `${root}?d=${d.slug}`;
 
 const newest = designs.reduce((m, d) => (d.added > m ? d.added : m), '');
@@ -53,6 +74,7 @@ export const isNew = (d: Design) => d.added === newest && Date.now() - Date.pars
 export const typeLabel = (d: Design) => catalog.typeLabels[d.type] ?? d.type;
 export const industryLabel = (d: Design) => catalog.industries[d.industry] ?? d.industry;
 export const styleLabel = (s: string) => catalog.styles[s] ?? s;
+export const colorName = (k: string) => catalog.colors.find((c) => c.key === k)?.name ?? k;
 
 export const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -64,22 +86,22 @@ export interface Query {
   type: string;
   q: string;
   industries: Set<string>;
-  styles: Set<string>;
+  colors: Set<string>;
   access: 'any' | Access;
   sort: SortKey;
 }
 
-export const emptyQuery = (): Query => ({ type: 'all', q: '', industries: new Set(), styles: new Set(), access: 'any', sort: 'featured' });
+export const emptyQuery = (): Query => ({ type: 'all', q: '', industries: new Set(), colors: new Set(), access: 'any', sort: 'featured' });
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const haystack = new Map(designs.map((d) => [d.slug, fold([
-  d.name, d.slug, d.description, typeLabel(d), industryLabel(d), ...d.styles.map(styleLabel), ...d.stack, d.access,
+  d.name, d.slug, d.description, typeLabel(d), industryLabel(d), ...d.styles.map(styleLabel), ...d.colors, ...d.stack, d.access,
 ].join(' '))]));
 
 export function matches(d: Design, q: Query, ignore?: 'type') {
   if (ignore !== 'type' && q.type !== 'all' && d.type !== q.type) return false;
   if (q.industries.size && !q.industries.has(d.industry)) return false;
-  if (q.styles.size && ![...q.styles].every((s) => d.styles.includes(s))) return false;
+  if (q.colors.size && !d.colors.some((c) => q.colors.has(c))) return false;
   if (q.access !== 'any' && d.access !== q.access) return false;
   const terms = fold(q.q).split(/\s+/).filter(Boolean);
   if (terms.length) {
@@ -89,12 +111,20 @@ export function matches(d: Design, q: Query, ignore?: 'type') {
   return true;
 }
 
+// Placeholder like counts until the API keeps real ones: steady per design.
+// Popular sorts by them; cards show them (plus one for your own like).
+export function baseLikes(slug: string) {
+  let h = 0;
+  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return 18 + (h % 64);
+}
+
 export function run(q: Query) {
   const list = designs.filter((d) => matches(d, q));
   const by: Record<SortKey, (a: Design, b: Design) => number> = {
     featured: (a, b) => a.rank - b.rank,
     newest: (a, b) => b.added.localeCompare(a.added) || a.rank - b.rank,
-    az: (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
+    popular: (a, b) => baseLikes(b.slug) - baseLikes(a.slug) || a.rank - b.rank,
   };
   return list.sort(by[q.sort]);
 }

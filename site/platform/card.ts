@@ -1,7 +1,7 @@
 // One design in a grid. The picture is the cover; a recorded preview plays
 // over it on hover (or, on touch screens, while the card is centred).
 import {
-  ambient, ambientNow, coverSrcset, coverUrl, designUrl, industryLabel, isNew, previewSources, typeLabel, type Design,
+  LIVE_LINKS, ambient, ambientNow, baseLikes, coverSrcset, coverUrl, designUrl, isNew, liveUrl, previewSources, typeLabel, type Design,
 } from './catalog';
 import { isPro, isSaved, session, toggleSaved } from './session';
 import { authModal } from './shell';
@@ -28,12 +28,13 @@ export function card(d: Design, opts: CardOptions = {}) {
       ${d.preview.length ? '<span class="tag-preview"><i></i>Preview</span>' : ''}
     </a>
     <div class="over">
+      ${LIVE_LINKS ? `<a class="live" href="${liveUrl(d)}" target="_blank" rel="noopener" aria-label="Open ${esc(d.name)} live in a new tab">${icon.arrowUpRight}<span>Live</span></a>` : ''}
       <button class="save like${isSaved(d.slug) ? ' on' : ''}" type="button" aria-pressed="${isSaved(d.slug)}" aria-label="Like ${esc(d.name)}">${likeInner(d.slug)}</button>
     </div>
     <div class="meta">
       <div class="t">
         <div class="n"><a class="name" href="${designUrl(d)}" data-open>${esc(d.name)}</a>${isNew(d) ? '<span class="badge badge-new">New</span>' : ''}</div>
-        <span class="sub">${esc(typeLabel(d))} · ${esc(industryLabel(d))}</span>
+        <span class="sub">${esc(typeLabel(d))}</span>
       </div>
       <div class="b">${badges(d)}</div>
     </div>
@@ -69,13 +70,6 @@ export function card(d: Design, opts: CardOptions = {}) {
 
 /* ---------- Saving (shown as likes) ---------- */
 
-// Placeholder like counts until the API keeps real ones: steady per design,
-// a little higher for the designs ranked first, plus one for your own like.
-function baseLikes(slug: string) {
-  let h = 0;
-  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return 18 + (h % 64);
-}
 export const likes = (slug: string) => baseLikes(slug) + (isSaved(slug) ? 1 : 0);
 const likeInner = (slug: string) => `${isSaved(slug) ? icon.heartFill : icon.heart}<span>${likes(slug)}</span>`;
 

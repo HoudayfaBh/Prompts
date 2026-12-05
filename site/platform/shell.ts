@@ -78,6 +78,8 @@ function mobileMenu() {
       </div>
       <nav>
         <a href="${root}">Library</a>
+        <a href="${root}backgrounds/">Backgrounds</a>
+        <a href="${root}mcp/">MCP</a>
         <a href="${root}pricing/">Pricing</a>
         <a href="${root}submit/">Submit</a>
         <a href="${root}contact/">Contact</a>

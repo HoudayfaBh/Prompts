@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-root="%root%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MCP · Promptinspo</title>
+  <meta name="description" content="The Promptinspo library inside your AI editor. Coming soon.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="%root%brand/favicon.svg" type="image/svg+xml">
+  <script type="module" src="../platform/pages/mcp.ts"></script>
+</head>
+<body data-page="%page%">
+<!--header-->
+<!-- Placeholder: the MCP server isn't built yet. -->
+<main class="wrap split mcp-page">
+  <div class="aura" aria-hidden="true"></div>
+  <div class="intro-col">
+    <span class="soon-pill"><i></i>Coming soon</span>
+    <h1 class="display">The library,<br>in your editor.</h1>
+    <p class="lede">Connect Promptinspo to Claude, Cursor or any MCP client. Search the designs, read a prompt and pull the code into your project without leaving it.</p>
+    <div class="reach">
+      <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg><span>Find designs by industry, colour or a few words</span><code>search_designs</code></div>
+      <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2.2"/><path d="M13 7V5.2A1.7 1.7 0 0 0 11.3 3.5H5.2a1.7 1.7 0 0 0-1.7 1.7v6.1A1.7 1.7 0 0 0 5.2 13H7"/></svg><span>Read the prompt behind any design</span><code>get_prompt</code></div>
+      <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></svg><span>Pull its full source code into your project</span><code>get_source</code></div>
+    </div>
+  </div>
+  <section class="panel mcp-card">
+    <div class="mc-head"><span class="label">Your MCP config</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<pre><code><span class="p">{</span>
+  <span class="k">"mcpServers"</span><span class="p">: {</span>
+    <span class="k">"promptinspo"</span><span class="p">: {</span>
+      <span class="k">"url"</span><span class="p">:</span> <span class="s">"https://mcp.promptinspo.com"</span><span class="p">,</span>
+      <span class="k">"headers"</span><span class="p">: {</span> <span class="k">"Authorization"</span><span class="p">:</span> <span class="s">"Bearer ••••••••"</span> <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span></code></pre>
+    <p class="mc-note">Included with Premium. We'll let you know the day it opens.</p>
+    <a class="btn btn-primary btn-lg" href="%root%pricing/" style="justify-self:start"><span>Go Premium</span></a>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>
