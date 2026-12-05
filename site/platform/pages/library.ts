@@ -11,6 +11,7 @@ import { glow } from '../glow';
 import { createWall } from '../wall';
 import { createGrass } from '../grass';
 import { createPond } from '../pond';
+import { createMeadow } from '../meadow';
 import '../library.css';
 
 initShell();
@@ -56,7 +57,8 @@ const top = $('[data-top]');
 // The band: the painted pond, alive, as a looping video (index.html,
 // pond.ts). ?hero=grass shows painted grass in a light breeze that leans
 // where the pointer moves instead (grass.ts); ?hero=2 shows the wall of
-// covers. Those two take the pond out of the band first.
+// covers; ?hero=meadow shows the night meadow from above, words centred
+// (meadow.ts). Those take the pond out of the band first.
 const ranked = [...designs].sort((a, b) => a.rank - b.rank);
 const hero = new URLSearchParams(location.search).get('hero');
 const leavePond = () => {
@@ -76,6 +78,12 @@ if (hero === '2') {
   top.classList.add('is-grass');
   top.style.setProperty('--grass', `url(${root}banners/grass.webp)`);
   createGrass(top);
+} else if (hero === 'meadow') {
+  // The night meadow from above, words centred (meadow.ts).
+  leavePond();
+  top.classList.add('is-meadow');
+  top.style.setProperty('--meadow', `url(${root}banners/meadow.webp)`);
+  createMeadow(top);
 } else {
   createPond(top);
 }

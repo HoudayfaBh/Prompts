@@ -191,6 +191,20 @@
 .top.is-band .top-copy .l { display: block; white-space: nowrap; }
 .top.is-band .top-copy p { font-size: 15.5px; max-width: none; }
 
+/* Meadow: the night meadow from above, edge to edge, words centred over a
+   soft dark pool; its foot fades into the page. Until WebGL draws, the still. */
+.top.is-meadow { margin-inline: calc(-1 * var(--gutter)); box-shadow: none; background: #06121b var(--meadow, none) 50% 50% / cover no-repeat; }
+.top.is-meadow.band-on { background: #06121b; }
+.top.is-meadow::after { opacity: 0; }
+.top.is-meadow .shade, .top.is-meadow.band-on .shade {
+  display: block;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0) 50%, rgba(8, 8, 8, 0.55) 78%, var(--bg) 100%),
+    radial-gradient(40% 62% at 50% 46%, rgba(4, 10, 16, 0.58) 0%, rgba(4, 10, 16, 0.3) 55%, rgba(4, 10, 16, 0) 100%);
+}
+.top.is-band.is-meadow .top-copy { max-width: none; align-items: center; text-align: center; padding-inline: calc(var(--gutter) + 17px); text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45); }
+.top.is-meadow .top-copy .actions { justify-content: center; }
+
 @media (max-width: 760px) {
   .top.is-band { min-height: 420px; }
   .top.is-grass { background-position: 74% 0; background-size: auto 66%; }
@@ -200,6 +214,7 @@
   .top.is-band .top-copy p { font-size: 14px; }
   .top.is-grass .shade { display: none; }
   .top.is-pond .shade, .top.is-pond.band-on .shade { background: linear-gradient(180deg, rgba(5, 10, 14, 0) 25%, rgba(5, 10, 14, 0.72) 62%, var(--bg) 100%); }
+  .top.is-band.is-meadow .top-copy { justify-content: center; padding: 28px 18px; background: none; }
 }
 
 /* ---------- Library: the finder ---------- */
