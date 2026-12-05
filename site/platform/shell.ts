@@ -13,6 +13,7 @@ import { money, off, termFeatures, termOrder, terms } from './plans';
 import { canUse, initials, isPro, planName, record, session, type Term } from './session';
 import { lightAll } from './glow';
 import { createPond } from './pond';
+import { frostGem, gem } from './card';
 import { $, busy, el, esc, icon, mark, modal, rules, segmented, toast, validate } from './ui';
 
 /* ---------- Header ---------- */
@@ -28,7 +29,7 @@ function renderAccount() {
     return;
   }
   slot.innerHTML = `
-    ${isPro() ? '' : `<a class="btn btn-glass btn-sm hide-sm" href="${root}pricing/">${icon.sparkle}<span>Upgrade</span></a>`}
+    ${isPro() ? '' : `<a class="btn btn-primary btn-sm hide-sm" href="${root}pricing/">${gem()}<span>Get Premium</span></a>`}
     <div class="account-menu">
       <button type="button" aria-haspopup="menu" aria-expanded="false" data-avatar>
         <span class="plan-tag">${planName(s.plan)}</span>
@@ -39,7 +40,7 @@ function renderAccount() {
         <a role="menuitem" href="${root}account/">${icon.user}Account</a>
         <a role="menuitem" href="${root}account/#saved">${icon.heart}Saved designs</a>
         <a role="menuitem" href="${root}account/#membership">${icon.card}Membership</a>
-        ${isPro() ? '' : `<a role="menuitem" href="${root}pricing/">${icon.sparkle}Upgrade to Premium</a>`}
+        ${isPro() ? '' : `<a role="menuitem" href="${root}pricing/">${frostGem()}Upgrade to Premium</a>`}
         <hr>
         <button role="menuitem" type="button" data-signout>${icon.logout}Sign out</button>
       </div>
