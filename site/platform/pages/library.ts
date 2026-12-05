@@ -12,6 +12,7 @@ import { createWall } from '../wall';
 import { createGrass } from '../grass';
 import { createPond } from '../pond';
 import { createMeadow } from '../meadow';
+import pondBand from '../partials/band.html?raw';
 import '../library.css';
 
 initShell();
@@ -54,38 +55,32 @@ function toUrl() {
 /* ---------- The wall ---------- */
 
 const top = $('[data-top]');
-// The band: the painted pond, alive, as a looping video (index.html,
-// pond.ts). ?hero=grass shows painted grass in a light breeze that leans
-// where the pointer moves instead (grass.ts); ?hero=2 shows the wall of
-// covers; ?hero=meadow shows the night meadow from above, words centred
-// (meadow.ts). Those take the pond out of the band first.
+// The band: the night meadow from above, alive, words centred (meadow.ts).
+// ?hero=pond puts the painted pond in instead, as a looping video (pond.ts,
+// partials/band.html); ?hero=grass shows painted grass in a light breeze
+// (grass.ts); ?hero=2 shows the wall of covers.
 const ranked = [...designs].sort((a, b) => a.rank - b.rank);
 const hero = new URLSearchParams(location.search).get('hero');
-const leavePond = () => {
-  top.querySelector<HTMLVideoElement>('.band-video')?.pause();
-  top.querySelectorAll('.band-media, .band-grain').forEach((n) => n.remove());
-  top.classList.remove('is-pond');
-};
+const leaveMeadow = () => top.classList.remove('is-meadow');
 if (hero === '2') {
-  leavePond();
+  leaveMeadow();
   top.classList.remove('is-band');
   top.dataset.glow = 'br';
   top.dataset.glowM = 'tr';
   glow(top);
   createWall(top, ranked, (d) => viewer.open(d));
 } else if (hero === 'grass') {
-  leavePond();
+  leaveMeadow();
   top.classList.add('is-grass');
   top.style.setProperty('--grass', `url(${root}banners/grass.webp)`);
   createGrass(top);
-} else if (hero === 'meadow') {
-  // The night meadow from above, words centred (meadow.ts).
-  leavePond();
-  top.classList.add('is-meadow');
-  top.style.setProperty('--meadow', `url(${root}banners/meadow.webp)`);
-  createMeadow(top);
-} else {
+} else if (hero === 'pond') {
+  leaveMeadow();
+  top.classList.add('is-pond');
+  top.insertAdjacentHTML('afterbegin', pondBand.replaceAll('%root%', root));
   createPond(top);
+} else {
+  createMeadow(top);
 }
 
 /* ---------- The finder: a small search that opens into every filter ---------- */

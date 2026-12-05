@@ -9,6 +9,7 @@
   <meta property="og:title" content="Promptinspo">
   <meta property="og:description" content="Websites worth staring at, and the prompts behind them.">
   <link rel="icon" href="%root%brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="%root%banners/meadow.webp" fetchpriority="high">
   <script type="module" src="./platform/pages/library.ts"></script>
   <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".site-header a, .site-footer a"},"eagerness":"moderate"}]}</script>
 </head>
@@ -16,9 +17,9 @@
 <!--header-->
 <main class="wrap">
 
-  <!-- The top band: the painted pond, alive (partials/band.html), tall here. -->
-  <section class="top is-band is-pond" data-top aria-label="Promptinspo">
-    <!--band-->
+  <!-- The top band: the night meadow from above, alive (meadow.ts), words
+       centred; ?hero=pond puts the painted pond (partials/band.html) here. -->
+  <section class="top is-band is-meadow" data-top aria-label="Promptinspo" style="--meadow:url(%root%banners/meadow.webp)">
     <div class="wall" data-wall aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
     <div class="light" aria-hidden="true"></div>
