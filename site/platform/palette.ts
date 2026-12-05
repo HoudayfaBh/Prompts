@@ -27,7 +27,7 @@ export function initPalette() {
   const still = (root: string) => `url(${root}banners/${meadowFile()})`;
   const root = html.dataset.root || './';
   document.querySelectorAll<HTMLElement>('.band-still').forEach((n) => { n.style.backgroundImage = still(root); });
-  document.querySelectorAll<HTMLElement>('.top.is-meadow').forEach((n) => n.style.setProperty('--meadow', still(root)));
+  document.querySelectorAll<HTMLElement>('.top.is-meadow').forEach((n) => { n.style.backgroundImage = still(root); });
   // Keep the palette on every link inside the site.
   const keep = (e: Event) => {
     const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;

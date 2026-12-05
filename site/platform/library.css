@@ -193,8 +193,9 @@
 
 /* Meadow: the night meadow from above, edge to edge, words centred over a
    soft dark pool; its foot fades into the page. Until WebGL draws, the still. */
-.top.is-meadow { margin-inline: calc(-1 * var(--gutter)); box-shadow: none; background: #06121b var(--meadow, none) 50% 50% / cover no-repeat; }
-.top.is-meadow.band-on { background: #06121b; }
+/* The still comes inline (index.html), so its address resolves from the page. */
+.top.is-meadow { margin-inline: calc(-1 * var(--gutter)); box-shadow: none; background-color: #06121b; background-position: 50% 50%; background-size: cover; background-repeat: no-repeat; }
+.top.is-meadow.band-on { background-image: none !important; }
 .top.is-meadow::after { opacity: 0; }
 .top.is-meadow .shade, .top.is-meadow.band-on .shade {
   display: block;

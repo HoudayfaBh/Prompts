@@ -61,7 +61,7 @@ const top = $('[data-top]');
 // (grass.ts); ?hero=2 shows the wall of covers.
 const ranked = [...designs].sort((a, b) => a.rank - b.rank);
 const hero = new URLSearchParams(location.search).get('hero');
-const leaveMeadow = () => top.classList.remove('is-meadow');
+const leaveMeadow = () => { top.classList.remove('is-meadow'); top.style.backgroundImage = ''; };
 if (hero === '2') {
   leaveMeadow();
   top.classList.remove('is-band');
