@@ -431,6 +431,9 @@
 /* ---------- Contact & submit ---------- */
 
 .split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 80px); align-items: start; padding-top: clamp(36px, 6vw, 88px); }
+/* The pond band opens the page across both columns; the columns follow it. */
+.split > .page-band { grid-column: 1 / -1; }
+.split:has(> .page-band) { padding-top: 0; row-gap: clamp(28px, 4vw, 56px); }
 .split .intro-col { display: grid; gap: 18px; align-content: start; position: sticky; top: calc(var(--header) + 24px); }
 .split .intro-col h1 { font-size: clamp(40px, 5vw, 74px); }
 .split .form-card { padding: clamp(22px, 3vw, 36px); }

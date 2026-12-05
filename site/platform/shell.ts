@@ -3,13 +3,16 @@
 import '@fontsource-variable/inter/opsz.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource-variable/gabarito';
 import './base.css';
+import './band.css';
 
 import * as api from './api';
 import { coverUrl, root, type Design } from './catalog';
 import { money, off, termFeatures, termOrder, terms } from './plans';
 import { canUse, initials, isPro, planName, record, session, type Term } from './session';
 import { lightAll } from './glow';
+import { createPond } from './pond';
 import { $, busy, el, esc, icon, mark, modal, rules, segmented, toast, validate } from './ui';
 
 /* ---------- Header ---------- */
@@ -113,6 +116,8 @@ export function initShell() {
   addEventListener('pi:session', renderAccount);
   mobileMenu();
   lightAll();
+  // Every page but the library opens on the pond (the library picks its band).
+  document.querySelectorAll<HTMLElement>('.page-band.is-pond').forEach(createPond);
 }
 
 /* ---------- Auth modal ---------- */

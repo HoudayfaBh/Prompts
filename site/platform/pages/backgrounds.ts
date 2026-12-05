@@ -2,6 +2,7 @@
 // Anyone can look; downloading follows the design's own access (free with an
 // account, or Premium).
 import { bySlug, catalog, root, type Background, type Design } from '../catalog';
+import { frostGem, gem } from '../card';
 import { canUse, session } from '../session';
 import { authModal, initShell, upgradeModal } from '../shell';
 import { $, $$, el, esc, finePointer, icon, segmented, toast } from '../ui';
@@ -18,7 +19,7 @@ let shown: Background[] = [];
 const gridEl = $('[data-bg-grid]');
 const kindsEl = $('[data-kind]');
 const design = (b: Background) => bySlug.get(b.design) as Design;
-const lockIc = '<svg class="lk" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="4" y="8.6" width="12" height="9" rx="2.2" fill="currentColor"/></svg>';
+const lockIc = gem('lk');
 
 /* ---------- Downloading ---------- */
 
@@ -48,7 +49,7 @@ const tile = (b: Background, i: number) => {
     </button>
     <div class="cap">
       <span class="t"><b>${esc(b.name)}</b><a href="${root}?d=${d.slug}">${esc(d.name)}</a></span>
-      <button class="icon-btn" type="button" data-dl="${i}" aria-label="Download ${esc(b.name)}">${canUse(d) ? icon.download : d.access === 'pro' ? lockIc : icon.download}</button>
+      <button class="icon-btn" type="button" data-dl="${i}" aria-label="Download ${esc(b.name)}">${canUse(d) ? icon.download : d.access === 'pro' ? frostGem('lk') : icon.download}</button>
     </div>
   </li>`);
   const img = li.querySelector('img')!;

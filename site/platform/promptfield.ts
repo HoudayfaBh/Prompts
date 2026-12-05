@@ -104,7 +104,7 @@ function stream(designs: Design[]) {
     .replace(/[#*`>_]/g, '')
     .replace(/\s+/g, ' ')
     .replace(/[^\x20-\x7e]/g, ' ');
-  return text.trim() || 'Live websites, and the prompts behind them.';
+  return text.trim() || 'Websites worth staring at, and the prompts behind them.';
 }
 
 /** Word-wrapped to the grid, so lines read naturally inside the lens. */

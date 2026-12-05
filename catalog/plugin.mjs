@@ -217,6 +217,7 @@ export function platform() {
           .replace(/<body([^>]*)>/, (m) => `${m}\n${partial('sprite')}`)
           .replace('<!--header-->', () => partial('header'))
           .replace('<!--footer-->', () => partial('footer'))
+          .replace('<!--band-->', () => partial('band'))
           .replaceAll('%root%', root)
           .replaceAll('%page%', page || 'library');
       },

@@ -15,14 +15,14 @@ const still = reducedMotion();
 const arrow = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>';
 const COPY = `<div class="bn-copy">
   <h1 class="display" data-h></h1>
-  <p><span class="l">Hero sections, landing pages and full websites.</span> <span class="l">Open them live, copy the prompt, take the code.</span></p>
+  <p><span class="l">Hero sections, landing pages and full websites made with AI.</span> <span class="l">Watch each one, copy its prompt, take the code.</span></p>
   <div class="actions"><a class="btn btn-primary btn-lg" href="${root}pricing/"><span>Get unlimited access</span>${arrow}</a></div>
 </div>`;
 for (const b of $$('.bn')) b.insertAdjacentHTML('beforeend', COPY);
 
 // Short headlines, two lines each; the lit word is in <em>.
 const HEADLINES = [
-  ['Live websites,', 'and their <em>prompts</em>.'],
+  ['Make the web', 'worth <em>staring</em> at.'],
   ['Real websites.', 'Real <em>prompts</em>.'],
   ['See it live.', 'Copy the <em>prompt</em>.'],
 ];

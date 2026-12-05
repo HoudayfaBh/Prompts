@@ -12,7 +12,6 @@ import { glow } from '../glow';
 import { createWall } from '../wall';
 import { createGrass } from '../grass';
 import { createPond } from '../pond';
-import '@fontsource-variable/gabarito';
 import '../library.css';
 
 initShell();

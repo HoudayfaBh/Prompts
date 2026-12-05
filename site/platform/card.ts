@@ -3,20 +3,26 @@
 import {
   LIVE_LINKS, ambient, ambientNow, baseLikes, coverSrcset, coverUrl, designUrl, isNew, liveUrl, previewSources, typeLabel, type Design,
 } from './catalog';
-import { isPro, isSaved, session, toggleSaved } from './session';
+import { isSaved, session, toggleSaved } from './session';
 import { authModal } from './shell';
 import { el, esc, finePointer, icon, toast } from './ui';
 
 export interface CardOptions { sizes?: string; eager?: boolean; onOpen?: (d: Design) => void }
 
-// The lock shows what Premium opens; members see the tag without it.
-const lock = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="4" y="8.6" width="12" height="9" rx="2.2" fill="currentColor"/></svg>';
+// Premium's mark: a two-tone diamond. On its own it is a bright light blue,
+// icy at the top, with a cold glow (base.css .pro-gem); inside a button it
+// takes the button's colour.
+export const gem = (cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5h8l3.5 4.5h-15z" fill="currentColor"/><path d="M2.5 8h15L10 17.3z" fill="currentColor" opacity=".68"/></svg>`;
+let frosts = 0;
+export const frostGem = (cls = '') => {
+  const id = `frost${frosts++}`;
+  return `<svg class="pro-gem${cls ? ` ${cls}` : ''}" viewBox="0 0 20 20" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="3.5" x2="0" y2="17.3"><stop offset="0" stop-color="#c6eef6"/><stop offset=".5" stop-color="#7fd2ea"/><stop offset="1" stop-color="#45b4e0"/></linearGradient></defs><path d="M6 3.5h8l3.5 4.5h-15z" fill="url(#${id})"/><path d="M2.5 8h15L10 17.3z" fill="url(#${id})" opacity=".68"/></svg>`;
+};
 export function badges(d: Design) {
   return [
-    d.access === 'free' ? '<span class="badge badge-free">Free</span>' : `<span class="badge badge-pro${isPro() ? ' open' : ''}">${lock}Premium</span>`,
+    d.access === 'free' ? '<span class="badge badge-free">Free</span>' : `<span class="pro-mark" role="img" aria-label="Premium" title="Premium">${frostGem()}</span>`,
   ].join('');
 }
-addEventListener('pi:session', () => document.querySelectorAll('.badge-pro').forEach((b) => b.classList.toggle('open', isPro())));
 
 export function card(d: Design, opts: CardOptions = {}) {
   const sizes = opts.sizes ?? '(min-width: 1560px) 500px, (min-width: 900px) 31vw, (min-width: 640px) 47vw, 92vw';

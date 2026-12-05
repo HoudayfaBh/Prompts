@@ -231,14 +231,18 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.005em;
   white-space: nowrap;
 }
-/* Premium is a cerulean chip with a lock; Free stays a quiet grey so Premium stands out. */
+/* Premium is aqua ice, falling from the logo's light aqua into cerulean, with
+   a white diamond and word; Free stays a quiet grey so Premium stands out. */
 .badge-pro {
-  color: #eef8ff;
-  background: linear-gradient(180deg, #2d7fb8, #1a5486);
-  box-shadow: inset 0 1px 0 rgba(200, 232, 250, 0.3), 0 1px 2px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(4, 34, 52, 0.35);
+  background: linear-gradient(180deg, #80cddc 0%, #45a3c4 55%, #2a7ea6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(8, 61, 101, 0.35), 0 1px 2px rgba(0, 0, 0, 0.45);
 }
-.badge-pro svg { width: 12px; height: 12px; margin-left: -1px; }
-.badge-pro.open svg { display: none; }
+.badge-pro svg { width: 12px; height: 12px; margin-left: -1px; filter: drop-shadow(0 1px 1px rgba(4, 34, 52, 0.3)); }
+/* On cards, Premium is the frosted diamond alone (card.ts frostGem). */
+.pro-mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: none; }
+.pro-gem { width: 15px; height: 15px; overflow: visible; filter: drop-shadow(0 0 4px rgba(90, 190, 230, 0.75)); }
 .badge-free { color: rgba(239, 239, 239, 0.62); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
 /* A status that is on (the account's "Active"). */
 .badge-live { color: #b9f5dc; background: rgba(99, 230, 180, 0.12); box-shadow: inset 0 0 0 1px rgba(99, 230, 180, 0.2); }
