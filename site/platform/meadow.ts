@@ -6,6 +6,7 @@
 // Phones get fewer fireflies. Without WebGL the still shows (CSS).
 import { root } from './catalog';
 import { shaderBand } from './shaderband';
+import { fireflyTint, meadowFile, palette } from './palette';
 
 const N = 12;
 const WIND = 1;
@@ -17,6 +18,8 @@ uniform sampler2D uTex;
 uniform vec3 uBrush; // x, y (CSS px), presence
 uniform vec2 uVel;   // pointer velocity, px/s, eased
 uniform vec3 uFF[${N}]; // fireflies: x, y (CSS px), glow
+uniform vec3 uFC, uFH, uFL; // firefly core, halo, and the light they cast
+uniform float uSheen;       // how bright the gusts catch the light
 out vec4 o;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -56,7 +59,7 @@ void main() {
   vec3 col = texture(uTex, base - off * px).rgb;
   // A faint sheen where the gusts lean the grass; the pressed grass in shade.
   float sheen = g * (.6 + .4 * noise(vec2(qv.x / 110., qv.y / 16.)));
-  col *= 1. + sheen * .32 - (1. - g) * .05 * uWind - f * .22 + f * (1. - f) * .25;
+  col *= 1. + sheen * uSheen - (1. - g) * .05 * uWind - f * .22 + f * (1. - f) * .25;
 
   // Fireflies: a small bright core, a soft halo, and their light on the grass.
   vec3 glow = vec3(0.);
@@ -64,14 +67,14 @@ void main() {
     vec2 d = fc - uFF[i].xy;
     float r2 = dot(d, d);
     float a = uFF[i].z;
-    glow += a * (vec3(.9, 1., .98) * exp(-r2 / 5.) + vec3(.45, .85, .9) * (exp(-r2 / 70.) * .4 + exp(-r2 / 700.) * .08));
-    col += col * vec3(.5, .95, 1.) * a * exp(-r2 / 3600.) * .38;
+    glow += a * (uFC * exp(-r2 / 5.) + uFH * (exp(-r2 / 70.) * .4 + exp(-r2 / 700.) * .08));
+    col += col * uFL * a * exp(-r2 / 3600.) * .38;
   }
   o = vec4(col + glow, 1.);
 }`;
 
 export function createMeadow(el: HTMLElement): boolean {
-  const B = shaderBand(el, FRAG, ['uRes', 'uImg', 'uDpr', 'uTime', 'uWind', 'uTex', 'uBrush', 'uVel', 'uFF']);
+  const B = shaderBand(el, FRAG, ['uRes', 'uImg', 'uDpr', 'uTime', 'uWind', 'uTex', 'uBrush', 'uVel', 'uFF', 'uFC', 'uFH', 'uFL', 'uSheen']);
   if (!B) return false;
   const { g, U, canvas } = B;
   const n = matchMedia('(max-width: 760px)').matches ? 7 : N;
@@ -119,10 +122,13 @@ export function createMeadow(el: HTMLElement): boolean {
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
     g.uniform1i(U.uTex, 0);
     g.uniform2f(U.uImg, im.naturalWidth, im.naturalHeight);
+    const [fc, fh, fl] = fireflyTint();
+    g.uniform1f(U.uSheen, palette === 'pastel' ? .1 : .32);
+    g.uniform3fv(U.uFC, fc); g.uniform3fv(U.uFH, fh); g.uniform3fv(U.uFL, fl);
     ready = true;
     el.classList.add('band-on');
     if (B.still) B.redraw();
   };
-  im.src = `${root}banners/meadow.webp`;
+  im.src = `${root}banners/${meadowFile()}`;
   return true;
 }

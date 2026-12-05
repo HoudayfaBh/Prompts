@@ -7,6 +7,17 @@
 // light is soft, so nothing is lost) and only while the panel is on screen.
 // The panel keeps its CSS gradient underneath: no WebGL, no loss.
 import { finePointer, reducedMotion } from './ui';
+import { palette } from './palette';
+
+// The light's stops, from the source out (?palette= trials recolour them).
+const hex = (h: string) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3)).join(', ');
+const STOPS: Record<string, string[]> = {
+  '': ['#ebfbfb', '#dff6f6', '#a6e2e4', '#6bc8d9', '#308cb1', '#1c5b86', '#0f3c5c', '#0a1d2b', '#080808'],
+  sunset: ['#fff4e4', '#ffe0b9', '#fbc49e', '#f7a383', '#709fad', '#3f7486', '#255c70', '#12303b', '#080808'],
+  pastel: ['#ffffff', '#f9e6db', '#eadcf1', '#d4c7f4', '#a9b6e6', '#6f6aa6', '#403a68', '#201c33', '#080808'],
+};
+const RAMP = `vec3 ${STOPS[palette].map((c, i) => `c${i} = vec3(${hex(c)})`).join(', ')};`;
+const FAR = { '': '.12, .435, .6', sunset: '.44, .62, .68', pastel: '.6, .72, .86' }[palette];
 
 /** Shared GLSL: the folio sweep and its ramp, also used by the prompt field. */
 export const SWEEP_GLSL = `
@@ -25,9 +36,7 @@ float sweepR(vec2 uv, vec2 A, vec2 R, float t) {
 }
 // The logo's glass from the light out: the stops of the CSS corner light.
 vec3 lightRamp(float r) {
-  vec3 c0 = vec3(.92, .985, .985), c1 = vec3(.875, .965, .965), c2 = vec3(.651, .886, .894),
-       c3 = vec3(.42, .784, .851), c4 = vec3(.188, .549, .694), c5 = vec3(.11, .357, .525),
-       c6 = vec3(.059, .235, .361), c7 = vec3(.039, .114, .169), c8 = vec3(.031, .031, .031);
+  ${RAMP}
   if (r < 0.) return mix(c1, c0, smoothstep(0., -.25, r));
   if (r < .12) return mix(c1, c2, r / .12);
   if (r < .24) return mix(c2, c3, (r - .12) / .12);
@@ -60,7 +69,7 @@ void main() {
   vec3 col = lightRamp(sweepR(uv, A, R, uTime));
   // The far corner answers in marine.
   vec2 fb = (uv - uB - vec2(.08 * sin(uTime * .17), .09 * cos(uTime * .2))) / vec2(.75, .95);
-  col += vec3(.12, .435, .6) * .34 * exp(-dot(fb, fb) * 2.4);
+  col += vec3(${FAR}) * .34 * exp(-dot(fb, fb) * 2.4);
   // Dither, so the long falloff never bands.
   col += (hash(gl_FragCoord.xy + fract(uTime)) - .5) / 255.;
   o = vec4(col, 1.);

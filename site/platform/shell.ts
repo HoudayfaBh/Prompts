@@ -13,6 +13,8 @@ import { money, off, termFeatures, termOrder, terms } from './plans';
 import { canUse, initials, isPro, planName, record, session, type Term } from './session';
 import { lightAll } from './glow';
 import { createMeadow } from './meadow';
+import { initPalette } from './palette';
+import './palettes.css';
 import { frostGem, gem } from './card';
 import { $, busy, el, esc, icon, mark, modal, rules, segmented, toast, validate } from './ui';
 
@@ -109,6 +111,7 @@ function mobileMenu() {
 
 export function initShell() {
   document.documentElement.dataset.root ||= root;
+  initPalette();
   const header = $('[data-header]');
   const onScroll = () => header?.classList.toggle('scrolled', scrollY > 4);
   addEventListener('scroll', onScroll, { passive: true });

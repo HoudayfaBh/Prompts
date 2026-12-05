@@ -1,0 +1,101 @@
+/* Colour trials (palette.ts): ?palette=sunset and ?palette=pastel. Each
+   recolours the headline's lit word, the light buttons and the pricing
+   light; the meadow still and its fireflies change in meadow.ts. */
+
+/* ---------- Sunset: cream #FFE0B9, peach #F7A383, haze #709FAD, teal #255C70 ---------- */
+
+:root[data-palette='sunset'] {
+  --glass: linear-gradient(180deg, #ffffff 0%, #fff9f1 40%, #ffeedb 78%, #ffe4c6 100%);
+  --azure-ink: #14323d;
+  --light:
+    radial-gradient(75% 95% at 104% -8%, rgba(112, 159, 173, 0.42) 0%, rgba(37, 92, 112, 0.2) 36%, rgba(37, 92, 112, 0) 66%),
+    radial-gradient(115% 105% at -4% 108%, #ffe0b9 0%, #fbc49e 8%, #f7a383 18%, #b9a2a0 31%, #709fad 45%, #255c70 60%, #12303b 78%, #080808 100%);
+}
+:root[data-palette='sunset'] h1.display em {
+  background: linear-gradient(100deg, #ffe0b9 0%, #fbc49e 22%, #f7a383 42%, #fff1de 52%, #f7a383 62%, #709fad 86%, #ffe0b9 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(247, 163, 131, 0.38));
+}
+:root[data-palette='sunset'] .btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(37, 92, 112, 0.28), 0 0 0 1px rgba(247, 163, 131, 0.5), 0 8px 22px -10px rgba(247, 163, 131, 0.8);
+}
+:root[data-palette='sunset'] .btn-primary:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(37, 92, 112, 0.3), 0 0 0 1px rgba(247, 163, 131, 0.7), 0 12px 30px -10px rgba(247, 163, 131, 1);
+}
+:root[data-palette='sunset'] .is-meadow,
+:root[data-palette='sunset'] .band-still { background-color: #255c70; }
+:root[data-palette='sunset'] .top.is-meadow .shade {
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0) 50%, rgba(8, 8, 8, 0.55) 78%, var(--bg) 100%),
+    radial-gradient(40% 62% at 50% 46%, rgba(16, 34, 42, 0.6) 0%, rgba(16, 34, 42, 0.3) 55%, rgba(16, 34, 42, 0) 100%);
+}
+
+/* ---------- Pastel: blush #F9E6DB, lilac #D4C7F4, aqua #B6E0E7, lime #EBF2D2 ---------- */
+
+:root[data-palette='pastel'] {
+  --glass: linear-gradient(180deg, #ffffff 0%, #fbf9ff 40%, #f1ecfc 78%, #e9e3fa 100%);
+  --azure-ink: #28223f;
+  --light:
+    radial-gradient(75% 95% at 104% -8%, rgba(182, 224, 231, 0.32) 0%, rgba(182, 224, 231, 0.12) 36%, rgba(182, 224, 231, 0) 66%),
+    radial-gradient(115% 105% at -4% 108%, #f9e6db 0%, #ead8ee 8%, #d4c7f4 18%, #a9a6dc 31%, #6f6aa6 45%, #403a68 60%, #201c33 78%, #080808 100%);
+}
+/* On dark ground the lit word is the pastel itself... */
+:root[data-palette='pastel'] h1.display em {
+  background: linear-gradient(100deg, #f9e6db 0%, #d4c7f4 22%, #b6e0e7 42%, #ffffff 52%, #b6e0e7 62%, #ebf2d2 86%, #f9e6db 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(212, 199, 244, 0.4));
+}
+:root[data-palette='pastel'] .btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(80, 70, 120, 0.22), 0 0 0 1px rgba(212, 199, 244, 0.55), 0 8px 22px -10px rgba(182, 224, 231, 0.8);
+}
+:root[data-palette='pastel'] .btn-primary:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(80, 70, 120, 0.26), 0 0 0 1px rgba(212, 199, 244, 0.75), 0 12px 30px -10px rgba(182, 224, 231, 1);
+}
+:root[data-palette='pastel'] .is-meadow,
+:root[data-palette='pastel'] .band-still { background-color: #d4c7f4; }
+
+/* ...over the bright pastel meadow the words go dark, the lit word deeper. */
+:root[data-palette='pastel'] .top.is-meadow .shade {
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0) 60%, rgba(8, 8, 8, 0.45) 84%, var(--bg) 100%),
+    radial-gradient(42% 64% at 50% 46%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%);
+}
+:root[data-palette='pastel'] .page-band.is-meadow::before {
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0) 58%, rgba(8, 8, 8, 0.45) 84%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 60%);
+}
+:root[data-palette='pastel'] .is-meadow .top-copy,
+:root[data-palette='pastel'] .is-meadow .band-copy { text-shadow: none; }
+:root[data-palette='pastel'] .is-meadow h1.display { color: #221d36; }
+:root[data-palette='pastel'] .is-meadow h1.display em {
+  background: linear-gradient(100deg, #b88aa0 0%, #8a74d8 22%, #4f9fae 42%, #a593e6 52%, #4f9fae 62%, #7fa064 86%, #b88aa0 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: none;
+}
+:root[data-palette='pastel'] .is-meadow .top-copy p,
+:root[data-palette='pastel'] .is-meadow .band-copy > p { color: #3b3550; }
+:root[data-palette='pastel'] .is-meadow .soon-pill { color: #2c2644; background: rgba(255, 255, 255, 0.45); box-shadow: inset 0 0 0 1px rgba(80, 70, 120, 0.2); }
+:root[data-palette='pastel'] .is-meadow .soon-pill i { background: #8a74d8; box-shadow: 0 0 10px rgba(138, 116, 216, 0.8); }
+:root[data-palette='sunset'] .soon-pill i { background: #f7a383; box-shadow: 0 0 10px rgba(247, 163, 131, 0.9); }
+:root[data-palette='pastel'] .is-meadow .btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 1px rgba(80, 70, 120, 0.28), 0 10px 24px -10px rgba(34, 29, 54, 0.55);
+}
+
+/* Phones: the page bands set their words low, over the dark foot, so there
+   they stay light. */
+@media (max-width: 760px) {
+  :root[data-palette='pastel'] .page-band.is-meadow::before { background: linear-gradient(180deg, rgba(5, 10, 14, 0) 10%, rgba(5, 10, 14, 0.66) 44%, var(--bg) 100%); }
+  :root[data-palette='pastel'] .page-band.is-meadow h1.display { color: inherit; }
+  :root[data-palette='pastel'] .page-band.is-meadow h1.display em {
+    background: linear-gradient(100deg, #f9e6db 0%, #d4c7f4 22%, #b6e0e7 42%, #ffffff 52%, #b6e0e7 62%, #ebf2d2 86%, #f9e6db 100%) 0 0 / 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  :root[data-palette='pastel'] .page-band.is-meadow .band-copy > p { color: var(--text-2); }
+  :root[data-palette='pastel'] .page-band.is-meadow .soon-pill { color: var(--text-2); background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line-2); }
+  :root[data-palette='pastel'] .page-band.is-meadow .band-copy { text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35); }
+}
