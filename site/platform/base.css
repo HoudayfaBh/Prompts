@@ -64,8 +64,8 @@
   --r-xl: 22px;
   --pill: 999px;
 
-  --gutter: clamp(14px, 2.2vw, 28px);
-  --max: 1600px;
+  --gutter: clamp(12px, 1.15vw, 18px);
+  --max: 2560px;
   --header: 72px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
