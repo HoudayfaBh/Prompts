@@ -171,12 +171,44 @@
 /* Grass: until WebGL draws (or without it), the still picture, held to the right. */
 .top.is-grass { background: #090909 var(--grass, none) 74% 50% / cover no-repeat; }
 .top.is-grass.band-on { background: #090909; }
-/* Pond: a looping video, held to the right where the light is; its first
-   frame shows until it plays (and stays, with reduced motion). Nothing over
-   it but a soft dark fade under the words. */
-.top.is-pond { background: #090909 var(--pond, none) 100% 50% / cover no-repeat; }
+/* Pond: a looping video, held to the right where the light is. It arrives
+   in layers, all in the page from the first paint: a tiny blurred pond
+   (inline), the still, then the video, which starts on the same frame; the
+   whole picture settles in from a touch closer. A fine film grain moves over
+   it, and a soft dark fade sits under the words. */
+.top.is-pond { background: #08141c; }
 .top.is-pond::after { opacity: 0; }
-.top.is-band .band-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 100% 50%; }
+.band-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #08141c 100% 50% / cover no-repeat; }
+.top.is-pond .band-media { animation: band-settle 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes band-settle { from { transform: scale(1.045); } }
+.band-media picture, .band-media img, .band-media video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 100% 50%; }
+.band-media img { opacity: 0; transition: opacity 0.6s ease; }
+.band-media img[data-on] { opacity: 1; }
+.band-media video { opacity: 0; transition: opacity 1s ease; }
+.top.band-on .band-media video { opacity: 1; }
+.band-grain { display: none; }
+.top.is-pond .band-grain {
+  display: block;
+  position: absolute;
+  inset: -60px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 200px;
+  animation: band-grain 0.9s steps(1) infinite;
+}
+@keyframes band-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-37px, 22px); }
+  40% { transform: translate(18px, -41px); }
+  60% { transform: translate(-12px, 33px); }
+  80% { transform: translate(41px, 9px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top.is-pond .band-media, .top.is-pond .band-grain { animation: none; }
+  .band-media video { display: none; }
+}
 .top.is-pond .shade, .top.is-pond.band-on .shade { display: block; background: linear-gradient(90deg, rgba(5, 10, 14, 0.34) 0%, rgba(5, 10, 14, 0.3) 15%, rgba(5, 10, 14, 0) 55%); }
 .top.is-grass .shade { background: linear-gradient(90deg, rgba(8, 8, 8, 0.55) 0%, rgba(8, 8, 8, 0.3) 30%, rgba(8, 8, 8, 0) 52%); }
 .top.is-band .top-copy { z-index: 4; gap: 18px; max-width: min(820px, 64%); text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35); }

@@ -16,8 +16,14 @@
 <!--header-->
 <main class="wrap">
 
-  <!-- A short band: every design on one wall, lit by the cursor. -->
-  <section class="top" data-top aria-label="Promptinspo">
+  <!-- The top band: the painted pond, alive (pond.ts). Its still is in the
+       page so it paints with the words; the looping video takes over. -->
+  <section class="top is-band is-pond" data-top aria-label="Promptinspo">
+    <div class="band-media" data-band-media aria-hidden="true" style="background-image:url(data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADQBQCdASowABUAPrVIn0mnJC2hMBVdUbAWiUATpl7ZNbO3yQHSHQJ4nSAjFq49ki0NwRabIVUAAP74amUs1yBprJ/CalSaWr3x5kbbP4uPt+ovH9PyCGcf6f5cjXG8SZwamL6oLoOMQe5LBMjrseLOGyygwP/3HL4Xr2KGsAqAeQ5hrq85BVHLxuv5voxvuufLyeyEl5Raw3IJGwWOCj3mDElFKeBxE8QLsu9vZEY+QLqmqlmlvI7eLLlKlfsmxgFoneB+QAA=)">
+      <picture><source media="(max-width: 760px)" srcset="%root%banners/pond-poster-phone.webp"><img src="%root%banners/pond-poster.webp" alt="" fetchpriority="high" onload="this.dataset.on=''"></picture>
+      <video class="band-video" muted loop playsinline autoplay preload="auto" disablepictureinpicture><source media="(max-width: 760px)" src="%root%banners/pond-loop-phone.mp4" type="video/mp4"><source src="%root%banners/pond-loop.mp4" type="video/mp4"></video>
+    </div>
+    <div class="band-grain" aria-hidden="true"></div>
     <div class="wall" data-wall aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
     <div class="light" aria-hidden="true"></div>

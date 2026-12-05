@@ -55,22 +55,30 @@ function toUrl() {
 /* ---------- The wall ---------- */
 
 const top = $('[data-top]');
-// The band: the painted pond, alive, as a looping video (pond.ts).
-// ?hero=grass shows painted grass in a light breeze that leans where the
-// pointer moves instead (grass.ts); ?hero=2 shows the wall of covers.
+// The band: the painted pond, alive, as a looping video (index.html,
+// pond.ts). ?hero=grass shows painted grass in a light breeze that leans
+// where the pointer moves instead (grass.ts); ?hero=2 shows the wall of
+// covers. Those two take the pond out of the band first.
 const ranked = [...designs].sort((a, b) => a.rank - b.rank);
 const hero = new URLSearchParams(location.search).get('hero');
+const leavePond = () => {
+  top.querySelector<HTMLVideoElement>('.band-video')?.pause();
+  top.querySelectorAll('.band-media, .band-grain').forEach((n) => n.remove());
+  top.classList.remove('is-pond');
+};
 if (hero === '2') {
+  leavePond();
+  top.classList.remove('is-band');
   top.dataset.glow = 'br';
   top.dataset.glowM = 'tr';
   glow(top);
   createWall(top, ranked, (d) => viewer.open(d));
 } else if (hero === 'grass') {
-  top.classList.add('is-band', 'is-grass');
+  leavePond();
+  top.classList.add('is-grass');
   top.style.setProperty('--grass', `url(${root}banners/grass.webp)`);
   createGrass(top);
 } else {
-  top.classList.add('is-band', 'is-pond');
   createPond(top);
 }
 
