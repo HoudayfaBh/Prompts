@@ -12,7 +12,7 @@ import { createWall } from '../wall';
 import { createGrass } from '../grass';
 import { createPond } from '../pond';
 import { createMeadow } from '../meadow';
-import pondBand from '../partials/band.html?raw';
+import pondBand from '../partials/pond.html?raw';
 import '../library.css';
 
 initShell();
@@ -57,7 +57,7 @@ function toUrl() {
 const top = $('[data-top]');
 // The band: the night meadow from above, alive, words centred (meadow.ts).
 // ?hero=pond puts the painted pond in instead, as a looping video (pond.ts,
-// partials/band.html); ?hero=grass shows painted grass in a light breeze
+// partials/pond.html); ?hero=grass shows painted grass in a light breeze
 // (grass.ts); ?hero=2 shows the wall of covers.
 const ranked = [...designs].sort((a, b) => a.rank - b.rank);
 const hero = new URLSearchParams(location.search).get('hero');

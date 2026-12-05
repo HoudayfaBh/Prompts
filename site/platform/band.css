@@ -66,6 +66,13 @@ h1.display em {
   .band-media video { display: none; }
 }
 
+/* ---------- The meadow ---------- */
+
+/* The still from the first paint, under the live canvas (meadow.ts). */
+.is-meadow { background: #06121b; }
+.band-still { position: absolute; inset: 0; z-index: 0; background: #06121b 50% 50% / cover no-repeat; }
+.page-band .band-gl { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; }
+
 /* ---------- The page band: every page but the library ---------- */
 
 .page-band {
@@ -90,13 +97,13 @@ h1.display em {
 }
 /* The pond bands run edge to edge, no frame, their foot fading into the
    page; the words line up with the logo above (as the library's band). */
-.page-band.is-pond { margin-inline: calc(-1 * var(--gutter)); box-shadow: none; }
-.page-band.is-pond::before {
+.page-band.is-pond, .page-band.is-meadow { margin-inline: calc(-1 * var(--gutter)); box-shadow: none; }
+.page-band.is-pond::before, .page-band.is-meadow::before {
   background:
     linear-gradient(180deg, rgba(8, 8, 8, 0) 42%, rgba(8, 8, 8, 0.55) 72%, var(--bg) 100%),
     linear-gradient(90deg, rgba(5, 10, 14, 0.5) 0%, rgba(5, 10, 14, 0.36) 22%, rgba(5, 10, 14, 0) 60%);
 }
-.page-band.is-pond .band-copy { padding-inline: calc(var(--gutter) + 17px); }
+.page-band.is-pond .band-copy, .page-band.is-meadow .band-copy { padding-inline: calc(var(--gutter) + 17px); }
 .page-band .band-copy {
   position: relative;
   z-index: 4;
@@ -114,7 +121,7 @@ h1.display em {
 
 @media (max-width: 760px) {
   .page-band { min-height: 340px; align-items: flex-end; }
-  .page-band::before, .page-band.is-pond::before { background: linear-gradient(180deg, rgba(5, 10, 14, 0) 10%, rgba(5, 10, 14, 0.66) 44%, var(--bg) 100%); }
+  .page-band::before, .page-band.is-pond::before, .page-band.is-meadow::before { background: linear-gradient(180deg, rgba(5, 10, 14, 0) 10%, rgba(5, 10, 14, 0.66) 44%, var(--bg) 100%); }
   .page-band .band-copy { max-width: none; padding: 120px 18px 22px; gap: 12px; }
   .page-band h1.display { font-size: 32px; }
   .page-band .band-copy > p:not(.offer) { font-size: 14px; }

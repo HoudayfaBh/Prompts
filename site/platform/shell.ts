@@ -12,7 +12,7 @@ import { coverUrl, root, type Design } from './catalog';
 import { money, off, termFeatures, termOrder, terms } from './plans';
 import { canUse, initials, isPro, planName, record, session, type Term } from './session';
 import { lightAll } from './glow';
-import { createPond } from './pond';
+import { createMeadow } from './meadow';
 import { frostGem, gem } from './card';
 import { $, busy, el, esc, icon, mark, modal, rules, segmented, toast, validate } from './ui';
 
@@ -121,8 +121,8 @@ export function initShell() {
   const cta = () => document.querySelectorAll<HTMLElement>('[data-top-cta]').forEach((a) => { a.hidden = isPro(); });
   cta();
   addEventListener('pi:session', cta);
-  // Every page but the library opens on the pond (the library picks its band).
-  document.querySelectorAll<HTMLElement>('.page-band.is-pond').forEach(createPond);
+  // Every page but the library opens on the night meadow (the library picks its band).
+  document.querySelectorAll<HTMLElement>('.page-band.is-meadow').forEach(createMeadow);
 }
 
 /* ---------- Auth modal ---------- */
