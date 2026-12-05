@@ -12,7 +12,7 @@
   /* As tall as leaves room for the first two rows of cards, titles included,
      under it (cards are a quarter of the width at 16:10, plus their titles
      and the bar), between a floor that still holds the words and 330px. */
-  --bh: clamp(262px, calc(100dvh - 246px - (100vw - 2 * var(--gutter) - 42px) * 0.3125), 330px);
+  --bh: clamp(360px, calc(100dvh - 246px - (100vw - 2 * var(--gutter) - 42px) * 0.3125), 410px);
   position: relative;
   height: var(--bh);
   margin-top: 4px;
