@@ -31,6 +31,7 @@ export function card(d: Design, opts: CardOptions = {}) {
     <a class="media" href="${designUrl(d)}" data-open tabindex="-1" aria-hidden="true">
       ${d.cover ? `<img src="${coverUrl(d)}" srcset="${coverSrcset(d)}" sizes="${sizes}" width="1600" height="1000" alt="" decoding="async" ${opts.eager ? 'fetchpriority="high"' : 'loading="lazy"'}>` : ''}
       <span class="sheen"></span>
+      ${isNew(d) ? '<span class="tag-new">New</span>' : ''}
       ${d.preview.length ? '<span class="tag-preview"><i></i>Preview</span>' : ''}
     </a>
     <div class="over">
@@ -39,7 +40,7 @@ export function card(d: Design, opts: CardOptions = {}) {
     </div>
     <div class="meta">
       <div class="t">
-        <div class="n"><a class="name" href="${designUrl(d)}" data-open>${esc(d.name)}</a>${isNew(d) ? '<span class="badge badge-new">New</span>' : ''}</div>
+        <div class="n"><a class="name" href="${designUrl(d)}" data-open>${esc(d.name)}</a></div>
         <span class="sub">${esc(typeLabel(d))}</span>
       </div>
       <div class="b">${badges(d)}</div>

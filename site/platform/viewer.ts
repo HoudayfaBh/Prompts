@@ -4,7 +4,7 @@
 //
 // A video is picked up from site/public/previews/<slug>.mp4 or .webm (and a
 // poster from <slug>.webp); it plays muted and loops, like Motion Sites.
-import { card, save } from './card';
+import { card, gem, save } from './card';
 import {
   LIVE_LINKS, ambient, ambientNow, coverUrl, designs as all, formatDate, industryLabel, liveUrl, posterUrl, previewSources, related, root,
   colorName, styleLabel, typeLabel, type Design,
@@ -105,7 +105,7 @@ export function createViewer(list: () => Design[]): Viewer {
       ? `<button class="btn btn-primary ${cls}" type="button" data-copy><span>${icon.copy}</span><span>Copy prompt</span></button>`
       : x.access === 'free'
         ? `<button class="btn btn-primary ${cls}" type="button" data-unlock><span>Sign up free</span></button>`
-        : `<button class="btn btn-primary ${cls}" type="button" data-unlock><span>Get unlimited access</span></button>`;
+        : `<button class="btn btn-primary ${cls}" type="button" data-unlock>${gem('gem-in')}<span>Unlock All</span></button>`;
     info.innerHTML = `
       <h1 class="display">${esc(x.name)}</h1>
       <p class="desc">${esc(x.description)}</p>
