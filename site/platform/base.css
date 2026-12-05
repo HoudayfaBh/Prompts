@@ -16,6 +16,9 @@
   --raise: #1b1b1d;
   --raise-2: #2b2b2e;
   --raise-3: #303033;
+  /* Faint, see-through greys for the controls (search, sort, access): they sit in the dark rather than on it. */
+  --tint: rgba(255, 255, 255, 0.045);
+  --tint-2: rgba(255, 255, 255, 0.09);
   /* Outline of a static box: barely there. Floating layers use --line-2. */
   --edge: rgba(255, 255, 255, 0.02);
   /* Dividers inside a box. */
@@ -50,7 +53,7 @@
     radial-gradient(75% 95% at 104% -8%, rgba(31, 111, 153, 0.42) 0%, rgba(8, 61, 101, 0.2) 36%, rgba(8, 61, 101, 0) 66%),
     radial-gradient(115% 105% at -4% 108%, #dff6f6 0%, #a6e2e4 8%, #6bc8d9 18%, #308cb1 31%, #1c5b86 45%, #0f3c5c 60%, #0a1d2b 78%, #080808 100%);
   /* The mark's glass, for a primary button: light at the top, cerulean below. */
-  --glass: linear-gradient(180deg, #c9f0f1 0%, #8fd8e3 34%, #5bb9d2 70%, #3f9fc2 100%);
+  --glass: linear-gradient(180deg, #ffffff 0%, #eefafb 40%, #d3eef3 78%, #bfe5ee 100%);
   /* Text in the light. */
   --aurora: linear-gradient(100deg, #c9f0f1 0%, #6bc8d9 45%, #308cb1 100%);
 
@@ -315,7 +318,7 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex;
   padding: 3px;
   border-radius: 11px;
-  background: var(--raise);
+  background: var(--tint);
   box-shadow: inset 0 0 0 1px var(--edge);
   isolation: isolate;
 }
@@ -343,7 +346,7 @@ a { color: inherit; text-decoration: none; }
   bottom: 3px;
   left: 0;
   border-radius: 8px;
-  background: var(--raise-2);
+  background: var(--tint-2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 3px rgba(0, 0, 0, 0.4);
   transition: transform 0.4s var(--ease), width 0.4s var(--ease);
 }

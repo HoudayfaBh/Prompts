@@ -62,9 +62,9 @@ export const posterUrl = (d: Design) => (d.poster ? root + d.poster : coverUrl(d
 export const coverSrcset = (d: Design) => (d.cover ? `${root}covers/${d.slug}-800.webp 800w, ${root}covers/${d.slug}.webp 1600w` : '');
 export const previewSources = (d: Design) => d.preview.map((ext) => ({ src: `${root}previews/${d.slug}.${ext}`, type: `video/${ext}` }));
 export const liveUrl = (d: Design) => `${root}${d.slug}/`;
-/** "Open live" links on cards and in the viewer. Off: visitors watch the
- *  recorded previews; set to true to bring the links back for a review. */
-export const LIVE_LINKS = false;
+/** For now (while the team reviews every design): "Open live" links on cards
+ *  and in the viewer. Set to false to take them all away again. */
+export const LIVE_LINKS = true;
 export const designUrl = (d: Design) => `${root}?d=${d.slug}`;
 
 const newest = designs.reduce((m, d) => (d.added > m ? d.added : m), '');

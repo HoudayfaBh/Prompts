@@ -248,7 +248,7 @@
   top: 0;
   height: 100%;
   border-radius: 12px;
-  background: rgba(27, 27, 29, 0.9);
+  background: var(--tint);
   backdrop-filter: blur(20px) saturate(1.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   box-shadow: inset 0 0 0 1px var(--line);
@@ -302,11 +302,11 @@
   font-weight: 540;
   white-space: nowrap;
   color: var(--text-2);
-  background: var(--raise);
+  background: var(--tint);
   box-shadow: inset 0 0 0 1px var(--edge);
   transition: color 0.2s, background-color 0.2s;
 }
-.dd-btn:hover, .access-dd.open .dd-btn { color: var(--text); background: var(--raise-2); }
+.dd-btn:hover, .access-dd.open .dd-btn { color: var(--text); background: var(--tint-2); }
 .dd-btn.set { color: var(--text); }
 .dd-btn > svg:last-child { width: 14px; height: 14px; color: var(--muted); transition: transform 0.3s var(--ease); }
 .access-dd.open .dd-btn > svg:last-child { transform: rotate(180deg); }
