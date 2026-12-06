@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NEGATIVE — An archive of analog photography</title>
+  <meta name="description" content="An archive of analog photography that you walk into. Film hangs in rows against a lightbox: translucent negatives that multiply the light behind them and swing as you pass. You go through the light, the frame burns to white, and a darkroom develops out of it, where twelve prints come up on their paper as you reach them. Any print can be taken down, read through a loupe and turned over to its negative.">
+  <meta name="theme-color" content="#d2371f">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230c0605'/%3E%3Crect x='7' y='6' width='18' height='20' fill='%23f08a1d'/%3E%3Ccircle cx='16' cy='16' r='5.2' fill='%230c0605'/%3E%3C/svg%3E">
+</head>
+<body class="loading" data-part="film" data-ground="dark">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#top" data-go="top" aria-label="Negative, back to the start">Negative<i aria-hidden="true"></i></a>
+    <p class="nav-mid">Archive of analog photography</p>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#prints" data-go="prints">The prints<b>12</b></a>
+      <a href="#colophon" data-go="end">Colophon</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <h1 class="sr">Negative. An independent archive of analog photography.</h1>
+    <p class="sr">Every photograph here began in reverse. Bright where it was dark, dark where it was bright, until light goes through it once more.</p>
+
+    <!-- The opening: film against the light. -->
+    <div class="foot" aria-hidden="true">
+      <p class="lede"><span class="ln"><span>An independent archive of analog photography.</span></span><span class="ln"><span>Twelve prints, and the film they came from.</span></span></p>
+      <p class="cue"><span class="ln"><span>Scroll to walk in</span></span><i></i></p>
+    </div>
+
+    <!-- The prints, as you walk the line. -->
+    <section class="walk" id="prints" aria-label="The prints">
+      <div class="plate" aria-live="polite">
+        <p class="plate-no"><b></b><span>of 12</span></p>
+        <h2 class="plate-title"><span class="ln"><span></span></span></h2>
+        <p class="plate-by"><span class="ln"><span></span></span></p>
+      </div>
+      <p class="hint"><span>Scroll to walk the line.</span><span>Click a print to take it down.</span></p>
+      <nav class="reel" aria-label="All twelve prints">
+        <div class="reel-film"></div>
+        <svg class="reel-mark" viewBox="0 0 60 44" aria-hidden="true"><path d="M5.5 6.2c9-2.4 39-3.6 49.6-1.2 1.6 8.600 1.200 26.400-.600 33.800-12 2.200-38.600 2.400-49.400.400C3.200 30.400 3 13.800 6.400 4.800"/></svg>
+      </nav>
+    </section>
+
+    <!-- One print, taken down. -->
+    <aside class="card" aria-hidden="true" inert>
+      <p class="card-no"><span class="ln"><span></span></span></p>
+      <h2 class="card-title"><span class="ln"><span></span></span></h2>
+      <p class="card-by"><span class="ln"><span></span></span></p>
+      <p class="card-note"></p>
+      <p class="card-tech"></p>
+      <div class="card-acts">
+        <button class="turn" type="button"><i aria-hidden="true"></i><span>Turn it over</span></button>
+        <span class="steps">
+          <button class="prev" type="button" aria-label="Previous print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+          <button class="next" type="button" aria-label="Next print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
+        </span>
+      </div>
+    </aside>
+    <button class="close" type="button" inert><span>Hang it back</span><i aria-hidden="true"></i></button>
+
+    <footer class="colophon" id="colophon">
+      <p class="col-a">Negative is an independent archive.<br>Every print is made by hand from the original film, and nothing here was ever a file.</p>
+      <p class="col-b"><a href="mailto:archive@negative.example">archive@negative.example</a><span>Visits by appointment</span></p>
+      <p class="col-c"><a href="#top" data-go="top">Back to the light</a></p>
+    </footer>
+
+    <div class="cursor" aria-hidden="true"><span>Take down</span></div>
+  </main>
+
+  <div class="load" aria-hidden="true"><b>00</b><span>/ 36</span></div>
+  <div class="track" aria-hidden="true"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

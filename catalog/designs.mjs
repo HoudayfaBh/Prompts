@@ -97,4 +97,5 @@ export const designs = {
   otto:         { type: 'website', industry: 'portfolio', styles: ['photo', 'scroll', 'cursor'],       access: 'pro', rank: 37, added: '2026-12-06' },
   district:     { type: 'website', industry: 'product',   styles: ['photo', 'scroll', 'cursor', 'editorial'], access: 'pro', rank: 38, added: '2026-12-06' },
   navarro:      { type: 'website', industry: 'portfolio', styles: ['photo', 'scroll', 'cursor'],       access: 'pro', rank: 39, added: '2026-12-06' },
+  negative:     { type: 'website', industry: 'culture',   styles: ['photo', '3d', 'scroll', 'cursor'], access: 'pro', rank: 41, added: '2026-12-06' },
 };
