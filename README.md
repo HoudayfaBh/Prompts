@@ -54,6 +54,7 @@ Work on one project: `npm run dev -w ronin`.
 | [altitude](site/altitude) | ALTITUDE |
 | [otto](site/otto) | OTTO |
 | [district](site/district) | DISTRICT |
+| [navarro](site/navarro) | NAVARRO |
 
 ## Add a hero
 

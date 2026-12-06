@@ -1,0 +1,13 @@
+The fonts in this folder were taken unmodified (Latin subset, WOFF2) from Google Fonts.
+
+  roboto-flex.woff2    Roboto Flex (variable: optical size, weight, width)
+                       SIL Open Font License, Version 1.1
+                       https://openfontlicense.org/open-font-license-official-text/
+
+  roboto-mono.woff2    Roboto Mono (variable weight)
+                       Apache License, Version 2.0
+                       https://www.apache.org/licenses/LICENSE-2.0
+
+Each family's copyright notice is on its Google Fonts page under "License".
+The Casa Ondina preview also uses Cormorant (SIL Open Font License 1.1), installed from the
+@fontsource-variable/cormorant package.

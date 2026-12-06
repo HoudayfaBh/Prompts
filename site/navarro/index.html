@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NAVARRO — One room, every colour</title>
+  <meta name="description" content="The portfolio of Elias Navarro, an independent designer and developer. He sits in a studio painted one colour, beside the laptop his work lives on. Point at a colour on its screen and the room repaints itself; open it and the laptop leaves the desk and comes at you until its screen is your screen. The work then takes the window one project per scroll, each one opens whole, and a list holds all the rest.">
+  <meta name="theme-color" content="#294bba">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23294bba'/%3E%3Cpath d='M9 23V9h3.400l7.200 8.600V9H23v14h-3.400l-7.200-8.600V23z' fill='%23f4efe4'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>html{background:#294bba}.js body.intro{visibility:hidden}</style>
+</head>
+<body class="intro">
+  <a class="skip" href="#work" data-go="work">Skip to the work</a>
+
+  <!-- the painted world: plates and coats of paint, drawn by room.ts -->
+  <canvas class="paint" aria-hidden="true"></canvas>
+
+  <!-- lettering painted on the wall: it sits between the paint and everything that stands in the room -->
+  <div class="walls" aria-hidden="true">
+    <p class="letters name" data-wall="hero"><span>N</span><span>A</span><span>V</span><span>A</span><span>R</span><span>R</span><span>O</span></p>
+    <div class="titles" data-wall="work">
+      <p class="letters title" data-i="0"><span>C</span><span>H</span><span>R</span><span>O</span><span>N</span><span>O</span><span>S</span></p>
+      <p class="letters title" data-i="1"><span>T</span><span>E</span><span>R</span><span>R</span><span>A</span></p>
+      <p class="letters title" data-i="2"><span>C</span><span>A</span><span>L</span><span>É</span><span>A</span></p>
+      <p class="letters title" data-i="3"><span>S</span><span>T</span><span>R</span><span>I</span><span>D</span><span>E</span></p>
+    </div>
+    <p class="letters hello" data-wall="contact"><span>S</span><span>A</span><span>Y</span><span class="gap"> </span><span>H</span><span>E</span><span>L</span><span>L</span><span>O</span></p>
+  </div>
+
+  <header class="top">
+    <a class="mark" href="#top" data-go="top" aria-label="Elias Navarro, back to the top"><b>Elias Navarro</b><span>Design &amp; development</span></a>
+    <nav aria-label="Sections">
+      <a href="#work" data-go="work">Work</a>
+      <a href="#about" data-go="about">About</a>
+      <a href="#practice" data-go="practice">Practice</a>
+      <a class="cta" href="#contact" data-go="contact">Start a project</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. the room -->
+    <section class="hero" id="top">
+      <h1 class="sr">Elias Navarro, designer and developer</h1>
+      <div class="room" data-room="hero">
+        <img class="plate-img" alt="" aria-hidden="true" decoding="async" draggable="false">
+        <img class="lp-shadow" data-src="shadow" alt="" aria-hidden="true" decoding="async" draggable="false">
+        <img class="man" data-src="man" alt="Elias Navarro sits behind a desk with his hands clasped, in a studio where the wall, the desk and everything on it are painted the same blue. His laptop stands open beside him." decoding="async" draggable="false">
+      </div>
+      <p class="say"><span class="ln"><span>Websites, designed</span></span> <span class="ln"><span>and built by the same</span></span> <span class="ln"><span>pair of hands.</span></span></p>
+      <p class="who">Independent designer and developer. Art direction, interface design and front-end for brands that want to be remembered.</p>
+      <div class="shelf">
+        <p class="shelf-l">Independent since 2015 <i aria-hidden="true"></i> Marseille</p>
+        <p class="cue"><span>Scroll</span><i aria-hidden="true"></i>or open the laptop</p>
+      </div>
+    </section>
+
+    <!-- 2. the work. Four projects take the screen one after another, then the list of all of them.
+         Scripts build the showcase (or the phone sheets) and each project's own view from these articles -->
+    <section class="work" id="work" aria-label="Selected work">
+      <div class="stage">
+        <article class="cap-i" data-i="0" data-slug="chronos" data-anchor="50% 0%" data-paint="#1f5c48" data-featured>
+          <p class="cap-n">01</p>
+          <h2>Chronos</h2>
+          <p class="cap-d">A watch taken apart on the page. Its 131 parts drift open as you scroll, and each one tells you what it does.</p>
+          <p class="cap-p">Chronos makes a few hundred watches a year, each assembled by one person over seven weeks. The site does what their workshop tour does: it opens the watch and lets you look, part by part, before it ever mentions a price.</p>
+          <p class="meta-i">Watchmaker<br>Art direction, 3D, build<br>2026</p>
+          <img class="shot" data-src="w-chronos-0" alt="The Chronos home page: a wristwatch pulled apart into its layers under the line One second, made by hand" decoding="async" draggable="false">
+        </article>
+        <article class="cap-i" data-i="1" data-slug="terra" data-paint="#b94b31" data-featured>
+          <p class="cap-n">02</p>
+          <h2>Terra</h2>
+          <p class="cap-d">A retreat cut into a canyon wall, sold with one long descent from the rim down to the water.</p>
+          <p class="cap-p">Terra has eleven rooms and no road to the door. The page follows the walk in: you start at the rim in full sun and reach the rooms, the pool and the booking form in the order a guest would.</p>
+          <p class="meta-i">Canyon retreat<br>Art direction, design, build<br>2025</p>
+          <img class="shot" data-src="w-terra-0" alt="The Terra home page: a hotel built into a red canyon wall with the name set large across it" decoding="async" draggable="false">
+        </article>
+        <article class="cap-i" data-i="2" data-slug="calea" data-paint="#157a7c" data-featured>
+          <p class="cap-n">03</p>
+          <h2>Caléa</h2>
+          <p class="cap-d">Twelve houses on the coast, shown the way you would walk them: from the gate to the water.</p>
+          <p class="cap-p">Caléa sells houses to people who will first see them on a phone, far away. The site is a slow visit, with the plans and the prices kept one tap from every picture.</p>
+          <p class="meta-i">Residences by the sea<br>Design, build<br>2025</p>
+          <img class="shot" data-src="w-calea-0" alt="The Caléa home page: a villa and its pool under flame trees, with the name written across the sky" decoding="async" draggable="false">
+        </article>
+        <article class="cap-i" data-i="3" data-slug="stride" data-paint="#3b2346" data-featured>
+          <p class="cap-n">04</p>
+          <h2>Stride</h2>
+          <p class="cap-d">A launch for a shoe built for the hours before light. It is live on the page: you turn it and take it apart.</p>
+          <p class="cap-p">One shoe, one page, six weeks. The brief was a film; we made the film interactive instead, so the shoe is rendered in the browser and every section is a different way of holding it.</p>
+          <p class="meta-i">Running shoe launch<br>Design, WebGL, build<br>2024</p>
+          <img class="shot" data-src="w-stride-0" alt="The Stride launch page: a running shoe with glowing stripes over the outlined word Stride" decoding="async" draggable="false">
+        </article>
+        <article class="cap-i" data-i="4" data-slug="underground" data-paint="#f2b01e">
+          <p class="cap-n">05</p>
+          <h2>Underground</h2>
+          <p class="cap-d">Clothes from below the street. The shop is a manga you walk down into, one panel per drop.</p>
+          <p class="cap-p">A Tokyo label that only sells in person, in subway corridors. Online it had to keep that feeling, so the catalogue is drawn: you go down the stairs, ride one stop, and the clothes are waiting on the platform.</p>
+          <p class="meta-i">Streetwear label<br>Identity online, illustration direction, build<br>2024</p>
+          <img class="shot" data-src="w-underground-0" alt="The Underground home page: an ink drawing of a figure in a yellow jacket at the top of subway stairs" decoding="async" draggable="false">
+        </article>
+        <article class="cap-i" data-i="5" data-slug="offseason" data-paint="#e2622b">
+          <p class="cap-n">06</p>
+          <h2>Offseason</h2>
+          <p class="cap-d">A kit shop that reads like the back page of a newspaper, written for the months nobody is watching.</p>
+          <p class="cap-p">Offseason makes training kit and publishes a paper about the unglamorous half of sport. We put the shop inside the paper: every product is a story first and an add-to-bag second.</p>
+          <p class="meta-i">Training kit<br>Editorial design, shop, build<br>2023</p>
+          <img class="shot" data-src="w-offseason-0" alt="The Offseason home page laid out as a newspaper front page with a hurdler jumping through the masthead" decoding="async" draggable="false">
+        </article>
+        <article class="cap-i" data-i="6" data-slug="altitude" data-paint="#4f6f86">
+          <p class="cap-n">07</p>
+          <h2>Altitude</h2>
+          <p class="cap-d">Mountain kit sorted by height. You climb the page from the treeline to the summit and dress on the way.</p>
+          <p class="cap-p">Altitude&#x27;s range was organised by product type, which is not how anyone packs. The site sorts it by elevation instead, and the navigation is the climb itself.</p>
+          <p class="meta-i">Mountain equipment<br>Art direction, design, build<br>2023</p>
+          <img class="shot" data-src="w-altitude-0" alt="The Altitude home page: four men in mountain clothing standing on the letters of the word Altitude" decoding="async" draggable="false">
+        </article>
+        <article class="cap-i" data-i="7" data-slug="uniform" data-paint="#5c6238">
+          <p class="cap-n">08</p>
+          <h2>Uniform</h2>
+          <p class="cap-d">Five men, twenty pieces. A wardrobe you put together by pointing at the people wearing it.</p>
+          <p class="cap-p">Uniform releases twenty pieces a year and nothing else. Instead of a grid of products, the site is five men standing in a room; point at what one of them is wearing and it steps forward.</p>
+          <p class="meta-i">Menswear<br>Design, build<br>2022</p>
+          <img class="shot" data-src="w-uniform-0" alt="The Uniform home page: five men in muted coats and knitwear standing under the word Uniform" decoding="async" draggable="false">
+        </article>
+        <article class="cap-i" data-i="8" data-slug="tideline" data-paint="#1f4e63">
+          <p class="cap-n">09</p>
+          <h2>Tideline</h2>
+          <p class="cap-d">Seven rooms on a basalt headland. The page is a line drawing until the tide brings the photograph in.</p>
+          <p class="cap-p">The hotel was not finished when the site had to launch, so we drew it. When the photographs came, we kept the drawing and let the two trade places as you scroll.</p>
+          <p class="meta-i">Hotel on a headland<br>Design, illustration, build<br>2022</p>
+          <img class="shot" data-src="w-tideline-0" alt="The Tideline home page: a low stone house on black cliffs above the sea" decoding="async" draggable="false">
+        </article>
+        <article class="cap-i" data-i="9" data-slug="forma" data-paint="#2f58b8">
+          <p class="cap-n">10</p>
+          <h2>Forma</h2>
+          <p class="cap-d">Hand-painted plates, sold from a tiled wall you can rearrange until it looks like your own kitchen.</p>
+          <p class="cap-p">Forma paints every plate by hand and never the same way twice. The shop shows them the way the studio does, hung on a wall, and lets you move them around before you choose.</p>
+          <p class="meta-i">Ceramics studio<br>Art direction, shop, build<br>2021</p>
+          <img class="shot" data-src="w-forma-0" alt="The Forma home page: painted plates among blue botanical drawings" decoding="async" draggable="false">
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. about -->
+    <section class="about" id="about">
+      <div class="about-in">
+        <p class="eyebrow">About</p>
+        <h2 class="big reveal"><span class="ln"><span><em class="w">I design it.</em></span></span> <span class="ln"><span><em class="n">I build it.</em></span></span></h2>
+        <div class="about-copy">
+          <p class="lead fade">For eleven years I have worked on both sides of the screen.</p>
+          <p class="fade">I trained as a graphic designer, learned to code so I could stop handing my layouts to someone else, and never went back. Today I take on four to six projects a year and stay on each of them from the first sketch to the last line of CSS.</p>
+          <p class="place fade">Based in Marseille. Working with teams across Europe and North America.</p>
+        </div>
+        <figure class="window" data-room="about">
+          <img class="plate-img" alt="" aria-hidden="true" decoding="async" draggable="false">
+          <img class="about-man" data-src="about-man" alt="Elias at his desk, one hand on the laptop keyboard, looking up from the screen." decoding="async" draggable="false">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. practice -->
+    <section class="practice" id="practice">
+      <p class="eyebrow">Practice</p>
+      <ol class="rows">
+        <li class="row" tabindex="0">
+          <span class="row-n">01</span>
+          <h3 class="row-t">Art direction</h3>
+          <p class="row-d">The idea, the look, the tone of voice. One clear direction, agreed before a single screen is drawn.</p>
+        </li>
+        <li class="row" tabindex="0">
+          <span class="row-n">02</span>
+          <h3 class="row-t">Web design</h3>
+          <p class="row-d">Layout, type and motion worked out in the browser, at real sizes, so nothing gets lost between a mock-up and the site.</p>
+        </li>
+        <li class="row" tabindex="0">
+          <span class="row-n">03</span>
+          <h3 class="row-t">Development</h3>
+          <p class="row-d">Hand-written front-end. Fast, accessible, and simple enough for the people who own it to keep editing.</p>
+        </li>
+        <li class="row" tabindex="0">
+          <span class="row-n">04</span>
+          <h3 class="row-t">Interaction</h3>
+          <p class="row-d">Scroll, hover and 3D, used where they help the story land and left out where they don’t.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. contact -->
+    <section class="contact" id="contact">
+      <div class="room" data-room="contact">
+        <img class="plate-img" alt="" aria-hidden="true" decoding="async" draggable="false">
+        <img class="contact-man" data-src="contact-man" alt="Elias stands in front of the blue wall with his closed laptop under his arm, smiling." decoding="async" draggable="false">
+      </div>
+      <div class="contact-in fade">
+        <p class="eyebrow">Contact</p>
+        <p class="contact-l">Got a project that deserves its own colour? Tell me about it.</p>
+        <a class="mail" href="mailto:hello@eliasnavarro.studio">hello@eliasnavarro.studio</a>
+      </div>
+      <footer class="foot">
+        <p>© 2026 Elias Navarro</p>
+        <ul>
+          <li><a href="#top" data-go="top">Instagram</a></li>
+          <li><a href="#top" data-go="top">LinkedIn</a></li>
+          <li><a href="#top" data-go="top">Read.cv</a></li>
+        </ul>
+        <a class="up" href="#top" data-go="top">Back to the desk</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- the laptop: cut from the hero photograph. It leaves the desk and comes at you until its screen is your screen -->
+  <div class="laptop">
+    <img class="lp deck" data-src="deck" alt="" aria-hidden="true" decoding="async" draggable="false">
+    <img class="lp side" data-src="side" alt="" aria-hidden="true" decoding="async" draggable="false">
+    <img class="lp front" data-src="front" alt="" aria-hidden="true" decoding="async" draggable="false">
+    <img class="lp lid" data-src="lid" alt="" aria-hidden="true" decoding="async" draggable="false">
+    <svg class="shell" aria-hidden="true" focusable="false"></svg>
+    <div class="glass">
+      <div class="display">
+        <!-- what the laptop shows at the desk: a poster for what is inside it. Opening it always starts at the first project -->
+        <div class="chart" role="button" aria-label="Open the selected work">
+          <span class="band" data-i="0"><b class="band-w"><span>S</span><span>E</span><span>L</span><span>E</span><span>C</span><span>T</span><span>E</span><span>D</span></b></span>
+          <span class="band" data-i="1"><b class="band-w"><span>W</span><span>O</span><span>R</span><span>K</span></b></span>
+          <span class="band" data-i="2"><b class="band-w"><span>2</span><span>0</span><span>2</span><span>1</span></b></span>
+          <span class="band" data-i="3"><b class="band-w"><span>2</span><span>0</span><span>2</span><span>6</span></b></span>
+        </div>
+      </div>
+      <i class="glare" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <!-- the work, full screen: built by main.ts from the articles in section 2 -->
+  <div class="show" role="region" aria-label="Selected work, one project per screen"></div>
+
+  <!-- one project, whole: filled in by main.ts when a project is opened -->
+  <div class="case" role="dialog" aria-modal="true" aria-label="Project" hidden data-lenis-prevent></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
