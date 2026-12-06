@@ -74,3 +74,14 @@
 @media (max-width: 760px) {
   :root[data-palette='pastel'] .page-band.is-meadow::before { background: linear-gradient(180deg, rgba(5, 10, 14, 0) 10%, rgba(5, 10, 14, 0.66) 44%, var(--bg) 100%); }
 }
+
+/* ---------- Premium's diamond (card.ts frostGem) in each palette ---------- */
+
+:root[data-palette='sunset'] .pro-gem { filter: drop-shadow(0 0 4px rgba(247, 163, 131, 0.8)); }
+:root[data-palette='sunset'] .pro-gem stop:nth-child(1) { stop-color: #fff1de; }
+:root[data-palette='sunset'] .pro-gem stop:nth-child(2) { stop-color: #fbb48c; }
+:root[data-palette='sunset'] .pro-gem stop:nth-child(3) { stop-color: #ee8a6a; }
+:root[data-palette='pastel'] .pro-gem { filter: drop-shadow(0 0 4px rgba(212, 199, 244, 0.85)); }
+:root[data-palette='pastel'] .pro-gem stop:nth-child(1) { stop-color: #ffffff; }
+:root[data-palette='pastel'] .pro-gem stop:nth-child(2) { stop-color: #d9cdf7; }
+:root[data-palette='pastel'] .pro-gem stop:nth-child(3) { stop-color: #a6d6e0; }
