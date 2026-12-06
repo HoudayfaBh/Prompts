@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UNIFORM — Menswear for every day</title>
+  <meta name="description" content="A menswear collection you browse by its men. Five of them stand in a studio line-up in front of the label's name; pick one and the others step out, an olive paper backdrop unrolls behind him and everything he is wearing leaves his body to lie flat beside him at one scale. Point at a piece, on him or on the table, and the rest of him dissolves into the paper so that only that garment is left standing.">
+  <meta name="theme-color" content="#ede7da">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ede7da'/%3E%3Cpath d='M9 8v10a7 7 0 0 0 14 0V8' fill='none' stroke='%236b6f51' stroke-width='4.2'/%3E%3C/svg%3E">
+</head>
+<body class="loading arriving">
+  <main>
+    <section class="stage" id="lineup" aria-label="The line-up">
+      <h1 class="sr">Uniform. Menswear for every day. Autumn–Winter line-up.</h1>
+
+      <!-- The name is the room's back wall: seven letters, each given the same width. -->
+      <div class="mark" aria-hidden="true"><span>U</span><span>N</span><span>I</span><span>F</span><span>O</span><span>R</span><span>M</span></div>
+
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <i class="bar" aria-hidden="true"></i>
+      <svg class="thread" aria-hidden="true"><circle r="3.5" /></svg>
+
+      <header class="top">
+        <a class="home" href="#lineup" aria-label="Uniform, back to the line-up"></a>
+        <p class="season">Autumn–Winter 2026</p>
+        <nav aria-label="Site">
+          <a href="#kit">The whole kit</a>
+          <button class="bag" type="button" aria-label="Bag">Bag <b>0</b></button>
+        </nav>
+      </header>
+
+      <!-- The line-up: a number under each man, his look's name when you are on him. -->
+      <ol class="roll"></ol>
+      <p class="lede"><b>Five men, twenty pieces.</b> Choose one to see what he is wearing.</p>
+
+      <!-- One man, and his clothes laid out beside him. -->
+      <div class="look" aria-live="polite">
+        <div class="head">
+          <p class="eyebrow"></p>
+          <h2 class="name"></h2>
+          <p class="line"></p>
+        </div>
+        <button class="back" type="button"><i></i>Line-up</button>
+        <ul class="caps"></ul>
+        <div class="foot">
+          <ol class="strip" aria-label="Looks"></ol>
+          <p class="sum"></p>
+          <button class="add" type="button"><span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit" id="kit" aria-labelledby="kit-title">
+      <div class="kit-head">
+        <h2 id="kit-title">Twenty pieces.<br><em>One wardrobe.</em></h2>
+        <p>Everything the five men are wearing, made to be worn with everything else. Take a look apart, or keep it whole.</p>
+      </div>
+      <div class="kit-grid"></div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <p class="end-line">The same thing, every day,<br><em>done properly.</em></p>
+    <div class="end-mark" aria-hidden="true"><span>U</span><span>N</span><span>I</span><span>F</span><span>O</span><span>R</span><span>M</span></div>
+    <div class="end-row">
+      <p>© 2026 Uniform Menswear</p>
+      <p><a href="#lineup">The line-up</a><a href="#kit">The whole kit</a><a href="#lineup">Stockists</a><a href="#lineup">Care</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
