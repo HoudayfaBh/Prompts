@@ -51,6 +51,7 @@ Work on one project: `npm run dev -w ronin`.
 | [offseason](site/offseason) | OFFSEASON |
 | [underground](site/underground) | UNDERGROUND |
 | [uniform](site/uniform) | UNIFORM |
+| [altitude](site/altitude) | ALTITUDE |
 | [otto](site/otto) | OTTO |
 
 ## Add a hero
