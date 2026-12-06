@@ -50,6 +50,7 @@ Work on one project: `npm run dev -w ronin`.
 | [sillage](site/sillage) | SILLAGE |
 | [offseason](site/offseason) | OFFSEASON |
 | [underground](site/underground) | UNDERGROUND |
+| [otto](site/otto) | OTTO |
 
 ## Add a hero
 

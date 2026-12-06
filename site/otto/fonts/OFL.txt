@@ -1,0 +1,12 @@
+The fonts in this folder are used only inside the four project previews.
+Each is published by its authors under the SIL Open Font License, Version 1.1,
+and was taken unmodified (Latin subset, WOFF2) from Google Fonts.
+
+  bagel-fat-one.woff2              Bagel Fat One
+  rozha-one.woff2                  Rozha One
+  unbounded.woff2                  Unbounded (variable weight)
+  dm-serif-display.woff2           DM Serif Display
+  dm-serif-display-italic.woff2    DM Serif Display Italic
+
+Licence text: https://openfontlicense.org/open-font-license-official-text/
+Each family's copyright notice is on its Google Fonts page under "License".
