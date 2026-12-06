@@ -95,4 +95,5 @@ export const designs = {
   uniform:      { type: 'website', industry: 'product',   styles: ['photo', 'cursor', 'editorial'], access: 'pro', rank: 35, added: '2026-12-06' },
   altitude:     { type: 'website', industry: 'product',   styles: ['photo', 'cursor', 'editorial'], access: 'pro', rank: 36, added: '2026-12-06' },
   otto:         { type: 'website', industry: 'portfolio', styles: ['photo', 'scroll', 'cursor'],       access: 'pro', rank: 37, added: '2026-12-06' },
+  district:     { type: 'website', industry: 'product',   styles: ['photo', 'scroll', 'cursor', 'editorial'], access: 'pro', rank: 38, added: '2026-12-06' },
 };

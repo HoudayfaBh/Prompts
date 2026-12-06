@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DISTRICT — Cut oversized, worn outside</title>
+  <meta name="description" content="A streetwear label shown as one walk across a painted concrete floor. Scrolling carries you past five men, one at a time, each standing at the edge of a field of colour with his corner of the district painted on it in letters stretched like road markings. Choose a man and the ground behind him stands up to become his wall; his four pieces hang swing tags, and resting on one lifts it off him like a cut sticker.">
+  <meta name="theme-color" content="#1b3bff">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b3bff'/%3E%3Crect x='5.5' y='5.5' width='21' height='21' rx='2' fill='none' stroke='%23efede6' stroke-width='1.6'/%3E%3Cpath d='M11 11h10M11 11v10h10M13.5 13.5l6 6M19.5 13.5l-6 6' fill='none' stroke='%23efede6' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E">
+</head>
+<body class="loading" data-mode="walk">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="District, back to the start">
+      <i class="logo-plate" lang="ja" aria-hidden="true">区</i>
+      <span class="logo-word">District</span>
+    </a>
+    <p class="nav-mid"><span>Drop 01</span><span>Autumn Winter 26</span></p>
+    <button class="bag" type="button" aria-label="Bag"><span>Bag</span><b>0</b></button>
+  </header>
+
+  <main id="top">
+    <!-- The walk: one man at a time. -->
+    <section class="intro" aria-label="District">
+      <h1 class="say"><span class="ln"><span>Cut oversized.</span></span><span class="ln"><span>Worn outside.</span></span></h1>
+      <p class="sub"><span class="ln"><span>Five men, five corners of one district.</span></span><span class="ln"><span>Drop 01 is theirs. Walk it.</span></span></p>
+    </section>
+
+    <div class="cards"></div>
+
+    <nav class="index" aria-label="The five looks"></nav>
+
+    <section class="outro" aria-label="Drop 01">
+      <h2 class="say"><span class="ln"><span>See you</span></span><span class="ln"><span>outside.</span></span></h2>
+      <p class="sub"><span class="ln"><span>Drop 01 lands on 12 December,</span></span><span class="ln"><span>online and at the shop under the tracks.</span></span></p>
+      <p class="outro-links"><a href="mailto:drop@district.example">drop@district.example</a><a href="#top" data-top>Back to the start</a></p>
+    </section>
+
+    <!-- One look: the ground behind him stood up. -->
+    <aside class="look" aria-hidden="true">
+      <header class="look-head">
+        <p class="look-no"><b></b><span lang="ja"></span></p>
+        <h2 class="look-name"><span class="ln"><span></span></span></h2>
+        <p class="look-who"><span class="ln"><span></span></span></p>
+      </header>
+      <ol class="rows"></ol>
+      <footer class="look-foot">
+        <p class="look-sum"><span>The full look</span><b></b></p>
+        <button class="add" type="button"><span>Add the look to bag</span></button>
+      </footer>
+    </aside>
+    <button class="close" type="button"><span>Back<em> to the street</em></span><i aria-hidden="true"></i></button>
+    <button class="next" type="button"><span></span><i aria-hidden="true"></i></button>
+
+    <div class="tags" aria-hidden="true"><svg class="strings"></svg></div>
+    <div class="cursor" aria-hidden="true"><span>Open</span></div>
+  </main>
+
+  <div class="track" aria-hidden="true"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

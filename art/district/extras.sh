@@ -1,0 +1,32 @@
+#!/bin/zsh
+# Garment label maps, product sheets and the floor. usage: ./extras.sh labels|sheets|floor|all
+cd "${0:A:h}"
+MAP='Exactly the photograph in the reference, pixel for pixel in the same position, size, pose and outline, converted into a flat colour-coded segmentation mask.'
+FLAT='Completely flat fills with hard edges: no shading, no texture, no folds, no outlines, no gradients, no text. The background is flat pure black #000000.'
+label() { ./gen.sh l_$1 2:3 2k gen/m_$1.png 0 "$MAP $2 $FLAT" }
+
+l_ren()   { label ren   'Fill the whole black bomber jacket (body, sleeves, rib collar, cuffs, hem and zip) with flat pure red #FF0000. Fill the long off-white T-shirt with flat pure blue #0000FF. Fill the wide grey trousers with flat pure green #00FF00. Fill both black shoes including their soles and laces with flat pure yellow #FFFF00. Fill all skin and hair (head, neck) and the white socks with flat pure white #FFFFFF.' }
+l_malik() { label malik 'Fill the whole blue anorak (body, sleeves, collar, pocket, cuffs, hem cords) with flat pure red #FF0000. Fill the grey hoodie (the hood around his neck, its drawstrings, and the grey hem showing below the anorak) with flat pure blue #0000FF. Fill the black trousers with flat pure green #00FF00. Fill both sneakers including soles and laces with flat pure yellow #FFFF00. Fill all skin and hair (head, neck, hands) with flat pure white #FFFFFF.' }
+l_arjun() { label arjun 'Fill the whole ecru chore jacket (body, sleeves, collar, pockets, buttons) with flat pure red #FF0000. Fill the blue and white striped rugby shirt including its collar with flat pure blue #0000FF. Fill the ecru trousers with flat pure green #00FF00. Fill both black loafers including soles with flat pure yellow #FFFF00. Fill all skin and hair (head, neck, hands) and the white socks with flat pure white #FFFFFF.' }
+l_finn()  { label finn  'Fill the whole grey overcoat (body, sleeves, lapels, and all of the coat lying on the floor) with flat pure red #FF0000. Fill the black hoodie (body, sleeves, hood) with flat pure blue #0000FF. Fill the off-white trousers with flat pure green #00FF00. Fill both black sneakers including soles with flat pure yellow #FFFF00. Fill all skin (face, neck, hands) and the black cap with flat pure white #FFFFFF.' }
+l_teo()   { label teo   'Fill the whole blue jersey (body, sleeves, black shoulder panels, off-white collar and cuffs) with flat pure red #FF0000. Fill the grey sling bag and its black strap with flat pure blue #0000FF. Fill the black jeans with flat pure green #00FF00. Fill both sneakers including soles and laces with flat pure yellow #FFFF00. Fill all skin and hair (head, neck, hands) and the thin chain with flat pure white #FFFFFF.' }
+
+SHEET='Product photography sheet for the web shop of a streetwear label: the four pieces worn by the man in the reference photograph, each photographed on its own with no person in the picture, arranged in a neat 2 by 2 grid with wide empty gaps between them, so that no item touches or overlaps another and nothing touches the edge of the picture. Clothes are shot as invisible ghost-mannequin product photographs, front view, filled out with natural volume as if worn, sleeves hanging relaxed, perfectly symmetrical and upright. Each piece is exactly the same design, colour, fabric and proportions as in the reference, including its small electric-blue woven tab; no other logos or text. Soft, even, neutral studio light, crisp focus, true colour, no cast shadows.'
+CUT='Isolated on a fully transparent background.'
+sheet() { ./gen.sh p_$1 1:1 2k gen/m_$1.png 1 "$SHEET $2 $CUT" }
+
+p_ren()   { sheet ren   'Top left: the oversized matte black nylon bomber jacket, zipped closed. Top right: the long heavyweight off-white T-shirt. Bottom left: the very wide pleated concrete-grey balloon trousers. Bottom right: the pair of chunky black leather derby shoes with thick commando soles, side by side, seen three-quarters from the front.' }
+p_malik() { sheet malik 'Top left: the oversized electric-blue half-zip shell anorak with its kangaroo pocket. Top right: the pale concrete-grey marl hoodie, hood up and empty. Bottom left: the very wide black nylon parachute trousers with cargo pockets and drawcord hems. Bottom right: the pair of chunky off-white running sneakers, side by side, seen three-quarters from the front.' }
+p_arjun() { sheet arjun 'Top left: the oversized ecru canvas chore jacket with three patch pockets, buttoned closed. Top right: the heavy rugby shirt with wide electric-blue and off-white stripes and a white collar. Bottom left: the very wide ecru canvas double-knee carpenter trousers. Bottom right: the pair of black leather penny loafers with chunky lug soles, side by side, seen three-quarters from the front.' }
+p_finn()  { sheet finn  'Top left: the very long oversized concrete-grey brushed wool overcoat with wide notch lapels, hanging closed. Top right: the heavyweight black hoodie, hood up and empty. Bottom left: the wide off-white heavy cotton twill trousers. Bottom right: the pair of black low-top leather sneakers with thick black rubber soles, side by side, seen three-quarters from the front.' }
+p_teo()   { sheet teo   'Top left: the oversized long-sleeved electric-blue goalkeeper jersey with black shoulder panels and off-white rib collar and cuffs. Top right: the compact concrete-grey nylon cross-body sling bag with its black webbing strap, seen from the front. Bottom left: the extremely wide baggy jeans in washed black denim. Bottom right: the pair of silver-grey retro running sneakers, side by side, seen three-quarters from the front.' }
+
+floor() { ./gen.sh concrete 1:1 2k - 0 'Top-down, perfectly flat, orthographic photograph of a smooth power-trowelled polished concrete floor filling the whole frame edge to edge. Pale neutral mid-grey with soft cloudy mottling, faint trowel swirls, a few fine hairline marks and tiny pores. Completely even light across the whole frame with no gradient, no vignette, no shadows, no reflections, no cracks, no joints, no stains, no objects. Uniform density of detail everywhere, like a seamless texture scan.' }
+
+case $1 in
+  labels) l_ren & l_malik & l_arjun & l_finn & l_teo & wait ;;
+  sheets) p_ren & p_malik & p_arjun & p_finn & p_teo & wait ;;
+  floor) floor ;;
+  all) l_ren & l_malik & l_arjun & l_finn & l_teo & p_ren & p_malik & p_arjun & wait; p_finn & p_teo & floor & wait ;;
+  *) $1 ;;
+esac

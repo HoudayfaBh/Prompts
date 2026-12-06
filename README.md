@@ -53,6 +53,7 @@ Work on one project: `npm run dev -w ronin`.
 | [uniform](site/uniform) | UNIFORM |
 | [altitude](site/altitude) | ALTITUDE |
 | [otto](site/otto) | OTTO |
+| [district](site/district) | DISTRICT |
 
 ## Add a hero
 
