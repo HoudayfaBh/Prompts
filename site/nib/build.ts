@@ -341,7 +341,7 @@ export function buildPen(pen: Pen, sh: Shared): Rig {
   const yT = L - topH;
   const capR = (y: number) => R * (1 - T * 0.75 * Math.pow(smooth(y0, yT, y), 1.3));
   const Rt = capR(yT);
-  const Ri = R - 1.0, yIn = pen.top === 'flat' || pen.top === 'step' ? L - 3.6 : yT - 0.6;
+  const Ri = R - 1.0, yIn = pen.top === 'flat' ? L - 3.6 : yT - 0.6;
   const cap: Pt[] = [[0, yIn], [Ri, yIn], [Ri, yIn], [Ri, y0], [Ri, y0], [R - 0.35, y0]];
   const innerEnd = 4; // profile index where the outside begins
   for (let k = 1; k <= 4; k++) { const a = (k / 4) * Math.PI / 2; cap.push([R - 0.35 + 0.35 * Math.sin(a), y0 + 0.35 - 0.35 * Math.cos(a)]); }

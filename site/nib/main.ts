@@ -56,12 +56,12 @@ function layout() {
   renderer.setPixelRatio(lay.dpr);
   renderer.setSize(lay.W, lay.H, false);
   const aspect = lay.W / lay.H;
-  const frac = lay.phone ? 0.36 : 0.56;               // pen height as a share of the screen
+  const frac = lay.phone ? 0.33 : 0.56;               // pen height as a share of the screen
   lay.Hv = 150 / frac;
   lay.Wv = lay.Hv * aspect;
   lay.S = lay.phone ? lay.Wv / 5.6 : Math.max(36, lay.Wv / 11.3);
   lay.G = lay.S * (lay.phone ? 0.32 : 0.52);
-  lay.groundFrac = lay.phone ? 0.655 : 0.785;
+  lay.groundFrac = lay.phone ? 0.6 : 0.74;
   camera.aspect = aspect;
   const D = lay.Hv / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const yc = (lay.groundFrac - 0.5) * lay.Hv;
@@ -70,6 +70,14 @@ function layout() {
   camera.lookAt(0, yc, 0);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
+  // the guide sheet's rules: baseline under the pens, waist where caps meet barrels, cap line at their tops
+  const ry = (y: number) => screen(new THREE.Vector3(0, y, 0)).y;
+  const rs = document.documentElement.style;
+  const base = ry(0), cap = ry(141);
+  rs.setProperty('--base', `${base}px`);
+  rs.setProperty('--waist', `${ry(85)}px`);
+  rs.setProperty('--cap', `${cap}px`);
+  rs.setProperty('--desc', `${base + (base - cap) * 0.3}px`);
   bloom.u.uRes.value.set(lay.W * lay.dpr, lay.H * lay.dpr);
   pad.size();
   loupe.size();
@@ -127,7 +135,7 @@ function rowPose(i: number, t: number): Pose {
   const drop = (1 - rise) * -(rigs[i].L + 60);
   return {
     x, y: s * 5 + a.lift + drop, z: s * 16, k: 1 + s * 0.04,
-    tilt: s * THREE.MathUtils.degToRad(8.5), spin,
+    tilt: -s * THREE.MathUtils.degToRad(9), spin,
     capX: 0, capY: a.cap, capZ: 0, capSpin: spin + a.cap * 0.075,
   };
 }
@@ -176,23 +184,25 @@ const cursor = $('.cursor');
 const view = $('.view');
 FAMILIES.forEach((f) => {
   const b = document.createElement('button');
-  b.type = 'button'; b.textContent = f; b.dataset.f = f;
+  b.type = 'button'; b.dataset.f = f;
+  b.innerHTML = `${f}<sup>${String(PENS.filter((p) => p.family === f).length).padStart(2, '0')}</sup>`;
   b.addEventListener('click', () => goFamily(f));
   tabs.append(b);
 });
-{
-  const all = document.createElement('button');
-  all.type = 'button'; all.textContent = 'All'; all.dataset.f = 'All';
-  all.addEventListener('click', () => go(0));
-  tabs.prepend(all);
-}
+const ticks = $('.ticks');
+PENS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', p.name);
+  b.addEventListener('click', () => go(i));
+  ticks.append(b);
+});
 
 let capEl: HTMLElement | null = null;
 function setCaption(i: number, dir: number) {
   const p = PENS[i];
   const el = document.createElement('div');
   el.className = `cap-in ${dir >= 0 ? 'below' : 'above'}`;
-  el.innerHTML = `<h2>${p.name}</h2><p class="meta">${p.material} / ${p.nib} nib</p><p class="price">${euro(p.price)}</p>`;
+  el.innerHTML = `<p class="no">No. ${String(i + 1).padStart(2, '0')} · ${p.family}</p><h2>${p.name}</h2><div class="side-note"><p class="meta">${p.material} / 18k ${p.nib} nib</p><p class="price">${euro(p.price)}</p></div>`;
   caption.append(el);
   void el.offsetWidth;
   el.classList.remove('below', 'above');
@@ -204,6 +214,7 @@ function setCaption(i: number, dir: number) {
   capEl = el;
   count.textContent = `${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
   for (const b of tabs.querySelectorAll<HTMLElement>('button')) b.classList.toggle('on', b.dataset.f === p.family);
+  ticks.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
 }
 
 // ---------------------------------------------------------------- navigation
@@ -217,8 +228,8 @@ function goFamily(f: string) {
   const i = PENS.findIndex((p) => p.family === f);
   if (i >= 0) go(i);
 }
-$('.arrow.prev').addEventListener('click', () => step(-1));
-$('.arrow.next').addEventListener('click', () => step(1));
+$('.step.prev').addEventListener('click', () => step(-1));
+$('.step.next').addEventListener('click', () => step(1));
 $('.back').addEventListener('click', () => close());
 const bag = $('.bag');
 $('.add').addEventListener('click', () => {
