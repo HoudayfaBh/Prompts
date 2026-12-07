@@ -79,6 +79,9 @@
   "architect": [
    "black"
   ],
+  "archive": [
+   "orange"
+  ],
   "aurel": [
    "blue",
    "red",
@@ -101,6 +104,26 @@
   "clause": [
    "grey"
   ],
+  "cove": [
+   "blue"
+  ],
+  "crunch": [
+   "white"
+  ],
+  "deck": [
+   "white",
+   "blue",
+   "yellow"
+  ],
+  "district": [
+   "white",
+   "grey",
+   "blue"
+  ],
+  "elsewhere": [
+   "black",
+   "brown"
+  ],
   "folio": [
    "red",
    "black",
@@ -109,6 +132,9 @@
   "forma": [
    "white",
    "blue"
+  ],
+  "heat": [
+   "pink"
   ],
   "hive": [
    "white"
@@ -121,11 +147,31 @@
   "marionette": [
    "black"
   ],
+  "masa": [
+   "blue",
+   "orange"
+  ],
+  "monolith": [
+   "white"
+  ],
   "musashi": [
+   "white"
+  ],
+  "navarro": [
+   "blue"
+  ],
+  "negative": [
+   "orange",
+   "brown"
+  ],
+  "nib": [
    "white"
   ],
   "obsidian": [
    "black"
+  ],
+  "offpiste": [
+   "white"
   ],
   "offseason": [
    "white"
@@ -143,6 +189,12 @@
   ],
   "pigment": [
    "black"
+  ],
+  "playroom": [
+   "orange"
+  ],
+  "pop": [
+   "orange"
   ],
   "prism": [
    "white"
@@ -191,14 +243,25 @@
   "unwritten": [
    "red"
   ],
+  "vault": [
+   "black"
+  ],
   "vector": [
    "white"
   ],
   "verdant": [
    "brown"
   ],
+  "vertigo": [
+   "black"
+  ],
   "vista": [
    "grey"
+  ],
+  "wick": [
+   "brown",
+   "orange",
+   "red"
   ]
  }
 }
