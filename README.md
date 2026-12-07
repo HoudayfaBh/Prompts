@@ -61,8 +61,8 @@ Work on one project: `npm run dev -w ronin`.
 | [vault](site/vault) | THE VAULT |
 | [vertigo](site/vertigo) | VERTIGO |
 | [archive](site/archive) | THE ARCHIVE |
-| [deck](site/deck) | DECK |
 | [nib](site/nib) | NIB |
+| [deck](site/deck) | DECK |
 
 ## Add a hero
 

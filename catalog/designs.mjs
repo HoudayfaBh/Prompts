@@ -103,6 +103,6 @@ export const designs = {
   vault:        { type: 'website', industry: 'culture',   styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 43, added: '2026-12-07' },
   vertigo:      { type: 'website', industry: 'portfolio', styles: ['3d', 'scroll', 'cursor'],          access: 'pro', rank: 45, added: '2026-12-07' },
   archive:      { type: 'website', industry: 'portfolio', styles: ['3d', 'scroll', 'cursor'],          access: 'pro', rank: 46, added: '2026-12-07' },
+  nib:          { type: 'website', industry: 'product',   styles: ['3d', 'cursor'],                  access: 'pro', rank: 48, added: '2026-12-07' },
   deck:         { type: 'website', industry: 'product',   styles: ['3d', 'illustration', 'cursor'], access: 'pro', rank: 49, added: '2026-12-07' },
-  nib:          { type: 'website', industry: 'product',   styles: ['3d', 'cursor'],                  access: 'pro', rank: 50, added: '2026-12-07' },
 };
