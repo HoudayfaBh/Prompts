@@ -105,4 +105,5 @@ export const designs = {
   archive:      { type: 'website', industry: 'portfolio', styles: ['3d', 'scroll', 'cursor'],          access: 'pro', rank: 46, added: '2026-12-07' },
   deck:         { type: 'website', industry: 'product',   styles: ['3d', 'illustration', 'cursor'], access: 'pro', rank: 49, added: '2026-12-07' },
   nib:          { type: 'website', industry: 'product',   styles: ['3d', 'cursor'],                  access: 'pro', rank: 50, added: '2026-12-07' },
+  offpiste:     { type: 'website', industry: 'product',   styles: ['3d', 'cursor'],                  access: 'pro', rank: 51, added: '2026-12-07' },
 };

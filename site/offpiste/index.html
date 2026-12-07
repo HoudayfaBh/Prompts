@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OFFPISTE — Boards and skis from the street</title>
+  <meta name="description" content="The FW26 collection of Offpiste, an independent freestyle ski and snowboard label that grew up on skateboards. Six boards and four pairs of skis hang by their noses from a lift cable over a snowfield, swinging as the cable runs. The chosen one comes off its clip, turns over to show its artwork and floats above the snow in front of you. Drop in and it lies down in a puff of powder while the camera cranes up to look straight down at it.">
+  <meta name="theme-color" content="#e2ff2e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e2ff2e'/%3E%3Crect x='12' y='4' width='8' height='24' rx='4' fill='%23111'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html{background:#edf0f3}</style>
+</head>
+<body class="boot">
+  <canvas class="rack" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <div class="left">
+      <button type="button" class="back" data-act="close"><i aria-hidden="true">&larr;</i><span>Back to the rack</span></button>
+      <span class="season">FW26 &mdash; Ten for the snow</span>
+    </div>
+    <a class="mark" href="./" aria-label="Offpiste">
+      <span>OFF</span><span class="struck">PISTE</span>
+    </a>
+    <button type="button" class="bag">Bag <b>0</b></button>
+  </header>
+
+  <section class="label" aria-live="polite">
+    <h2 class="name"></h2>
+  </section>
+  <section class="facts">
+    <p class="type"><span></span></p>
+    <p class="sizes"><span></span></p>
+    <p class="price"><span></span></p>
+    <button type="button" class="drop" data-act="open">Drop in <i aria-hidden="true">&darr;</i></button>
+  </section>
+
+  <footer class="foot">
+    <button type="button" class="step prev" data-act="prev" aria-label="Previous">&larr;</button>
+    <nav class="lanes" aria-label="Where it rides"></nav>
+    <span class="count"><b>01</b> / 10</span>
+    <button type="button" class="step next" data-act="next" aria-label="Next">&rarr;</button>
+  </footer>
+
+  <article class="page" aria-hidden="true">
+    <div class="head">
+      <p class="kicker"></p>
+      <h1 class="title"></h1>
+    </div>
+    <div class="tail">
+      <p class="meta"></p>
+      <p class="line"></p>
+      <p class="credit"></p>
+      <button type="button" class="add" data-act="add">Add to bag</button>
+    </div>
+  </article>
+
+  <div class="cursor" aria-hidden="true"><i class="ring"></i><b>Drop<br>in</b></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
