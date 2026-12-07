@@ -70,6 +70,7 @@ Work on one project: `npm run dev -w ronin`.
 | [crunch](site/crunch) | CRUNCH |
 | [heat](site/heat) | HEAT |
 | [playroom](site/playroom) | PLAYROOM |
+| [wick](site/wick) | WICK |
 
 ## Add a hero
 

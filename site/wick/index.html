@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WICK — A scent house of hand-poured candles</title>
+  <meta name="description" content="WICK is a small scent house of thirteen hand-poured candles, shown in one oxblood evening room. Pick a candle on the brass shelf and it glides into the lit niche, a struck match lights its wick and the room's lamps dim to candle light; the one it replaces is snuffed with a curl of smoke and goes home to the shelf. Click the flame to blow it out.">
+  <meta name="theme-color" content="#3e0c0b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233e0c0b'/%3E%3Cpath d='M16 4c3 4 4.5 6.5 4.5 9a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-9z' fill='%23ffb35c'/%3E%3Crect x='10' y='18' width='12' height='10' rx='2' fill='%23f1e3c8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="boot empty">
+  <canvas class="room" aria-label="The WICK room: a brass shelf of candles under a niche with a marble plinth"></canvas>
+
+  <header class="top">
+    <a class="logo" href="#" aria-label="WICK">
+      <svg viewBox="0 0 14 22" aria-hidden="true"><path d="M7 1c3.2 4.2 4.8 7 4.8 9.6A4.8 4.8 0 0 1 2.2 10.6C2.2 8 3.8 5.2 7 1z"/></svg>
+      <span>Wick</span>
+    </a>
+    <button class="mode" type="button" aria-pressed="false">All candles</button>
+    <div class="pager">
+      <button class="prev" type="button" aria-label="Previous candle"><svg viewBox="0 0 20 12"><path d="M19 6H2M6.5 1.5 2 6l4.5 4.5"/></svg></button>
+      <p class="count"><b>—</b><span>/ 13</span></p>
+      <button class="next" type="button" aria-label="Next candle"><svg viewBox="0 0 20 12"><path d="M1 6h17M13.5 1.5 18 6l-4.5 4.5"/></svg></button>
+    </div>
+  </header>
+
+  <section class="title" aria-live="polite">
+    <p class="kick"></p>
+    <h2></h2>
+    <p class="no"></p>
+  </section>
+  <nav class="index" aria-label="Every candle"></nav>
+
+  <aside class="label" aria-live="polite"></aside>
+
+  <p class="hint"><span class="a">Choose a candle to light</span><span class="b">Click the flame to blow it out</span></p>
+  <div class="tip" aria-hidden="true"></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
