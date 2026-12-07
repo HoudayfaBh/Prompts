@@ -1,7 +1,8 @@
 // DECK: a wall of twelve boards. The one in front of you lifts, tilts and flips
 // over to show its graphic; the wall slides one board per scroll notch, drag or
-// arrow. Open it and a sheet of the board's own colour grows out from behind it
-// while the board spins once and settles big on the right of its room.
+// arrow; its name rolls up huge along the bottom edge and a sticker slaps on
+// under it. Open it and the board's own outline floods the screen in its colour
+// while it spins once and lands across its own title, like a poster.
 //
 // Everything hangs on a few numbers: `s` (where the wall is, in boards; the ring
 // holds every board twice so it loops on any screen), `o` (0 = wall, 1 = room),
@@ -97,11 +98,12 @@ function resize() {
   viewH = L / (portrait ? 0.38 : 0.46);
   viewW = viewH * camera.aspect;
   dist = viewH / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-  lookY = portrait ? -0.0 * viewH : -0.03 * viewH;
-  camera.position.set(0, 0.1 * viewH, dist);
+  lookY = (portrait ? -0.1 : -0.09) * viewH;   // the row hangs at 40-41% of the height
+  camera.position.set(0, lookY + 0.13 * viewH, dist);
   camera.lookAt(0, lookY, 0);
   camera.updateProjectionMatrix();
   placeTabs();
+  if (st.shown >= 0) refitGiant();
 }
 /** Screen pixels per world unit at depth z. */
 const ppu = (z: number) => vh / (2 * (dist - z) * Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
@@ -115,7 +117,6 @@ const st = {
   o: 0,                      // 0 wall .. 1 room
   sel: 0,                    // ring index of the board being opened
   shown: -1,                 // deck index on the label
-  shownRing: -1,             // and its ring index
   mx: -1, my: -1, lx: 0, ly: 0, px: 0, py: 0,   // pointer in px, and -1..1 (eased)
   spin: 0, spinV: 0,
   drag: null as null | { x0: number; y0: number; t0: number; moved: boolean; lastX: number; lastT: number; vel: number; spin: boolean },
@@ -153,15 +154,14 @@ function wallPose(k: number, s: number, p: Pose, it?: Item) {
   return p;
 }
 
-/** The board in its room: big on the right, cut by the bottom edge. */
+/** The board in its room: a poster, the board laid diagonally across its own title. */
 function roomPose(p: Pose) {
   if (portrait) {
-    const sp = (1.32 * viewW) / L;
-    p.x = 0; p.y = lookY + 0.2 * viewH; p.z = 0; p.sc = sp; p.rz = -1.25;
+    const sp = (1.3 * viewW) / L;
+    p.x = 0; p.y = lookY + 0.12 * viewH; p.z = 0; p.sc = sp; p.rz = -1.1;
   } else {
-    const sp = (1.1 * viewH) / L;
-    const top = lookY + viewH / 2 - 0.1 * viewH;
-    p.x = viewW * 0.19; p.y = top - (L * sp) / 2; p.z = 0; p.sc = sp; p.rz = -0.07;
+    const sp = (1.42 * viewH) / L;
+    p.x = viewW * 0.13; p.y = lookY; p.z = 0; p.sc = sp; p.rz = -0.42;
   }
   p.rx = -st.ly * 0.08; p.ry = Math.PI + st.lx * 0.22; p.lift = 1;
   return p;
@@ -170,9 +170,10 @@ function roomPose(p: Pose) {
 // ------------------------------------------------------------------ the DOM --
 const body = document.body;
 const card = $<HTMLDivElement>('.card');
-const nameEl = $<HTMLHeadingElement>('.name');
-const metaEl = $<HTMLParagraphElement>('.meta');
-const sizeEl = $<HTMLParagraphElement>('.size');
+const giant = $<HTMLElement>('.giant');
+const headline = $<HTMLElement>('.headline');
+const sticker = $<HTMLElement>('.sticker');
+const sIn = sticker.querySelector<HTMLElement>('.s-in')!;
 const countEl = $<HTMLElement>('.count b');
 const tabsEl = $<HTMLElement>('.tabs');
 const cursor = $<HTMLDivElement>('.cursor');
@@ -193,19 +194,71 @@ function placeTabs() {
   pill.style.transform = `translateX(${on.offsetLeft}px)`;
 }
 
-function showLabel(n: number, dir: number) {
+// Type is fitted by measuring Bowlby One on a canvas (letter-spacing included).
+const meas = document.createElement('canvas').getContext('2d')!;
+const em = (t: string, track: number) => { meas.font = '100px "Bowlby One"'; return (meas.measureText(t).width + track * 100 * (t.length - 1)) / 100; };
+
+/** The giant name along the bottom edge: one line, or a word per line on a phone. */
+function giantFit(name: string) {
+  let lines = [name];
+  let size = Math.min(vh * 0.235, (vw * 0.93) / em(name, -0.025));
+  if (portrait && size < vh * 0.085) {
+    lines = name.split(' ');
+    size = Math.min(vh * 0.15, (vw * 0.9) / Math.max(...lines.map((l) => em(l, -0.025))));
+  }
+  return { lines, size };
+}
+function refitGiant() {
+  const w = giant.lastElementChild as HTMLElement | null;
+  if (w) w.style.fontSize = `${giantFit(decks[st.shown].name).size}px`;
+}
+function showGiant(n: number, first: boolean) {
+  const { lines, size } = giantFit(decks[n].name);
+  const w = document.createElement('div');
+  w.className = 'w';
+  w.style.fontSize = `${size}px`;
+  w.innerHTML = lines.map((l) => `<span class="l">${[...l].map((ch) => `<span class="c">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')}</span>`).join('');
+  const old = [...giant.children] as HTMLElement[];
+  giant.append(w);
+  if (calm) { old.forEach((o) => o.remove()); return; }
+  // the old name drops out of the bottom edge, the new one comes up through it
+  old.forEach((o) => {
+    const cs = [...o.querySelectorAll<HTMLElement>('.c')];
+    cs.forEach((c, i) => c.animate([{ transform: 'none' }, { transform: 'translateY(1.25em)' }], { duration: 280, delay: i * 10, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' }));
+    setTimeout(() => o.remove(), 300 + cs.length * 10);
+  });
+  [...w.querySelectorAll<HTMLElement>('.c')].forEach((c, i) => c.animate(
+    [{ transform: 'translateY(1.25em) rotate(6deg)' }, { transform: 'none' }],
+    { duration: 640, delay: (first ? 750 : 110) + i * 24, easing: 'cubic-bezier(.2,.85,.25,1)', fill: 'backwards' },
+  ));
+}
+
+/** The sticker: slapped on under the board once it settles, peeled off as soon as the wall moves. */
+let stickerDeck = -1, stickerOn = false, stickerAnim: Animation | null = null;
+function slap(n: number) {
   const d = decks[n];
-  const span = document.createElement('span');
-  span.textContent = d.name;
-  nameEl.append(span);
-  if (st.shown >= 0 && !calm) {
-    span.animate([{ transform: `translateY(${dir * 105}%)` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.2,.75,.2,1)' });
-    [...nameEl.children].slice(0, -1).forEach((old) => {
-      old.animate([{ transform: 'none' }, { transform: `translateY(${-dir * 105}%)` }], { duration: 560, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards' }).finished.then(() => old.remove());
-    });
-  } else [...nameEl.children].slice(0, -1).forEach((o) => o.remove());
-  metaEl.textContent = `${d.medium} — ${d.artist}`;
-  sizeEl.textContent = `${d.width}″ × 32″ · €${d.price}`;
+  sIn.style.setProperty('--st', d.top);
+  sIn.style.setProperty('--sf', d.ink);
+  sIn.querySelector('.s-no')!.textContent = `No. ${String(n + 1).padStart(2, '0')} \u2014 ${d.series} series`;
+  sIn.querySelector('.s-by')!.textContent = `${d.medium} by ${d.artist}`;
+  sIn.querySelector('.s-price')!.textContent = `${d.width}\u2033 \u00b7 \u20ac${d.price}`;
+  stickerAnim?.cancel();
+  stickerAnim = sIn.animate(
+    [{ opacity: 0, transform: 'rotate(-17deg) scale(1.5)' }, { opacity: 1, transform: 'rotate(-3deg) scale(0.97)', offset: 0.7 }, { opacity: 1, transform: 'rotate(-4deg) scale(1)' }],
+    { duration: calm ? 1 : 420, easing: 'cubic-bezier(.3,1.2,.4,1)', fill: 'forwards' },
+  );
+}
+function peel() {
+  stickerAnim?.cancel();
+  stickerAnim = sIn.animate(
+    [{ opacity: 1, transform: 'rotate(-4deg) scale(1)' }, { opacity: 0, transform: 'translateY(-10px) rotate(7deg) scale(0.92)' }],
+    { duration: calm ? 1 : 170, easing: 'ease-in', fill: 'forwards' },
+  );
+}
+
+function showLabel(n: number) {
+  const d = decks[n];
+  showGiant(n, st.shown < 0);
   countEl.textContent = String(n + 1).padStart(2, '0');
   tabs.forEach((b, i) => b.classList.toggle('on', SERIES[i] === d.series));
   placeTabs();
@@ -214,7 +267,6 @@ function showLabel(n: number, dir: number) {
 
 // --------------------------------------------------------------- the room --
 const room = $<HTMLElement>('.room');
-const title = room.querySelector<HTMLElement>('.title')!;
 const widths = room.querySelector<HTMLElement>('.widths')!;
 const addBtn = room.querySelector<HTMLButtonElement>('.add')!;
 const bag = $<HTMLButtonElement>('.bag');
@@ -231,7 +283,13 @@ function fillRoom(n: number) {
   rs.setProperty('--afg', accent === '#1f3fd6' ? CREAM : INK);
   card.style.background = d.top;
   room.querySelector('.kick')!.innerHTML = `<i></i>${d.series} series — No. ${String(n + 1).padStart(2, '0')}`;
-  title.innerHTML = d.name.split(' ').map((w) => `<span><b>${w}</b></span>`).join('');
+  const words = d.name.split(' ');
+  const wide = Math.max(...words.map((w) => em(w, -0.03)));
+  const size = portrait
+    ? Math.min((vw * 0.88) / wide, (vh * 0.36) / (words.length * 0.84))
+    : Math.min((vw * 0.6) / wide, (vh * 0.62) / (words.length * 0.84), vw * 0.19);
+  headline.style.fontSize = `${size}px`;
+  headline.innerHTML = words.map((w) => `<span><b>${w}</b></span>`).join('');
   room.querySelector('.by')!.innerHTML = `${d.medium} by <b>${d.artist}</b>`;
   room.querySelector('.line')!.textContent = d.line;
   widths.innerHTML = WIDTHS.map((w) => `<button type="button" role="radio" aria-checked="${w === d.width}">${w}″</button>`).join('');
@@ -287,8 +345,8 @@ function goSeries(s: string) {
   const best = [first, first + N].map((k) => Math.round(wrap(k - cur))).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
   st.t = cur + best;
 }
-$<HTMLButtonElement>('.arrow.prev').addEventListener('click', () => step(-1));
-$<HTMLButtonElement>('.arrow.next').addEventListener('click', () => step(1));
+$<HTMLButtonElement>('.pager .prev').addEventListener('click', () => step(-1));
+$<HTMLButtonElement>('.pager .next').addEventListener('click', () => step(1));
 
 let wheelAcc = 0, wheelLock = 0, wheelLast = 0;
 addEventListener('wheel', (e) => {
@@ -373,12 +431,15 @@ let roomDark = false;
 
 function setCard(o: number, from: { x: number; y: number; w: number; h: number; r: number }) {
   if (o <= 0.001) { card.style.visibility = 'hidden'; return; }
+  // The board's own outline grows until it covers the screen: it stays a
+  // stadium (radius = half its width), and ends wide enough that the corners
+  // of the screen sit inside its straight part.
   const c = inOut(clamp(o / 0.62));
-  const W2 = vw * 1.2, H2 = vh * 1.2;
+  const W2 = vw * 1.5, H2 = vh + vw * 1.6;
   const w = lerp(from.w, W2, c), h = lerp(from.h, H2, c);
   const x = lerp(from.x, vw / 2, c), y = lerp(from.y, vh / 2, c);
-  const rot = lerp(from.r, 0, c) - Math.sin(c * Math.PI) * 4;
-  const rad = lerp(from.w / 2, 0, clamp(c * 1.4));
+  const rot = lerp(from.r, 0, c) + Math.sin(c * Math.PI) * 9;
+  const rad = Math.min(w, h) / 2;
   card.style.visibility = 'visible';
   card.style.width = `${w}px`; card.style.height = `${h}px`;
   card.style.borderRadius = `${rad}px`;
@@ -430,9 +491,7 @@ function frame(now: number) {
   // which board is in front
   const cur = mod(Math.round(st.s), R);
   if (items.length && st.mode === 'wall' && items[cur].deck !== st.shown) {
-    const dir = st.shownRing < 0 ? 1 : Math.sign(wrap(cur - st.shownRing)) || 1;
-    showLabel(items[cur].deck, dir);
-    st.shownRing = cur;
+    showLabel(items[cur].deck);
   }
 
   // hover
@@ -458,11 +517,13 @@ function frame(now: number) {
       P.rx = lerp(P.rx, Q.rx, q);
       P.ry = lerp(P.ry, Q.ry, q) + q * 2 * Math.PI + st.spin * q;
     } else if (st.o > 0) {
-      const d = wrap(k - st.sel);
-      const sp = inOut(clamp(st.o * 1.7 - Math.abs(d) * 0.04));
-      P.x += Math.sign(d) * viewW * 0.8 * sp;
-      P.rz += Math.sign(d) * -0.2 * sp;
-      P.y -= sp * 0.3;
+      // the rest of the wall drops off, nearest boards first, as if knocked loose
+      const d = wrap(k - st.sel), ad = Math.abs(d);
+      const f = clamp(st.o * 2.2 - ad * 0.07);
+      const fall = f * f * f;
+      P.y -= fall * viewH * 1.15;
+      P.x += Math.sign(d) * fall * (0.4 + ad * 0.05);
+      P.rz += Math.sign(d) * -0.5 * fall * (1 + (k % 3) * 0.3);
     }
     const g = it.g;
     g.position.set(P.x, P.y, P.z);
@@ -483,6 +544,18 @@ function frame(now: number) {
     it.sw = W * P.sc * ppu0 * s * Math.max(0.15, Math.abs(Math.cos(P.ry))); it.sh = L * P.sc * ppu0 * s; it.sr = P.rz;
   });
   if (st.mode !== 'wall' || st.o > 0) setCard(st.o, fromRect); else card.style.visibility = 'hidden';
+
+  // the sticker, at the foot of the board in front
+  if (items.length) {
+    const it = items[st.mode === 'wall' ? cur : st.sel];
+    const settled = st.mode === 'wall' && st.intro > 0.92 && Math.abs(st.t - st.s) < 0.04 && Math.abs(st.v) < 0.35 && !(st.drag && st.drag.moved);
+    if (stickerOn && st.mode === 'wall' && (!settled || it.deck !== stickerDeck)) { peel(); stickerOn = false; }
+    if (!stickerOn && settled) { stickerDeck = it.deck; slap(stickerDeck); stickerOn = true; }
+    if (st.mode === 'wall') {
+      const bx = it.sx + Math.sin(it.sr) * it.sh / 2, by = it.sy + Math.cos(it.sr) * it.sh / 2;
+      sticker.style.transform = `translate(${bx + it.sw * 0.12}px, ${by - it.sh * 0.07}px)`;
+    }
+  }
 
   // cursor
   let state = '';
