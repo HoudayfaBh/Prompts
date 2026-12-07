@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>THE ARCHIVE — Five walls of work, kept at full size</title>
+  <meta name="description" content="A portfolio you stand inside. Under one roof, in a drum of thin stone that glows with the day, five leaning walls of travertine hold every site the studio has made, one wall for each year. Point at the stone and the panels lean out to meet you; choose one and it leaves the wall and comes down to you.">
+  <meta name="theme-color" content="#cdbfa9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1916'/%3E%3Cpath d='M8 25 11 6h3l-1 19zm7 0 1-15h3l-.5 15zm7 0 0-10h3v10z' fill='%23d9c7a6'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/alumni-sans.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/spectral-400i.woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="loading at-hall">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="The Archive, back to the hall">
+      <b>The Archive</b>
+      <span>Studio Oriel, 2022 to 2026</span>
+    </a>
+    <button class="to-index" type="button"><span class="a">All works</span><span class="b">Back to the hall</span></button>
+  </header>
+
+  <p class="lede"><span>Five walls, one for each year.</span> <span>Forty-one works, each kept at full size.</span></p>
+
+  <nav class="rail" aria-label="The walk through the archive"></nav>
+
+  <p class="tag" aria-hidden="true"><b></b><span></span></p>
+
+  <!-- the label of the work that has come off the wall -->
+  <aside class="plaque" aria-live="polite" inert>
+    <div class="ways">
+      <button class="home" type="button">The Archive</button>
+      <button class="all" type="button">All works</button>
+    </div>
+    <div class="inner">
+      <p class="no"><span class="n"></span><span class="of"></span></p>
+      <h1 class="name"></h1>
+      <p class="line"></p>
+      <p class="about"></p>
+      <p class="credit"></p>
+      <button class="open" type="button"><span>Open the project</span><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></button>
+    </div>
+    <div class="turn">
+      <button class="prev" type="button" aria-label="Previous work"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M28 6H2M7 1 2 6l5 5"/></svg><span></span></button>
+      <button class="next" type="button" aria-label="Next work"><span></span><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- every work, wall by wall -->
+  <section class="index" aria-label="All works" inert>
+    <div class="years"></div>
+  </section>
+
+  <!-- one whole project -->
+  <article class="sheet" aria-label="Project" inert>
+    <button class="close" type="button" aria-label="Close the project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button>
+    <div class="page">
+      <header class="head">
+        <p class="no"></p>
+        <h2 class="name"></h2>
+        <p class="line"></p>
+        <p class="about"></p>
+        <p class="credit"></p>
+      </header>
+      <div class="plates"></div>
+      <button class="onward" type="button"><span class="k">Next on the wall</span><b></b><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg></button>
+    </div>
+  </article>
+
+  <div class="veil" aria-hidden="true"><b>The Archive</b><i></i></div>
+  <noscript><p class="plain">The Archive needs JavaScript and WebGL to draw its walls.</p></noscript>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -60,6 +60,7 @@ Work on one project: `npm run dev -w ronin`.
 | [cove](site/cove) | COVE |
 | [vault](site/vault) | THE VAULT |
 | [vertigo](site/vertigo) | VERTIGO |
+| [archive](site/archive) | THE ARCHIVE |
 
 ## Add a hero
 
