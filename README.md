@@ -59,6 +59,7 @@ Work on one project: `npm run dev -w ronin`.
 | [negative](site/negative) | NEGATIVE |
 | [cove](site/cove) | COVE |
 | [vault](site/vault) | THE VAULT |
+| [vertigo](site/vertigo) | VERTIGO |
 
 ## Add a hero
 

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VERTIGO — Ten works, one long way down</title>
+  <meta name="description" content="The portfolio of Vertigo, an independent design and development studio, built as a well. One ribbon of screens coils down through the dark, every screen a different site; ten of them are the size of a cinema, and those are the work. You ride a small deck down past them, one work per scroll. Open a work and the camera flies through its screen into the whole project.">
+  <meta name="theme-color" content="#06141a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306141a'/%3E%3Cpath d='M8 8h4.200l3.800 11.400L19.800 8H24l-6 16h-4z' fill='%23ffc978'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>html{background:#03090c}</style>
+</head>
+<body class="boot arriving" data-ui="boot">
+  <canvas class="well" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"><i class="q-home"></i><i class="q-focus"></i><i class="q-end"></i></div>
+
+  <header class="top">
+    <a class="mark" href="#top" data-go="top" aria-label="Vertigo, back to the top">Vertigo</a>
+    <nav aria-label="Site">
+      <a class="link" href="#contact" data-go="end">Contact</a>
+    </nav>
+  </header>
+
+  <!-- arrival -->
+  <section class="hello" aria-label="Vertigo">
+    <h1><span>V</span><span>e</span><span>r</span><span>t</span><span>i</span><span>g</span><span>o</span></h1>
+    <p class="lede">Ten works, one long way down.</p>
+    <p class="by">An independent design and development studio. Selected work, 2025 to 2026.</p>
+  </section>
+
+  <!-- the works, top to bottom -->
+  <nav class="index" aria-label="Works"><ol></ol><i class="gauge" aria-hidden="true"><b></b></i></nav>
+
+  <!-- the work in front of you -->
+  <section class="plate" aria-live="polite"></section>
+  <button type="button" class="enter" data-act="enter"><span>Open project</span><i aria-hidden="true"></i></button>
+
+  <!-- what to do next: scroll, or press this -->
+  <button type="button" class="cue" data-act="dive" aria-label="Go down to the next work">
+    <span class="say"><b class="a"><u>Scroll</u><u>Swipe up</u> to go down</b><b class="b"><u>Scroll</u><u>Swipe up</u> for the next work</b><b class="c"><u>Scroll</u><u>Swipe up</u> for the last stop</b></span>
+    <i aria-hidden="true"></i>
+  </button>
+
+  <!-- the floor -->
+  <section class="end" id="contact" aria-label="Contact">
+    <p class="k">That was the way down.</p>
+    <h2>Let’s build<br>the next one.</h2>
+    <a class="mail" href="mailto:hello@vertigo.studio">hello@vertigo.studio</a>
+    <button type="button" class="up" data-go="top"><i aria-hidden="true"></i><span>Back to the top</span></button>
+  </section>
+
+  <div class="tag" aria-hidden="true"><span></span></div>
+
+  <!-- a work, opened -->
+  <article class="project" aria-hidden="true" inert>
+    <div class="film"><img alt=""></div>
+    <div class="sheet"></div>
+  </article>
+  <button type="button" class="close" data-act="close" aria-label="Back to the well"><i aria-hidden="true"></i><span>Back to the well</span></button>
+
+  <div class="loader" aria-hidden="true"><span>Vertigo</span><i><b></b></i></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
