@@ -55,6 +55,7 @@ Work on one project: `npm run dev -w ronin`.
 | [otto](site/otto) | OTTO |
 | [district](site/district) | DISTRICT |
 | [navarro](site/navarro) | NAVARRO |
+| [monolith](site/monolith) | MONOLITH |
 | [negative](site/negative) | NEGATIVE |
 
 ## Add a hero

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MONOLITH — Six new buildings, at full size</title>
+  <meta name="description" content="An exhibition of new architecture that you walk into. The wordmark stands on the horizon of a sheet of water and its letter I is a real block of concrete, ninety-eight metres tall. Scrolling carries you along a causeway, through the slot that splits it, and out among six buildings shown at full size: a school, a library, housing, a gallery, a market hall and three towers. Step up to any of them and the camera walks round it; ask for the plan and the whole field flattens into a drawing.">
+  <meta name="theme-color" content="#b8a694">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b8a694'/%3E%3Crect x='9' y='4' width='6' height='24' fill='%2323211f'/%3E%3Crect x='17' y='4' width='6' height='24' fill='%2323211f'/%3E%3C/svg%3E">
+</head>
+<body class="loading" data-mode="walk">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="Monolith, back to the start">Monolith</a>
+    <p class="bar-mid">An exhibition of new architecture, at full size</p>
+    <button class="plan" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Plan</span></button>
+  </header>
+
+  <!-- Words over the walk. Each is placed and faded by the scroll. -->
+  <div class="lede" data-say>
+    <p class="lede-a">Six new buildings, shown at full&nbsp;size.</p>
+    <p class="lede-b">One of the letters is the way in. Walk up to it.</p>
+  </div>
+  <p class="cue" data-say><i aria-hidden="true"></i>Scroll to walk in</p>
+  <p class="say say-1" data-say>A picture tells you<br>what a building<br>looks like.</p>
+  <p class="say say-2" data-say>You have to<br>stand under it<br>to know its size.</p>
+  <div class="field" data-say>
+    <h2>The field</h2>
+    <p>Six buildings stand in the water.<br>Walk on, or step up to any of them.</p>
+  </div>
+  <div class="end" data-say>
+    <h2>Come and stand under them.</h2>
+    <p>Open 14 March to 27 September 2027 on the old salt works at Saline Nord. Walks leave every half hour.</p>
+    <p class="end-links"><a href="mailto:visit@monolith.example?subject=A%20walk%20at%20MONOLITH">Book a walk</a><a href="#top" data-top>Walk it again</a></p>
+  </div>
+
+  <div class="tags" aria-label="The buildings"></div>
+  <nav class="strip" aria-label="Where you are on the walk"></nav>
+
+  <!-- A work, stepped up to. On a desk the photograph is the picture behind; on a phone it sits in the slab. -->
+  <aside class="slab" aria-label="The building" inert>
+    <button class="slab-close" type="button"><span>Back to the walk</span><i aria-hidden="true"></i></button>
+    <div class="slab-pic"><img alt=""></div>
+    <div class="slab-in">
+      <p class="slab-no"></p>
+      <h2 class="slab-name"></h2>
+      <p class="slab-kind"></p>
+      <p class="slab-where"></p>
+      <p class="slab-text"></p>
+      <div class="slab-views"></div>
+      <p class="slab-cap"></p>
+    </div>
+    <div class="slab-nav"><button class="slab-prev" type="button"></button><button class="slab-next" type="button"></button></div>
+  </aside>
+
+  <main id="top"></main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
