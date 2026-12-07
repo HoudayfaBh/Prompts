@@ -2,7 +2,7 @@
 // sort, access, the grid, and the viewer.
 import { card } from '../card';
 import {
-  bySlug, catalog, designs, emptyQuery, matches, root, run, type Design, type Query, type SortKey,
+  bySlug, catalog, designs, emptyQuery, everything, isTodo, matches, root, run, TODO, type Design, type Query, type SortKey,
 } from '../catalog';
 import { initShell } from '../shell';
 import { $, $$, esc, icon, reducedMotion, segmented } from '../ui';
@@ -23,7 +23,7 @@ let q: Query = fromUrl(new URLSearchParams(location.search));
 let results: Design[] = [];
 
 // Only the colours some design is made of.
-const palette = catalog.colors.filter((c) => designs.some((d) => d.colors.includes(c.key)));
+const palette = catalog.colors.filter((c) => everything.some((d) => d.colors.includes(c.key)));
 const swatch = Object.fromEntries(palette.map((c) => [c.key, c]));
 
 function fromUrl(p: URLSearchParams): Query {
@@ -31,7 +31,7 @@ function fromUrl(p: URLSearchParams): Query {
   const list = (k: string) => new Set((p.get(k) ?? '').split(',').filter(Boolean));
   const type = p.get('type');
   return {
-    type: type && catalog.types[type] ? type : 'all',
+    type: type && (catalog.types[type] || (type === TODO && catalog.todo.length)) ? type : 'all',
     q: p.get('q') ?? '',
     industries: new Set([...list('industry')].filter((x) => catalog.industries[x])),
     colors: new Set([...list('color')].filter((x) => swatch[x])),
@@ -101,13 +101,19 @@ const cover = (d: Design) => (d.cover ? `${root}covers/${d.slug}-800.webp` : '')
 const plural = (n: number) => `${n} ${n === 1 ? 'design' : 'designs'}`;
 
 // Type: one picture card each, with its first covers taking turns on hover.
+// Last comes "To work on": the websites still being worked on (designs.mjs todo).
+const TODO_LABEL = 'To work on';
+const typeName = (k: string) => (k === TODO ? TODO_LABEL : catalog.types[k]);
 const TYPES: [string, string][] = [['all', 'All designs'], ...Object.keys(catalog.types)
-  .filter((t) => designs.some((d) => d.type === t)).map((t) => [t, catalog.types[t]] as [string, string])];
+  .filter((t) => designs.some((d) => d.type === t)).map((t) => [t, catalog.types[t]] as [string, string]),
+  ...(everything.some(isTodo) ? [[TODO, TODO_LABEL] as [string, string]] : [])];
 const typesEl = $('[data-types]');
 // Each type leads with its own first cover; "All" uses ones no type leads with.
-const leads = new Set(TYPES.filter(([k]) => k !== 'all').map(([k]) => ranked.find((d) => d.type === k)?.slug));
+const leads = new Set(TYPES.filter(([k]) => k !== 'all' && k !== TODO).map(([k]) => ranked.find((d) => d.type === k)?.slug));
 typesEl.innerHTML = TYPES.map(([k, label]) => {
-  const list = (k === 'all' ? ranked.filter((d) => !leads.has(d.slug)) : ranked.filter((d) => d.type === k)).slice(0, 4);
+  const list = (k === 'all' ? ranked.filter((d) => !leads.has(d.slug))
+    : k === TODO ? catalog.todo.map((s) => bySlug.get(s)).filter((d): d is Design => !!d)
+    : ranked.filter((d) => d.type === k)).slice(0, 4);
   return `<button class="tcard" type="button" data-type="${k}" aria-pressed="false">
     <span class="pics" aria-hidden="true">${list.map((d, i) => `<img src="${i ? '' : cover(d)}" data-src="${cover(d)}" alt="" decoding="async"${i ? '' : ' class="on"'}>`).join('')}</span>
     <span class="cap"><span class="tl">${esc(label)}</span><span class="tn"></span></span>
@@ -328,13 +334,13 @@ function update(first = false) {
   for (const b of $$<HTMLElement>('.tcard', panel)) {
     const k = b.dataset.type!;
     b.setAttribute('aria-pressed', String(q.type === k));
-    $('.tn', b).textContent = String(designs.filter((d) => matches(d, q, 'type') && (k === 'all' || d.type === k)).length);
+    $('.tn', b).textContent = String(everything.filter((d) => matches(d, { ...q, type: k })).length);
   }
   for (const b of $$<HTMLButtonElement>('.pill[data-industry]', panel)) {
     const k = b.dataset.industry!;
     const on = q.industries.has(k);
     b.setAttribute('aria-pressed', String(on));
-    const n = designs.filter((d) => matches(d, { ...q, industries: new Set([k]) })).length;
+    const n = everything.filter((d) => matches(d, { ...q, industries: new Set([k]) })).length;
     $('.n', b).textContent = String(n);
     b.disabled = !n && !on;
   }
@@ -342,7 +348,7 @@ function update(first = false) {
     const k = b.dataset.color!;
     const on = q.colors.has(k);
     b.setAttribute('aria-pressed', String(on));
-    const n = designs.filter((d) => matches(d, { ...q, colors: new Set([k]) })).length;
+    const n = everything.filter((d) => matches(d, { ...q, colors: new Set([k]) })).length;
     b.title = `${swatch[k].name} · ${plural(n)}`;
     b.disabled = !n && !on;
   }
@@ -357,12 +363,12 @@ function update(first = false) {
   for (const b of $$<HTMLElement>('[data-access]', ddMenu)) {
     const k = b.dataset.access as Query['access'];
     b.setAttribute('aria-selected', String(q.access === k));
-    $('.n', b).textContent = String(designs.filter((d) => matches(d, { ...q, access: k })).length);
+    $('.n', b).textContent = String(everything.filter((d) => matches(d, { ...q, access: k })).length);
   }
 
   // Active filters, removable one by one
   const chips: string[] = [];
-  if (q.type !== 'all') chips.push(`<button class="chip" type="button" aria-pressed="true" data-rm="type:">${esc(catalog.types[q.type])}${icon.close}</button>`);
+  if (q.type !== 'all') chips.push(`<button class="chip" type="button" aria-pressed="true" data-rm="type:">${esc(typeName(q.type))}${icon.close}</button>`);
   q.industries.forEach((k) => chips.push(`<button class="chip" type="button" aria-pressed="true" data-rm="industry:${k}">${esc(catalog.industries[k])}${icon.close}</button>`));
   q.colors.forEach((k) => chips.push(`<button class="chip" type="button" aria-pressed="true" data-rm="color:${k}"><i class="dot" style="--c:${swatch[k].hex}"></i>${esc(swatch[k].name)}${icon.close}</button>`));
   if (q.access !== 'any') chips.push(`<button class="chip" type="button" aria-pressed="true" data-rm="access:">${ACCESS[q.access]}${icon.close}</button>`);

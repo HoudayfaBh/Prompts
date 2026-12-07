@@ -182,7 +182,7 @@ export function platform() {
     resolveId: (id) => (id === VIRTUAL ? RESOLVED : null),
     load: (id) => (id === RESOLVED ? `export default ${JSON.stringify({
       designs: catalog(),
-      types: cat.types, typeLabels: cat.typeLabels, industries: cat.industries, styles: cat.styles, spotlight: cat.spotlight,
+      types: cat.types, typeLabels: cat.typeLabels, industries: cat.industries, styles: cat.styles, spotlight: cat.spotlight, todo: cat.todo ?? [],
       backgrounds: backgrounds(),
       colors: colorData().palette,
     })};` : null),

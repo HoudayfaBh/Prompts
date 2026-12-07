@@ -30,6 +30,8 @@ export interface Catalog {
   industries: Record<string, string>;
   styles: Record<string, string>;
   spotlight: string[];
+  /** Websites still to work on (the "To work on" tab). */
+  todo: string[];
   backgrounds: Background[];
   colors: Swatch[];
 }
@@ -50,8 +52,16 @@ export interface Background {
 }
 
 export const catalog = data as Catalog;
-export const designs = catalog.designs;
-export const bySlug = new Map(designs.map((d) => [d.slug, d]));
+/** The "To work on" tab: not a type, a list kept in designs.mjs. Those
+ *  designs show only under that tab, never with the others. */
+export const TODO = 'todo';
+const todoSet = new Set(catalog.todo);
+export const isTodo = (d: Design) => todoSet.has(d.slug);
+/** Every design, the ones still being worked on included. */
+export const everything = catalog.designs;
+/** The designs the library shows everywhere but the "To work on" tab. */
+export const designs = everything.filter((d) => !isTodo(d));
+export const bySlug = new Map(everything.map((d) => [d.slug, d]));
 
 /** Relative path back to the site root ('./' or '../'), set on <html data-root>. */
 export const root = document.documentElement.dataset.root || './';
@@ -94,12 +104,15 @@ export interface Query {
 export const emptyQuery = (): Query => ({ type: 'all', q: '', industries: new Set(), colors: new Set(), access: 'any', sort: 'featured' });
 
 const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const haystack = new Map(designs.map((d) => [d.slug, fold([
+const haystack = new Map(everything.map((d) => [d.slug, fold([
   d.name, d.slug, d.description, typeLabel(d), industryLabel(d), ...d.styles.map(styleLabel), ...d.colors, ...d.stack, d.access,
 ].join(' '))]));
 
-export function matches(d: Design, q: Query, ignore?: 'type') {
-  if (ignore !== 'type' && q.type !== 'all' && d.type !== q.type) return false;
+const inType = (d: Design, type: string) =>
+  type === TODO ? isTodo(d) : !isTodo(d) && (type === 'all' || d.type === type);
+
+export function matches(d: Design, q: Query) {
+  if (!inType(d, q.type)) return false;
   if (q.industries.size && !q.industries.has(d.industry)) return false;
   if (q.colors.size && !d.colors.some((c) => q.colors.has(c))) return false;
   if (q.access !== 'any' && d.access !== q.access) return false;
@@ -120,7 +133,7 @@ export function baseLikes(slug: string) {
 }
 
 export function run(q: Query) {
-  const list = designs.filter((d) => matches(d, q));
+  const list = everything.filter((d) => matches(d, q));
   const by: Record<SortKey, (a: Design, b: Design) => number> = {
     featured: (a, b) => a.rank - b.rank,
     newest: (a, b) => b.added.localeCompare(a.added) || a.rank - b.rank,
