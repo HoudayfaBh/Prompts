@@ -59,6 +59,7 @@ Work on one project: `npm run dev -w ronin`.
 | [negative](site/negative) | NEGATIVE |
 | [cove](site/cove) | COVE |
 | [vault](site/vault) | THE VAULT |
+| [elsewhere](site/elsewhere) | ELSEWHERE |
 | [vertigo](site/vertigo) | VERTIGO |
 | [archive](site/archive) | THE ARCHIVE |
 | [deck](site/deck) | DECK |

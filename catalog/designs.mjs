@@ -101,6 +101,7 @@ export const designs = {
   negative:     { type: 'website', industry: 'culture',   styles: ['photo', '3d', 'scroll', 'cursor'], access: 'pro', rank: 41, added: '2026-12-06' },
   cove:         { type: 'website', industry: 'product',   styles: ['photo', 'cursor'],                 access: 'pro', rank: 42, added: '2026-12-07' },
   vault:        { type: 'website', industry: 'culture',   styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 43, added: '2026-12-07' },
+  elsewhere:    { type: 'website', industry: 'culture',   styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 44, added: '2026-12-07' },
   vertigo:      { type: 'website', industry: 'portfolio', styles: ['3d', 'scroll', 'cursor'],          access: 'pro', rank: 45, added: '2026-12-07' },
   archive:      { type: 'website', industry: 'portfolio', styles: ['3d', 'scroll', 'cursor'],          access: 'pro', rank: 46, added: '2026-12-07' },
   deck:         { type: 'website', industry: 'product',   styles: ['3d', 'illustration', 'cursor'], access: 'pro', rank: 49, added: '2026-12-07' },

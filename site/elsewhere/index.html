@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ELSEWHERE — An independent gallery of far places</title>
+  <meta name="description" content="An independent gallery of extraordinary landscapes and collectible prints, hung up the oval staircase of an old house. Climb past twenty pictures; turn to one and open it to choose paper, size and frame.">
+  <meta name="theme-color" content="#d9886f">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a2236'/%3E%3Crect x='4' y='14' width='24' height='12' fill='%23b4674f'/%3E%3Crect x='15' y='14' width='2' height='12' fill='%23f2c79a'/%3E%3C/svg%3E">
+</head>
+<body class="loading" data-zone="out">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#" data-go="in" aria-label="Elsewhere">Elsewhere</a>
+    <nav aria-label="Sections">
+      <a href="#" data-go="in">Now showing</a>
+      <a href="#" data-go="list">All prints</a>
+      <a href="#" data-go="visit">Visit</a>
+    </nav>
+    <button class="bag" type="button">Bag <b>0</b></button>
+  </header>
+
+  <div class="arrows" aria-label="Walk to a print">
+    <button class="prev" type="button" aria-label="Previous print"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+    <button class="next" type="button" aria-label="Next print"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  </div>
+
+  <main class="title">
+    <p class="kicker">
+      <span data-zone="out" class="on">An independent gallery of far places</span>
+      <span data-zone="gal">Now on the stair &nbsp;·&nbsp; twenty prints</span>
+    </p>
+    <h1 class="word">Elsewhere</h1>
+    <a class="enter" href="#">Climb →</a>
+  </main>
+
+  <aside class="help">
+    <p data-when="out" class="on">Scroll to climb<br>move the mouse to look round</p>
+    <p data-when="gal">Scroll to climb<br>click a picture to look closer</p>
+    <p data-when="hover">Click the print to open it<br>esc or click away to step back</p>
+    <div class="mode" role="group" aria-label="View">
+      <button type="button" data-mode="gallery" class="on">Gallery</button>
+      <button type="button" data-mode="list">List</button>
+    </div>
+  </aside>
+
+  <div class="pill" aria-hidden="true"><b></b><span>Open the print</span></div>
+
+  <div class="lift" data-frame="1"><img alt=""></div>
+
+  <section class="detail" aria-label="The print">
+    <button class="back" type="button">← Back to the gallery</button>
+    <div class="d-body">
+      <p class="d-no"></p>
+      <h2 class="d-title"></h2>
+      <p class="d-artist"></p>
+      <p class="d-note"></p>
+      <p class="d-medium"></p>
+      <p class="d-price"></p>
+      <p class="d-small">Prices include VAT. Shipping is worked out at checkout.</p>
+
+      <div class="opt" data-key="paper"><p>Paper <span class="opt-val">Cotton rag</span></p>
+        <div><button class="on" type="button">Cotton rag</button><button type="button">Baryta</button><button type="button">Kozo washi</button></div></div>
+      <div class="opt" data-key="size"><p>Size <span class="opt-val">30 × 40 cm</span></p>
+        <div><button class="on" type="button">30 × 40 cm</button><button type="button">50 × 70 cm</button><button type="button">70 × 100 cm</button></div></div>
+      <div class="opt" data-key="edition"><p>Edition <span class="opt-val">Open</span></p>
+        <div><button class="on" type="button">Open</button><button type="button">Signed and numbered</button></div></div>
+      <div class="opt frames" data-key="frame"><p>Frame <span class="opt-val">Black ash</span></p>
+        <div>
+          <button type="button" data-label="Unframed" data-f="0"><i><img alt=""></i><span>Unframed</span></button>
+          <button class="on" type="button" data-label="Black ash" data-f="1"><i><img alt=""></i><span>Black ash</span></button>
+          <button type="button" data-label="Natural oak" data-f="2"><i><img alt=""></i><span>Natural oak</span></button>
+        </div></div>
+
+      <div class="buy"><button class="add" type="button">Add to bag</button></div>
+    </div>
+    <div class="d-foot">
+      <span class="count"></span>
+      <span class="look">Click the print to look closer</span>
+      <span class="steps"><button class="d-prev" type="button" aria-label="Previous print">←</button><button class="d-next" type="button" aria-label="Next print">→</button></span>
+    </div>
+  </section>
+
+  <div class="closer" aria-hidden="true"><img alt=""></div>
+
+  <section class="list" aria-label="All prints">
+    <button class="shut" type="button">Back to the gallery</button>
+    <header><p>Now on the walls</p><h2>Twenty prints of far places</h2></header>
+    <div class="rows"></div>
+    <div class="visit">
+      <p class="v-big">The oval stair, up from the vaulted hall</p>
+      <p>Open Thursday to Sunday, from four in the afternoon until after dark.<br>Every print is made to order and signed by its artist.</p>
+      <p class="v-mail">hello@elsewhere.gallery</p>
+    </div>
+    <div class="thumb"><img alt=""></div>
+  </section>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

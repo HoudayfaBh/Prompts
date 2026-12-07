@@ -1,0 +1,24 @@
+#!/bin/zsh
+# In-between station photographs on the climb: guide render + the neighbouring station photo as the look.
+cd "${0:A:h}"
+KEEP="The FIRST reference is a plain 3D render: use it ONLY for geometry, camera and composition. Keep every architectural line exactly where it is in that render, the same lens and framing, the same positions and sizes of the walls, the curving stair and its solid parapet, the dome and its coffers, every picture frame and every picture light. Do not add, remove or move anything structural. The SECOND reference is a photograph of the same house taken a few steps away: match its materials, colours, lamps, frames and dusk light exactly."
+LOOK="The house: a tall oval stair hall. Walls of deep Pompeian red polished lime plaster (marmorino) with a soft sheen. A cantilevered staircase of pale Portland stone spirals up the wall, its open side closed by a smooth solid stone parapet with a moulded stone handrail (no balusters, no metal railing); the underside of each flight is carved with sunk stone panels. Landscape paintings hang in carved antique gilt frames, each lit from above by a slim brass picture light that throws a warm pool on the red wall. A deep moulded cornice, and above it an oval coffered dome of pale stone with gilded ribs and small gilt rosettes rising to an oval glass lantern of fine bronze glazing bars, deep blue dusk sky in the glass. Pale limestone floor with a dark marble compass inlay. Nothing stands on the floor."
+END="Quiet and rich. No people, no chandelier, no plants, no furniture, no urns, no statues, no text, no logos. A real architectural photograph for World of Interiors: medium-format camera, true perspective, natural light falloff into soft shadow, fine film grain, exquisite tactile materials."
+typeset -A V R
+V[m0]="On the stair beside the wall, looking up the climb: stone treads curving away, the parapet sweeping up on the right, paintings stepping up the red wall, warm lamplight."; R[m0]=c0
+V[m1]="On the stair beside the wall, looking up the climb: treads curving away, the parapet sweeping up on the right and the open well beyond, paintings along the red wall, warm lamplight."; R[m1]=c1
+V[m2]="On the stair beside the wall, looking up the climb: treads curving away, the parapet on the right, paintings stepping up the red wall, the carved underside of the flight above."; R[m2]=c2
+V[m3]="Higher on the stair beside the wall, looking up the climb: treads curving away, the parapet on the right, paintings on the red wall, the edge of the dome appearing overhead, lamplight mixing with cool blue light from the lantern."; R[m3]=c3
+V[m4]="Halfway up, turning to look out over the smooth parapet into the well: the stone treads beside you on the left, across the void the far red wall with its lit paintings. Cool blue lantern light mixing with warm lamps."; R[m4]=c4
+V[m5]="Halfway up, looking out over the smooth parapet into the well: the stone treads on the left, across the void the far red wall with its row of lit paintings. Cool blue lantern light mixing with warm lamps."; R[m5]=c5
+V[m6]="High on the stair, looking up the climb: treads curving away, the parapet on the right, paintings on the red wall, the coffered dome with gilded ribs overhead and the carved stone doorway at the landing ahead. Blue dusk light and warm picture lights."; R[m6]=c6
+V[e0]="Just inside the oval hall, standing on the pale limestone floor with its large dark marble compass inlay, looking straight across: the underside of the cantilevered stone stair sweeps across the view, its smooth parapet above, paintings in gilt frames along the red wall over it, the red wall curving round below. Warm picture lights, cool blue light from above."; R[e0]=s0
+V[a0]="On the first steps of the stair beside the wall, looking up the climb: the pale stone treads rising and curving away just ahead, the smooth parapet sweeping up on the right, paintings in gilt frames stepping up the red wall, warm lamplight."; R[a0]=s2
+V[t1]="On the upper landing at the top of the stair, turning from the wall towards the open well: the smooth stone parapet curving round in front, across the well the far red wall with its lit paintings, the coffered dome above. Blue dusk light from the lantern, warm picture lights."; R[t1]=top
+V[m7]="Near the top of the stair, looking up: the coffered dome close overhead with its gilded ribs and the glowing lantern, the stone doorway at the landing, the parapet curving round, a painting on the wall at the left. Blue dusk light, warm picture lights."; R[m7]=c7
+for id in ${(k)V}; do
+  [[ -f gen/$id.png ]] && continue
+  ./gen.sh $id 3:2 guide/$id.png,gen/${R[$id]}.png "Architectural interior photograph of a grand private house. $KEEP $LOOK ${V[$id]} $END" &
+  while (( $(jobs -r | wc -l) >= 8 )); do sleep 2; done
+done
+wait
