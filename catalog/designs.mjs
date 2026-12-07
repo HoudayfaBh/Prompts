@@ -111,4 +111,5 @@ export const designs = {
   pop:          { type: 'website', industry: 'product',   styles: ['photo', 'cursor', 'editorial'], access: 'pro', rank: 53, added: '2026-12-07' },
   crunch:       { type: 'website', industry: 'product',   styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 55, added: '2026-12-07' },
   heat:         { type: 'website', industry: 'product',   styles: ['3d', 'scroll', 'cursor'],        access: 'pro', rank: 54, added: '2026-12-07' },
+  playroom:     { type: 'website', industry: 'product',   styles: ['3d', 'photo', 'cursor'],        access: 'pro', rank: 56, added: '2026-12-07' },
 };

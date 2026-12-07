@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PLAYROOM — A collector's room of designer bears</title>
+  <meta name="description" content="PLAYROOM is an independent collector's room for designer bear figures. Seventeen editions stand on a red lacquer shelf in a lilac daylight lounge; hover one and it hops, pick it and it lifts off, spins across the room and lands on the plinth in the glowing niche at full size, while the niche turns to its colour and a small twin steps out from behind the plinth.">
+  <meta name="theme-color" content="#c9a6c8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f0f35'/%3E%3Ccircle cx='10' cy='10' r='4' fill='%23ee4a33'/%3E%3Ccircle cx='22' cy='10' r='4' fill='%23ee4a33'/%3E%3Crect x='6' y='10' width='20' height='15' rx='5' fill='%23ee4a33'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="boot">
+  <canvas class="room" aria-label="The PLAYROOM lounge: a red shelf of figures under a lit niche"></canvas>
+
+  <header class="top">
+    <a class="logo" href="#" aria-label="PLAYROOM">
+      <svg viewBox="0 0 30 26" aria-hidden="true"><circle cx="7" cy="6" r="5"/><circle cx="23" cy="6" r="5"/><rect x="2" y="6" width="26" height="19" rx="7"/></svg>
+      <span>PLAYROOM</span>
+    </a>
+    <div class="mode" role="group" aria-label="View">
+      <button type="button" data-m="shelf" class="on" aria-pressed="true">Shelf</button>
+      <button type="button" data-m="index" aria-pressed="false">Index</button>
+    </div>
+    <div class="pager">
+      <button class="prev" type="button" aria-label="Previous edition"><svg viewBox="0 0 20 12"><path d="M19 6H2M6.5 1.5 2 6l4.5 4.5"/></svg></button>
+      <p class="count"><b>09</b><span>/ 17</span></p>
+      <button class="next" type="button" aria-label="Next edition"><svg viewBox="0 0 20 12"><path d="M1 6h17M13.5 1.5 18 6l-4.5 4.5"/></svg></button>
+    </div>
+  </header>
+
+  <!-- pinned to the wall left of the niche -->
+  <section class="title" aria-live="polite">
+    <p class="kick"></p>
+    <h2></h2>
+    <p class="no"></p>
+  </section>
+  <nav class="index" aria-label="Every edition"></nav>
+
+  <!-- the wall label, right of the niche -->
+  <aside class="label" aria-live="polite"></aside>
+
+  <p class="hint">Pick a figure from the shelf</p>
+  <div class="tip" aria-hidden="true"></div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
