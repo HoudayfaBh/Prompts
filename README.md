@@ -65,6 +65,7 @@ Work on one project: `npm run dev -w ronin`.
 | [nib](site/nib) | NIB |
 | [offpiste](site/offpiste) | OFFPISTE |
 | [masa](site/masa) | MASA |
+| [pop](site/pop) | POP |
 
 ## Add a hero
 

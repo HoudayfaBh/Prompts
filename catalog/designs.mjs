@@ -107,4 +107,5 @@ export const designs = {
   nib:          { type: 'website', industry: 'product',   styles: ['3d', 'cursor'],                  access: 'pro', rank: 50, added: '2026-12-07' },
   offpiste:     { type: 'website', industry: 'product',   styles: ['3d', 'cursor'],                  access: 'pro', rank: 51, added: '2026-12-07' },
   masa:         { type: 'website', industry: 'product',   styles: ['photo', 'scroll', 'editorial'], access: 'pro', rank: 52, added: '2026-12-07' },
+  pop:          { type: 'website', industry: 'product',   styles: ['photo', 'cursor', 'editorial'], access: 'pro', rank: 53, added: '2026-12-07' },
 };
