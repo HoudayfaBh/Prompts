@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>THE VAULT — A private archive of rare objects</title>
+  <meta name="description" content="A private archive of rare objects. Walk a dark curved gallery of brushed steel, past twelve lit glass cases; step up to any case, then open the object inside it.">
+  <meta name="theme-color" content="#0b0c0f">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230a0b0e'/%3E%3Crect x='9' y='6' width='14' height='3' fill='%23f3e6cf'/%3E%3Crect x='9.5' y='9' width='13' height='12' fill='none' stroke='%238b939e'/%3E%3Crect x='9' y='21' width='14' height='6' fill='%235a616b'/%3E%3C/svg%3E">
+</head>
+<body class="loading" data-zone="walk">
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#top" data-go="top" aria-label="The Vault, back to the start"><i aria-hidden="true"></i>The Vault</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#collection" data-go="first">The collection</a>
+      <a href="#access" data-go="end">Access</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <h1 class="sr">The Vault. A private archive of rare objects.</h1>
+
+    <section class="room" id="collection" aria-label="The collection">
+      <div class="title">
+        <p class="title-k"><span class="ln"><span>A private archive of rare objects</span></span></p>
+        <p class="big" aria-hidden="true"><span class="ln"><span>The Vault</span></span></p>
+        <p class="hint"><span class="ln"><span>Scroll to walk through.</span></span><span class="ln"><span>Click a case to look closer.</span></span></p>
+      </div>
+
+      <aside class="card" aria-hidden="true" inert>
+        <p class="card-no"><span class="ln"><span></span></span></p>
+        <h2 class="card-title"><span class="ln"><span></span></span></h2>
+        <p class="card-what"><span class="ln"><span></span></span></p>
+        <div class="card-acts">
+          <button class="open-b" type="button"><span>Open the object</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+          <button class="prev" type="button" aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+          <button class="next" type="button" aria-label="Next case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        </div>
+        <button class="back-b" type="button">Back to the walk</button>
+      </aside>
+
+      <nav class="index" aria-label="All objects"></nav>
+    </section>
+
+    <!-- An object taken out of its case. -->
+    <section class="sheet" aria-hidden="true" inert aria-label="The object">
+      <div class="sheet-stage">
+        <div class="sheet-glow" aria-hidden="true"></div>
+        <img class="sheet-img" alt="">
+        <img class="sheet-refl" alt="" aria-hidden="true">
+      </div>
+      <div class="sheet-info">
+        <p class="sheet-no"><span class="ln"><span></span></span></p>
+        <h2 class="sheet-title"><span class="ln"><span></span></span></h2>
+        <p class="sheet-what"><span class="ln"><span></span></span></p>
+        <p class="sheet-note"></p>
+        <p class="sheet-keep">Kept in the vault, case <span class="sheet-case"></span>. Seen by appointment, with a keeper.</p>
+        <div class="sheet-acts">
+          <a class="ask" href="mailto:keeper@thevault.example">Ask to see it</a>
+          <button class="sheet-close" type="button">Put it back</button>
+        </div>
+      </div>
+      <nav class="strip" aria-label="Every object"></nav>
+    </section>
+
+    <footer class="out" id="access" inert>
+      <p class="out-a"><span class="ln"><span>Viewings are by</span></span><span class="ln"><span>introduction only.</span></span></p>
+      <p class="out-b"><a href="mailto:keeper@thevault.example">keeper@thevault.example</a><span>Tell us who sent you.</span></p>
+      <p class="out-c"><a href="#top" data-go="top">Back to the start</a></p>
+    </footer>
+
+    <p class="tag" aria-hidden="true"><b></b><span></span></p>
+    <div class="cursor" aria-hidden="true"><span>Look closer</span></div>
+  </main>
+
+  <div class="load" aria-hidden="true"><i></i></div>
+  <div class="track" aria-hidden="true"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

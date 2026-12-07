@@ -58,6 +58,7 @@ Work on one project: `npm run dev -w ronin`.
 | [monolith](site/monolith) | MONOLITH |
 | [negative](site/negative) | NEGATIVE |
 | [cove](site/cove) | COVE |
+| [vault](site/vault) | THE VAULT |
 
 ## Add a hero
 
