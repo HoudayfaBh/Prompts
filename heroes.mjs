@@ -2,7 +2,7 @@
 // Name, description and colour come from site/<hero>/index.html.
 import { readFileSync } from 'node:fs';
 
-export const slugs = ['ronin', 'abyss', 'clause', 'obsidian', 'marionette', 'surface', 'terra', 'stride', 'vista', 'architect', 'unwritten', 'cartographia', 'solitude', 'hive', 'folio', 'forma', 'chronos', 'singularity', 'passage', 'verdant', 'linea', 'pigment', 'unknown', 'vector', 'below', 'musashi', 'singularity-preview', 'aer', 'prism', 'aurel', 'sumi', 'calea', 'tideline', 'other', 'afterhours', 'sillage', 'offseason', 'underground', 'uniform', 'altitude', 'otto', 'district', 'navarro', 'monolith', 'negative', 'cove', 'vault', 'elsewhere', 'vertigo', 'archive', 'deck', 'nib', 'offpiste', 'masa', 'pop', 'crunch'];
+export const slugs = ['ronin', 'abyss', 'clause', 'obsidian', 'marionette', 'surface', 'terra', 'stride', 'vista', 'architect', 'unwritten', 'cartographia', 'solitude', 'hive', 'folio', 'forma', 'chronos', 'singularity', 'passage', 'verdant', 'linea', 'pigment', 'unknown', 'vector', 'below', 'musashi', 'singularity-preview', 'aer', 'prism', 'aurel', 'sumi', 'calea', 'tideline', 'other', 'afterhours', 'sillage', 'offseason', 'underground', 'uniform', 'altitude', 'otto', 'district', 'navarro', 'monolith', 'negative', 'cove', 'vault', 'elsewhere', 'vertigo', 'archive', 'deck', 'nib', 'offpiste', 'masa', 'pop', 'crunch', 'heat'];
 
 export const heroes = () => slugs.map((slug) => {
   const html = readFileSync(new URL(`site/${slug}/index.html`, import.meta.url), 'utf8');

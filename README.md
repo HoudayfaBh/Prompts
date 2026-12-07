@@ -68,6 +68,7 @@ Work on one project: `npm run dev -w ronin`.
 | [masa](site/masa) | MASA |
 | [pop](site/pop) | POP |
 | [crunch](site/crunch) | CRUNCH |
+| [heat](site/heat) | HEAT |
 
 ## Add a hero
 
