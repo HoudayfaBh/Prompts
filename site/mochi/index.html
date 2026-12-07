@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MOCHI — Handmade daifuku</title>
+  <meta name="description" content="MOCHI, a contemporary handmade daifuku maker with five halal flavours. Five photographed mochi rest on a powdered ultramarine board and give way under the cursor; scrolling tears each one open, strands and all, and its name tears with it. The pages pull away like stretched dough, a mallet pounds the rice, and the five close into their box.">
+  <meta name="theme-color" content="#1f2bc0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2bc0'/%3E%3Cpath d='M6 23c0-8 4.5-14 10-14s10 6 10 14c0 1.6-1.2 2.4-3 2.4H9c-1.8 0-3-.8-3-2.4z' fill='%23f3efe6'/%3E%3C/svg%3E">
+  <link rel="preload" href="./fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#1f2bc0}</style>
+</head>
+<body class="boot">
+  <canvas class="stage" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="logo" href="#top" data-go="0">MOCHI<i>餅</i></a>
+    <nav class="menu">
+      <a href="#flavours" data-go="1">Flavours</a>
+      <a href="#hand" data-go="6">By hand</a>
+      <a href="#box" data-go="7">The box</a>
+    </nav>
+    <a class="order" href="#box" data-go="7">Order</a>
+  </header>
+
+  <ol class="index" aria-label="Flavours"></ol>
+
+  <div class="layers">
+    <section class="layer hero" data-page="0" aria-label="MOCHI">
+      <h1 class="sr">MOCHI, handmade daifuku</h1>
+      <p class="say" data-in="1">Handmade daifuku,<br>kneaded every morning.</p>
+      <p class="small" data-in="2">Five flavours, made by hand</p>
+      <p class="cue" data-in="3"><span>Scroll</span><i></i></p>
+    </section>
+    <!-- five flavour layers are added by main.ts -->
+    <section class="layer hand" data-page="6" aria-label="By hand">
+      <p class="kick" data-in="1">餅つき · Mochitsuki</p>
+      <h2 data-in="2">Pounded<br>by hand</h2>
+      <ol class="strikes"></ol>
+      <p class="pettan" aria-hidden="true">ぺったん</p>
+    </section>
+    <section class="layer box" data-page="7" aria-label="The box">
+      <p class="kick" data-in="1">Box of five</p>
+      <h2 data-in="2">The Five</h2>
+      <p class="line" data-in="3">One of each, packed the morning they are made. Best eaten the same day.</p>
+      <div class="buy" data-in="4"><span class="price"></span><button type="button" class="add">Order for tomorrow</button></div>
+    </section>
+  </div>
+
+  <div class="track"></div>
+
+  <footer class="foot">
+    <p class="big">MOCHI<i>餅</i></p>
+    <div class="cols">
+      <p>Made each morning,<br>sold until it is gone.</p>
+      <p>Collect from ten.<br>Delivered the same day.</p>
+      <p>No gelatine, no alcohol.<br>Halal, every one.</p>
+    </div>
+    <p class="fine">© MOCHI</p>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
