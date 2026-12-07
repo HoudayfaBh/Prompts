@@ -1,0 +1,178 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>COVE block model</title>
+<style>html, body { margin: 0; overflow: hidden; background: #a9c9e2; } canvas { display: block; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+// The headland as plain coloured blocks: the one source of truth for where everything is.
+// Every view is a camera on this model; the pictures are painted over its renders.
+// ?view=plan | aerial | lane | front      metres; x east, z south, y up; water at 0, ground at 5
+import * as THREE from 'three';
+
+const view = new URLSearchParams(location.search).get('view') || 'aerial';
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#a9c9e2');
+scene.fog = new THREE.Fog('#b7d0e3', 600, 3200);
+scene.add(new THREE.HemisphereLight('#e6eef6', '#8f927c', 1.25));
+const sun = new THREE.DirectionalLight('#fff3dc', 2.3);
+sun.position.set(170, 240, 150); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+Object.assign(sun.shadow.camera, { left: -340, right: 340, top: 340, bottom: -340, near: 10, far: 900 });
+scene.add(sun, sun.target);
+
+const mat = (c) => new THREE.MeshLambertMaterial({ color: c });
+const M = {
+  water: mat('#3f7d9c'), grass: mat('#86a05c'), rock: mat('#9c978d'), sand: mat('#e3d5b3'), lane: mat('#cfc8b8'),
+  concrete: mat('#d2cbbd'), stone: mat('#a99c86'), timber: mat('#b97a40'), glass: mat('#34444b'), roof: mat('#474c4f'),
+  paving: mat('#bdb7aa'), wall: mat('#a8a091'), trunk: mat('#6d4c35'), pine: mat('#2f5e3b'), wood: mat('#27502f'),
+};
+
+const Y = 5; // ground level of the headland
+const add = (m, parent = scene) => { m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const box = (w, h, d, m, x, y, z, parent) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return add(b, parent); };
+
+// ---------------------------------------------------------------- land and water
+const water = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), M.water);
+water.rotation.x = -Math.PI / 2; water.receiveShadow = true; scene.add(water);
+
+const slab = (pts, y0, h, top, side) => {
+  const s = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)));
+  const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false });
+  const m = new THREE.Mesh(g, [top, side ?? top]);
+  m.rotation.x = -Math.PI / 2; m.position.y = y0; return add(m);
+};
+const grow = (pts, k) => { const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cz = pts.reduce((a, p) => a + p[1], 0) / pts.length; return pts.map(([x, z]) => [cx + (x - cx) * k, cz + (z - cz) * k]); };
+
+const head = [[-250, 10], [-238, -32], [-195, -58], [-125, -70], [-62, -80], [-34, -118], [-36, -275], [6, -275], [8, -118], [42, -78], [84, -56], [104, -8], [96, 40], [68, 70], [26, 80], [-16, 73], [-44, 46], [-72, 52], [-95, 64], [-125, 70], [-152, 62], [-172, 46], [-200, 60], [-236, 46]];
+slab(head, 0, Y, M.grass, M.rock);
+// a skirt of rock around the foot of it
+const east = head.filter(([x]) => x > -50), west = head.filter(([x]) => x <= -40);
+slab(grow(east.filter(([, z]) => z > -100), 1.11), -1, 3.2, M.rock);
+slab(grow(west, 1.07), -1, 3, M.rock);
+slab([[-44, 46], [-72, 52], [-95, 64], [-125, 70], [-152, 62], [-172, 46], [-166, 74], [-125, 88], [-80, 80], [-50, 64]], 0, 0.9, M.sand);
+
+// the mainland: a wooded ridge behind, and far land on the horizon
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+slab([[-900, -265], [330, -265], [420, -330], [520, -700], [-900, -700]], 0, Y, M.wood, M.rock);
+const lump = new THREE.SphereGeometry(1, 14, 10);
+for (let i = 0; i < 260; i++) {
+  const x = -880 + rnd() * 1300, z = -300 - rnd() * 380, r = 26 + rnd() * 44;
+  if (x > 300 + (z + 300) * -0.3) continue;
+  const m = new THREE.Mesh(lump, M.wood); m.scale.set(r, r * (0.42 + ((z + 300) / -380) * 0.5), r); m.position.set(x, Y, z); add(m);
+}
+for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(lump, M.wood); const r = 60 + rnd() * 90; m.scale.set(r * 2, r * 0.36, r); m.position.set(500 + rnd() * 1500, 0, -1500 - rnd() * 500); scene.add(m); }
+
+// ---------------------------------------------------------------- trees
+const pine = (x, z, h = 10, r = 6, lean = 0.07, y = Y) => {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rnd() * 6.28;
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.42, h, 8), M.trunk); t.position.set(lean * h * 0.5, h / 2, 0); t.rotation.z = -lean; add(t, g);
+  for (const [dx, dz, k] of [[0, 0, 1], [0.55, 0.2, 0.62], [-0.5, -0.35, 0.58]]) {
+    const c = new THREE.Mesh(lump, M.pine); c.scale.set(r * k, r * k * 0.3, r * k); c.position.set(lean * h + dx * r, h + (1 - k) * 1.2, dz * r); add(c, g);
+  }
+  scene.add(g);
+};
+// the pines of East Point, each one in its own place
+[[35, 22, 11, 6.5], [60, 66, 10, 6], [24, 0, 9, 5.5], [-2, 30, 10, 6], [64, -26, 11, 6.5], [34, -66, 10, 6], [92, 8, 9, 5.5], [-30, -30, 11, 6.5], [12, 66, 8, 5], [70, 52, 9, 5.5], [62, 6, 9, 5], [-14, 8, 9, 5.5]].forEach((p) => pine(...p));
+// and of the rest of the headland
+[[-235, 20], [-190, -40], [-150, -52], [-108, -55], [-80, -62], [-185, 22], [-140, 0], [-100, -5], [-128, 48], [-90, 40], [-55, 10], [-215, -20], [-20, -90], [-22, -160], [-8, -215], [-24, -240]].forEach(([x, z]) => pine(x, z, 8 + rnd() * 4, 5 + rnd() * 2));
+
+// the islet off the back of the headland
+slab(Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * 6.283, r = 24 + 7 * Math.sin(a * 3); return [95 + Math.cos(a) * r * 1.5, -205 + Math.sin(a) * r]; }), -1, 4, M.grass, M.rock);
+[[82, -207], [96, -200], [108, -208], [95, -212], [70, -203]].forEach(([x, z]) => pine(x, z, 7, 4.5, 0.05, 3));
+
+// ---------------------------------------------------------------- the lane
+const ribbon = (pts, w, m = M.lane, y = Y + 0.05) => {
+  const c = new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0, z))), n = pts.length * 16, pos = [], idx = [];
+  for (let i = 0; i <= n; i++) {
+    const p = c.getPoint(i / n), t = c.getTangent(i / n), nx = -t.z, nz = t.x;
+    pos.push(p.x + nx * w / 2, y, p.z + nz * w / 2, p.x - nx * w / 2, y, p.z - nz * w / 2);
+    if (i < n) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const mesh = new THREE.Mesh(g, m); mesh.material.side = THREE.DoubleSide; mesh.receiveShadow = true; scene.add(mesh);
+};
+const A = [45, 10], B = [10, 56];                      // the last stretch of the east lane, past No. 9
+ribbon([[-14, -320], [-14, -118], [-16, -62]], 5);     // over the neck from the mainland
+ribbon([[-16, -62], [15, -46], [38, -26], [51, -8], A, [36.25, 21.5], [27.5, 33], [18.75, 44.5], B, [0, 67]], 4.6);   // east, to the point
+ribbon([[-16, -62], [-60, -40], [-120, -30], [-180, -15], [-215, 12], [-228, 30]], 4.6);      // west, to the rocks
+ribbon([[-60, -40], [-70, 0], [-110, 24], [-152, 26]], 4.2);                                  // down to the beach row
+
+// ---------------------------------------------------------------- houses, each a different shape of the same family
+const types = {
+  // No. 9, the long house: glass ground floor between piers, timber upper volume, stone chimney and door at the right-hand end
+  long2: (g) => {
+    box(26, 3.3, 9, M.concrete, 0, 1.65, 0, g); box(17, 3.0, 0.14, M.glass, -3.4, 1.6, 4.52, g);
+    box(3.6, 3.1, 0.6, M.timber, 8.4, 1.55, 4.3, g);
+    box(31, 0.36, 13.5, M.roof, 0.6, 3.5, 1.2, g);
+    box(17, 2.9, 7, M.timber, -2.4, 5.12, -0.7, g); box(9, 1.7, 0.14, M.glass, -3.2, 5.2, 2.86, g);
+    box(20.5, 0.3, 9.6, M.roof, -2.4, 6.72, -0.2, g);
+    box(3, 10.4, 3.4, M.stone, 12.2, 5.2, -1.4, g);
+    box(30, 0.22, 6, M.paving, 0, 0.12, 7.6, g);
+  },
+  // one storey under a single low pitch, a stone gable at one end
+  bar1: (g) => {
+    box(20, 3, 7, M.concrete, 0, 1.5, 0, g); box(13, 2.6, 0.14, M.glass, -2, 1.4, 3.52, g); box(4, 2.6, 0.14, M.timber, 6.4, 1.4, 3.52, g);
+    box(2.8, 3.9, 7.4, M.stone, -9, 1.95, 0, g);
+    const r = box(23, 0.3, 9.6, M.roof, 0, 3.7, 0.4, g); r.rotation.x = 0.1;
+  },
+  // an L of two low wings
+  ell: (g) => {
+    box(17, 3, 6.5, M.concrete, 0, 1.5, 0, g); box(12, 2.6, 0.14, M.glass, -1, 1.4, 3.27, g);
+    box(6.5, 3, 11, M.timber, -5.25, 1.5, -8.7, g);
+    box(19.5, 0.3, 8.6, M.roof, 0, 3.16, 0.4, g); box(8.4, 0.3, 12.6, M.roof, -5.25, 3.18, -8.7, g);
+  },
+  // two compact storeys and a chimney
+  cube2: (g) => {
+    box(11, 3, 9, M.concrete, 0, 1.5, 0, g); box(8, 2.6, 0.14, M.glass, 0, 1.4, 4.52, g);
+    box(11.6, 2.9, 9.6, M.timber, 0, 4.55, 0, g); box(6, 1.6, 0.14, M.glass, -1, 4.7, 4.84, g);
+    box(13.6, 0.3, 11.8, M.roof, 0, 6.16, 0.5, g); box(2.4, 8.8, 2.6, M.stone, 5.6, 4.4, -2.2, g);
+  },
+  // a small pavilion under a wide flat roof
+  pav: (g) => { box(13, 3, 8, M.timber, 0, 1.5, 0, g); box(10, 2.6, 0.14, M.glass, 0, 1.4, 4.02, g); box(17, 0.3, 12, M.roof, 0, 3.16, 0.7, g); },
+};
+/** a house at (x, z) whose glass front looks towards (fx, fz) */
+const house = (type, x, z, fx, fz) => { const g = new THREE.Group(); g.position.set(x, Y, z); g.rotation.y = Math.atan2(fx, fz); types[type](g); scene.add(g); return g; };
+
+// the last stretch, and which side of it things stand on
+const len = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / len, (B[1] - A[1]) / len], n = [-d[1], d[0]].map((v) => -v); // n: towards the point, away from the cove
+const on = (t, off) => [A[0] + d[0] * len * t + n[0] * off, A[1] + d[1] * len * t + n[1] * off];
+const no9 = on(0.5, 20);
+house('long2', ...no9, -n[0], -n[1]);                 // No. 9, on the point side
+house('bar1', ...on(0.3, -17), n[0], n[1]);           // No. 7, across the lane
+house('pav', ...on(0.98, -16), n[0], n[1]);           // No. 11, further down
+house('cube2', 82, -14, -1, 0.15);
+house('ell', 80, 26, -1, 0.1);
+house('pav', 10, -72, 0.2, 1);
+house('cube2', -24, 34, 0.9, 0.4);
+house('ell', 8, -14, 0.7, -0.7);
+house('bar1', 54, -52, -0.7, 0.7);
+// the west rocks and the beach row
+house('cube2', -206, 8, 0.5, 0.86); house('bar1', -170, -34, 0.2, 1); house('ell', -126, -50, 0, 1); house('pav', -90, -46, 0.1, 1);
+house('bar1', -150, 44, 0, 1); house('cube2', -110, 44, 0.1, 1); house('pav', -66, 26, 0.3, 1);
+
+// low stone walls along the stretch, with a gap at each way in; a path from the lane to the terrace of No. 9
+const wall = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); const w = box(l, 0.95, 0.6, M.wall, (a[0] + b[0]) / 2, Y + 0.47, (a[1] + b[1]) / 2); w.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]); };
+wall(on(0.02, 3.9), on(0.44, 3.9)); wall(on(0.56, 3.9), on(1.02, 3.9));
+wall(on(0.0, -3.9), on(0.24, -3.9)); wall(on(0.36, -3.9), on(0.9, -3.9));
+ribbon([on(0.5, 2.4), on(0.5, 9.4)], 2.4, M.paving, Y + 0.07);
+ribbon([on(0.3, -2.4), on(0.3, -13)], 3.2, M.lane, Y + 0.06);
+
+// ---------------------------------------------------------------- cameras
+const views = {
+  plan: { p: [-60, 640, -60], t: [-60, 0, -60.01], fov: 40 },
+  aerial: { p: [170, 128, 222], t: [12, 5, -4], fov: 32 },
+  lane: { p: [49.6, Y + 1.65, -5.5], t: [19.4, Y + 1.3, 48.6], fov: 48 },
+  front: { p: [...on(0.42, -2.0).slice(0, 1), Y + 1.6, on(0.42, -2.0)[1]], t: [no9[0], Y + 3.2, no9[1]], fov: 58 },
+};
+const v = views[view] ?? views.aerial;
+const cam = new THREE.PerspectiveCamera(v.fov, W / H, 0.5, 6000);
+cam.position.set(...v.p); if (view === 'plan') cam.up.set(0, 0, -1); cam.lookAt(...v.t);
+renderer.render(scene, cam);
+window.done = true;
+</script>

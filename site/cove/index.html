@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>COVE — Thirteen homes on a granite headland</title>
+  <meta name="description" content="A property showcase you walk through. It opens on the whole headland from the air: point at a side of the cove and it stays in the sun while a cloud crosses the rest. Drop your pin, fly down to the lane, walk up to the house and step in through the open door.">
+  <meta name="theme-color" content="#3f8391">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23122226'/%3E%3Cpath d='M23 10.500a9 9 0 1 0 0 11' fill='none' stroke='%23f1c445' stroke-width='4.500' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="intro">
+  <canvas class="stage" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <noscript><img class="plain" src="../cove/cove-m.jpg" alt="Thirteen low stone, glass and cedar houses on a small granite headland around a sandy cove."></noscript>
+
+  <header class="top">
+    <button class="back glass" type="button" aria-label="Back" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.500 3 4.500 8l5 5M5 8h8" /></svg>
+    </button>
+    <a class="mark" href="./" aria-label="Cove, back to the headland">Cove</a>
+    <p class="chip glass" hidden><i aria-hidden="true"></i><b></b><span></span></p>
+    <a class="visit glass" href="mailto:visit@covehead.example">Arrange a visit</a>
+  </header>
+
+  <main>
+    <!-- markers on the picture: the sides of the cove, then house numbers, then ways on indoors -->
+    <nav class="pins" aria-label="On the picture"></nav>
+
+    <div class="sheet">
+      <!-- the headland: one line, and the particulars of whichever side is picked out -->
+      <section class="hero" aria-live="polite">
+        <p class="kicker">Cove Head</p>
+        <h1>Pick your side</h1>
+        <div class="bar glass">
+          <p class="figure">13</p>
+          <div class="who">
+            <p class="name">Cove Head</p>
+            <p class="caption">homes around one beach · 3–5 bedrooms</p>
+            <p class="dots" aria-hidden="true"></p>
+          </div>
+          <button class="go" type="button" disabled><span>Pick a side on the picture</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.500 4 12.500 8l-4 4" /></svg></button>
+        </div>
+      </section>
+
+      <!-- a house: its number, its three facts and the way in -->
+      <aside class="card glass" aria-label="This house" hidden>
+        <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
+        <p class="eyebrow"></p>
+        <p class="title"></p>
+        <p class="figure"></p>
+        <p class="name"></p>
+        <p class="status"><i aria-hidden="true"></i><span></span></p>
+        <dl class="facts"></dl>
+        <p class="price"></p>
+        <button class="go" type="button"><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.500 4 12.500 8l-4 4" /></svg></button>
+      </aside>
+
+      <p class="where" hidden></p>
+      <a class="step" href="#" hidden><span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.500 4 12.500 8l-4 4" /></svg></a>
+    </div>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

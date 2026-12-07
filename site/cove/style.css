@@ -1,0 +1,216 @@
+/* COVE */
+@font-face { font-family: 'Inter'; src: url('./fonts/inter.woff2') format('woff2-variations'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  --night: #0f1d20;
+  --glass: rgb(15 27 30 / 0.46);
+  --rim: rgb(255 255 255 / 0.16);
+  --dim: rgb(255 255 255 / 0.7);
+  --sun: #f1c445;
+  --sun-ink: #1b231d;
+  --edge: clamp(16px, 2.8vw, 44px);
+  --out: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+html { background: #6f97a6; }
+body {
+  overflow: hidden; color: #fff;
+  font: 400 15px/1.45 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+p, dl, dd, h1 { margin: 0; }
+svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.stage, .plain, .shade { position: fixed; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.stage { touch-action: none; transition: opacity 0.9s ease; }
+.js body.intro .stage { opacity: 0; }
+/* a little dusk at the top and bottom edges, so white words read on any picture */
+.shade {
+  z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgb(5 22 28 / 0.52), rgb(5 22 28 / 0.16) 26%, transparent 46%), linear-gradient(to bottom, rgb(5 22 28 / 0.3), transparent 17%);
+}
+
+.glass {
+  background: var(--glass); border: 1px solid var(--rim);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: 0 14px 44px rgb(4 16 20 / 0.26);
+}
+
+/* ---------------------------------------------------------------- top */
+.top {
+  position: fixed; z-index: 6; left: var(--edge); right: var(--edge); top: var(--edge);
+  display: flex; align-items: center; gap: 12px; pointer-events: none;
+}
+.top > * { pointer-events: auto; transition: opacity 0.45s var(--out), transform 0.45s var(--out), background-color 0.25s; }
+.back { width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.back:hover { background: rgb(15 27 30 / 0.7); }
+.mark { padding: 0 4px; font-weight: 700; font-size: 14px; letter-spacing: 0.34em; text-transform: uppercase; color: #fff; text-decoration: none; text-shadow: 0 1px 14px rgb(4 16 20 / 0.45); }
+.chip { display: grid; grid-template-columns: auto auto; column-gap: 11px; align-items: center; padding: 8px 18px 9px 14px; border-radius: 18px; line-height: 1.25; }
+.chip i { grid-row: 1 / 3; width: 9px; height: 9px; border-radius: 50%; background: var(--sun); }
+.chip b { font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.chip span { font-size: 11.5px; color: var(--dim); }
+.visit { margin-left: auto; display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 500; font-size: 14px; }
+.visit:hover { background: rgb(15 27 30 / 0.7); }
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- the headland: headline and particulars */
+.hero { position: fixed; z-index: 3; left: var(--edge); bottom: var(--edge); width: min(660px, calc(100vw - 2 * var(--edge))); }
+.kicker { margin: 0 0 14px 4px; font-weight: 600; font-size: 12px; letter-spacing: 0.36em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 14px rgb(4 16 20 / 0.7); }
+.hero h1 {
+  margin: 0 0 24px -0.04em; font-weight: 700; font-size: clamp(46px, 6.3vw, 108px); line-height: 0.95; letter-spacing: -0.036em; word-spacing: 0.05em;
+  text-shadow: 0 2px 44px rgb(4 20 26 / 0.36); white-space: nowrap;
+}
+.bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 20px; padding: 12px 12px 12px 24px; border-radius: 24px; }
+.figure { font-weight: 250; letter-spacing: -0.045em; line-height: 0.95; font-variant-numeric: tabular-nums; }
+.bar .figure { font-size: 50px; min-width: 1.25em; }
+.name { font-weight: 600; font-size: 15px; letter-spacing: -0.005em; }
+.caption { font-size: 12.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dots { display: flex; gap: 5px; margin-top: 8px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 0.3); }
+.dots i.on { background: var(--sun); }
+.bar > *, .who > * { transition: opacity 0.2s ease; }
+.bar.swap .figure, .bar.swap .who > * { opacity: 0; transition-duration: 0.11s; }
+
+.go, .step {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--sun); color: var(--sun-ink); font-weight: 600; font-size: 14.5px; letter-spacing: -0.005em; white-space: nowrap; text-decoration: none;
+  transition: background-color 0.25s, color 0.25s, opacity 0.45s var(--out), transform 0.45s var(--out);
+}
+.go:hover, .step:hover { background: #ffd65e; }
+.go[disabled] { background: rgb(255 255 255 / 0.09); color: rgb(255 255 255 / 0.78); box-shadow: inset 0 0 0 1px var(--rim); cursor: default; font-weight: 500; }
+.go[disabled] svg { display: none; }
+
+/* ---------------------------------------------------------------- a house: the card */
+.card {
+  position: fixed; z-index: 5; left: var(--edge); bottom: var(--edge); width: 326px; padding: 22px 22px 20px; border-radius: 26px;
+  transition: opacity 0.45s var(--out), transform 0.6s var(--out);
+}
+.card.shut { opacity: 0; transform: translateY(22px); pointer-events: none; }
+.eyebrow { padding-right: 34px; font-weight: 500; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--dim); }
+.title { margin: 9px 0 12px; font-weight: 500; font-size: 15px; }
+.card .figure { font-size: 84px; font-weight: 200; }
+.card .name { margin-top: 16px; }
+.status { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 12.5px; color: var(--dim); }
+.status i { width: 6px; height: 6px; border-radius: 50%; background: var(--sun); }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 14px; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--rim); }
+.facts dt { font-weight: 500; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); }
+.facts dd { margin-top: 5px; font-weight: 500; font-size: 13.5px; white-space: nowrap; }
+.price { margin: 18px 0 15px; font-weight: 600; font-size: 20px; letter-spacing: -0.01em; }
+.card .go { width: 100%; }
+.close { position: absolute; right: 12px; top: 11px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.08); display: grid; place-items: center; cursor: pointer; }
+.close:hover { background: rgb(255 255 255 / 0.18); }
+.close svg { width: 13px; height: 13px; }
+
+/* ---------------------------------------------------------------- the step on, and where you stand */
+.step { position: fixed; z-index: 3; left: 50%; bottom: calc(var(--edge) + 4px); margin-left: 0; transform: translateX(-50%); box-shadow: 0 14px 44px rgb(4 16 20 / 0.34); }
+.step.away { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; }
+.step.narrow { display: none; }
+.where { position: fixed; z-index: 3; left: calc(var(--edge) + 4px); bottom: calc(var(--edge) + 6px); font-weight: 500; font-size: 10.5px; letter-spacing: 0.32em; text-transform: uppercase; color: rgb(255 255 255 / 0.88); text-shadow: 0 1px 12px rgb(4 16 20 / 0.6); transition: opacity 0.45s var(--out); }
+
+/* ---------------------------------------------------------------- markers on the picture */
+.pins { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; transition: opacity 0.6s var(--out) 0.15s; }
+.pin { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; text-align: left; will-change: transform; }
+.pin.off { visibility: hidden; }
+.pin[disabled] { cursor: default; pointer-events: none; }
+.pin::before { content: ''; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; }
+.pin:focus-visible { outline: none; }
+.pin:focus-visible :is(.tag, .disc, .pill) { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* a side of the cove: a dot and its name; picked, the dot becomes a pin */
+.dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgb(255 255 255 / 0.28), 0 3px 12px rgb(0 0 0 / 0.4); transition: background-color 0.3s, transform 0.5s var(--out), border-radius 0.3s; }
+.dot::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid #fff; opacity: 0; animation: ring 3.2s ease-out infinite; }
+.pin:nth-child(2) .dot::after { animation-delay: 1.05s; }
+.pin:nth-child(3) .dot::after { animation-delay: 2.1s; }
+@keyframes ring { 0% { transform: scale(0.7); opacity: 0.75; } 70%, 100% { transform: scale(2.4); opacity: 0; } }
+.pin.hot .dot { background: var(--sun); }
+.pin.hot .dot::after, .pin.picked .dot::after { animation: none; }
+.pin.picked .dot { background: var(--sun); border-radius: 50% 50% 50% 0; transform: translateY(-9px) rotate(-45deg) scale(1.5); box-shadow: 0 0 0 0 transparent, 3px 5px 12px rgb(0 0 0 / 0.4); }
+.pin.picked .dot::before { content: ''; position: absolute; inset: 3.5px; border-radius: 50%; background: var(--sun-ink); }
+.tag {
+  position: absolute; left: 17px; top: -14px; width: max-content; height: 28px; padding: 0 12px; border-radius: 999px; line-height: 26px;
+  font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.pin.left .tag { left: auto; right: 17px; }
+.pin.picked .tag { left: 22px; }
+.pin.left.picked .tag { left: auto; right: 22px; }
+.pin:is(.hot, .picked) .tag { background: #fff; color: var(--night); border-color: #fff; }
+
+/* a house number: a disc on a stem */
+.ring { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #fff; background: rgb(15 27 30 / 0.35); }
+.stem { position: absolute; left: -0.5px; bottom: 4px; width: 1px; height: 28px; background: rgb(255 255 255 / 0.8); }
+.disc {
+  position: absolute; left: -16px; bottom: 32px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 600; font-size: 12.5px; font-variant-numeric: tabular-nums; transition: background-color 0.3s, color 0.3s, transform 0.4s var(--out), border-color 0.3s;
+  /* a plain dark disc, not frosted glass: a house that is not open has to read against cloud as well as against pine */
+  background: rgb(15 27 30 / 0.62); border: 1px solid rgb(255 255 255 / 0.34); color: rgb(255 255 255 / 0.92); box-shadow: 0 6px 18px rgb(4 16 20 / 0.22);
+}
+.pin.number[disabled] .stem { background: rgb(255 255 255 / 0.6); }
+.pin.number[disabled] .ring { border-color: rgb(255 255 255 / 0.75); }
+.pin.number:not([disabled]) .disc { background: #fff; color: var(--night); border-color: #fff; }
+.pin.number.hot .disc { background: var(--sun); border-color: var(--sun); color: var(--sun-ink); transform: scale(1.12); }
+
+/* a named house, and a way on indoors: a pill on a stem */
+.pill {
+  position: absolute; left: 0; bottom: 32px; transform: translateX(-50%); width: max-content; height: 36px; padding: 0 16px 0 13px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 13px; white-space: nowrap; transition: background-color 0.3s;
+}
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); flex: none; }
+.pill em { font-style: normal; font-weight: 400; color: var(--dim); }
+.pill em::before { content: '·'; margin-right: 8px; }
+.pin.way .pill { height: 42px; padding: 0 18px 0 7px; gap: 11px; font-size: 13.5px; }
+.pin.way .pill i { width: 28px; height: 28px; display: grid; place-items: center; color: var(--sun-ink); }
+.pin.way .pill svg { width: 13px; height: 13px; stroke-width: 2; }
+.pin.tagged:hover .pill { background: rgb(15 27 30 / 0.72); }
+/* near an edge of the picture the pill opens away from it */
+.pin.way.left .pill { transform: translateX(calc(-100% + 26px)); }
+.pin.way.right .pill { transform: translateX(-26px); }
+/* a way on lights up with the part of the picture it belongs to: the door, the kitchen */
+.pin.way .pill { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+.pin.way .pill i { transition: background-color 0.3s, color 0.3s; }
+.pin.way:is(.hot, :hover) .pill { background: var(--sun); border-color: var(--sun); color: var(--sun-ink); }
+.pin.way:is(.hot, :hover) .pill i { background: var(--sun-ink); color: var(--sun); }
+
+/* ---------------------------------------------------------------- arriving and leaving */
+.js body.intro :is(.top > *, .hero, .where, .step) { opacity: 0; }
+.js body.intro .hero { transform: translateY(20px); }
+.js body.intro .pins { opacity: 0; }
+.hero { transition: opacity 0.7s var(--out) 0.15s, transform 0.9s var(--out) 0.15s; }
+body.moving .hero { opacity: 0; transform: translateY(14px); transition: opacity 0.28s ease, transform 0.4s ease; pointer-events: none; }
+body.moving .pins { opacity: 0; transition: opacity 0.22s ease; }
+body.moving .pin { pointer-events: none; }
+body.moving :is(.back, .chip, .where, .card) { opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+body.moving .step { opacity: 0; transform: translate(-50%, 16px); pointer-events: none; transition: opacity 0.25s ease, transform 0.4s ease; }
+
+/* ---------------------------------------------------------------- phones held upright: the picture above, the words on a sheet below */
+@media (max-width: 700px) and (orientation: portrait) {
+  html { background: var(--night); }
+  /* the picture takes the whole screen, except on the headland, where the canvas itself leaves the foot of the screen to the words */
+  .shade { background: linear-gradient(to bottom, rgb(5 22 28 / 0.34), transparent 14%), linear-gradient(to top, rgb(8 22 26 / 0.74), rgb(8 22 26 / 0.24) 20%, transparent 34%); }
+  .sheet { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; padding: 0 18px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; pointer-events: none; }
+  .sheet > * { pointer-events: auto; }
+  .step.narrow { display: inline-flex; }
+  .step.narrow[hidden] { display: none; }
+  .chip:not([hidden]) ~ .visit { display: none; }
+  .hero, .where, .step { position: static; width: auto; transform: none; }
+  .hero h1 { font-size: 46px; margin-bottom: 16px; }
+  .bar { grid-template-columns: auto minmax(0, 1fr); row-gap: 12px; padding: 14px 14px 14px 18px; }
+  .bar .go { grid-column: 1 / -1; }
+  .caption { white-space: normal; }
+  .step { width: 100%; }
+  .step.away { transform: translateY(16px); }
+  body.moving .step { transform: translateY(16px); }
+  .where { order: -1; }
+  .card { left: 0; right: 0; bottom: 0; width: auto; border-radius: 26px 26px 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)); background: rgb(15 27 30 / 0.86); }
+  .card .figure { font-size: 64px; }
+  .mark { font-size: 13px; }
+  .visit { height: 40px; padding: 0 16px; font-size: 13px; }
+  .back { width: 40px; height: 40px; }
+  .chip span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot::after { animation: none; }
+}

@@ -57,6 +57,7 @@ Work on one project: `npm run dev -w ronin`.
 | [navarro](site/navarro) | NAVARRO |
 | [monolith](site/monolith) | MONOLITH |
 | [negative](site/negative) | NEGATIVE |
+| [cove](site/cove) | COVE |
 
 ## Add a hero
 

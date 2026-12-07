@@ -99,4 +99,5 @@ export const designs = {
   navarro:      { type: 'website', industry: 'portfolio', styles: ['photo', 'scroll', 'cursor'],       access: 'pro', rank: 39, added: '2026-12-06' },
   monolith:     { type: 'website', industry: 'culture',   styles: ['3d', 'scroll', 'cursor'],          access: 'pro', rank: 40, added: '2026-12-06' },
   negative:     { type: 'website', industry: 'culture',   styles: ['photo', '3d', 'scroll', 'cursor'], access: 'pro', rank: 41, added: '2026-12-06' },
+  cove:         { type: 'website', industry: 'product',   styles: ['photo', 'cursor'],                 access: 'pro', rank: 42, added: '2026-12-07' },
 };
