@@ -106,4 +106,5 @@ export const designs = {
   deck:         { type: 'website', industry: 'product',   styles: ['3d', 'illustration', 'cursor'], access: 'pro', rank: 49, added: '2026-12-07' },
   nib:          { type: 'website', industry: 'product',   styles: ['3d', 'cursor'],                  access: 'pro', rank: 50, added: '2026-12-07' },
   offpiste:     { type: 'website', industry: 'product',   styles: ['3d', 'cursor'],                  access: 'pro', rank: 51, added: '2026-12-07' },
+  masa:         { type: 'website', industry: 'product',   styles: ['photo', 'scroll', 'editorial'], access: 'pro', rank: 52, added: '2026-12-07' },
 };

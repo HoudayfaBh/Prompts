@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MASA — A taco that comes apart as you scroll</title>
+  <meta name="description" content="A contemporary taquería told by one taco. It starts in a hand on cobalt; as you scroll it leaves the hand, comes apart into its six ingredients, each numbered, lands back together on a plate, and opens the menu.">
+  <meta name="theme-color" content="#0c2fc2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c2fc2'/%3E%3Cpath d='M6 20a10 10 0 0 1 20 0z' fill='%23f5b324'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/fraunces.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/familjen.woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <canvas class="taco" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="mark" href="./" aria-label="Masa, to the top">Masa<small>taquería</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#parts">The taco</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="pill book" href="#plate">Reserve</a>
+  </header>
+
+  <main>
+    <!-- 1: the taco in a hand, the headline split around it -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="bg"></div>
+      <h1 class="split" id="hero-title"><span class="a">Eat it with</span> <span class="b">your <em>hands.</em></span></h1>
+      <div class="intro">
+        <p class="kicker">Taquería · halal, always</p>
+        <p class="lede">Chicken al pastor shaved off the trompo, pineapple straight from the flame, corn tortillas pressed while you wait.</p>
+      </div>
+      <p class="acts"><a class="quiet" href="#menu">See the menu</a><a class="pill gold" href="#plate">Reserve a stool</a></p>
+      <img class="still" src="../masa/d/hero.webp" alt="A hand holding a chicken al pastor taco with pineapple, onion, cilantro, salsa verde and lime.">
+    </section>
+
+    <!-- 2: the taco in parts, numbered -->
+    <section class="parts" id="parts" aria-labelledby="parts-title">
+      <div class="bg"><i class="edge"></i></div>
+      <div class="pin">
+        <ol class="legend" aria-label="What goes into the taco"></ol>
+        <div class="say">
+          <h2 id="parts-title"><span><span class="w">Six things,</span></span> <span><span class="w">one <em>tortilla.</em></span></span></h2>
+          <p class="aside">Nothing goes in that we wouldn't eat on its own. Every cut of meat we cook is halal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3: back together on a plate -->
+    <section class="plate" id="plate" aria-labelledby="plate-title">
+      <div class="bg"></div>
+      <div class="pin">
+        <h2 class="split" id="plate-title"><span class="a">Pull up</span> <span class="b">a <em>stool.</em></span></h2>
+        <p class="walk">Walk-ins at the counter,<br>tables by booking.<br><span>Open noon till late.</span></p>
+        <p class="go"><a class="pill ink" href="mailto:hola@masa.example">Reserve a stool</a></p>
+      </div>
+    </section>
+
+    <!-- 4: the menu -->
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="bg"></div>
+      <div class="wrap">
+        <header class="mhead">
+          <p class="kicker">La carta</p>
+          <h2 id="menu-title">Off the <em>comal.</em></h2>
+          <p class="note">Every taco on yellow corn, pressed to order. All our meat is halal. Two make a lunch, three make a feast.</p>
+        </header>
+
+        <ol class="tacos">
+          <li data-dish="pastor"><span class="n">01</span><span class="name">Pollo al pastor</span><span class="desc">Halal chicken off the trompo, charred piña, onion, cilantro, salsa verde</span><span class="price">4.5</span><img class="thumb" src="../masa/menu/pastor.webp" alt="" loading="lazy"></li>
+          <li data-dish="asada"><span class="n">02</span><span class="name">Carne asada</span><span class="desc">Halal beef from the grill, chunky avocado salsa, onion, cilantro</span><span class="price">5</span><img class="thumb" src="../masa/menu/asada.webp" alt="" loading="lazy"></li>
+          <li data-dish="birria"><span class="n">03</span><span class="name">Birria de res</span><span class="desc">Slow-braised halal beef, griddled red, a cup of consommé to dip</span><span class="price">5.5</span><img class="thumb" src="../masa/menu/birria.webp" alt="" loading="lazy"></li>
+          <li data-dish="pescado"><span class="n">04</span><span class="name">Pescado Baja</span><span class="desc">Crisp-battered white fish, shredded cabbage, chipotle crema</span><span class="price">5</span><img class="thumb" src="../masa/menu/pescado.webp" alt="" loading="lazy"></li>
+          <li data-dish="hongos"><span class="n">05</span><span class="name">Hongos</span><span class="desc">Seared oyster mushrooms, garlic, salsa roja, toasted pepitas</span><span class="price">4.5</span><img class="thumb" src="../masa/menu/hongos.webp" alt="" loading="lazy"></li>
+        </ol>
+
+        <div class="mas">
+          <div>
+            <h3>On the side</h3>
+            <ul>
+              <li><span>Elote, crema, chilli &amp; lime</span><span class="price">4</span></li>
+              <li><span>Guacamole &amp; warm totopos</span><span class="price">6</span></li>
+              <li><span>Frijoles de la olla</span><span class="price">3</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>To drink</h3>
+            <ul>
+              <li><span>Agua de jamaica</span><span class="price">3.5</span></li>
+              <li><span>Horchata</span><span class="price">3.5</span></li>
+              <li><span>Tamarindo</span><span class="price">3.5</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <img class="peek" alt="" aria-hidden="true">
+    </section>
+  </main>
+
+  <footer class="foot" id="visit">
+    <div class="bg"><i class="edge"></i></div>
+    <div class="lines">
+      <p>14 Calle Morena<br>by the old market</p>
+      <p class="r">Every day<br>noon till late</p>
+    </div>
+    <p class="word" aria-hidden="true">Masa</p>
+  </footer>
+
+  <!-- numbers pinned to the floating taco by script -->
+  <ol class="labels" aria-hidden="true"></ol>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
