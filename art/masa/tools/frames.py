@@ -5,11 +5,12 @@ import sys, os, json, glob
 import numpy as np
 from PIL import Image
 from multiprocessing import Pool
+from scipy import ndimage as nd
 sys.path.insert(0, os.path.dirname(__file__))
 from key import key, backdrop
 
 raw1, raw2, gen, out = sys.argv[1:5]
-SIZES = {'d': 1440, 'm': 800}
+SIZES = {'d': 2048, 'm': 960}
 STILL = {'d': 2400, 'm': 1280}
 FEATHER = 0.03
 
@@ -26,14 +27,29 @@ def save(rgba, path, width, q):
     im = im.resize((width, h), Image.LANCZOS)
     im.save(path, 'WEBP', quality=q, alpha_quality=90, method=5)
 
+def clean_edge(rgba):
+    # the 4K upscaler rings dark blue just outside every edge: pull the matte in ~1px and
+    # recolour the soft edge from the inside of the object so no purple fringe survives
+    a = rgba[..., 3]
+    a = nd.grey_erosion(a, size=(3, 3))
+    a = nd.gaussian_filter(a, 0.6)
+    core = (rgba[..., 3] > 0.97).astype(np.float32)
+    w = nd.gaussian_filter(core, 3) + 1e-4
+    fill = np.dstack([nd.gaussian_filter(rgba[..., c] * core, 3) / w for c in range(3)])
+    edge = np.clip((0.97 - rgba[..., 3]) / 0.5, 0, 1)[..., None] * (w[..., None] > 0.02)
+    rgba[..., :3] = rgba[..., :3] * (1 - edge) + fill * edge
+    rgba[..., 3] = a
+    return rgba
+
 def job(args):
     src, B, name = args
     rgb = np.asarray(Image.open(src).convert('RGB'))
     rgba = key(rgb, backdrop(rgb) / 255.0, hi=0.86)   # the films' backdrop drifts: measure it on every frame
+    rgba = clean_edge(rgba)
     rgba[..., 3] = feather(rgba[..., 3])
     for k, w in SIZES.items():
         if k == 'm' and int(name[-3:]) % 2: continue   # phones get every other frame
-        save(rgba, f'{out}/{k}/{name}.webp', w, 72 if k == 'd' else 66)
+        save(rgba, f'{out}/{k}/{name}.webp', w, 78 if k == 'd' else 70)
 
 if __name__ == '__main__':
     for k in SIZES: os.makedirs(f'{out}/{k}', exist_ok=True)

@@ -68,7 +68,7 @@ async function loadFrames() {
 }
 
 // keep only a window of decoded frames around where the scroll is; the rest stay compressed
-const WINDOW = lite ? 10 : 16;
+const WINDOW = lite ? 10 : 12;
 function keepNear(f: number, i: number) {
   for (let d = 0; d <= WINDOW; d += STEP) for (const k of d ? [i + d, i - d] : [i]) {
     if (k < 0 || k > LAST) continue;
@@ -108,7 +108,7 @@ const PARTS = [
   { y: .352, l: .388, r: .604, short: 'Cilantro', name: 'Cilantro', note: 'Picked by the leaf' },
   { y: .450, l: .385, r: .604, short: 'Onion', name: 'White onion', note: 'Diced fine, rinsed cold' },
   { y: .545, l: .370, r: .606, short: 'Piña', name: 'Piña', note: 'Charred under the trompo' },
-  { y: .690, l: .356, r: .626, short: 'Al pastor', name: 'Pollo al pastor', note: 'Halal chicken, guajillo, achiote' },
+  { y: .690, l: .356, r: .626, short: 'Al pastor', name: 'Pollo al pastor', note: 'Chicken, guajillo, achiote' },
   { y: .876, l: .356, r: .620, short: 'Tortilla', name: 'Tortilla', note: 'Yellow corn, pressed to order' },
 ];
 // a number pinned beside each layer, and the same number in the legend; on upright screens the
