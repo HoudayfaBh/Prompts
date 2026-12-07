@@ -147,6 +147,11 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
   /* a plain dark disc, not frosted glass: a house that is not open has to read against cloud as well as against pine */
   background: rgb(15 27 30 / 0.62); border: 1px solid rgb(255 255 255 / 0.34); color: rgb(255 255 255 / 0.92); box-shadow: 0 6px 18px rgb(4 16 20 / 0.22);
 }
+.disc b { font-weight: inherit; }
+/* a house that is not open says so: its disc lengthens into a quiet label, the number still over the stem */
+.disc.said { width: max-content; display: inline-flex; align-items: center; padding-right: 13px; border-radius: 999px; }
+.disc.said b { width: 30px; flex: none; text-align: center; }
+.disc em { font-style: normal; font-weight: 500; font-size: 11.5px; letter-spacing: 0.01em; color: rgb(255 255 255 / 0.76); }
 .pin.number[disabled] .stem { background: rgb(255 255 255 / 0.6); }
 .pin.number[disabled] .ring { border-color: rgb(255 255 255 / 0.75); }
 .pin.number:not([disabled]) .disc { background: #fff; color: var(--night); border-color: #fff; }
@@ -214,3 +219,13 @@ body.moving .step { opacity: 0; transform: translate(-50%, 16px); pointer-events
 @media (prefers-reduced-motion: reduce) {
   .dot::after { animation: none; }
 }
+
+/* waiting for a film the first time: a small ring fills where the click was */
+.wait {
+  position: fixed; left: 50%; top: 80%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; pointer-events: none; z-index: 20;
+  background: conic-gradient(var(--sun) calc(var(--p, 0) * 360deg), rgb(15 27 30 / 0.5) 0);
+  -webkit-mask: radial-gradient(circle, transparent 10px, #000 10.5px); mask: radial-gradient(circle, transparent 10px, #000 10.5px);
+  filter: drop-shadow(0 2px 6px rgb(4 16 20 / 0.35)); opacity: 0; transform: scale(0.7); transition: opacity 0.25s, transform 0.35s var(--out);
+}
+.wait.on { opacity: 1; transform: none; }
+body.waiting, body.waiting * { cursor: progress !important; }

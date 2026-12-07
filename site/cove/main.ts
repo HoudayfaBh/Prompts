@@ -81,6 +81,39 @@ const reel = (file: string): Reel => {
   }
   return r;
 };
+/** Whether all of a film is in hand. */
+const whole = (r: Reel) => {
+  const e = r.el, n = e.buffered.length;
+  return r.ok || (e.duration > 0 && n > 0 && e.buffered.end(n - 1) >= e.duration - 0.05);
+};
+const WAIT = 9;               // seconds a step waits for its film before going without it
+
+// A step whose film is still on its way waits for it, rather than going by the fallback the first time and by the film
+// the second. After a moment a small ring fills where the click was, so the wait reads as loading, not as nothing.
+const waitEl = document.createElement('div');
+waitEl.className = 'wait'; waitEl.setAttribute('aria-hidden', 'true');
+document.body.append(waitEl);
+const press = { x: innerWidth / 2, y: innerHeight * 0.8 };
+addEventListener('pointerdown', (e) => { press.x = e.clientX; press.y = e.clientY; }, { capture: true });
+/** Wait for the pictures of a step, and for its film for up to WAIT seconds, with the ring showing after a moment. */
+const waitFor = (pictures: Promise<unknown>, r: Reel | null) => new Promise<void>((done) => {
+  const t0 = performance.now();
+  let have = false;
+  void pictures.then(() => { have = true; });
+  waitEl.style.left = `${press.x}px`; waitEl.style.top = `${press.y}px`;
+  const tick = () => {
+    const ms = performance.now() - t0;
+    if (have && (!r || whole(r) || ms > WAIT * 1000)) { waitEl.classList.remove('on'); document.body.classList.remove('waiting'); done(); return; }
+    if (ms > 250) {
+      waitEl.classList.add('on'); document.body.classList.add('waiting');
+      const e = r?.el, n = e?.buffered.length ?? 0;
+      const film = !r ? 1 : whole(r) ? 1 : e!.duration > 0 && n ? e!.buffered.end(n - 1) / e!.duration : 0;
+      waitEl.style.setProperty('--p', String(Math.max(0.04, (have ? 0.15 : 0) + 0.85 * film)));
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+});
 /** The film that carries one step, whichever way it is walked. */
 const filmOf = (from: Id, to: Id) => {
   const f = films[`${from}>${to}`], b = films[`${to}>${from}`];
@@ -252,8 +285,10 @@ const build = (id: Id) => {
       $('.tag', el).textContent = spot.label;
       el.setAttribute('aria-label', `${spot.label}: ${spot.card?.figure} ${spot.card?.caption}`);
     } else if (spot.kind === 'number') {
-      el.className = 'pin number'; el.innerHTML = '<span class="disc"></span><i class="stem" aria-hidden="true"></i><i class="ring" aria-hidden="true"></i>';
-      $('.disc', el).textContent = spot.label;
+      el.className = 'pin number'; el.innerHTML = '<span class="disc"><b></b></span><i class="stem" aria-hidden="true"></i><i class="ring" aria-hidden="true"></i>';
+      $('b', el).textContent = spot.label;
+      // a house that is not open carries its status beside the number
+      if (!spot.to && spot.note) { const em = document.createElement('em'); em.textContent = spot.note; $('.disc', el).append(em); $('.disc', el).classList.add('said'); }
       el.setAttribute('aria-label', `No. ${spot.label}${spot.note ? `, ${spot.note.toLowerCase()}` : ''}`);
       el.disabled = !spot.to;
     } else {
@@ -289,7 +324,8 @@ async function go(target: Id, spot: Spot | null = null) {
   const path = route(at, target);
   if (!path.length) return;
   document.body.classList.add('moving');
-  await Promise.all(path.map(plate));
+  const f = calm ? null : filmOf(at, path[0]);
+  await waitFor(Promise.all(path.map(plate)), f ? reel(f.file) : null);
   if (trip || queue.length) return;
   queue = path; chosen = spot;
   leg();
@@ -317,7 +353,7 @@ const leg = () => {
   const anchor: [number, number] = spot ? [spot.x, spot.y] : eye(dir > 0 ? from : to);
   trip = { from, to, dir, anchor, t0: clock(), look: { ...cur }, heat: [...heat] };
   const f = calm ? null : filmOf(from, to), r = f ? reels.get(f.file) : undefined;
-  if (f && r?.ok && r.el.duration) {
+  if (f && r && whole(r) && r.el.duration) {
     // a film that did not start (or end) at this spot is joined part-way, inside a push
     const part = !!f.cut && !spot?.whole, d = r.el.duration;
     const a = part && dir > 0 ? f.cut! * d : 0, b = part && dir < 0 ? (1 - f.cut!) * d : d;

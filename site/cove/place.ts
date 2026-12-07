@@ -1,7 +1,7 @@
 // The place: every standpoint of the tour, what can be pointed at from it, and the films that join them.
 // Positions are in picture coordinates (0–1 across, 0–1 down), so they hold on any screen.
 
-export type Id = 'cove' | 'lane' | 'house' | 'door' | 'living' | 'kitchen';
+export type Id = 'cove' | 'lane' | 'house' | 'living' | 'kitchen';
 
 /** The particulars of a side of the cove, or of a house: one figure, a name, three facts and one step on. */
 export interface Card {
@@ -99,8 +99,9 @@ const list: Stand[] = [
         id: 'no9', kind: 'number', to: 'house', x: 0.742, y: 0.398, label: '9', note: 'Open to view',
         zone: [[0.61, 0.47], [0.612, 0.41], [0.65, 0.385], [0.652, 0.35], [0.855, 0.29], [0.86, 0.255], [0.955, 0.245], [0.958, 0.4], [0.955, 0.585], [0.86, 0.59], [0.65, 0.572], [0.612, 0.56]],
       },
-      { id: 'no7', kind: 'number', x: 0.165, y: 0.425, label: '7' },
-      { id: 'no11', kind: 'number', x: 0.372, y: 0.535, label: '11' },
+      // the neighbours cannot be entered, and say why, so that their numbers do not read as buttons that are broken
+      { id: 'no7', kind: 'number', x: 0.165, y: 0.425, label: '7', note: 'Reserved' },
+      { id: 'no11', kind: 'number', x: 0.372, y: 0.535, label: '11', note: 'Sold' },
     ],
   },
   {
@@ -121,27 +122,29 @@ const list: Stand[] = [
       },
     ],
   },
-  { id: 'door', parent: 'house', still: 'door', focus: [0.5, 0.5], pass: true, spots: [] },
+  // Indoors, each picture is the last frame of the walk that leads to it (art/cove: vid1.sh, last.py, derive.py),
+  // so nothing has to be bent to arrive on it: one unbroken walk from the lawn to the table, another on to the kitchen.
   {
-    id: 'living', parent: 'door', still: 'living', focus: [0.5, 0.5], chip: true,
+    id: 'living', parent: 'house', still: 'n-living', focus: [0.5, 0.5], narrow: [0.58, 0.5], chip: true,
     where: 'No. 9 · Ground floor',
     step: { label: 'See the kitchen', to: 'kitchen', narrow: true },
     spots: [
+      // the kitchen is round the end of the concrete wall, where the long counter runs on out of sight
       {
-        id: 'kitchen', kind: 'way', to: 'kitchen', x: 0.8, y: 0.44, label: 'See the kitchen',
-        zone: [[0.75, 0.25], [0.84, 0.2], [1, 0.1], [1, 0.9], [0.84, 0.9], [0.83, 0.69], [0.7, 0.69], [0.695, 0.53], [0.75, 0.52]],
+        id: 'kitchen', kind: 'way', to: 'kitchen', x: 0.925, y: 0.47, side: 'left', label: 'See the kitchen',
+        zone: [[0.69, 0.4], [0.857, 0.37], [0.857, 0.1], [1, 0.08], [1, 0.92], [0.857, 0.9], [0.857, 0.82], [0.69, 0.75]],
       },
     ],
   },
   {
-    id: 'kitchen', parent: 'living', still: 'kitchen', focus: [0.5, 0.5], chip: true,
+    id: 'kitchen', parent: 'living', still: 'n-kitchen', focus: [0.5, 0.5], narrow: [0.45, 0.5], chip: true,
     where: 'No. 9 · The kitchen',
     step: { label: 'Arrange a visit', href: 'mailto:visit@covehead.example?subject=No.%209%2C%20East%20Point' },
     spots: [
-      // the living room, seen past the shelves: a click on it walks back
+      // the dining table, still in the corner of the eye: a click on it walks back
       {
-        id: 'living', kind: 'way', to: 'living', x: 0.07, y: 0.42, side: 'right', label: 'The living room',
-        zone: [[0, 0.13], [0.135, 0.13], [0.135, 0.67], [0.1, 0.7], [0, 0.7]],
+        id: 'living', kind: 'way', to: 'living', x: 0.115, y: 0.77, side: 'right', label: 'The living room',
+        zone: [[0, 0.24], [0.07, 0.24], [0.07, 0.6], [0.24, 0.68], [0.24, 1], [0, 1]],
       },
     ],
   },
@@ -157,9 +160,8 @@ export const chip = { name: 'No. 9 · East Point', facts: '4 bed · 248 m² · O
 export const films: Record<string, { file: string; seconds: number; cut?: number }> = {
   'cove>lane': { file: 'cove-lane', seconds: 3.4, cut: 0.4 },
   'lane>house': { file: 'lane-house', seconds: 3.0 },
-  'house>door': { file: 'house-door', seconds: 2.6 },
-  'door>living': { file: 'door-living', seconds: 3.0 },
-  'living>kitchen': { file: 'living-kitchen', seconds: 2.8 },
+  'house>living': { file: 'n-house-living', seconds: 5.8 },
+  'living>kitchen': { file: 'n-living-kitchen', seconds: 3.4 },
 };
 
 /** The standpoints between two, in order, not counting the first: up to what they share, then down. */
