@@ -299,6 +299,11 @@
   "resonance": [
    "green",
    "white"
+  ],
+  "momentum": [
+   "white",
+   "teal",
+   "red"
   ]
  }
 }

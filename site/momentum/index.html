@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MOMENTUM — Creative recruitment</title>
+  <meta name="description" content="MOMENTUM, an independent recruitment agency for creative talent, in deep teal, turquoise, mint and coral: editorial portraits cut into floating tiles that only line up into a picture from the right angle, a scroll that flies down through designers, engineers, motion artists and storytellers, a list of recent moves with portraits that swing with your cursor, a coral ball that rolls through a half-pipe of four steps, and section edges that bulge with the speed of your scroll.">
+  <meta name="theme-color" content="#0e3533">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e3533'/%3E%3Ccircle cx='19' cy='16' r='6.5' fill='%23ff6a4d'/%3E%3Crect x='5' y='11' width='7' height='2.2' rx='1.1' fill='%23bff0dd'/%3E%3Crect x='3' y='15' width='9' height='2.2' rx='1.1' fill='%23bff0dd'/%3E%3Crect x='6' y='19' width='6' height='2.2' rx='1.1' fill='%23bff0dd'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#eef2ec}</style>
+</head>
+<body class="boot">
+  <canvas class="gl" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Momentum, back to top">
+      <svg viewBox="0 0 34 20" aria-hidden="true"><circle class="ball" cx="24" cy="10" r="8"/><rect x="4" y="4.6" width="9" height="2.4" rx="1.2"/><rect x="0" y="8.8" width="13" height="2.4" rx="1.2"/><rect x="6" y="13" width="7" height="2.4" rx="1.2"/></svg>
+      <span>momentum</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#talent">Talent</a>
+      <a href="#moves">Moves</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="pill" href="#contact"><span>Hire with us</span><i aria-hidden="true">→</i></a>
+  </header>
+
+  <main id="top">
+    <!-- 1 · hero: the portrait is tiles in 3D, lined up from this one angle -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-copy">
+        <p class="kick"><i class="dot"></i>Independent creative recruitment</p>
+        <h1 class="hero-title">
+          <span class="ln"><span>Creative talent,</span></span>
+          <span class="ln"><span><em>in motion.</em></span></span>
+        </h1>
+        <p class="hero-text">We connect designers, engineers and makers with ambitious companies across design, technology and the creative industries.</p>
+        <div class="hero-cta">
+          <a class="btn solid" href="#contact"><span>Hire talent</span><i aria-hidden="true">→</i></a>
+          <a class="btn line" href="#contact"><span>Find your next role</span></a>
+        </div>
+      </div>
+      <p class="hero-scroll" aria-hidden="true"><i></i>Scroll</p>
+    </section>
+
+    <!-- 2 · talent: the camera travels down through four clouds of tiles -->
+    <section class="talent" id="talent" aria-label="Who we place">
+      <div class="t-pin">
+        <div class="t-top">
+          <p class="kick"><i class="dot"></i>Who we place</p>
+          <p class="t-count"><span class="t-n"><b>01</b><b>02</b><b>03</b><b>04</b></span><span class="of">/ 04</span></p>
+        </div>
+        <h2 class="t-state" aria-label="The right fit is a matter of perspective.">
+          <span class="ln"><span>The right fit is</span></span>
+          <span class="ln"><span>a matter of <em>perspective.</em></span></span>
+        </h2>
+        <div class="t-items">
+          <article class="t-item">
+            <p class="t-tag"><b>01</b>Design</p>
+            <h3><span class="ln"><span>Designers who</span></span><span class="ln"><span>think in <em>systems.</em></span></span></h3>
+            <p class="t-line">Product, brand and UX designers, from a first design hire to the lead who builds the team around them.</p>
+            <p class="t-stat"><b>2,400+</b><span>designers in our network</span></p>
+          </article>
+          <article class="t-item">
+            <p class="t-tag"><b>02</b>Engineering</p>
+            <h3><span class="ln"><span>Engineers who care</span></span><span class="ln"><span>how it <em>feels.</em></span></span></h3>
+            <p class="t-line">Front-end, creative and product engineers who sweat the details users notice and the ones they never will.</p>
+            <p class="t-stat"><b>19 days</b><span>from brief to signed offer, on average</span></p>
+          </article>
+          <article class="t-item">
+            <p class="t-tag"><b>03</b>Motion &amp; 3D</p>
+            <h3><span class="ln"><span>Makers who bring</span></span><span class="ln"><span>things to <em>life.</em></span></span></h3>
+            <p class="t-line">Motion designers, 3D artists and creative technologists for studios, product teams and in-house brands.</p>
+            <p class="t-stat"><b>320</b><span>studios and teams we hire for</span></p>
+          </article>
+          <article class="t-item">
+            <p class="t-tag"><b>04</b>Brand &amp; words</p>
+            <h3><span class="ln"><span>Storytellers who give</span></span><span class="ln"><span>brands a <em>voice.</em></span></span></h3>
+            <p class="t-line">Strategists, writers and content leads who know what a company stands for and how to say it out loud.</p>
+            <p class="t-stat"><b>94%</b><span>still in the role two years on</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · recent moves -->
+    <section class="moves" id="moves" aria-label="Recent moves">
+      <svg class="lip" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L1000 100 Z"/></svg>
+      <div class="mv-head">
+        <h2 class="mv-title"><span class="ln"><span>Recent <em>moves.</em></span></span></h2>
+        <p class="mv-intro">A few of the people we helped move this year, and where they landed.</p>
+      </div>
+      <ol class="mv-list">
+        <li class="mv-row" data-i="0"><span class="mv-i">01</span><span class="mv-name">Yusuf Haddad</span><span class="mv-move"><span>Junior designer</span><i>→</i><span>Design lead, <b>Northbeam</b></span></span><img class="mv-thumb" data-src="m1" alt=""></li>
+        <li class="mv-row" data-i="1"><span class="mv-i">02</span><span class="mv-name">Erik Lindqvist</span><span class="mv-move"><span>Agency producer</span><i>→</i><span>Head of content, <b>Fernhouse</b></span></span><img class="mv-thumb" data-src="m2" alt=""></li>
+        <li class="mv-row" data-i="2"><span class="mv-i">03</span><span class="mv-name">Mateo Ruiz</span><span class="mv-move"><span>Freelance animator</span><i>→</i><span>Motion designer, <b>Tidal Labs</b></span></span><img class="mv-thumb" data-src="m3" alt=""></li>
+        <li class="mv-row" data-i="3"><span class="mv-i">04</span><span class="mv-name">Kwame Mensah</span><span class="mv-move"><span>Front-end developer</span><i>→</i><span>Staff engineer, <b>Arcwell</b></span></span><img class="mv-thumb" data-src="m4" alt=""></li>
+        <li class="mv-row" data-i="4"><span class="mv-i">05</span><span class="mv-name">Hiro Tanaka</span><span class="mv-move"><span>Print art director</span><i>→</i><span>Creative director, <b>Lumacraft</b></span></span><img class="mv-thumb" data-src="m5" alt=""></li>
+        <li class="mv-row" data-i="5"><span class="mv-i">06</span><span class="mv-name">Arjun Mehta</span><span class="mv-move"><span>Bootcamp graduate</span><i>→</i><span>Product designer, <b>Orbit Health</b></span></span><img class="mv-thumb" data-src="m6" alt=""></li>
+      </ol>
+      <div class="mv-card" aria-hidden="true"><div class="mv-track">
+        <img data-src="m1" alt=""><img data-src="m2" alt=""><img data-src="m3" alt=""><img data-src="m4" alt=""><img data-src="m5" alt=""><img data-src="m6" alt="">
+      </div></div>
+    </section>
+
+    <!-- 4 · process: a coral ball rolls through a half-pipe -->
+    <section class="process" id="process" aria-label="How we work">
+      <svg class="lip" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L1000 100 Z"/></svg>
+      <div class="p-pin">
+        <div class="p-head">
+          <p class="kick"><i class="dot"></i>How we work</p>
+          <h2 class="p-title"><span class="ln"><span>How we keep</span></span><span class="ln"><span>things <em>moving.</em></span></span></h2>
+        </div>
+        <ol class="p-steps">
+          <li class="p-bar" aria-hidden="true"><i></i><b></b></li>
+          <li class="p-step"><b>01</b><h3>Listen</h3><p>We start with the team, not the job spec: how you work, what is missing, what good looks like.</p></li>
+          <li class="p-step"><b>02</b><h3>Search</h3><p>Our own network first, then wider. You see a shortlist of three to five, never a pile of CVs.</p></li>
+          <li class="p-step"><b>03</b><h3>Meet</h3><p>We prepare both sides, run the conversations and keep feedback moving within 48 hours.</p></li>
+          <li class="p-step"><b>04</b><h3>Move</h3><p>Offer, notice, first day, first ninety days. We stay close until the momentum is theirs.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5 · contact -->
+    <section class="contact" id="contact" aria-label="Contact">
+      <svg class="lip" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L1000 100 Z"/></svg>
+      <div class="c-main">
+        <h2 class="c-title"><span class="ln"><span>Let’s get you</span></span><span class="ln"><span><em>moving.</em><i class="c-ball" aria-hidden="true"></i></span></span></h2>
+        <div class="c-links">
+          <a class="c-link" href="mailto:hire@momentum-talent.com"><small>For companies</small><span>I’m hiring <i>→</i></span></a>
+          <a class="c-link" href="mailto:talent@momentum-talent.com"><small>For creatives</small><span>I’m looking <i>→</i></span></a>
+        </div>
+      </div>
+      <div class="c-info">
+        <p>hello@momentum-talent.com<br>+44 20 7946 0321</p>
+        <p>Studio 4, Cordwainer Yard<br>London, and remote across Europe</p>
+        <p><a href="#top">Instagram</a><br><a href="#top">LinkedIn</a></p>
+      </div>
+      <p class="c-word" aria-hidden="true"></p>
+      <footer class="c-foot"><span>© 2026 Momentum Talent Ltd</span><span>Independent creative recruitment</span><a href="#top">Back to top ↑</a></footer>
+    </section>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
