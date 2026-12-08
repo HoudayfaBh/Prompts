@@ -31,7 +31,7 @@ export class Fly {
   /** How far the body is tipped away from us, degrees. */
   tilt = 48;
   scale = 1;
-  visible = true;
+  visible = false;
 
   constructor(parent: HTMLElement, url: string, width: number, aspect: number, seed = Math.random() * 100) {
     this.w = width;
@@ -39,6 +39,7 @@ export class Fly {
     this.seed = seed;
     this.el = document.createElement('div');
     this.el.className = 'fly';
+    this.el.style.visibility = 'hidden'; // until its first placement
     this.el.style.width = `${this.w}px`;
     this.el.style.height = `${this.h}px`;
     const part = (cls: string) => {

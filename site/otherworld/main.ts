@@ -55,7 +55,9 @@ $$('.reveal-lines').forEach((block) => {
 // ---------- pictures ----------
 const heroImgs = $$<HTMLImageElement>('.hero img[data-src]');
 const laterImgs = $$<HTMLImageElement>('img[data-src]').filter((i) => !heroImgs.includes(i));
-const sky = $('.sky i');
+const sky = document.createElement('i');
+sky.className = 'paint';
+$('.sky').appendChild(sky);
 const dusk = $('.dusk i');
 const loadImg = (img: HTMLImageElement) => {
   img.decoding = 'async';
@@ -375,7 +377,7 @@ requestAnimationFrame(frame);
 
 // ---------- start ----------
 const ready = Promise.all([
-  loadBg(sky, 'sky-day'),
+  loadBg(sky, 'sky-day').then(() => sky.classList.add('on')),
   ...heroImgs.map(loadImg),
   ...Object.values(flyUrls).map(preloadFly),
   document.fonts.ready,

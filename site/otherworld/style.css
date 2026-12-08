@@ -74,6 +74,11 @@ main { position: relative; overflow-x: clip; }
 .hero { position: relative; z-index: 1; height: 100vh; min-height: 620px; }
 .sky { left: 0; right: 0; top: -2vh; height: 102vh; }
 .sky i { position: absolute; inset: 0; background: var(--sky-low) center bottom / cover no-repeat; }
+/* Until the painting is decoded the sky is its own colours, so the first paint is already a sky. */
+.sky i:first-child { background-image: linear-gradient(to bottom, #8698c7 0%, #b6a9ce 50%, #fbc297 97%); }
+.sky i.paint { opacity: 0; }
+.sky i.paint.on { opacity: 1; }
+body.loading .sky i.paint { transition: opacity 0.9s ease !important; }
 .sky::after { /* the sky's warm low edge carried on under the ridge */
   content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 14vh); height: 94vh;
   background: linear-gradient(to bottom, rgba(251, 194, 151, 0), var(--sky-low) 14vh);
@@ -130,9 +135,9 @@ body.loading .title .kick span, body.loading .lede > * { transform: translateY(4
 body.loading .c-tower img { transform: translateX(-9vw); opacity: 0; }
 body.loading .c-puff img { transform: translateX(8vw); opacity: 0; }
 body.loading .c-bank img { transform: translateX(14vw); opacity: 0; }
-body.loading .hero .stem img { transform: translateY(26vh); }
+body.loading .hero .stem img { transform: translateY(26vh); opacity: 0; }
 body.loading .sky i { transform: scale(1.06); }
-.sky i { transition: transform 2.6s var(--ease); }
+.sky i { transition: transform 2.6s var(--ease), opacity 0.9s ease; }
 
 /* ---------- studio ---------- */
 .studio {
@@ -142,6 +147,7 @@ body.loading .sky i { transform: scale(1.06); }
   background: linear-gradient(to bottom, transparent calc(var(--ridge) + 40vh), var(--ground) calc(var(--ridge) + 40vh));
 }
 .band { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+.band img { aspect-ratio: 2688 / 1152; } /* holds its height before it loads, so the ground below can't show early */
 .band::after { content: ''; display: block; height: 52vh; margin-top: -2px; background: var(--ground); }
 .c-ridge { position: absolute; right: -9vw; top: calc(var(--ridge) - 13vw); width: 34vw; }
 

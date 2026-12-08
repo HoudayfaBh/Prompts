@@ -50,7 +50,7 @@ export const hidden = [
 ];
 
 /** Websites still to work on: shown together under the library's "To work on" tab. */
-export const todo = ['vault', 'elsewhere', 'cove', 'verdant', 'prism'];
+export const todo = ['vault', 'elsewhere', 'cove', 'verdant', 'prism', 'monolith'];
 
 export const spotlight = ['pigment', 'chronos', 'linea', 'passage', 'singularity'];
 
