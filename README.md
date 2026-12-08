@@ -72,6 +72,7 @@ Work on one project: `npm run dev -w ronin`.
 | [playroom](site/playroom) | PLAYROOM |
 | [mochi](site/mochi) | MOCHI |
 | [wick](site/wick) | WICK |
+| [signal](site/signal) | SIGNAL |
 | [otherworld](site/otherworld) | OTHERWORLD |
 | [pelagic](site/pelagic) | PELAGIC |
 

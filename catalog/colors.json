@@ -210,6 +210,10 @@
    "black",
    "red"
   ],
+  "signal": [
+   "white",
+   "blue"
+  ],
   "singularity": [
    "black"
   ],

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SIGNAL — A listening station</title>
+  <meta name="description" content="SIGNAL is a listening station with a pixel-plasma signal running through it. A waveform of square pixel cells streams like fire behind the title and reaches for the cursor; swells of signal cross it, and a moving cursor pushes the flames. Scrolling pushes in on an old television standing in the surf until its typed message fills the screen. On the paper the glass becomes, a night log in ghost type inks itself in as it is read; eight of its letters turn out to be pixels and lift out to spell the reply. Then the dial tunes through four stations, each photograph handed to the next by a band of pixel plasma, and the page signs off with interference rings from a mast and from the cursor.">
+  <meta name="theme-color" content="#2b2fe0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3f2ee'/%3E%3Cg fill='%232b2fe0'%3E%3Crect x='4' y='14' width='4' height='4'/%3E%3Crect x='9' y='9' width='4' height='14'/%3E%3Crect x='14' y='4' width='4' height='24'/%3E%3Crect x='19' y='11' width='4' height='10'/%3E%3Crect x='24' y='14' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="boot">
+  <canvas class="gl" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <p class="where"><span>Station</span><span class="what">/ carrier wave</span></p>
+    <a class="mark" href="#carrier">SIGNAL STATION</a>
+    <p class="live"><i aria-hidden="true"></i>Listening</p>
+  </header>
+
+  <main>
+    <section class="hero" id="carrier" data-name="carrier wave">
+      <p class="lede"><span>Somewhere, something is always transmitting.</span> <span>We keep listening.</span></p>
+      <h1 class="giant"><span>SIGNAL</span></h1>
+    </section>
+
+    <section class="air" id="air" data-name="on air">
+      <div class="stick">
+        <div class="copy">
+          <h2>On air</h2>
+          <p>One set left on the shore, still receiving after everyone else went home.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reply" id="reply" data-name="between the lines">
+      <div class="stick">
+        <div class="head">
+          <h2>Between the lines</h2>
+          <p>Every broadcast carries a second message, folded quietly into the first.</p>
+        </div>
+        <p class="log"></p>
+        <p class="sent">Sent back on the same frequency</p>
+      </div>
+    </section>
+
+    <section class="stations" id="stations" data-name="between stations">
+      <div class="stick">
+        <div class="side">
+          <p class="kick">Between stations</p>
+          <div class="freq clip"></div>
+          <div class="name clip"></div>
+          <div class="line clip"></div>
+        </div>
+        <div class="frame" aria-hidden="true"></div>
+        <div class="dial" aria-hidden="true"><div class="ruler"></div><i class="needle"></i></div>
+      </div>
+    </section>
+
+    <section class="over" id="over" data-name="sign-off">
+      <div class="corner l">
+        <p>Signal keeps a receiver open for pictures, voices and patterns worth hearing.</p>
+      </div>
+      <div class="corner r">
+        <a href="mailto:hello@signalstation.studio">hello@signalstation.studio</a>
+        <p>Stay on this frequency</p>
+      </div>
+      <h2 class="giant"><span>OVER</span></h2>
+    </section>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
