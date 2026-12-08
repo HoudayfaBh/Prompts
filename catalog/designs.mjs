@@ -117,4 +117,5 @@ export const designs = {
   playroom:     { type: 'website', industry: 'product',   styles: ['3d', 'photo', 'cursor'],        access: 'pro', rank: 56, added: '2026-12-07' },
   mochi:        { type: 'website', industry: 'product',   styles: ['photo', 'scroll', 'cursor'],    access: 'pro', rank: 57, added: '2026-12-07' },
   wick:         { type: 'website', industry: 'product',   styles: ['3d', 'photo', 'cursor'],        access: 'pro', rank: 58, added: '2026-12-07' },
+  otherworld:   { type: 'website', industry: 'studio',    styles: ['illustration', 'scroll', 'cursor'], access: 'pro', rank: 62, added: '2026-12-08' },
 };
