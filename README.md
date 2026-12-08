@@ -77,6 +77,7 @@ Work on one project: `npm run dev -w ronin`.
 | [amplify](site/amplify) | AMPLIFY |
 | [pelagic](site/pelagic) | PELAGIC |
 | [motive](site/motive) | MOTIVE |
+| [static](site/static) | STATIC |
 
 ## Add a hero
 

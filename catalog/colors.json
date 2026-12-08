@@ -233,6 +233,10 @@
    "blue",
    "yellow"
   ],
+  "static": [
+   "yellow",
+   "black"
+  ],
   "stride": [
    "black"
   ],

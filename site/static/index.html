@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STATIC — A field guide to noise</title>
+  <meta name="description" content="STATIC, an experimental story about information overload and the fight for human attention, printed as linocut in acid yellow and black. Hands reach in from every edge for the cursor, a pole of loudspeakers pours endless ribbons of headlines, a face is pulled apart into channels and comes back together where you look, and a dial turns the noise down until the screen switches off into one quiet scene.">
+  <meta name="theme-color" content="#E3FF1F">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E3FF1F'/%3E%3Cpath d='M5 9h22M5 13h15M9 17h18M5 21h20M12 25h12' stroke='%230F0F12' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#E3FF1F}</style>
+</head>
+<body class="boot">
+  <header class="bar">
+    <a class="chip brand" href="#top" data-go="top" aria-label="Static, to the top"><i></i>STATIC</a>
+    <nav class="chip nav" aria-label="Chapters">
+      <a href="#overload" data-go="overload">Overload</a>
+      <a href="#fragments" data-go="fragments">Fragments</a>
+      <a href="#dial" data-go="dial">The dial</a>
+    </nav>
+    <a class="chip cta" href="#quiet" data-go="quiet">Tune out</a>
+  </header>
+
+  <main id="top">
+    <!-- 01. Everything reaches for you: linocut hands come in from every edge and go for the cursor. -->
+    <section class="s1" data-scene="hero" aria-label="Static">
+      <div class="pin">
+        <h1 class="mark" aria-label="Static"></h1>
+        <div class="hands" aria-hidden="true"></div>
+        <div class="lead"><p class="kick"><b>01</b>The noise</p>
+        <p class="aside">A short story about noise, attention<br>and the person caught in between.</p></div>
+        <h2 class="say"><span class="l1">Everything is</span> <span class="l2">reaching for you.</span></h2>
+        <div class="tape" aria-hidden="true"><div class="run"></div></div>
+      </div>
+    </section>
+
+    <!-- 02. Overload: a pole of loudspeakers pours ribbons of headlines. -->
+    <section class="s2" id="overload" data-scene="overload">
+      <svg class="edge" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+      <div class="pin">
+        <img class="pole" data-src="tree.webp" alt="">
+        <canvas class="rib" aria-hidden="true"></canvas>
+        <div class="copy">
+          <p class="kick"><b>02</b>Overload</p>
+          <div class="beats">
+            <h2 class="beat"><span><em>Ten thousand<br>messages a day.</em></span> <span class="y"><em>Every one of<br>them shouting.</em></span></h2>
+            <h2 class="beat"><span><em>Nobody turned<br>it up.</em></span> <span class="y"><em>It just never<br>stopped.</em></span></h2>
+            <h2 class="beat"><span><em>It never asks<br>for an answer.</em></span> <span class="y"><em>Only for the<br>next second.</em></span></h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 + 04. Fragments, then the dial: one stage, so the face's bands can collapse straight into the
+         scanlines the dial turns down, and the screen switches off into one quiet scene. -->
+    <section class="s3" id="fragments" data-scene="fragments">
+      <div class="tapeedge" aria-hidden="true"><div class="holes"></div><div class="code"></div></div>
+      <i class="anchor" id="dial"></i><i class="anchor" id="quiet"></i>
+      <div class="pin">
+        <div class="bands" aria-hidden="true"></div>
+        <div class="face" aria-hidden="true"></div>
+        <div class="copy c3">
+          <p class="kick"><b>03</b>Fragments</p>
+          <div class="beats">
+            <h2 class="beat"><span><em>Forty tabs.<br>One head.</em></span> <span class="k"><em>Pulled in<br>every direction.</em></span></h2>
+            <h2 class="beat"><span><em>Look at<br>one thing.</em></span> <span class="k"><em>Watch him<br>come back.</em></span></h2>
+          </div>
+          <p class="cue chip"><i></i><span class="desk">Rest your cursor on his eyes</span><span class="tap">Touch his face</span></p>
+        </div>
+        <div class="screen">
+          <canvas class="lines" aria-hidden="true"></canvas>
+          <div class="knob" aria-hidden="true">
+            <svg class="ring" viewBox="-100 -100 200 200"></svg>
+            <img data-src="dial.webp" alt="">
+          </div>
+          <div class="copy c4">
+            <p class="kick"><b>04</b>The dial</p>
+            <h2><span><em>Nobody will turn<br>it down for you.</em></span> <span class="y"><em>So turn it.</em></span></h2>
+          </div>
+        </div>
+        <div class="spark" aria-hidden="true"></div>
+        <div class="quiet">
+          <img data-src="quiet.webp" alt="A man reading on a bench under an old tree by a still lake, the sun going down behind the hills.">
+          <h2 class="end"><span>Hear yourself</span> <span>think.</span></h2>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="big" aria-label="Static">STATIC</p>
+    <div class="row">
+      <p>A field guide to noise.<br>Made to be closed.</p>
+      <a class="chip" href="#top" data-go="top">Back to the noise ↑</a>
+    </div>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
