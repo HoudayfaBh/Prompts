@@ -73,6 +73,7 @@ Work on one project: `npm run dev -w ronin`.
 | [mochi](site/mochi) | MOCHI |
 | [wick](site/wick) | WICK |
 | [otherworld](site/otherworld) | OTHERWORLD |
+| [pelagic](site/pelagic) | PELAGIC |
 
 ## Add a hero
 
