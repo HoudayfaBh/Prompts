@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SHIFT — Independent digital studio</title>
+  <meta name="description" content="SHIFT is an independent studio for websites, digital products and interactive experiences, set in electric violet with acid-lime cuts: a pearl S sculpted from fourteen slabs that turn under the cursor, giant capability words that shift through the screen band by band, work behind fluted lenticular glass that flips from violet into full colour, and a gear-shift gate that carries the process.">
+  <meta name="theme-color" content="#5b2df5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b2df5'/%3E%3Crect x='9' y='8' width='15' height='4.4' rx='2.2' fill='%23f2efff'/%3E%3Crect x='6' y='13.8' width='15' height='4.4' rx='2.2' fill='%23d6ff3d'/%3E%3Crect x='10' y='19.6' width='15' height='4.4' rx='2.2' fill='%23f2efff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#5b2df5}</style>
+</head>
+<body class="boot">
+  <canvas class="gl" aria-hidden="true"></canvas>
+  <div class="gnums" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div>
+
+  <header class="nav">
+    <a class="logo" href="#top" data-go="top" aria-label="Shift, back to top">
+      <svg viewBox="0 0 30 24" aria-hidden="true"><rect x="7" y="1" width="20" height="6" rx="3"/><rect class="lime" x="2" y="9" width="20" height="6" rx="3"/><rect x="8" y="17" width="20" height="6" rx="3"/></svg>
+      <span>SHIFT</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#capabilities" data-go="capabilities">Capabilities</a>
+      <a href="#work" data-go="work">Work</a>
+      <a href="#process" data-go="process">Process</a>
+      <a href="#contact" data-go="contact">Contact</a>
+    </nav>
+    <a class="pill" href="#contact" data-go="contact">Start a project <i aria-hidden="true">→</i></a>
+  </header>
+
+  <main>
+    <!-- 1 + 2 · one violet stage: the hero, then the capabilities reel -->
+    <section class="stage" id="top">
+      <div class="pin">
+        <div class="hero">
+          <h1 class="headline">
+            <span class="ln"><span>We make</span></span>
+            <span class="ln ln2"><span>the web</span></span>
+            <span class="ln"><span><em>move.</em></span></span>
+          </h1>
+          <p class="lede"><span>SHIFT is an independent studio for websites, digital products and interactive experiences.</span></p>
+          <a class="cue" href="#capabilities" data-go="capabilities"><span>Scroll</span><i aria-hidden="true"></i></a>
+        </div>
+
+        <div class="caps" id="capabilities" aria-label="Capabilities">
+          <p class="kicker"><span><i></i>What we shift</span></p>
+          <ol class="cap-list">
+            <li><b>01 / 04</b><h3>Websites</h3><p>Fast, clear sites that people remember after they close the tab.</p><span>Marketing sites · Launches · E-commerce</span></li>
+            <li><b>02 / 04</b><h3>Products</h3><p>Apps and platforms shaped with the people who use them every day.</p><span>Web apps · Mobile · Dashboards</span></li>
+            <li><b>03 / 04</b><h3>Systems</h3><p>Design systems and tools that keep whole teams shipping in one voice.</p><span>Components · Tokens · Documentation</span></li>
+            <li><b>04 / 04</b><h3>Experiences</h3><p>Interactive stories, 3D and play, made to run in any browser.</p><span>WebGL · Motion · Campaigns</span></li>
+          </ol>
+          <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · work behind fluted glass -->
+    <section class="work" id="work">
+      <header class="work-head">
+        <p class="kicker">Selected work</p>
+        <h2>Work that<br><em>moved.</em></h2>
+        <p class="work-note">Six recent launches. Each one arrives in violet and turns to its true colours as it reaches you.</p>
+      </header>
+      <ol class="projects">
+        <li class="proj" data-img="pelagic">
+          <a class="frame" href="#work" aria-label="Pelagic"><img alt="Pelagic website, a painted ocean archive" loading="lazy"></a>
+          <div class="meta"><b>01</b><h3>Pelagic</h3><p>A painted ocean archive with a coral bank you scroll down through.</p><span>Website · Illustration · 2026</span></div>
+        </li>
+        <li class="proj" data-img="prism">
+          <a class="frame" href="#work" aria-label="Prism"><img alt="Prism website, a glass prism tracing light" loading="lazy"></a>
+          <div class="meta"><b>02</b><h3>Prism</h3><p>A studio launch where every word passes through traced glass.</p><span>Website · WebGL · 2026</span></div>
+        </li>
+        <li class="proj" data-img="mochi">
+          <a class="frame" href="#work" aria-label="Mochi"><img alt="Mochi website, confectionery on a powdered board" loading="lazy"></a>
+          <div class="meta"><b>03</b><h3>Mochi</h3><p>A confectioner's shop where the pages tear like soft dough.</p><span>E-commerce · Motion · 2026</span></div>
+        </li>
+        <li class="proj" data-img="heat">
+          <a class="frame" href="#work" aria-label="Heat"><img alt="Heat website, a shelf of hot sauce bottles" loading="lazy"></a>
+          <div class="meta"><b>04</b><h3>Heat</h3><p>A hot sauce shelf that floods the screen with each flavour.</p><span>E-commerce · 3D · 2026</span></div>
+        </li>
+        <li class="proj" data-img="otherworld">
+          <a class="frame" href="#work" aria-label="Otherworld"><img alt="Otherworld website, a painted meadow studio" loading="lazy"></a>
+          <div class="meta"><b>05</b><h3>Otherworld</h3><p>A painted studio site where butterflies land on what you point at.</p><span>Website · Illustration · 2026</span></div>
+        </li>
+        <li class="proj" data-img="underground">
+          <a class="frame" href="#work" aria-label="Underground"><img alt="Underground website, a manga descent into a clothing label" loading="lazy"></a>
+          <div class="meta"><b>06</b><h3>Underground</h3><p>A streetwear label told as a manga descent, panel by panel.</p><span>Website · Fashion · 2026</span></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4 · process as a gear-shift gate -->
+    <section class="process" id="process">
+      <div class="pin">
+        <header class="proc-head">
+          <p class="kicker">Process</p>
+          <h2>Four gears,<br><em>one direction.</em></h2>
+        </header>
+        <ol class="gears">
+          <li><b>Gear 1</b><h3>Listen</h3><p>We start with your people, your numbers and what has to change.</p></li>
+          <li><b>Gear 2</b><h3>Shape</h3><p>Structure, words and the first screens, put in front of users early.</p></li>
+          <li><b>Gear 3</b><h3>Build</h3><p>Design and code in one team, released every week for you to click.</p></li>
+          <li><b>Gear 4</b><h3>Launch</h3><p>We ship, measure, and keep tuning long after it goes live.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5 · contact -->
+    <section class="contact" id="contact">
+      <div class="contact-top">
+        <h2>Something that<br>needs to <em>shift?</em></h2>
+        <div class="contact-side">
+          <a class="mail" href="mailto:hello@shift.studio">hello@shift.studio</a>
+          <a class="pill big" href="mailto:hello@shift.studio">Start a project <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+      <div class="mark" aria-label="SHIFT"></div>
+      <footer class="foot">
+        <span>© 2026 SHIFT Studio</span>
+        <nav aria-label="Social"><a href="#contact">Instagram</a><a href="#contact">LinkedIn</a><a href="#contact">Read.cv</a></nav>
+        <a href="#top" data-go="top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

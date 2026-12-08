@@ -124,4 +124,5 @@ export const designs = {
   motive:       { type: 'website', industry: 'studio',    styles: ['editorial', 'photo', 'scroll'],  access: 'pro', rank: 63, added: '2026-12-08' },
   static:       { type: 'website', industry: 'culture',   styles: ['illustration', 'scroll', 'cursor'], access: 'pro', rank: 64, added: '2026-12-08' },
   invasion:     { type: 'website', industry: 'culture',   styles: ['illustration', 'scroll', 'cursor'], access: 'pro', rank: 67, added: '2026-12-08' },
+  shift:        { type: 'website', industry: 'studio',    styles: ['3d', 'scroll', 'cursor'],  access: 'pro', rank: 65, added: '2026-12-08' },
 };

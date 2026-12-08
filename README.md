@@ -79,6 +79,7 @@ Work on one project: `npm run dev -w ronin`.
 | [motive](site/motive) | MOTIVE |
 | [static](site/static) | STATIC |
 | [invasion](site/invasion) | INVASION |
+| [shift](site/shift) | SHIFT |
 
 ## Add a hero
 
