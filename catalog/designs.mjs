@@ -119,6 +119,7 @@ export const designs = {
   wick:         { type: 'website', industry: 'product',   styles: ['3d', 'photo', 'cursor'],        access: 'pro', rank: 58, added: '2026-12-07' },
   signal:       { type: 'website', industry: 'culture',   styles: ['illustration', 'scroll', 'cursor'], access: 'pro', rank: 60, added: '2026-12-08' },
   otherworld:   { type: 'website', industry: 'studio',    styles: ['illustration', 'scroll', 'cursor'], access: 'pro', rank: 62, added: '2026-12-08' },
+  amplify:      { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 63, added: '2026-12-08' },
   pelagic:      { type: 'website', industry: 'culture',   styles: ['illustration', 'scroll', 'cursor'], access: 'pro', rank: 61, added: '2026-12-08' },
   motive:       { type: 'website', industry: 'studio',    styles: ['editorial', 'photo', 'scroll'],  access: 'pro', rank: 63, added: '2026-12-08' },
 };

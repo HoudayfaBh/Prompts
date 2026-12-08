@@ -74,6 +74,7 @@ Work on one project: `npm run dev -w ronin`.
 | [wick](site/wick) | WICK |
 | [signal](site/signal) | SIGNAL |
 | [otherworld](site/otherworld) | OTHERWORLD |
+| [amplify](site/amplify) | AMPLIFY |
 | [pelagic](site/pelagic) | PELAGIC |
 | [motive](site/motive) | MOTIVE |
 

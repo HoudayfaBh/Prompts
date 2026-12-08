@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AMPLIFY — Independent creative agency</title>
+  <meta name="description" content="AMPLIFY, an independent creative agency for emerging brands, built around one vivid orange. A glazed ceramic figure calls out and the studio's work streams from his voice, a code-made amp knob turns from nought to eleven inside an orbit of serif type, six projects stand as a waveform that opens on hover, and the process is drawn as a line that grows louder at every step.">
+  <meta name="theme-color" content="#ff5212">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff5212'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%23fbf6f0'/%3E%3Cpath d='M11 13.5a7.5 7.5 0 0 1 7.5 7.5M11 7.5A13.5 13.5 0 0 1 24.5 21' stroke='%23fbf6f0' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#f4efe8}</style>
+</head>
+<body class="boot">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- The mark: a source and two waves leaving it. -->
+    <symbol id="mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="currentColor"/><circle cx="11" cy="21" r="3" fill="var(--mark-in, #fbf6f0)"/><path d="M11 13.5a7.5 7.5 0 0 1 7.5 7.5M11 7.5A13.5 13.5 0 0 1 24.5 21" stroke="var(--mark-in, #fbf6f0)" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="bar">
+    <a class="brand" href="#top" data-go="top" aria-label="Amplify, to the top"><svg><use href="#mark"/></svg><span>Amplify</span></a>
+    <nav aria-label="Main">
+      <a href="#dial" data-go="dial">Studio</a>
+      <a href="#work" data-go="work">Work</a>
+      <a href="#approach" data-go="approach">Approach</a>
+      <a href="#contact" data-go="contact">Contact</a>
+    </nav>
+    <a class="pill" href="#contact" data-go="contact"><span>Start a project</span><svg><use href="#arrow"/></svg></a>
+  </header>
+
+  <main id="top">
+    <!-- 1. The call -->
+    <section class="hero" aria-label="Amplify">
+      <div class="hero-in">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="bust"><img src="img/bust.webp" srcset="img/bust-s.webp 733w, img/bust.webp 1347w" sizes="(max-width: 760px) 70vw, 42vw" alt="A glazed orange ceramic bust of a young man calling out, one hand cupped beside his mouth, its surface carved with ripples like sound waves" fetchpriority="high"></div>
+      <div class="stream" aria-label="What we make">
+        <figure class="card" data-i="0"><img src="img/c_identity.webp" alt=""><figcaption><small>01</small><b>Identity</b></figcaption></figure>
+        <figure class="card" data-i="1"><img src="img/c_campaign.webp" alt=""><figcaption><small>02</small><b>Campaigns</b></figcaption></figure>
+        <figure class="card note"><figcaption><small>Amplify</small><em>Be heard.</em><svg><use href="#mark"/></svg></figcaption></figure>
+        <figure class="card" data-i="2"><img src="img/c_packaging.webp" alt=""><figcaption><small>03</small><b>Packaging</b></figcaption></figure>
+        <figure class="card" data-i="3"><img src="img/c_social.webp" alt=""><figcaption><small>04</small><b>Social</b></figcaption></figure>
+        <figure class="card" data-i="4"><img src="img/c_launch.webp" alt=""><figcaption><small>05</small><b>Launch</b></figcaption></figure>
+        <figure class="card dark"><figcaption><small>Amplify</small><b>Small brand<br>Big voice</b><span class="wave" aria-hidden="true"></span></figcaption></figure>
+        <figure class="card" data-i="5"><img src="img/c_content.webp" alt=""><figcaption><small>06</small><b>Content</b></figcaption></figure>
+        <figure class="card" data-i="6"><img src="img/c_reach.webp" alt=""><figcaption><small>07</small><b>Reach</b></figcaption></figure>
+      </div>
+      <div class="copy">
+        <h1><span class="ln"><span>Give your brand</span></span><span class="ln"><span>a <em>louder</em> voice.</span></span></h1>
+        <div class="under">
+          <p>An independent creative agency helping emerging brands find their identity, tell their story and grow the audience they deserve.</p>
+          <a class="pill" href="#contact" data-go="contact"><span>Start a project</span><svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#ring">AMPLIFY ✺ INDEPENDENT CREATIVE AGENCY ✺ SINCE 2019 ✺ </textPath></text></svg>
+        <svg class="m"><use href="#mark"/></svg>
+      </div>
+      </div>
+      <div class="dim" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. The dial -->
+    <section class="dial" id="dial" aria-label="Studio">
+      <div class="pin">
+        <canvas class="gl" aria-hidden="true"></canvas>
+        <div class="dial-copy">
+          <p class="kicker">The studio</p>
+          <h2>Quiet brands,<br><em>turned up.</em></h2>
+        </div>
+        <p class="dial-lead">Most new brands aren't short on ideas. They're short on volume. We build the identity, the story and the reach it takes to be heard, and we keep turning until people listen.</p>
+        <div class="stat" aria-live="polite">
+          <div class="num"><span class="roll"></span></div>
+          <p class="cap"></p>
+        </div>
+        <ol class="notches" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+        <div class="dim" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 3. The work -->
+    <section class="work" id="work" aria-label="Selected work">
+      <div class="pin">
+        <header class="work-head">
+          <p class="kicker">Selected work</p>
+          <h2>Brands we've <em>amplified.</em></h2>
+          <p class="hint">Six recent launches. Hover a project to open it.</p>
+        </header>
+        <div class="eq">
+          <a class="bar-item" href="#contact" data-go="contact" style="--h:.58"><img src="img/w_northbound.webp" alt="A cyclist climbing a mountain road at dawn"><span class="tag">Northbound</span><span class="info"><small>Cycling apparel · 2026</small><strong>Northbound</strong><span>Identity and launch campaign for a slow-cycling label: +260% pre-orders in the first month.</span></span></a>
+          <a class="bar-item" href="#contact" data-go="contact" style="--h:.82"><img src="img/w_softhours.webp" alt="A barista pouring water into a coffee dripper"><span class="tag">Soft Hours</span><span class="info"><small>Specialty coffee · 2025</small><strong>Soft Hours</strong><span>Name, packaging and a neighbourhood campaign for a roastery that opens at dawn.</span></span></a>
+          <a class="bar-item" href="#contact" data-go="contact" style="--h:.66"><img src="img/w_kiln.webp" alt="A stack of handmade ceramic bowls"><span class="tag">Kiln House</span><span class="info"><small>Ceramics studio · 2025</small><strong>Kiln House</strong><span>A quiet identity and an online shop that sold out its first three firings.</span></span></a>
+          <a class="bar-item" href="#contact" data-go="contact" style="--h:1"><img src="img/w_orchard.webp" alt="Fresh oranges, one cut in half"><span class="tag">Orchard</span><span class="info"><small>Cold-pressed juice · 2026</small><strong>Orchard</strong><span>Rebrand and social launch that took a market stall into 140 stores.</span></span></a>
+          <a class="bar-item" href="#contact" data-go="contact" style="--h:.74"><img src="img/w_lowtide.webp" alt="A tonearm resting on a spinning vinyl record"><span class="tag">Low Tide</span><span class="info"><small>Record label · 2024</small><strong>Low Tide</strong><span>Sleeve system, tour posters and a listening-room series for an independent label.</span></span></a>
+          <a class="bar-item" href="#contact" data-go="contact" style="--h:.52"><img src="img/w_field.webp" alt="A lounge chair alone on a sand dune"><span class="tag">Field &amp; Form</span><span class="info"><small>Furniture · 2026</small><strong>Field &amp; Form</strong><span>Campaign photography and a launch film for a first collection of outdoor pieces.</span></span></a>
+        </div>
+        <div class="burst" aria-hidden="true"><svg><circle/><circle/><circle/></svg><div class="disc"></div></div>
+      </div>
+    </section>
+
+    <!-- 4. The approach -->
+    <section class="approach" id="approach" aria-label="Approach">
+      <header class="ap-head">
+        <h2>From first idea<br>to <em>full volume.</em></h2>
+        <p>We handle strategy, identity, campaigns and growth as one team, so the brand people meet on day one is the brand they still remember a year later.</p>
+      </header>
+      <div class="track">
+        <svg class="line" preserveAspectRatio="none" aria-hidden="true"><path class="ghost"/><path class="ink"/></svg>
+        <ol class="steps">
+          <li><span class="node">01</span><div class="txt"><h3>Listen</h3><p>We start with the people you want to reach: interviews, audits and an honest look at your category.</p></div></li>
+          <li><span class="node">02</span><div class="txt"><h3>Shape</h3><p>Name, identity, voice and story, built as one system that holds from a label to a billboard.</p></div></li>
+          <li><span class="node">03</span><div class="txt"><h3>Tune</h3><p>We test the work in the real world, small and fast, and keep what people actually respond to.</p></div></li>
+          <li><span class="node">04</span><div class="txt"><h3>Amplify</h3><p>Launches, content and partnerships that carry your brand to its audience, then keep it growing.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="contact" id="contact" aria-label="Contact">
+      <div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ct">
+        <p class="kicker">New projects</p>
+        <h2>Ready to be <em>heard?</em></h2>
+        <a class="mail" href="mailto:hello@amplify.studio">hello@amplify.studio</a>
+        <a class="pill ink" href="mailto:hello@amplify.studio"><span>Book an intro call</span><svg><use href="#arrow"/></svg></a>
+      </div>
+      <div class="badge on-orange" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><text><textPath href="#ring">LET'S MAKE SOME NOISE ✺ LET'S MAKE SOME NOISE ✺ </textPath></text></svg>
+        <svg class="m"><use href="#mark"/></svg>
+      </div>
+      <p class="mega" aria-hidden="true">Amplify</p>
+      <footer class="foot">
+        <span>© 2026 Amplify. Independent creative agency.</span>
+        <nav aria-label="Social"><a href="#contact">Instagram</a><a href="#contact">LinkedIn</a><a href="#contact">Behance</a></nav>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
