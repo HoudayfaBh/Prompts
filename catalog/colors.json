@@ -291,10 +291,14 @@
    "white",
    "pink",
    "black"
+  ],
+  "shift": [
+   "purple",
+   "white"
+  ],
+  "resonance": [
+   "green",
+   "white"
   ]
- },
- "shift": [
-  "purple",
-  "white"
- ]
+ }
 }

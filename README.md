@@ -80,6 +80,7 @@ Work on one project: `npm run dev -w ronin`.
 | [static](site/static) | STATIC |
 | [invasion](site/invasion) | INVASION |
 | [shift](site/shift) | SHIFT |
+| [resonance](site/resonance) | RESONANCE |
 
 ## Add a hero
 
