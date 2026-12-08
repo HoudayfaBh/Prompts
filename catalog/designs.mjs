@@ -123,4 +123,5 @@ export const designs = {
   pelagic:      { type: 'website', industry: 'culture',   styles: ['illustration', 'scroll', 'cursor'], access: 'pro', rank: 61, added: '2026-12-08' },
   motive:       { type: 'website', industry: 'studio',    styles: ['editorial', 'photo', 'scroll'],  access: 'pro', rank: 63, added: '2026-12-08' },
   static:       { type: 'website', industry: 'culture',   styles: ['illustration', 'scroll', 'cursor'], access: 'pro', rank: 64, added: '2026-12-08' },
+  invasion:     { type: 'website', industry: 'culture',   styles: ['illustration', 'scroll', 'cursor'], access: 'pro', rank: 67, added: '2026-12-08' },
 };

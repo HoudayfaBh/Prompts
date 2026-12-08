@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>INVASION — A field guide to the uninvited</title>
+  <meta name="description" content="INVASION, an experimental story about invasive species told as a natural-history atlas that is slowly overrun. Copperplate engravings on bone paper where only the invaders carry colour: a pinned lanternfly that still moves, a rhizome front that eats the page, a specimen drawer of five arrivals, kudzu smothering a native forest, spores that settle into a world of routes, and one seed that ends the page.">
+  <meta name="theme-color" content="#E2177D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ECE7DC'/%3E%3Cpath d='M16 29V13M16 19c-4-1-7-4-8-8M16 16c3-2 6-5 7-9' stroke='%2316130F' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23E2177D'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#16130F}</style>
+</head>
+<body class="boot" data-ground="paper">
+  <header class="bar">
+    <a class="brand" href="#top" data-go="top" aria-label="Invasion, to the top">INVASION</a>
+    <nav class="nav" aria-label="Plates">
+      <a href="#arrivals" data-go="arrivals"><i>II</i>Arrivals</a>
+      <a href="#takeover" data-go="takeover"><i>III</i>Takeover</a>
+      <a href="#spread" data-go="spread"><i>IV</i>Spread</a>
+      <a href="#seed" data-go="seed"><i>V</i>One seed</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 01. The plate before anything happens: knotweed through the wordmark, a pinned lanternfly that is still alive. -->
+    <section class="hero" aria-label="Invasion">
+      <div class="pin">
+        <canvas class="roots back" aria-hidden="true"></canvas>
+        <h1 class="mark" aria-label="Invasion"><span>I</span><span>N</span><span>V</span><span>A</span><span>S</span><span>I</span><span>O</span><span>N</span></h1>
+        <figure class="knot" aria-hidden="true"><img data-src="knotweed_cut.webp" alt="" width="978" height="1536"></figure>
+        <canvas class="roots front" aria-hidden="true"></canvas>
+        <div class="fly" aria-hidden="true">
+          <div class="side l"><img class="hw" data-src="lf_hind.webp" alt=""><img class="fw" data-src="lf_fore.webp" alt=""></div>
+          <div class="side r"><img class="hw" data-src="lf_hind.webp" alt=""><img class="fw" data-src="lf_fore.webp" alt=""></div>
+          <img class="body" data-src="lf_body.webp" alt="">
+          <i class="needle"></i>
+        </div>
+        <p class="kick"><b>Plate I</b>A field guide to the uninvited</p>
+        <h2 class="say"><span>Nothing here</span> <span>was <em>invited.</em></span></h2>
+        <p class="aside">An experiment on invasive species: how a guest becomes a takeover, and how, plate by plate, it takes over this page too.</p>
+        <p class="note hand knot-note">Reynoutria japonica<br>finds every crack in the concrete</p>
+        <p class="cue hand">keep scrolling, it keeps growing</p>
+      </div>
+    </section>
+
+    <!-- 02. The specimen drawer: five arrivals, each pinned with the story of how it came. -->
+    <section class="arrivals" id="arrivals" aria-labelledby="arr-h">
+      <div class="pin">
+        <canvas class="roots" aria-hidden="true"></canvas>
+        <div class="head">
+          <p class="kick"><b>Plate II</b>Arrivals</p>
+          <h2 id="arr-h"><span>They came</span> <span>as <em>guests.</em></span></h2>
+          <p class="lead">A garden ornament, a gift at a fair, a crate of pottery. Almost every invader arrived with a good reason to be let in.</p>
+        </div>
+        <div class="board">
+          <figure class="spec" data-k="knotweed">
+            <img data-src="knotweed_cut.webp" alt="Japanese knotweed" width="978" height="1536">
+            <figcaption class="tag"><b>Japanese knotweed</b><i>Reynoutria japonica</i><span class="hand">Sold as a garden ornament. Britain, 1850.</span></figcaption>
+          </figure>
+          <figure class="spec" data-k="lanternfly">
+            <img data-src="lanternfly_cut.webp" alt="Spotted lanternfly" width="1774" height="887">
+            <figcaption class="tag"><b>Spotted lanternfly</b><i>Lycorma delicatula</i><span class="hand">Hidden on a shipment of stone. Pennsylvania, 2014.</span></figcaption>
+          </figure>
+          <figure class="spec" data-k="hornet">
+            <img data-src="hornet_cut.webp" alt="Asian hornet" width="1506" height="964">
+            <figcaption class="tag"><b>Asian hornet</b><i>Vespa velutina</i><span class="hand">Packed in a crate of Chinese pottery. France, around 2004.</span></figcaption>
+          </figure>
+          <figure class="spec" data-k="hyacinth">
+            <img data-src="hyacinth_cut.webp" alt="Water hyacinth" width="964" height="1536">
+            <figcaption class="tag"><b>Water hyacinth</b><i>Pontederia crassipes</i><span class="hand">Handed out as a pretty flower. New Orleans, 1884.</span></figcaption>
+          </figure>
+          <figure class="spec" data-k="kudzu">
+            <img data-src="kudzu_cut.webp" alt="Kudzu" width="990" height="1528">
+            <figcaption class="tag"><b>Kudzu</b><i>Pueraria montana</i><span class="hand">Shown off at the Centennial Exposition. Philadelphia, 1876.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03–05 share one stage: the forest plate, the map of routes and the last seed are drawn by WebGL behind these words. -->
+    <section class="world" aria-label="Takeover, spread and one seed">
+      <i class="anchor" id="takeover"></i><i class="anchor" id="spread"></i><i class="anchor" id="seed"></i>
+      <div class="pin">
+        <canvas class="roots" aria-hidden="true"></canvas>
+
+        <div class="chap take">
+          <p class="kick"><b>Plate III</b>Takeover</p>
+          <h2><span>One foot</span> <span><em>a day.</em></span></h2>
+          <p class="lead">Kudzu was planted across the American South to hold the soil. It can grow thirty centimetres a day, climbing anything that stands still long enough.</p>
+          <p class="cap hand c1">It climbs.</p>
+          <p class="cap hand c2">It covers.</p>
+          <p class="cap hand c3">Nothing beneath it reaches the light.</p>
+          <p class="fig">Fig. 3 &nbsp;A native woodland edge, drawn from life</p>
+        </div>
+
+        <div class="chap spread">
+          <p class="kick"><b>Plate IV</b>Spread</p>
+          <h2><span>We carry</span> <span><em>them.</em></span></h2>
+          <p class="lead">Ballast water, military cargo, a pet set free. The routes we built for ourselves became theirs.</p>
+          <svg class="routes" aria-hidden="true"></svg>
+          <ol class="trips">
+            <li data-from="-1.5,52.6" data-to="-74,40.8"><span class="hand">About a hundred starlings, let go in Central Park in 1890 and 1891. Tens of millions now.</span><i>Sturnus vulgaris · England to New York</i></li>
+            <li data-from="31.5,46.6" data-to="-82.6,42.5"><span class="hand">Larvae in a ship's ballast water. Lake St. Clair, 1988.</span><i>Dreissena polymorpha · Black Sea to the Great Lakes</i></li>
+            <li data-from="96,19.8" data-to="-80.9,25.4"><span class="hand">Unwanted pets, let go in the Everglades. Raccoon sightings there fell by 99 per cent.</span><i>Python bivittatus · Southeast Asia to Florida</i></li>
+            <li data-from="-1.5,52.4" data-to="144.4,-38.2"><span class="hand">24 rabbits, set loose for sport in 1859. Around 200 million today.</span><i>Oryctolagus cuniculus · England to Victoria</i></li>
+            <li data-from="147,-2.1" data-to="144.8,13.4"><span class="hand">A stowaway in military cargo, late 1940s. Most of Guam's forest birds are gone.</span><i>Boiga irregularis · New Guinea to Guam</i></li>
+          </ol>
+        </div>
+
+        <div class="chap seed">
+          <figure class="loose" aria-hidden="true"><img data-src="loosestrife_cut.webp" alt="" width="570" height="1536"></figure>
+          <div class="one">
+            <p class="kick"><b>Plate V</b>One seed</p>
+            <h2><span>It only takes</span> <span><em>one.</em></span></h2>
+            <p class="lead">A single purple loosestrife can scatter more than two million seeds in one summer. Each of them is a beginning.</p>
+          </div>
+          <div class="end">
+            <p class="mark2" aria-label="Invasion">INVASION</p>
+            <p class="last"><span>Clean your boots.</span> <span>Check your boat.</span> <span><em>Plant what belongs.</em></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p class="hand">Every plate in this guide was drawn as an engraving, then overrun.</p>
+      <p class="small"><span>INVASION</span><span>A field guide to the uninvited</span><a href="#top" data-go="top">Back to Plate I</a></p>
+    </footer>
+  </main>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="curtain" aria-hidden="true"></canvas>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

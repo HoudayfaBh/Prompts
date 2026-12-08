@@ -286,6 +286,11 @@
    "brown",
    "orange",
    "red"
+  ],
+  "invasion": [
+   "white",
+   "pink",
+   "black"
   ]
  }
 }
