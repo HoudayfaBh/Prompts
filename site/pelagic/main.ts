@@ -1,6 +1,3 @@
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
-import '@fontsource-variable/anybody/wdth.css';
 import Lenis from 'lenis';
 
 const base = `${import.meta.env.BASE_URL.replace(/^\.\//, '../')}pelagic/`;
@@ -219,9 +216,25 @@ layout();
 requestAnimationFrame(raf);
 
 // ---------- arrival ----------
+// PELAGIC's letters rise out of their baseline, the middle ones first
+const word = document.querySelector<HTMLElement>('.hero h1 .hard')!;
+const letters = [...word.textContent!.trim()];
+word.setAttribute('aria-label', letters.join(''));
+word.replaceChildren(...letters.map((ch, i) => {
+  const el = document.createElement('i');
+  el.textContent = ch;
+  el.setAttribute('aria-hidden', 'true');
+  el.style.setProperty('--d', `${(0.42 + Math.abs(i - (letters.length - 1) / 2) * 0.07).toFixed(2)}s`);
+  return el;
+}));
+
 const hero = document.querySelector<HTMLImageElement>('.hero .plate img')!;
-const go = () => requestAnimationFrame(() => document.body.classList.remove('boot'));
-Promise.race([hero.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1800))]).then(go);
+const go = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+  document.body.classList.remove('boot');
+  document.body.classList.add('ready');
+}));
+const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+Promise.race([Promise.all([hero.decode().catch(() => {}), fonts]), new Promise((r) => setTimeout(r, 2000))]).then(go);
 
 if (import.meta.hot) {
   // other sessions edit files in this repo; don't let their reloads reset this page
