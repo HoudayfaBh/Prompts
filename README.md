@@ -75,6 +75,7 @@ Work on one project: `npm run dev -w ronin`.
 | [signal](site/signal) | SIGNAL |
 | [otherworld](site/otherworld) | OTHERWORLD |
 | [pelagic](site/pelagic) | PELAGIC |
+| [motive](site/motive) | MOTIVE |
 
 ## Add a hero
 
