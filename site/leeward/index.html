@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LEEWARD — Minute-by-minute weather API</title>
+  <meta name="description" content="LEEWARD, a weather API for people who work outside, on hairline-ruled ink: the question sits in the calm eye of a grainy contour low that turns around it while it answers and dents toward your cursor; one evening on the river told minute by minute while a rain front sweeps a sticky map; a numbered index of places that open into their own weather; one request and one sentence back; and a giant wordmark with the live map flowing through its letters.">
+  <meta name="theme-color" content="#3140c4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233140c4'/%3E%3Cg fill='none' stroke='%23f2f3ef' stroke-width='1.8'%3E%3Cpath d='M16 9.5c4.4 0 7.6 2.6 7.3 6.4-.3 3.9-3.8 6.6-7.8 6.4-3.9-.2-6.9-2.9-6.6-6.6.3-3.6 3-6.2 7.1-6.2z'/%3E%3Cpath d='M16.2 13.4c1.8 0 3.1 1.1 3 2.6-.1 1.6-1.5 2.6-3.2 2.5-1.6-.1-2.8-1.2-2.6-2.7.2-1.4 1.2-2.4 2.8-2.4z'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#0d1014}</style>
+</head>
+<body class="boot">
+  <canvas class="gl" aria-hidden="true"></canvas>
+
+  <div class="frame">
+    <header class="nav">
+      <a class="mark" href="#top" aria-label="Leeward, back to top">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3.2c5.1 0 8.6 3 8.3 7.3-.3 4.4-4.3 7.5-8.9 7.3-4.5-.2-7.8-3.3-7.5-7.5.3-4.1 3.4-7.1 8.1-7.1z"/><path d="M11.2 7.3c2.7 0 4.5 1.6 4.4 3.8-.2 2.3-2.2 3.9-4.7 3.8-2.4-.1-4.1-1.7-3.9-3.9.2-2.2 1.8-3.7 4.2-3.7z"/><circle cx="11.1" cy="11" r="1.3"/></svg>
+        <span>Leeward</span>
+      </a>
+      <nav class="links" aria-label="Main">
+        <a href="#evening">How it reads</a>
+        <a href="#places">Places</a>
+        <a href="#docs">Developers</a>
+        <a href="#key">Pricing</a>
+      </nav>
+      <div class="nav-r">
+        <a class="mono-link" href="#signin">Sign in</a>
+        <a class="pill pill-w sm" href="#key">Get an API key</a>
+      </div>
+    </header>
+
+    <!-- 1 · the question in the eye of a low -->
+    <section class="hero" id="top" data-view="field">
+      <div class="probe" aria-hidden="true"><i class="cx"></i><p class="pr-say">1009 hPa, light wind from the SW</p></div>
+      <div class="eye-in">
+        <p class="kicker mono rise"><i class="dot"></i>Minute-by-minute weather API</p>
+        <h1 class="hl rise">
+          <span class="ln">Ask the sky</span>
+          <span class="ln dim">about your next hour.</span>
+        </h1>
+        <div class="ask rise r2" aria-live="polite">
+          <div class="bar">
+            <span class="place"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s3.8-3.6 3.8-6.2A3.8 3.8 0 0 0 2.2 4.8C2.2 7.4 6 11 6 11z"/><circle cx="6" cy="4.8" r="1.2"/></svg><span class="place-name">Lisbon</span></span>
+            <p class="q"><span class="q-text"></span><i class="caret" aria-hidden="true"></i></p>
+            <button class="send" aria-label="Ask again"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/></svg><svg class="arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 11.5V2.8M3.2 6.4 7 2.6l3.8 3.8"/></svg></button>
+          </div>
+          <p class="a"></p>
+        </div>
+        <div class="chips rise r3" role="tablist" aria-label="Example questions">
+          <button class="chip on" role="tab" data-i="0"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9.5h10M3.2 9.5l1.4-3h4.8l1.4 3M4 11.8c1 .7 2 .7 3 0s2-.7 3 0"/></svg>Ferry</button>
+          <button class="chip" role="tab" data-i="1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 7 3l5 9M4.6 7.5h4.8"/></svg>Rooftop</button>
+          <button class="chip" role="tab" data-i="2"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="8.5" r="2.2"/><circle cx="9.2" cy="8.5" r="2.2"/><path d="M7 6.3V3.2c1.2 0 2.2-.4 2.8-1"/></svg>Harvest</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · who plans with it: one quiet line -->
+    <section class="users" aria-label="Teams that plan with Leeward">
+      <span class="mono">Planned with Leeward</span>
+      <div class="names">
+        <span class="w w1">Saltmarsh</span>
+        <span class="w w2">KESTREL</span>
+        <span class="w w3">copperline</span>
+        <span class="w w4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10zM3 13l6-6"/></svg>Verra</span>
+        <span class="w w5">Outfield</span>
+      </div>
+    </section>
+
+    <!-- 3 · one evening, minute by minute -->
+    <section class="evening" id="evening">
+      <div class="ev-head reveal">
+        <p class="mono label">How it reads</p>
+        <h2 class="h2"><span>One evening on the river,</span> <span class="dim">minute by minute.</span></h2>
+      </div>
+      <div class="ev-grid">
+        <div class="ev-stick">
+          <div class="ev-map" data-view="front">
+            <div class="you"><i></i><span>You, Cais do Sodré</span></div>
+          </div>
+        </div>
+        <ol class="ev-list">
+          <li class="ev" data-clock="16:30"><span class="t">16:30</span><p>Dry and bright over the water. Nothing between you and the far bank.</p></li>
+          <li class="ev" data-clock="17:10"><span class="t">17:10</span><p>Cloud thickens over Almada. Leeward sees the front before the sky changes colour.</p></li>
+          <li class="ev" data-clock="17:40"><span class="t">17:40</span><p>You sail dry. The rain is still twelve minutes out, moving at walking pace.</p></li>
+          <li class="ev" data-clock="17:52"><span class="t">17:52</span><p>Light rain reaches the river. Under half a millimetre, gone by half past six.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4 · places: a numbered index that opens -->
+    <section class="places" id="places">
+      <div class="pl-head reveal">
+        <h2 class="h2"><span>Every place asks</span> <span class="dim">a different question.</span></h2>
+        <p class="sub">One model, read for the place you’re standing in.</p>
+      </div>
+      <ol class="index reveal">
+        <li class="row open" data-lo=".04" data-hi=".4">
+          <button class="row-head" aria-expanded="true"><span class="n mono">01</span><span class="name">Harbour</span><span class="where mono">Lisbon</span><i class="plus" aria-hidden="true"></i></button>
+          <div class="row-body"><div class="row-in">
+            <p class="say">The 09:20 crossing is the calm one. Swell drops under a metre just after nine.</p>
+            <div class="strip" data-view="card"></div>
+          </div></div>
+        </li>
+        <li class="row" data-lo=".26" data-hi=".5">
+          <button class="row-head" aria-expanded="false"><span class="n mono">02</span><span class="name">Vineyard</span><span class="where mono">Douro</span><i class="plus" aria-hidden="true"></i></button>
+          <div class="row-body"><div class="row-in">
+            <p class="say">Pick the north rows first. The dry window holds until ten past two, then showers.</p>
+            <div class="strip" data-view="card"></div>
+          </div></div>
+        </li>
+        <li class="row" data-lo=".72" data-hi="1">
+          <button class="row-head" aria-expanded="false"><span class="n mono">03</span><span class="name">Rooftop</span><span class="where mono">Porto</span><i class="plus" aria-hidden="true"></i></button>
+          <div class="row-body"><div class="row-in">
+            <p class="say">Break at noon. The roof reaches forty-one degrees by one, and the wind stays light.</p>
+            <div class="strip" data-view="card"></div>
+          </div></div>
+        </li>
+        <li class="row" data-lo=".5" data-hi=".8">
+          <button class="row-head" aria-expanded="false"><span class="n mono">04</span><span class="name">Trailhead</span><span class="where mono">Gerês</span><i class="plus" aria-hidden="true"></i></button>
+          <div class="row-body"><div class="row-in">
+            <p class="say">Start before seven. Cloud sits on the ridge from eleven, and the descent stays dry.</p>
+            <div class="strip" data-view="card"></div>
+          </div></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5 · developers -->
+    <section class="dev" id="docs">
+      <div class="dev-copy reveal">
+        <p class="mono label">For developers</p>
+        <h2 class="h2"><span>One request.</span><br><span class="dim">One sentence back.</span></h2>
+        <p class="sub">Send a place and a question in plain words. Leeward answers with the sentence, and the minutes behind it.</p>
+        <a class="more" href="#docs">Read the docs <i aria-hidden="true">→</i></a>
+      </div>
+      <div class="code reveal" aria-label="Example request and response">
+        <div class="code-top"><span class="mono">Request</span></div>
+<pre class="req"><span class="k">GET</span> /v1/ask
+  <span class="p">?at</span>=<span class="n">38.707</span>,<span class="n">-9.145</span>
+  <span class="p">&amp;q</span>=<span class="s">"will the 17:40 ferry stay dry"</span></pre>
+        <div class="code-top"><span class="mono">Response</span><span class="mono ok">200</span></div>
+<pre class="res"><span class="b">{</span>
+  <span class="p">"answer"</span>: <span class="s">"Rain reaches the river at 17:52,
+             twelve minutes after you sail."</span>,
+  <span class="p">"starts"</span>: <span class="s">"17:52"</span>,
+  <span class="p">"intensity_mm"</span>: <span class="n">0.4</span>,
+  <span class="p">"clears"</span>: <span class="s">"18:30"</span>
+<span class="b">}</span></pre>
+      </div>
+    </section>
+
+    <!-- 6 · close: the map inside the wordmark -->
+    <section class="close" id="key">
+      <h2 class="h2 big2 reveal"><span>Plan around the weather,</span><span class="dim">not after it.</span></h2>
+      <div class="ctas reveal">
+        <a class="pill pill-w" href="#key">Get an API key</a>
+        <a class="pill pill-o" href="#sales">Talk to us</a>
+      </div>
+    </section>
+    <div class="giant" data-view="card" data-lo=".06" data-hi="1.45" aria-hidden="true">
+      <svg viewBox="0 0 1000 236" preserveAspectRatio="none">
+        <defs><mask id="letters" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="236">
+          <rect width="1000" height="236" fill="#fff"/>
+          <text x="500" y="204" text-anchor="middle" textLength="968" lengthAdjust="spacingAndGlyphs" fill="#000">Leeward</text>
+        </mask></defs>
+        <rect width="1000" height="236" fill="#0d1014" mask="url(#letters)"/>
+      </svg>
+    </div>
+
+    <footer class="foot">
+      <span class="mono">© 2026 Leeward Labs</span>
+      <nav aria-label="Footer"><a href="#docs">Docs</a><a href="#key">Pricing</a><a href="#">Changelog</a><a href="#">Careers</a><a href="#">Security</a></nav>
+      <span class="mono">Lisbon · Bergen</span>
+    </footer>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -129,6 +129,8 @@ export const designs = {
   momentum:     { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 68, added: '2026-12-08' },
   mono:         { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 71, added: '2026-12-09' },
   'forma-agency': { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 73, added: '2026-12-09' },
+  leeward:      { type: 'website', industry: 'tech',      styles: ['3d', 'scroll', 'cursor'], access: 'pro', rank: 69, added: '2026-12-08' },
+  quell:        { type: 'website', industry: 'tech',      styles: ['3d', 'scroll', 'cursor'], access: 'pro', rank: 72, added: '2026-12-09' },
   studio04:     { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 75, added: '2026-12-09' },
   velo:         { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 76, added: '2026-12-09' },
 };

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quell — The AI on-call teammate</title>
+  <meta name="description" content="Quell, an AI on-call teammate for engineering teams, on warm near-black with grainy cobalt, aqua and apricot mesh gradients that drift on their own. Alerts stack and fold into one incident, a runbook ticks itself, a postmortem writes itself, an engineer asks Quell three plain questions on one wide panel, a numbered index lights as you scroll, and an uptime field of dots shimmers.">
+  <meta name="theme-color" content="#131316">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234b56c4'/%3E%3Cpath d='M9 9h14v10h-4v4h-4v-4H9z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#131316}</style>
+</head>
+<body class="boot">
+  <canvas class="mesh" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="mark" href="#top" aria-label="Quell, back to top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v7H9v3H6V9H2z"/></svg>QUELL</a>
+    <nav class="links">
+      <a href="#product">Product <i></i></a>
+      <a href="#how">Docs</a>
+      <a href="#impact">Customers</a>
+    </nav>
+    <div class="nav-r">
+      <a class="login" href="#top">Login</a>
+      <a class="pill" href="#demo">Book a demo</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- hero -->
+    <section class="hero" id="top">
+      <div class="gl h-win" data-pal="hero" data-seed="1.7" data-radius="22">
+        <div class="h-in">
+          <a class="badge" href="#impact"><b>H</b>Seed round led by Halden Ventures</a>
+          <h1>Incidents, resolved<br><em>while you sleep</em></h1>
+          <p class="h-sub">Quell is the AI on-call teammate for engineering teams. It triages alerts, runs your runbooks and writes the postmortem.</p>
+          <a class="pill pill-l" href="#demo">Book a demo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- statement, the customers named inside it -->
+    <section class="intro">
+      <p class="mono k"><i class="k-bar"></i>01 / Why teams switch</p>
+      <p class="lead">On-call teams at <span class="lg l1">kestrel</span>, <span class="lg l2">FERNWAY</span>, <span class="lg l3">parcelo</span>, <span class="lg l4"><i></i>orbitly</span> and <span class="lg l5">Northpine</span> now sleep through the noise. Quell gives each engineer back an average of <b>eleven nights a month.</b></p>
+    </section>
+
+    <!-- product: one panel holds still on the left while the three tools pass on the right -->
+    <section class="prod" id="product">
+      <div class="p-stage">
+        <div class="gl p-win" data-pal="tide" data-seed="3.1" data-radius="16">
+          <div class="p-tabs" role="tablist">
+            <button class="on" data-i="0"><span class="tile t-tide"><svg viewBox="0 0 7 7"><path d="M1 1h5v1H1zM1 3h5v1H1zM2 5h3v1H2z"/></svg></span>Triage</button>
+            <button data-i="1"><span class="tile t-sea"><svg viewBox="0 0 7 7"><path d="M1 1h1v1H1zM3 1h3v1H3zM1 3h1v1H1zM3 3h3v1H3zM1 5h1v1H1zM3 5h2v1H3z"/></svg></span>Runbooks</button>
+            <button data-i="2"><span class="tile t-ember"><svg viewBox="0 0 7 7"><path d="M1 1h4v1H1zM1 1h1v5H1zM5 2h1v4H5zM1 5h5v1H1zM3 3h1v1H3z"/></svg></span>Postmortems</button>
+            <i class="p-pill" aria-hidden="true"></i>
+          </div>
+          <div class="ui ui-triage on">
+            <div class="stack"></div>
+            <div class="inc">
+              <span class="inc-i" aria-hidden="true"></span>
+              <p class="inc-t">Checkout is slow</p>
+              <p class="inc-s">38 alerts, one cause: the payments deploy at 03:00.</p>
+            </div>
+          </div>
+          <div class="ui ui-run">
+            <div class="run">
+              <p class="run-t">Roll back payments</p>
+              <ol class="steps">
+                <li><i></i><span>Check the error rate</span></li>
+                <li><i></i><span>Find the last good release</span></li>
+                <li><i></i><span>Roll back payments</span></li>
+                <li><i></i><span>Confirm checkout is fast again</span></li>
+              </ol>
+              <div class="run-bar"><i></i></div>
+            </div>
+          </div>
+          <div class="ui ui-pm">
+            <div class="doc">
+              <p class="doc-t">Checkout slowdown</p>
+              <p class="doc-s">14 minutes, 3% of checkouts</p>
+              <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="share"><i class="sh-i"></i><span class="sh-t">Writing the postmortem</span><i class="sh-bar"><b></b></i></div>
+            </div>
+          </div>
+          <p class="mono p-count"><span class="p-cur">01</span> / 03</p>
+        </div>
+      </div>
+      <div class="p-texts">
+        <div class="f-text" id="triage">
+          <p class="f-lab"><span class="tile t-tide"><svg viewBox="0 0 7 7"><path d="M1 1h5v1H1zM1 3h5v1H1zM2 5h3v1H2z"/></svg></span>Quell Triage</p>
+          <h2>One page, not<br>forty alerts</h2>
+          <p class="f-p">Quell reads every alert as it fires, groups the ones that share a cause and pages a single person with the likely reason already attached.</p>
+          <ul class="f-list">
+            <li>Group Related Alerts Into One Incident</li>
+            <li>Find the Deploy or Change Behind It</li>
+            <li>Page Only the Owner of the Service</li>
+            <li>Silence Known Noise Without Losing It</li>
+          </ul>
+          <a class="f-link" href="#how"><i>↳</i>Learn more about Quell Triage</a>
+        </div>
+        <div class="f-text" id="runbooks">
+          <p class="f-lab"><span class="tile t-sea"><svg viewBox="0 0 7 7"><path d="M1 1h1v1H1zM3 1h3v1H3zM1 3h1v1H1zM3 3h3v1H3zM1 5h1v1H1zM3 5h2v1H3z"/></svg></span>Quell Runbooks</p>
+          <h2>Let the fix run<br>while you read it</h2>
+          <p class="f-p">Your runbooks become steps Quell can take on its own: checks first, then the change, then proof that it worked. You approve anything that writes.</p>
+          <ul class="f-list">
+            <li>Turn Docs Into Steps It Can Run</li>
+            <li>Approve Writes From Slack in One Tap</li>
+            <li>Roll Back, Scale or Restart Safely</li>
+            <li>Check the Fix Against Live Metrics</li>
+          </ul>
+          <a class="f-link" href="#how"><i>↳</i>Learn more about Quell Runbooks</a>
+        </div>
+        <div class="f-text" id="postmortems">
+          <p class="f-lab"><span class="tile t-ember"><svg viewBox="0 0 7 7"><path d="M1 1h4v1H1zM1 1h1v5H1zM5 2h1v4H5zM1 5h5v1H1zM3 3h1v1H3z"/></svg></span>Quell Postmortems</p>
+          <h2>The write-up is ready<br>before stand-up</h2>
+          <p class="f-p">Quell keeps the timeline as the incident happens, so the postmortem drafts itself: what broke, who did what, and the one change that would stop it next time.</p>
+          <ul class="f-list">
+            <li>Keep a Timeline Without Taking Notes</li>
+            <li>Link Every Graph, Deploy and Message</li>
+            <li>Suggest Follow-ups With Owners</li>
+            <li>Learn From Every Past Incident</li>
+          </ul>
+          <a class="f-link" href="#how"><i>↳</i>Learn more about Quell Postmortems</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- one thread on a wide panel, three questions under it -->
+    <section class="talk">
+      <div class="t-head">
+        <h2>Ask it like you'd ask<br><em>a teammate</em></h2>
+        <p>In Slack, at three in the morning, in plain words. It answers with what happened and what it already did.</p>
+      </div>
+      <div class="gl t-win" data-pal="lilac" data-seed="4.1" data-radius="20">
+        <div class="thread">
+          <div class="msg m-q"><p class="m-who">You</p><p class="m-t"></p></div>
+          <div class="msg m-a">
+            <p class="m-who"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v7H9v3H6V9H2z"/></svg>Quell</p>
+            <p class="m-dots" aria-hidden="true"><i></i><i></i><i></i></p>
+            <p class="m-t"></p>
+          </div>
+        </div>
+      </div>
+      <div class="t-qs">
+        <button class="on" type="button"><span>Did something change?</span><i><b></b></i></button>
+        <button type="button"><span>Who takes the follow-up?</span><i><b></b></i></button>
+        <button type="button"><span>Mute staging tonight</span><i><b></b></i></button>
+      </div>
+    </section>
+
+    <!-- numbered index, lit by scroll -->
+    <section class="how" id="how">
+      <div class="hw-l">
+        <p class="mono k"><i class="k-bar"></i>05 / How it runs</p>
+        <h2>Four steps,<br><span>none of them yours.</span></h2>
+        <p class="hw-p">Each one is logged, reversible and visible in the incident channel. Nothing that writes runs without a yes.</p>
+      </div>
+      <ol class="idx">
+        <li><span class="mono n">01</span><h3>Listen</h3><p>Every alert, deploy and log line, read as it lands.<small class="mono">↳ 2,400 signals a night</small></p><i class="mini"></i></li>
+        <li><span class="mono n">02</span><h3>Group</h3><p>Related alerts fold into one incident with a cause.<small class="mono">↳ 38 alerts, 1 page</small></p><i class="mini"></i></li>
+        <li><span class="mono n">03</span><h3>Fix</h3><p>The runbook runs; anything that writes waits for you.<small class="mono">↳ rolled back in 4 min</small></p><i class="mini"></i></li>
+        <li><span class="mono n">04</span><h3>Learn</h3><p>The postmortem drafts itself and the next page is quieter.<small class="mono">↳ 1 follow-up, owned</small></p><i class="mini"></i></li>
+      </ol>
+    </section>
+
+    <!-- impact -->
+    <section class="impact" id="impact">
+      <div class="im-l">
+        <p class="sq-lab"><i></i>Our impact</p>
+        <h2>Supporting on-call<br>at scale</h2>
+        <p class="im-p">Quell works with engineering teams of every size, from a single service to thousands.</p>
+        <div class="stats">
+          <div><b data-to="11">0</b><span>nights back<br>per engineer / mo</span></div>
+          <div><b data-to="72" data-suf="%">0%</b><span>fewer pages<br>after 30 days</span></div>
+          <div><b data-to="4" data-suf="×">0×</b><span>faster to<br>resolution</span></div>
+        </div>
+      </div>
+      <div class="im-r"><canvas class="field" aria-label="Uptime of every service over ninety days"></canvas><p class="mono f-cap">90 days · 48 services · amber where Quell stepped in</p></div>
+    </section>
+
+    <!-- closing band -->
+    <section class="cta" id="demo">
+      <div class="gl c-win" data-pal="dusk" data-seed="9.1" data-radius="22">
+        <div class="c-in">
+          <h2>From paged to <em>peaceful</em></h2>
+          <p>Try the on-call teammate built for engineering teams.</p>
+          <a class="pill pill-l" href="#top">Book a demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="ft-top">
+      <div class="ft-a">
+        <a class="mark" href="#top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v7H9v3H6V9H2z"/></svg>QUELL</a>
+        <p>The AI on-call teammate for engineering teams</p>
+        <a class="pill" href="#demo">Book a demo</a>
+        <p class="badge-s"><b>H</b>Backed by Halden Ventures</p>
+      </div>
+      <div class="ft-c"><h4>Product</h4><a href="#triage">Quell Triage</a><a href="#runbooks">Quell Runbooks</a><a href="#postmortems">Quell Postmortems</a></div>
+      <div class="ft-c"><h4>Company</h4><a href="#impact">Customers</a><a href="#how">Docs</a><a href="#demo">Request a demo</a></div>
+    </div>
+    <div class="ft-b"><span>Copyright © Quell</span><span>General: hello@quell.dev</span><span>Security: trust@quell.dev</span><span>Privacy · Terms</span></div>
+  </footer>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

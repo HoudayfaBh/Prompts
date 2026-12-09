@@ -325,6 +325,13 @@
    "blue",
    "orange",
    "white"
+  ],
+  "leeward": [
+   "black"
+  ],
+  "quell": [
+   "blue",
+   "orange"
   ]
  }
 }

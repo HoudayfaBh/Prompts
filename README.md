@@ -79,6 +79,8 @@ Work on one project: `npm run dev -w ronin`.
 | [motive](site/motive) | MOTIVE |
 | [static](site/static) | STATIC |
 | [invasion](site/invasion) | INVASION |
+| [leeward](site/leeward) | LEEWARD |
+| [quell](site/quell) | QUELL |
 | [shift](site/shift) | SHIFT |
 | [resonance](site/resonance) | RESONANCE |
 | [momentum](site/momentum) | MOMENTUM |
