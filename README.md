@@ -82,6 +82,7 @@ Work on one project: `npm run dev -w ronin`.
 | [shift](site/shift) | SHIFT |
 | [resonance](site/resonance) | RESONANCE |
 | [momentum](site/momentum) | MOMENTUM |
+| [mono](site/mono) | MONO & CO. |
 
 ## Add a hero
 

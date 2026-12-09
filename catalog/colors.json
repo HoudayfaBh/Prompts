@@ -159,6 +159,11 @@
   "mochi": [
    "blue"
   ],
+  "mono": [
+   "yellow",
+   "blue",
+   "white"
+  ],
   "monolith": [
    "white"
   ],

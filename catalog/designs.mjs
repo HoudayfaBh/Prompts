@@ -127,4 +127,5 @@ export const designs = {
   shift:        { type: 'website', industry: 'studio',    styles: ['3d', 'scroll', 'cursor'],  access: 'pro', rank: 65, added: '2026-12-08' },
   resonance:    { type: 'website', industry: 'studio',    styles: ['photo', 'scroll', 'cursor'], access: 'pro', rank: 66, added: '2026-12-08' },
   momentum:     { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 68, added: '2026-12-08' },
+  mono:         { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 71, added: '2026-12-09' },
 };
