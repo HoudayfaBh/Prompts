@@ -48,30 +48,32 @@ const TL = {
   tr: [[0, 0], [0, 0], [0, 0], [0, 0]] as [number, number][],
   ap: { start: 0, t1: [0, 0] as [number, number], t2: [0, 0] as [number, number] },
   work: { start: 0, ch: [] as [number, number][] },
-  caps: { start: 0, end: 0 },
+  caps: { start: 0, move: 0, end: 0 },
   ct: { start: 0 },
   end: 0,
 };
 function buildTimeline(capsExtra: number) {
-  let y = 0.3;
+  const REST = 0.6; // extra scroll on each section's first state, so a quick flick doesn't skip it
+  let y = 0.3 + REST;
   const tr = (i: number) => { TL.tr[i] = [y, y + RIP]; y += RIP; };
   tr(0);
   TL.ap.start = y;
-  TL.ap.t1 = [y + 0.55, y + 1.25];
-  TL.ap.t2 = [y + 1.75, y + 2.45];
-  y += 3.0;
+  TL.ap.t1 = [y + 0.55 + REST, y + 1.25 + REST];
+  TL.ap.t2 = [y + 1.75 + REST, y + 2.45 + REST];
+  y += 3.0 + REST;
   tr(1);
   TL.work.start = y;
-  y += 0.6;
+  y += 0.6 + REST;
   TL.work.ch = [];
   for (let i = 0; i < 3; i++) { TL.work.ch.push([y, y + 0.65]); y += 0.65 + 0.5; }
   tr(2);
   TL.caps.start = y;
-  y += 1.25 + capsExtra; // a rest before and after the strings move, so the section is not passed straight through
+  TL.caps.move = y + 0.4 + REST; // the strings start moving up here
+  y += 1.25 + REST + capsExtra; // and rest again at the end before contact
   TL.caps.end = y;
   tr(3);
   TL.ct.start = y;
-  TL.end = y + 0.9;
+  TL.end = y + 0.9 + REST;
 }
 
 // ---------- hero ----------
@@ -453,7 +455,7 @@ function workFrame(Y: number, t: number) {
 
 function capsFrame(Y: number, t: number, dt: number) {
   const s0 = since(3, t);
-  capsShift = capsOver * sm(seg(Y, TL.caps.start + 0.4, TL.caps.end - 0.4));
+  capsShift = capsOver * sm(seg(Y, TL.caps.move, TL.caps.end - 0.4));
   capsIn.style.transform = capsShift ? `translate3d(0,${fx(-capsShift)}px,0)` : '';
   strs.forEach((s, i) => {
     // the strings sound one after another as the section arrives
