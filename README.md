@@ -84,6 +84,7 @@ Work on one project: `npm run dev -w ronin`.
 | [momentum](site/momentum) | MOMENTUM |
 | [mono](site/mono) | MONO & CO. |
 | [forma-agency](site/forma-agency) | FORMA Agency |
+| [studio04](site/studio04) | STUDIO 04 |
 
 ## Add a hero
 

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STUDIO 04 — Independent digital design studio</title>
+  <meta name="description" content="STUDIO 04, an independent digital design studio for branding, websites, digital products and interactive experiences, in royal blue, powder blue and orange: an elastic poster grid whose rows, columns and words stretch around your cursor, a stack of printed slabs that hands you one discipline at a time in front of a word that squeezes into the next, selected work in two columns that breathe as you scroll, the steps of the process sharing one lane and handing the room to each other, and a contact line whose words make room for the one under your cursor.">
+  <meta name="theme-color" content="#1f3fdd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23eef2fa'/%3E%3Crect x='3' y='3' width='16' height='12' rx='4' fill='%231f3fdd'/%3E%3Crect x='21' y='3' width='8' height='26' rx='4' fill='%23ff6a2b'/%3E%3Crect x='3' y='17' width='16' height='12' rx='4' fill='%23c9daf6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#eef2fa}</style>
+</head>
+<body class="boot">
+  <header class="nav" data-on="light">
+    <a class="logo" href="#top" aria-label="Studio 04, back to top"><span class="logo-w">STUDIO</span><span class="logo-n">04</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#practice">Practice</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="pill" href="#contact"><span>Start a project</span><i aria-hidden="true">↗</i></a>
+  </header>
+
+  <main id="top">
+    <!-- 1 · hero: an elastic poster grid. Rows and columns stretch toward the cursor; every word refits its cell. -->
+    <section class="sec hero" aria-label="Introduction">
+      <div class="stage">
+        <h1 class="sr">Design that moves.</h1>
+        <div class="grid" aria-hidden="true">
+          <div class="cell c-royal" data-c="0 2" data-r="0 1" data-word="Design" data-align="left">
+            <span class="tag tl">Independent design studio</span>
+          </div>
+          <div class="cell pic" data-c="2 3" data-r="0 2" data-pic="h1" data-focus="0.5 0.36"></div>
+          <div class="cell pic" data-c="3 4" data-r="0 1" data-pic="h2" data-focus="0.5 0.55"></div>
+          <div class="cell pic" data-c="0 1" data-r="1 2" data-pic="h3" data-focus="0.45 0.5"></div>
+          <div class="cell c-powder" data-c="1 2" data-r="1 2" data-word="that" data-align="center"></div>
+          <div class="cell c-paper text" data-c="3 4" data-r="1 2">
+            <p class="intro">An independent studio for <b>branding</b>, <b>websites</b>, <b>digital products</b> and <b>interactive experiences</b>.</p>
+          </div>
+          <div class="cell c-orange" data-c="0 3" data-r="2 3" data-word="moves." data-align="left"></div>
+          <a class="cell c-ink cta" data-c="3 4" data-r="2 3" href="#contact" tabindex="-1">
+            <span class="cta-t">Start a<br>project</span><i class="cta-a">↗</i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · practice: a stack of printed slabs hands over one discipline at a time; the word behind squeezes into the next -->
+    <section class="sec practice" id="practice" aria-label="What we do">
+      <div class="sheet" aria-hidden="true"></div>
+      <div class="stage">
+        <div class="pr-word" aria-hidden="true"></div>
+        <canvas class="slabs" aria-hidden="true"></canvas>
+        <div class="pr-head">
+          <p class="kick"><i></i>What we do</p>
+          <h2 class="pr-title"><span class="ln"><span>One idea,</span></span><span class="ln"><span>carried <em>everywhere.</em></span></span></h2>
+        </div>
+        <div class="pr-cap">
+          <article class="pr-item" data-word="Branding" data-face="f1">
+            <h3>Branding</h3>
+            <p>Identities, naming and systems that stay recognisable at every size, from an app icon to a building.</p>
+            <ul><li>Strategy</li><li>Identity</li><li>Packaging</li></ul>
+          </article>
+          <article class="pr-item" data-word="Websites" data-face="f2">
+            <h3>Websites</h3>
+            <p>Fast, considered sites that feel as good as they look, built to be edited by the people who run them.</p>
+            <ul><li>Design</li><li>Development</li><li>Content</li></ul>
+          </article>
+          <article class="pr-item" data-word="Products" data-face="f3">
+            <h3>Digital products</h3>
+            <p>Apps and tools people come back to, shaped from the first sketch through launch and beyond.</p>
+            <ul><li>Research</li><li>Interface</li><li>Design systems</li></ul>
+          </article>
+          <article class="pr-item" data-word="Interactive" data-face="f4">
+            <h3>Interactive</h3>
+            <p>Installations, campaigns and experiments that invite people to take part rather than look.</p>
+            <ul><li>Installations</li><li>Real-time 3D</li><li>Motion</li></ul>
+          </article>
+        </div>
+        <ol class="pr-index">
+          <li><button type="button">Branding</button></li>
+          <li><button type="button">Websites</button></li>
+          <li><button type="button">Products</button></li>
+          <li><button type="button">Interactive</button></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3 · selected work: two columns that breathe, the centred project always gets the room -->
+    <section class="sec work" id="work" aria-label="Selected work">
+      <div class="sheet" aria-hidden="true"></div>
+      <div class="w-head">
+        <p class="kick"><i></i>Selected work</p>
+        <h2 class="w-title"><span class="ln"><span>Work that found</span></span><span class="ln"><span>its <em>room.</em></span></span></h2>
+        <p class="w-lede">A few recent projects across identity, web, product and space.</p>
+      </div>
+      <div class="w-cols">
+        <a class="w-card" href="#work" data-pic="w1"><span class="w-pic"></span><span class="w-meta"><span class="w-name" data-word="Halden"></span><span class="w-tags">Coffee roaster · Identity, packaging</span></span></a>
+        <a class="w-card" href="#work" data-pic="w2"><span class="w-pic"></span><span class="w-meta"><span class="w-name" data-word="Norr"></span><span class="w-tags">Museum · Wayfinding, interactive</span></span></a>
+        <a class="w-card" href="#work" data-pic="w3"><span class="w-pic"></span><span class="w-meta"><span class="w-name" data-word="Kiln"></span><span class="w-tags">Ceramics · E-commerce website</span></span></a>
+        <a class="w-card" href="#work" data-pic="w4"><span class="w-pic"></span><span class="w-meta"><span class="w-name" data-word="Verso"></span><span class="w-tags">Bank · Mobile app</span></span></a>
+        <a class="w-card" href="#work" data-pic="w5"><span class="w-pic"></span><span class="w-meta"><span class="w-name" data-word="Atlas"></span><span class="w-tags">Architects · Identity, website</span></span></a>
+        <a class="w-card" href="#work" data-pic="w6"><span class="w-pic"></span><span class="w-meta"><span class="w-name" data-word="Field"></span><span class="w-tags">Audio · Product launch</span></span></a>
+      </div>
+    </section>
+
+    <!-- 4 · process: the steps share one lane; the current step takes the room, then all settle equal -->
+    <section class="sec process" id="process" aria-label="How we work">
+      <div class="sheet" aria-hidden="true"></div>
+      <div class="stage">
+        <div class="p-head">
+          <p class="kick"><i></i>How we work</p>
+          <h2 class="p-title"><span class="ln"><span>One step,</span></span><span class="ln"><span>then <em>the next.</em></span></span></h2>
+          <p class="p-lede">Every project moves through the same steps, however big or small. Each one gets the room it needs.</p>
+        </div>
+        <div class="lane">
+          <div class="card k-royal"><span class="k-n">Step 1</span><span class="k-w" data-word="Listen"></span><p>Workshops and research to find out what really needs to change.</p></div>
+          <div class="card k-powder"><span class="k-n">Step 2</span><span class="k-w" data-word="Sketch"></span><p>Many directions, made quickly, until one of them feels inevitable.</p></div>
+          <div class="card k-orange"><span class="k-n">Step 3</span><span class="k-w" data-word="Build"></span><p>Design and code in one team, tested with real people as we go.</p></div>
+          <div class="card k-ink"><span class="k-n">Step 4</span><span class="k-w" data-word="Launch"></span><p>We ship, measure and keep refining long after day one.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · contact: a line of words that make room for each other -->
+    <section class="sec contact" id="contact" aria-label="Contact">
+      <div class="sheet" aria-hidden="true"></div>
+      <div class="c-inner">
+        <p class="kick"><i></i>Start a project</p>
+        <h2 class="sr">Got an idea? Let's give it room.</h2>
+        <div class="c-lines" aria-hidden="true">
+          <div class="c-line"><span>Got</span><span>an</span><span>idea?</span></div>
+          <div class="c-line"><span>Let's</span><span>give</span><span>it</span><span>room.</span></div>
+        </div>
+        <div class="c-foot">
+          <a class="c-mail" href="mailto:hello@studio04.design">hello@studio04.design<i aria-hidden="true">↗</i></a>
+          <p class="c-where">Lisbon &amp; remote<br>Mon–Fri, replies within a day</p>
+          <p class="c-social"><a href="#contact">Instagram</a><a href="#contact">LinkedIn</a><a href="#contact">Dribbble</a></p>
+        </div>
+        <p class="c-base"><span>© 2026 Studio 04</span><span>Independent digital design studio</span><a href="#top">Back to top ↑</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
