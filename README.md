@@ -83,6 +83,7 @@ Work on one project: `npm run dev -w ronin`.
 | [resonance](site/resonance) | RESONANCE |
 | [momentum](site/momentum) | MOMENTUM |
 | [mono](site/mono) | MONO & CO. |
+| [forma-agency](site/forma-agency) | FORMA Agency |
 
 ## Add a hero
 

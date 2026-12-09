@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FORMA Agency — Independent design agency</title>
+  <meta name="description" content="FORMA, an independent multidisciplinary design agency for brand identities, creative direction and digital experiences, in soft pistachio, burnt orange and warm ivory: one sunlit photograph seen through three windows that drift apart, a wire-bound portfolio book that rises and turns its pages upward into tall spreads in front of a running line of serif type, selected work as photographic prints that land one by one on a pile, a statement with pictures that open between its words, and every section rising over the last like a fresh sheet.">
+  <meta name="theme-color" content="#c4521f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4521f'/%3E%3Crect x='8' y='7' width='16' height='9' rx='1.5' fill='%23c8d8a6'/%3E%3Crect x='8' y='17' width='16' height='9' rx='1.5' fill='%23f3ede1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{background:#f3ede1}</style>
+</head>
+<body class="boot">
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Forma, back to top">FORMA<sup>®</sup></a>
+    <nav class="links" aria-label="Main">
+      <a href="#practice">Practice</a>
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="pill" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>
+  </header>
+
+  <main id="top">
+    <!-- 1 + 2 · one pinned stage: the picture seen through three windows, then the book rises and turns its pages -->
+    <section class="stage" aria-label="Introduction and practice">
+      <div class="pin">
+        <div class="hero">
+          <div class="win w1" data-depth="1.25"><div class="clip"><img class="pic" data-src="hero" alt=""></div></div>
+          <div class="win w2" data-depth="0.8"><div class="clip"><img class="pic" data-src="hero" alt=""></div></div>
+          <div class="win w3" data-depth="1.6"><div class="clip"><img class="pic" data-src="hero" alt=""></div></div>
+          <h1 class="hero-title" aria-label="Considered work for curious brands.">
+            <span class="ln"><span>Considered work</span></span>
+            <span class="ln"><span>for <em>curious</em> brands.</span></span>
+          </h1>
+          <div class="hero-side">
+            <p class="hero-text">An independent, multidisciplinary design agency shaping brand identities, creative direction and digital experiences.</p>
+            <div class="hero-cta">
+              <a class="btn solid" href="#contact"><span>Start a project</span><i aria-hidden="true">→</i></a>
+              <a class="btn line" href="#work"><span>See the work</span></a>
+            </div>
+          </div>
+          <p class="hero-foot"><span>Est. 2014</span><span>Lisbon &amp; Milan</span></p>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="mq-track"><span class="mq-run">Brand identity <i>·</i> Creative direction <i>·</i> <em>Digital experiences</em> <i>·</i>&nbsp;</span></div>
+        </div>
+        <canvas class="book" aria-hidden="true"></canvas>
+
+        <div class="practice" id="practice">
+          <p class="kick pr-kick"><i></i>What we do</p>
+          <div class="pr-count" aria-hidden="true"><span class="pr-n"><b>00</b><b>01</b><b>02</b><b>03</b></span><span class="of">/ 03</span></div>
+          <ol class="pr-names">
+            <li><span class="ln"><span>Our practice, <em>in three parts</em></span></span></li>
+            <li><span class="ln"><span>Brand <em>identity</em></span></span></li>
+            <li><span class="ln"><span>Creative <em>direction</em></span></span></li>
+            <li><span class="ln"><span>Digital <em>experiences</em></span></span></li>
+          </ol>
+        </div>
+        <!-- the book's pages are drawn from this copy, so a new brand only edits the HTML -->
+        <template id="book-copy">
+          <div data-cover data-title="Practice" data-sub="Brand identity — Creative direction — Digital experiences" data-vol="Vol. 12"></div>
+          <div data-page data-n="01" data-name="Brand identity" data-line="Identities that hold their shape at every size, from a wax seal to a storefront." data-items="Strategy &amp; naming|Logo &amp; type systems|Packaging &amp; print" data-pic="b1" data-cap="Terra Nuda — stationery system"></div>
+          <div data-page data-n="02" data-name="Creative direction" data-line="Campaigns, photography and film with a point of view, and the restraint to keep it." data-items="Art direction|Photography &amp; film|Editorial &amp; campaign" data-pic="b2" data-cap="Halvard — spring campaign"></div>
+          <div data-page data-n="03" data-name="Digital experiences" data-line="Websites and products that move as well as they look, and keep working after launch." data-items="Websites|Product &amp; app design|Motion &amp; interaction" data-pic="b3" data-cap="Casa Merla — booking app"></div>
+        </template>
+      </div>
+    </section>
+
+    <!-- 3 · selected work: prints land one by one on a pile -->
+    <section class="work sheet" id="work" aria-label="Selected work">
+      <div class="pin">
+        <div class="w-left">
+          <p class="kick"><i></i>Selected work</p>
+          <div class="w-items">
+            <article class="w-item">
+              <p class="w-tag">Brand identity · Ceramics</p>
+              <h3 class="w-name"><span class="ln"><span>Terra <em>Nuda</em></span></span></h3>
+              <p class="w-line">A tactile identity for a family pottery in Puglia, from glaze names to the shop wall.</p>
+            </article>
+            <article class="w-item">
+              <p class="w-tag">Art direction · Hospitality</p>
+              <h3 class="w-name"><span class="ln"><span>Casa <em>Merla</em></span></span></h3>
+              <p class="w-line">A small courtyard hotel, photographed and named room by room, with a site to match.</p>
+            </article>
+            <article class="w-item">
+              <p class="w-tag">Packaging · Campaign</p>
+              <h3 class="w-name"><span class="ln"><span>Amaro <em>Sole</em></span></span></h3>
+              <p class="w-line">Bottles, labels and a summer campaign for a bitter orange aperitif.</p>
+            </article>
+            <article class="w-item">
+              <p class="w-tag">Lookbook · E-commerce</p>
+              <h3 class="w-name"><span class="ln"><span><em>Halvard</em></span></span></h3>
+              <p class="w-line">Seasonal lookbooks and a quiet online store for a menswear label.</p>
+            </article>
+            <article class="w-item">
+              <p class="w-tag">Editorial design</p>
+              <h3 class="w-name"><span class="ln"><span>Folio <em>House</em></span></span></h3>
+              <p class="w-line">A cover system and series design for an art-book publisher's first forty titles.</p>
+            </article>
+          </div>
+          <div class="w-count" aria-hidden="true"><span class="w-n"><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b></span><span class="of">/ 05</span></div>
+        </div>
+        <div class="pile">
+          <figure class="print"><div class="ph"><img data-src="w1" alt="Terra Nuda ceramics"></div><figcaption><span>Terra Nuda</span><span>2025</span></figcaption><i class="dim"></i></figure>
+          <figure class="print"><div class="ph"><img data-src="w2" alt="Casa Merla courtyard"></div><figcaption><span>Casa Merla</span><span>2025</span></figcaption><i class="dim"></i></figure>
+          <figure class="print"><div class="ph"><img data-src="w3" alt="Amaro Sole bottles"></div><figcaption><span>Amaro Sole</span><span>2024</span></figcaption><i class="dim"></i></figure>
+          <figure class="print"><div class="ph"><img data-src="w4" alt="Halvard lookbook"></div><figcaption><span>Halvard</span><span>2024</span></figcaption><i class="dim"></i></figure>
+          <figure class="print"><div class="ph"><img data-src="w5" alt="Folio House books"></div><figcaption><span>Folio House</span><span>2023</span></figcaption><i class="dim"></i></figure>
+        </div>
+        <i class="shade" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <!-- 4 · approach: a statement read at scroll speed, pictures opening between its words -->
+    <section class="approach sheet" id="approach" aria-label="Approach">
+      <div class="pin">
+        <p class="kick"><i></i>Our approach</p>
+        <p class="statement">Good design is quiet <span class="inl"><i class="bub"><img data-src="a1" alt=""></i></span> confidence: a few strong ideas, <span class="inl"><i class="bub"><img data-src="a2" alt=""></i></span> made with <em>care</em> by people who listen, and <span class="inl"><i class="bub"><img data-src="a3" alt=""></i></span> built to <em>last.</em></p>
+        <ol class="principles">
+          <li><b>01</b><h3>Listen first</h3><p>Every project starts with questions, not answers.</p></li>
+          <li><b>02</b><h3>Fewer, better ideas</h3><p>We keep the one that matters and make it sing.</p></li>
+          <li><b>03</b><h3>Made to last</h3><p>Systems your team can grow, long after launch day.</p></li>
+        </ol>
+        <i class="shade" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <!-- 5 · contact -->
+    <section class="contact sheet" id="contact" aria-label="Contact">
+      <div class="c-inner">
+        <p class="kick"><i></i>Start a project</p>
+        <h2 class="c-title" aria-label="Have a project in mind?">
+          <span class="ln"><span>Have a project</span></span>
+          <span class="ln"><span>in <em>mind?</em></span></span>
+        </h2>
+        <a class="c-mail" href="mailto:hello@forma.studio"><span>hello@forma.studio</span><i aria-hidden="true">→</i></a>
+        <div class="c-cols">
+          <p><b>Studios</b>Lisbon &amp; Milan, working worldwide</p>
+          <p><b>New business</b>Mon–Fri, replies within a day</p>
+          <p class="c-social"><b>Follow</b><a href="#contact">Instagram</a><a href="#contact">LinkedIn</a><a href="#contact">Are.na</a></p>
+        </div>
+      </div>
+      <p class="wordmark" aria-label="Forma"><span>F</span><span>O</span><span>R</span><span>M</span><span>A</span></p>
+      <p class="c-foot"><span>© 2026 Forma</span><span>Independent design agency</span><a href="#top">Back to top ↑</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
