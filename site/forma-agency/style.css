@@ -91,7 +91,7 @@ section { position: relative; }
 .sheet { margin-top: -100vh; margin-top: -100lvh; border-radius: 28px 28px 0 0; overflow: clip; }
 /* heights match the scroll timeline in main.ts (END, WEND, AEND + 2 screens), so the very first paint is already
    laid out; without them every sheet sits at the top and the contact section flashes on reload */
-.stage { z-index: 1; height: 695vh; }
+.stage { z-index: 1; height: 755vh; }
 .work { height: 574vh; }
 .approach { height: 375vh; }
 .work { z-index: 2; background: var(--pine); color: var(--ivory); }
@@ -99,39 +99,22 @@ section { position: relative; }
 .contact { z-index: 4; background: var(--orange); color: var(--ivory); }
 .shade { position: absolute; inset: 0; background: #12160f; opacity: 0; pointer-events: none; will-change: opacity; z-index: 30; }
 
-/* ---------- 1 · hero: one photograph, three windows ---------- */
-.hero { position: absolute; inset: 0; will-change: transform; }
-.win { position: absolute; will-change: transform; }
-.win .clip {
-  position: absolute; inset: -14px; overflow: hidden;
-  clip-path: inset(14px round 3px);
-  transition: clip-path 0.9s var(--ease);
-}
-body.boot .win .clip { clip-path: inset(50% 14px 50% 14px round 3px); }
-body.boot .win.w2 .clip { transition-delay: 0.12s; }
-body.boot .win.w3 .clip { transition-delay: 0.24s; }
-.win .clip { transition: clip-path 1.25s var(--ease); }
-.win.w2 .clip { transition-delay: 0.1s; }
-.win.w3 .clip { transition-delay: 0.2s; }
-body.live .win .clip { transition: clip-path 0.8s var(--ease); transition-delay: 0s; }
-body.live .win:hover .clip { clip-path: inset(2px round 3px); }
-.win .pic { position: absolute; left: 0; top: 0; max-width: none; will-change: transform; }
-.w1 { left: 52vw; top: 34vh; width: 33vw; height: 58vh; }
-.w2 { left: 4.2vw; top: 50vh; width: 16vw; height: 42vh; }
-.w3 { left: 71vw; top: 9vh; width: 24vw; height: 19vh; }
-
+/* ---------- 1 · hero: the page is a sheet of paper, peeled back at one corner (drawn in canvas.book) ---------- */
+.hero { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.hero a, .hero p { pointer-events: auto; }
+.hero.gone { visibility: hidden; }
 .hero-title {
   position: absolute; left: var(--pad); top: 12.5vh;
   font-size: clamp(44px, 7.1vw, 138px); line-height: 0.96;
 }
 .hero-title .ln > span { transform: translateY(0); transition: transform 1.5s var(--ease); transition-delay: calc(0.12s + var(--i, 0) * 0.09s); }
 body.boot .hero-title .ln > span { transform: translateY(118%); }
-.hero-side { position: absolute; left: 24.5vw; top: 60vh; width: 23vw; max-width: 340px; }
+.hero-side { position: absolute; left: var(--pad); top: 47vh; width: 26vw; max-width: 380px; will-change: transform, opacity; }
 .hero-text { font-size: 15px; line-height: 1.5; margin-bottom: 22px; }
 .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
 .hero-side, .hero-foot { transition: transform 1.4s var(--ease) 0.35s, opacity 1.1s var(--ease) 0.35s; }
 body.boot .hero-side, body.boot .hero-foot { transform: translateY(40px); opacity: 0; }
-.hero-foot { position: absolute; left: 24.5vw; bottom: 7vh; display: flex; gap: 28px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
+.hero-foot { position: absolute; left: var(--pad); bottom: 6vh; display: flex; gap: 28px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 12px 18px; border-radius: 99px; font-size: 13px; font-weight: 600;
@@ -153,8 +136,8 @@ body.boot .hero-side, body.boot .hero-foot { transform: translateY(40px); opacit
 }
 .mq-track { display: flex; width: max-content; will-change: transform; }
 .mq-run i { font-style: normal; color: var(--orange); }
-canvas.book { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-.practice { position: absolute; inset: 0; pointer-events: none; }
+canvas.book { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 1; }
+.practice { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .pr-kick { position: absolute; left: var(--pad); bottom: calc(7vh + 92px); will-change: transform, opacity; }
 .pr-names { position: absolute; left: var(--pad); bottom: calc(7vh + 34px); height: 1.3em; font-family: var(--serif); font-size: clamp(26px, 2.5vw, 44px); font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
 .pr-names li { position: absolute; left: 0; bottom: 0; }
@@ -242,12 +225,9 @@ canvas.book { position: absolute; inset: 0; width: 100%; height: 100%; display: 
   .links { display: none; }
   .pill { padding: 9px 14px; font-size: 12px; }
   .hero-title { top: 13vh; font-size: 11.2vw; }
-  .hero-side { left: var(--pad); top: 33vh; width: auto; right: var(--pad); max-width: none; }
+  .hero-side { left: var(--pad); top: 29vh; width: auto; right: var(--pad); max-width: none; }
   .hero-text { font-size: 14px; margin-bottom: 14px; max-width: 34ch; }
   .hero-foot { display: none; }
-  .w1 { left: 34vw; top: 56vh; width: 60vw; height: 34vh; }
-  .w2 { left: 6vw; top: 64vh; width: 24vw; height: 28vh; }
-  .w3 { display: none; }
   .marquee { font-size: 30vw; }
   .pr-kick { bottom: calc(5vh + 70px); }
   .pr-names { bottom: calc(5vh + 28px); font-size: 24px; }

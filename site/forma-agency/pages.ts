@@ -53,33 +53,36 @@ function fitText(g: CanvasRenderingContext2D, text: string, font: (px: number) =
   return px;
 }
 
-export function cover(B: Brand, C: CoverCopy, W: number, H: number) {
+/** the cover is the hero photograph (cropped to the page at `crop`, in image pixels) with a printed title band */
+export function cover(B: Brand, C: CoverCopy, W: number, H: number, img: HTMLImageElement | undefined, crop: { x: number; y: number; w: number; h: number }) {
   const [c, g] = mk(W, H);
-  cloth(g, W, H, B.pista);
+  g.fillStyle = B.pista;
+  g.fillRect(0, 0, W, H);
+  if (img) g.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, W, H);
   const u = H / 100;
-  // debossed wordmark: pressed into the cloth, lit from the upper left
-  const font = (px: number) => `640 ${px}px ${B.serif}`;
-  const px = fitText(g, B.name, font, W * 0.8, 40 * u);
-  g.textBaseline = 'alphabetic';
-  const x = W * 0.08, y = H * 0.62;
-  g.fillStyle = 'rgba(0,0,0,0.16)'; g.fillText(B.name, x - 2, y - 2);
-  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillText(B.name, x + 2, y + 2);
-  g.fillStyle = B.pistaD; g.fillText(B.name, x, y);
-  void px;
-  // foil: a burnt-orange rule and the title
-  g.fillStyle = B.orange;
-  g.fillRect(x, H * 0.75, W * 0.84, Math.max(2, u * 0.32));
-  g.font = `600 ${3.6 * u}px ${B.sans}`;
-  g.textBaseline = 'top';
-  g.fillText(C.title.toUpperCase(), x, H * 0.79);
-  g.textAlign = 'right';
-  g.fillText(C.vol.toUpperCase(), W - x, H * 0.79);
-  g.textAlign = 'left';
-  g.globalAlpha = 0.85;
-  g.fillStyle = B.ink;
-  g.font = `500 ${3.1 * u}px ${B.sans}`;
-  g.fillText(C.sub, x, H * 0.86);
+  // a paper band printed across the foot of the cover
+  const bandY = H * 0.74;
+  g.fillStyle = B.ivory;
+  g.globalAlpha = 0.96;
+  g.fillRect(0, bandY, W, H - bandY);
   g.globalAlpha = 1;
+  grain(g, W, H, 0.03, 5);
+  const x = W * 0.055;
+  g.fillStyle = B.ink;
+  g.textBaseline = 'alphabetic';
+  const px = fitText(g, B.name, (p) => `640 ${p}px ${B.serif}`, W * 0.4, 15 * u);
+  void px;
+  g.fillText(B.name, x, H - 7.4 * u);
+  g.textAlign = 'right';
+  g.fillStyle = B.orange;
+  g.font = `600 ${2.9 * u}px ${B.sans}`;
+  g.fillText(`${C.title.toUpperCase()}  ·  ${C.vol.toUpperCase()}`, W - x, H - 15.2 * u);
+  g.fillStyle = B.ink;
+  g.globalAlpha = 0.7;
+  g.font = `500 ${2.6 * u}px ${B.sans}`;
+  g.fillText(C.sub, W - x, H - 9 * u);
+  g.globalAlpha = 1;
+  g.textAlign = 'left';
   return c;
 }
 
