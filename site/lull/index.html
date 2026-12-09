@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lull: breathe slower, sleep sooner</title>
+  <meta name="description" content="LULL, a sleep app that slows your breathing, set in a white page with a peach-to-plum dusk and a fine dot grid. A soft-focus cloud bank rises from the lower right of the hero with a far cloud up left; hold anywhere and it breathes in with you. One evening on a time line that a small moon walks as you scroll, a calm dusk card with three plain steps, a dreamy portrait beside two counted figures, two plans, and a close between two cloud banks.">
+  <meta name="theme-color" content="#5b2a63">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%235b2a63'/%3E%3Cpath d='M15.5 5.5a7 7 0 1 0 3 12.6A6 6 0 0 1 15.5 5.5Z' fill='%23fbd5c0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="page">
+
+    <!-- hero: a soft-focus cloud breathes on the dusk; hold to breathe with it -->
+    <section class="dusk hero" id="top" data-sec>
+      <div class="dots" aria-hidden="true"><i class="d-base"></i><b class="d-sweep"><i></i></b><b class="d-spot"><i></i></b></div>
+      <canvas class="cloud-gl" aria-hidden="true"></canvas>
+
+      <header class="nav">
+        <a class="logo" href="#top" aria-label="Lull, back to top">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5.5a7 7 0 1 0 3 12.6A6 6 0 0 1 15.5 5.5Z"/></svg>
+          <span>Lull</span>
+        </a>
+        <nav class="links" aria-label="Main">
+          <a href="#sessions">Sessions</a>
+          <a href="#why">Why Lull</a>
+          <a href="#plans">Plans</a>
+          <a class="btn btn-w sm" href="#plans">Start tonight</a>
+        </nav>
+      </header>
+
+      <div class="h-copy">
+        <h1 class="h1"><span class="ln"><span style="--d:0">Breathe slower,</span></span><span class="ln"><span style="--d:1">sleep sooner.</span></span></h1>
+        <p class="sub in" style="--d:2">A sleep app that slows your breath to the pace of sleep, then quietly lets you go.</p>
+        <div class="h-act in" style="--d:3">
+          <a class="btn btn-w" href="#plans">Start your first night</a>
+          <button class="breath" type="button" aria-label="Hold to breathe in, let go to breathe out">
+            <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="r-on" cx="20" cy="20" r="17"/></svg>
+            <span class="b-t"><b class="b-say">Hold to breathe in</b><span class="b-n">4 in, 6 out</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- sessions: one evening on a time line; a small moon walks it as you scroll and lights each session in turn -->
+    <section class="sec sessions" id="sessions" data-sec>
+      <div class="s-pin">
+      <span class="tag rv">Tonight</span>
+      <h2 class="h2 rv" style="--d:1">An evening, wound down</h2>
+      <p class="p rv" style="--d:2">Short sessions with a soft voice,<br> one after another until you are asleep.</p>
+      <div class="eve rv" style="--d:3">
+        <div class="eve-line" aria-hidden="true"><i class="eve-fill"></i><b class="eve-moon"><i></i></b></div>
+        <article class="ev" style="--i:0">
+          <div class="ev-card"><img src="" data-src="c_breath" alt=""><div><span class="c-min">6 min</span><h3>Slow breath</h3><p>Four counts in, six out, until the day lets go.</p></div></div>
+        </article>
+        <article class="ev" style="--i:1">
+          <div class="ev-card"><img src="" data-src="c_rain" alt=""><div><span class="c-min">20 min</span><h3>Rain on glass</h3><p>A soft voice and the rain, a little less of both each minute.</p></div></div>
+        </article>
+        <article class="ev" style="--i:2">
+          <div class="ev-card"><img src="" data-src="c_moon" alt=""><div><span class="c-min">15 min</span><h3>Moon story</h3><p>A slow story read at half speed, with nothing to follow.</p></div></div>
+        </article>
+        <article class="ev" style="--i:3">
+          <div class="ev-card"><img src="" data-src="c_rest" alt=""><div><span class="c-min">12 min</span><h3>Deep rest</h3><p>From your feet to your forehead, one part at a time.</p></div></div>
+        </article>
+      </div>
+      <a class="btn btn-k rv" href="#plans">See all sessions</a>
+      </div>
+    </section>
+
+    <!-- how a night goes: one calm dusk card, a line and three plain steps -->
+    <section class="sec calm" id="night" data-sec>
+      <div class="calm-card rv">
+        <div class="dots" aria-hidden="true"><i class="d-base"></i></div>
+        <span class="tag tag-glass">How it works</span>
+        <h2 class="h2">Put the phone face down.<br>Lull does the rest.</h2>
+        <ol class="calm-steps">
+          <li><b>Dim</b><span>The screen fades to a warm glow.</span></li>
+          <li><b>Breathe</b><span>The cloud sets an easy pace.</span></li>
+          <li><b>Drift</b><span>Voice and light go out on their own.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- why: text beside a dreamy portrait, then two figures over bars -->
+    <section class="sec why" id="why" data-sec>
+      <div class="why-card rv">
+        <div class="why-text">
+          <span class="tag">Why Lull</span>
+          <h2 class="h3">Made for the hour<br>before sleep</h2>
+          <p class="p left">Most nights are lost before they start. Lull is only for the last hour, then it gets out of the way.</p>
+          <div class="reasons">
+            <div><h3>Paced by you</h3><p>The guide follows your breath, not a timer.</p></div>
+            <div><h3>Fades as you drift</h3><p>Voice and light dim as your breathing slows.</p></div>
+          </div>
+        </div>
+        <figure class="photo"><div class="zoom"><img src="" data-src="w_dream" alt="A man asleep on a bank of soft clouds in a pastel dusk sky"></div></figure>
+      </div>
+      <div class="nums">
+        <div class="num rv" style="--d:1" data-to="11" data-fmt="min">
+          <div class="n-top"><b class="n-v">0 min</b><span class="tag">Asleep</span></div>
+          <div class="bars down" aria-hidden="true"></div>
+          <p>to fall asleep after two weeks, down from thirty-one</p>
+        </div>
+        <div class="num rv" style="--d:2" data-to="2" data-fmt="x">
+          <div class="n-top"><b class="n-v">x0</b><span class="tag">Deeper</span></div>
+          <div class="bars up" aria-hidden="true"></div>
+          <p>more deep sleep for people who breathe with Lull nightly</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- plans -->
+    <section class="sec plans" id="plans" data-sec>
+      <span class="tag rv">Plans</span>
+      <h2 class="h2 rv" style="--d:1">Seven nights free</h2>
+      <p class="p rv" style="--d:2">Then only if it helps.<br> Cancel any morning.</p>
+      <div class="plan-row">
+        <div class="plan rv" style="--d:2">
+          <h3>Lull</h3>
+          <p class="pr"><b>Free</b></p>
+          <ul><li>The nightly breath</li><li>Three wind-down sessions</li><li>A gentle evening reminder</li></ul>
+          <a class="btn btn-line" href="#top">Get the app</a>
+        </div>
+        <div class="plan plan-on rv" style="--d:3">
+          <h3>Lull Nights <span class="tag">Popular</span></h3>
+          <p class="pr"><b>€4</b><span>a month</span></p>
+          <ul><li>Every session, new each week</li><li>Your night, stage by stage</li><li>Wind-down that starts itself</li></ul>
+          <a class="btn btn-k" href="#top">Start seven nights free</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- close -->
+    <section class="dusk close" id="close" data-sec>
+      <div class="dots" aria-hidden="true"><i class="d-base"></i><b class="d-sweep"><i></i></b><b class="d-spot"><i></i></b></div>
+      <canvas class="cloud-gl" aria-hidden="true"></canvas>
+      <div class="c-copy">
+        <h2 class="h2 rv">Sleep starts<br>with a breath.</h2>
+        <p class="sub rv" style="--d:1">Tonight, start with one slow breath.</p>
+        <a class="btn btn-w rv" style="--d:2" href="#plans">Start your first night</a>
+      </div>
+    </section>
+    <footer class="foot">
+      <a class="logo sm" href="#top" aria-label="Lull, back to top">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5.5a7 7 0 1 0 3 12.6A6 6 0 0 1 15.5 5.5Z"/></svg>
+        <span>Lull</span>
+      </a>
+      <span class="f-mid">Lull Sleep, 2026</span>
+      <span class="f-r"><a href="#top">Privacy</a><a href="#top">Terms</a></span>
+    </footer>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

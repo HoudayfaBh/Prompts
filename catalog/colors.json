@@ -149,9 +149,6 @@
   "hive": [
    "white"
   ],
-  "hollis": [
-   "pink"
-  ],
   "linea": [
    "blue",
    "red",
@@ -335,6 +332,11 @@
   "quell": [
    "blue",
    "orange"
+  ],
+  "lull": [
+   "pink",
+   "red",
+   "purple"
   ]
  }
 }
