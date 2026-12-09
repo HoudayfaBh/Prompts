@@ -133,5 +133,6 @@ export const designs = {
   quell:        { type: 'website', industry: 'tech',      styles: ['3d', 'scroll', 'cursor'], access: 'pro', rank: 72, added: '2026-12-09' },
   studio04:     { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 75, added: '2026-12-09' },
   velo:         { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 76, added: '2026-12-09' },
+  hollis:       { type: 'website', industry: 'product',   styles: ['photo', 'scroll', 'editorial'], access: 'pro', rank: 77, added: '2026-12-09' },
   lull:         { type: 'website', industry: 'product',   styles: ['photo', 'scroll', 'cursor'], access: 'pro', rank: 79, added: '2026-12-09' },
 };
