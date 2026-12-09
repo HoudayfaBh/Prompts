@@ -88,6 +88,7 @@ Work on one project: `npm run dev -w ronin`.
 | [forma-agency](site/forma-agency) | FORMA Agency |
 | [studio04](site/studio04) | STUDIO 04 |
 | [velo](site/velo) | VELO |
+| [hollis](site/hollis) | HOLLIS |
 
 ## Add a hero
 
