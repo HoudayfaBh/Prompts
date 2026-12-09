@@ -103,13 +103,14 @@ void main() {
   } else if (phase < 3.) {
     pos = seed; a = 0.;
   } else {
-    float k = clamp((phase - 3. - aR.x * .46) / .54, 0., 1.), e = e3(k), s = sin(k * 3.14159);
-    vec2 wind = vec2(-res.x * .42 * (.35 + aR.y), -res.y * .42 * (aR.z + .15)) * s
-              + vec2(sin(time * .8 + aR.w * 30.) * 34., cos(time * .7 + aR.y * 30.) * 26.) * s;
-    pos = mix(P3, aW, e) + wind;
-    a = smoothstep(0., .02, k);
-    c = mix(cMag, cPaper, smoothstep(.5, .95, k));
-    sz *= 1.2 + .6 * s;
+    float d = (1. - aW.x / res.x) * .64 + aR.x * .12;
+    float k = clamp((phase - 3. - d) / .24, 0., 1.), e = e3(k), s = sin(k * 3.14159);
+    vec2 mid = mix(P3, aW, .5) + vec2((aR.y - .5) * res.x * .05, -res.y * (.13 + .1 * aR.z));
+    pos = mix(mix(P3, mid, e), mix(mid, aW, e), e)
+        + vec2(sin(time * 1.1 + aR.w * 40. + k * 9.), cos(time * .9 + aR.y * 40. + k * 7.)) * 9. * s;
+    a = smoothstep(0., .08, k);
+    c = mix(cMag, cPaper, smoothstep(.55, .98, k));
+    sz *= 1. + .7 * s;
   }
   gl_Position = vec4(ndc(pos), 0., 1.);
   gl_PointSize = sz * dpr;

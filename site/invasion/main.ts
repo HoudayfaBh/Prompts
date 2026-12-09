@@ -42,25 +42,43 @@ const T0 = now();
 // ===================================================================================
 const heroPin = $('.hero .pin'), arrPin = $('.arrivals .pin');
 const arr = $('.arrivals'), world = $('.world'), worldPin = $('.world .pin');
-let arrTop = 0, arrSpan = 1, worldTop = 0, worldSpan = 1, holdPx = 1, runPx = 1;
-// plate III rests: the words arrive, then about a screen of scroll where the woodland stays untouched
-const HOLD_A = 0.055, HOLD_B = 0.062, HOLD_VH = 1.1;
-function worldP(raw: number) {   // scroll px into the world -> story progress
-  const a = HOLD_A * runPx;
-  if (raw < a) return raw / runPx;
-  if (raw < a + holdPx) return HOLD_A + (HOLD_B - HOLD_A) * (raw - a) / holdPx;
-  return HOLD_B + (raw - a - holdPx) / runPx * (1 - HOLD_B) / (1 - HOLD_A);
+let arrTop = 0, arrSpan = 1, worldTop = 0, worldSpan = 1;
+// resting places: stretches of scroll where the story barely moves, so a picture or a note can be read.
+// [from, to, screens of scroll]
+function holds(): [number, number, number][] {
+  const r0 = M.routes[0], per = (M.routes[1] - M.routes[0]) / 5;
+  return [
+    [0.055, 0.062, 1.1],                                                   // the woodland, untouched
+    [0.19, 0.196, 0.85],                                                   // covered, all three captions in
+    ...[0, 1, 2, 3, 4].map((i) => [r0 + (i + 0.64) * per, r0 + (i + 0.74) * per, 0.6] as [number, number, number]), // each route's tag
+    [0.835, 0.84, 0.7],                                                    // the grown plant
+    [0.988, 1, 0.9],                                                       // the last frame
+  ];
 }
-function worldRaw(p: number) {   // inverse, for the nav anchors
-  if (p <= HOLD_A) return p * runPx;
-  if (p <= HOLD_B) return HOLD_A * runPx + (p - HOLD_A) / (HOLD_B - HOLD_A) * holdPx;
-  return HOLD_A * runPx + holdPx + (p - HOLD_B) * (1 - HOLD_A) / (1 - HOLD_B) * runPx;
+let knots: [number, number][] = [[0, 0], [1, 1]];   // [scroll px, progress]
+function buildKnots() {
+  const hs = holds();
+  const holdPx = hs.reduce((s, h) => s + h[2] * H, 0), moving = 1 - hs.reduce((s, h) => s + h[1] - h[0], 0);
+  const rate = Math.max(1, worldSpan - holdPx) / moving;
+  knots = [[0, 0]]; let raw = 0, p = 0;
+  for (const [a, b, n] of hs) { raw += (a - p) * rate; knots.push([raw, a]); raw += n * H; knots.push([raw, b]); p = b; }
+  if (p < 1) knots.push([raw + (1 - p) * rate, 1]);
 }
+function along(v: number, from: 0 | 1) {
+  const to = from ? 0 : 1;
+  for (let i = 1; i < knots.length; i++) {
+    const A = knots[i - 1], B = knots[i];
+    if (v <= B[from] || i === knots.length - 1) return A[to] + (B[to] - A[to]) * clamp((v - A[from]) / ((B[from] - A[from]) || 1));
+  }
+  return v;
+}
+const worldP = (raw: number) => along(raw, 0);     // scroll px into the world -> story progress
+const worldRaw = (p: number) => along(p, 1);       // and back, for the nav anchors
 function measure() {
   W = innerWidth; H = heroPin.getBoundingClientRect().height || innerHeight;
   arrTop = arr.offsetTop; arrSpan = arr.offsetHeight - H;
   worldTop = world.offsetTop; worldSpan = world.offsetHeight - H;
-  holdPx = HOLD_VH * H; runPx = worldSpan - holdPx;
+  buildKnots();
   // anchors for the nav, at moments where each plate is readable
   const set = (id: string, y: number) => { const a = document.getElementById(id); if (a) a.style.top = `${y}px`; };
   set('takeover', worldRaw(0.058)); set('spread', worldRaw(0.4)); set('seed', worldRaw(0.84));
@@ -337,13 +355,13 @@ const spreadLines = [$('.spread .kick'), ...$$('.spread h2 span'), $('.spread .l
 const seedLines = [$('.seed .one .kick'), ...$$('.seed .one h2 span'), $('.seed .one .lead')];
 const caps = $$('.cap'), fig = $('.fig');
 caps.forEach((c) => { const w = document.createElement('span'); w.className = 'w'; w.append(...Array.from(c.childNodes)); c.append(w); });
-const lastSpans = $$('.last span');
+const lastSpans = $$('.last span'), coda = $('.coda');
 
 // the moments of the world, as fractions of its scroll
 const M = {
   grow: [0.062, 0.2], tendril: [0.1, 0.22], flood: [0.205, 0.255], lift: [0.25, 0.345],
   mapIn: [0.3, 0.35], routes: [0.36, 0.635], collapse: [0.64, 0.7], iris: [0.655, 0.712],
-  drop: [0.712, 0.735], roots: [0.728, 0.8], plant: [0.74, 0.835], release: [0.845, 0.965], last: [0.95, 0.99],
+  drop: [0.712, 0.735], roots: [0.728, 0.8], plant: [0.74, 0.835], release: [0.842, 0.95], last: [0.935, 0.962], coda: [0.958, 0.985],
 };
 
 let ground: 'paper' | 'ink' | 'mag' = 'paper';
@@ -380,9 +398,9 @@ function worldFrame(t: number, wp: number) {
   take.classList.toggle('on', wp < M.lift[1]);
   lines(takeLines, wp, 0.006, 0.105);
   fig.style.opacity = (sm(0.0, 0.02, wp) * (1 - sm(0.05, 0.08, wp))).toFixed(3);
-  const capAt = [0.11, 0.14, 0.17];
+  const capAt = [0.11, 0.134, 0.158];
   caps.forEach((c, i) => {
-    const k = sm(capAt[i], capAt[i] + 0.025, wp), o = sm(M.flood[0] - 0.01, M.flood[0] + 0.01, wp);
+    const k = sm(capAt[i], capAt[i] + 0.025, wp), o = sm(M.flood[0] - 0.003, M.flood[0] + 0.014, wp);
     c.style.opacity = (k * (1 - o)).toFixed(3);
     c.style.transform = `translateY(${((1 - k) * 30).toFixed(1)}px) rotate(${i === 1 ? 3 : -2}deg)`;
     c.style.setProperty('--u', eo(sm(capAt[i], capAt[i] + 0.022, wp), 3).toFixed(3));
@@ -435,9 +453,19 @@ function worldFrame(t: number, wp: number) {
   grain.style.transform = `translate(${mix(W / 2, cx, drop).toFixed(1)}px, ${mix(H * 0.5, cy, drop).toFixed(1)}px) rotate(${(drop * 70 - 20).toFixed(1)}deg) scale(${(1 + Math.sin(t * 2.4) * 0.08 * (1 - drop)).toFixed(3)})`;
   const plant = sm(M.plant[0], M.plant[1], wp);
   loose.style.clipPath = `inset(${((1 - eo(plant, 2)) * 100).toFixed(2)}% -10% 0 -10%)`;
-  loose.style.opacity = (1 - 0.86 * sm(M.release[0] + 0.03, M.release[1] - 0.01, wp)).toFixed(3);
-  lines(seedLines, wp, M.drop[1], M.release[0] + 0.02);
-  lastSpans.forEach((s, i) => { const k = sm(M.last[0] + i * 0.012, M.last[0] + i * 0.012 + 0.025, wp); s.style.opacity = k.toFixed(3); s.style.transform = `translateY(${((1 - k) * 40).toFixed(1)}px)`; });
+  // the plant gives everything away: it fades while its seeds write the name
+  const gone = sm(M.release[0] + 0.01, M.release[0] + 0.065, wp);
+  loose.style.opacity = (1 - gone).toFixed(3);
+  loose.style.transform = `translateX(-50%) translateY(${(gone * 3).toFixed(2)}vh)`;
+  lines(seedLines, wp, M.drop[1], M.release[0] + 0.012);
+  lastSpans.forEach((s, i) => {
+    const k = sm(M.last[0] + i * 0.007, M.last[0] + i * 0.007 + 0.02, wp);
+    s.style.opacity = k.toFixed(3); s.style.transform = `translateY(${((1 - eo(k, 3)) * 18).toFixed(1)}px)`;
+    s.style.filter = k < 1 ? `blur(${((1 - k) * 6).toFixed(2)}px)` : '';
+  });
+  const ck = sm(M.coda[0], M.coda[1], wp);
+  coda.style.setProperty('--k', ck.toFixed(3));
+  coda.style.visibility = ck > 0 ? 'visible' : 'hidden';
 
   // roots on the world pin: kudzu tendrils into the sky, then the seed's roots
   worldRoots.clear();
@@ -450,7 +478,8 @@ function worldFrame(t: number, wp: number) {
     worldRoots.c.restore();
   }
   const rk2 = sm(M.roots[0], M.roots[1], wp);
-  if (rk2 > 0) seedRoots.draw(worldRoots.c, rk2 * seedRoots.tMax, [PAL.paper, PAL.mag], 1, 1 - 0.6 * sm(M.release[0], M.release[1], wp));
+  const rootA = 1 - sm(M.release[0], M.release[1] - 0.01, wp);
+  if (rk2 > 0 && rootA > 0.001) seedRoots.draw(worldRoots.c, rk2 * seedRoots.tMax, [PAL.paper, PAL.mag], 1, rootA);
 
   ground = wp < M.flood[0] + 0.03 ? 'paper' : wp < M.iris[0] + 0.03 ? 'mag' : 'ink';
 }
@@ -510,10 +539,10 @@ function wordTargets() {
   const c = document.createElement('canvas'); c.width = Math.round(W); c.height = Math.round(H);
   const x = c.getContext('2d', { willReadFrequently: true })!;
   let size = 200; x.font = `700 ${size}px Kalnia`;
-  const target = W * (phone ? 0.9 : 0.93);
+  const target = W * (phone ? 0.9 : 0.86);
   size = size * target / x.measureText('INVASION').width; x.font = `700 ${size}px Kalnia`;
   x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000';
-  x.fillText('INVASION', W / 2, H * (phone ? 0.47 : 0.45));
+  x.fillText('INVASION', W / 2, H * (phone ? 0.44 : 0.43));
   const d = x.getImageData(0, 0, c.width, c.height).data;
   const idx: number[] = [];
   for (let i = 0, n = c.width * c.height; i < n; i += 1) if (d[i * 4 + 3] > 140) idx.push(i);
@@ -565,7 +594,7 @@ function frame(t: number, dt: number) {
   if (arrOn) arrivalsFrame(t, ap);
   // the kudzu curtain
   const wp = worldP(y - worldTop);
-  const cg = sm(0.64, 1, ap), cf = clamp((y - worldTop) / (0.05 * runPx));
+  const cg = sm(0.64, 1, ap), cf = clamp((y - worldTop) / worldRaw(0.05));
   const showCurtain = curtain && cg > 0 && cf < 1;
   curtainEl.style.visibility = showCurtain ? 'visible' : 'hidden';
   if (showCurtain) curtain!.draw(cg, Math.max(0, cf));
