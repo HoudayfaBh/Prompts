@@ -71,6 +71,37 @@ const onSeen = (el: Element, run: () => void) => {
   o.observe(el);
 };
 
+// -------------------------------------------------------------- hero band --
+// one row doubled for a seamless loop, and a lit copy masked to the middle that runs in step
+{
+  const view = $('.hb-view'), track = $('.hb-track', view), row = $('.hb-row', track);
+  const twin = row.cloneNode(true) as HTMLElement;
+  twin.setAttribute('aria-hidden', 'true');
+  track.append(twin);
+  const hi = document.createElement('div');
+  hi.className = 'hb-hi'; hi.setAttribute('aria-hidden', 'true');
+  hi.append(track.cloneNode(true));
+  view.append(hi);
+  const tracks = $$('.hb-track', view);
+  const anims = () => tracks.flatMap((t) => t.getAnimations());
+  // both copies share one clock: once they are running, give them the same time
+  const sync = () => Promise.all(anims().map((a) => a.ready)).then(() => {
+    const as = anims(), t = as[0]?.currentTime ?? 0;
+    as.forEach((a) => { a.currentTime = t; });
+  });
+  const pace = () => {
+    const dur = `${(row.offsetWidth / 34).toFixed(1)}s`; // about 34 px a second
+    tracks.forEach((t) => t.style.setProperty('--hb-dur', dur));
+    sync();
+  };
+  pace();
+  document.fonts.ready.then(pace);
+  // hovering slows the band right down rather than stopping it
+  const rate = (r: number) => { anims().forEach((a) => { a.playbackRate = r; }); sync(); };
+  view.addEventListener('pointerenter', () => rate(0.25));
+  view.addEventListener('pointerleave', () => rate(1));
+}
+
 // ------------------------------------------------------- product panel --
 // three small product UIs share one panel; whichever text is in front plays its loop
 type Run = { alive: () => boolean };
