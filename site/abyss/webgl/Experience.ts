@@ -5,8 +5,9 @@ import { Input } from '../core/input';
 import { CameraRig } from './CameraRig';
 import { CursorField } from './CursorField';
 import { createSharedUniforms, type SharedUniforms } from './uniforms';
-import { Jellyfish } from './objects/Jellyfish';
+import { Jellyfish, buildGiants } from './objects/Jellyfish';
 import { Plankton } from './objects/Plankton';
+import { Siphonophores } from './objects/Siphonophores';
 import { PostFX } from './post/PostFX';
 import { clamp, damp } from './world';
 
@@ -15,6 +16,8 @@ export interface ExperienceOptions {
   quality: QualitySettings;
   reducedMotion: boolean;
   onProgress?: (progress: number) => void;
+  /** the colour of the water the camera is in (sRGB hex), for the interface accent */
+  onZoneColor?: (hex: string) => void;
   onContextLost?: () => void;
 }
 
@@ -28,6 +31,8 @@ export class Experience {
   readonly field: CursorField;
   readonly post: PostFX;
   readonly jellyfish: Jellyfish;
+  readonly giants: Jellyfish;
+  readonly siphonophores: Siphonophores;
   readonly plankton: Plankton;
   readonly motes: Plankton;
 
@@ -42,9 +47,17 @@ export class Experience {
   private elapsed = 0;
   private last = 0;
 
+  private baseFov: number = CONFIG.camera.fov;
+  private readonly zoneColor = new THREE.Color();
+  private readonly zoneTmp = new THREE.Color();
+  private lastZoneHex = '';
+  private zoneAt = 0;
+
   private pixelRatio: number;
   private frameTimes: number[] = [];
   private adaptAt = 0;
+  private prCeiling = Infinity;
+  private goodWindows = 0;
   private running = false;
 
   constructor(private readonly opts: ExperienceOptions) {
@@ -81,6 +94,13 @@ export class Experience {
     const W = CONFIG.world;
     const P = CONFIG.plankton;
     this.jellyfish = new Jellyfish(this.uniforms, quality);
+    this.giants = new Jellyfish(this.uniforms, quality, {
+      population: buildGiants(CONFIG.density.giantsPerZone, W.behind),
+      window: CONFIG.zoneLength * CONFIG.zones.length,
+      dustPer: Math.round(900 * (0.5 + 0.5 * quality.particleScale)),
+      hero: true,
+    });
+    this.siphonophores = new Siphonophores(this.uniforms, quality);
     this.plankton = new Plankton(this.uniforms, {
       count: Math.round(CONFIG.density.plankton * quality.particleScale),
       window: W.window,
@@ -105,7 +125,7 @@ export class Experience {
       seed: 911,
       clustered: false,
     });
-    this.scene.add(this.plankton.points, this.jellyfish.group, this.motes.points);
+    this.scene.add(this.plankton.points, this.siphonophores.points, this.jellyfish.group, this.giants.group, this.motes.points);
 
     this.post = new PostFX(this.renderer, this.scene, this.camera, quality);
     if (opts.reducedMotion) {
@@ -123,6 +143,7 @@ export class Experience {
     this.rig.update(0, this.smoothMouse, 0, false, 0);
     this.updateUniforms();
     this.jellyfish.dust.visible = true;
+    this.giants.dust.visible = true;
     try {
       await this.renderer.compileAsync(this.scene, this.camera);
     } catch {
@@ -131,6 +152,7 @@ export class Experience {
     this.field.update(this.renderer, this.smoothMouse, 0, 0, this.camera.aspect);
     this.post.render();
     this.jellyfish.dust.visible = false;
+    this.giants.dust.visible = false;
   }
 
   start() {
@@ -164,6 +186,7 @@ export class Experience {
       const hFov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(C.fov) / 2) * 1.1);
       fov = Math.min(78, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hFov / 2) / aspect)));
     }
+    this.baseFov = fov;
     this.camera.fov = fov;
     this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
@@ -205,13 +228,52 @@ export class Experience {
     this.mouseActive = damp(this.mouseActive, this.input.isActive(now) ? 1 : 0, 3, dt);
 
     this.rig.update(dt, this.smoothMouse, this.mouseActive, this.hovering, this.elapsed);
+    const rush = this.applySpeedFov();
     this.field.update(this.renderer, this.smoothMouse, this.mouseActive * this.intro.fade, dt, this.camera.aspect);
     this.updateUniforms();
     this.jellyfish.update(this.progress);
-    this.post.update(this.camera, this.elapsed, this.progress, this.intro.fade);
+    this.giants.update(this.progress);
+    this.updateZone(now);
+    this.post.update(this.camera, this.elapsed, this.progress, this.intro.fade, rush, this.zoneColor);
     this.post.render();
     this.opts.onProgress?.(this.progress);
   };
+
+  /** Widen the view a little at scroll speed, so a burst of scrolling feels like travel. */
+  private applySpeedFov() {
+    const C = CONFIG.camera;
+    const rush = clamp((Math.abs(this.rig.speed) - C.speed) / (C.maxBoost * 0.7), 0, 1);
+    const eased = rush * rush * (3 - 2 * rush);
+    const fov = this.baseFov + eased * C.speedFov * (this.opts.reducedMotion ? 0.3 : 1);
+    if (Math.abs(fov - this.camera.fov) > 0.005) {
+      this.camera.fov = fov;
+      this.camera.updateProjectionMatrix();
+      const tanHalf = Math.tan(THREE.MathUtils.degToRad(fov) / 2);
+      this.uniforms.uTanHalfFov.value = tanHalf;
+      this.uniforms.uProjScale.value = this.renderer.getDrawingBufferSize(new THREE.Vector2()).y / (2 * tanHalf);
+    }
+    return eased;
+  }
+
+  /** The colour of the water at the camera (mirrors zoneAt() in GLSL). */
+  private updateZone(now: number) {
+    const u = this.uniforms;
+    const z = (this.rig.travel + 20) / CONFIG.zoneLength;
+    const n = CONFIG.zones.length;
+    const fz = Math.floor(z);
+    const i = ((fz % n) + n) % n;
+    const j = (i + 1) % n;
+    const f = z - fz;
+    const t = f < 0.62 ? 0 : ((f - 0.62) / 0.38) ** 2 * (3 - 2 * ((f - 0.62) / 0.38));
+    this.zoneColor.copy(u.uZoneA.value[i]).lerp(this.zoneTmp.copy(u.uZoneA.value[j]), t);
+    if (now < this.zoneAt) return;
+    this.zoneAt = now + 250;
+    const hex = '#' + this.zoneColor.getHexString(); // getHexString converts to sRGB itself
+    if (hex !== this.lastZoneHex) {
+      this.lastZoneHex = hex;
+      this.opts.onZoneColor?.(hex);
+    }
+  }
 
   private updateUniforms() {
     const u = this.uniforms;
@@ -238,8 +300,18 @@ export class Experience {
     const { minPixelRatio, maxPixelRatio } = this.opts.quality;
     const cap = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
     let next = this.pixelRatio;
-    if (avg > 1 / 45) next = Math.max(minPixelRatio, this.pixelRatio - 0.2);
-    else if (avg < 1 / 58) next = Math.min(cap, this.pixelRatio + 0.1);
+    if (avg > 1 / 50) {
+      // too slow: step down, and never climb back to the level that struggled
+      next = Math.max(minPixelRatio, this.pixelRatio - 0.15);
+      this.prCeiling = this.pixelRatio - 0.05;
+      this.goodWindows = 0;
+    } else if (avg < 1 / 58) {
+      // only raise after a sustained run of smooth frames
+      if (++this.goodWindows >= 3) {
+        next = Math.min(cap, this.prCeiling, this.pixelRatio + 0.1);
+        this.goodWindows = 0;
+      }
+    } else this.goodWindows = 0;
     if (Math.abs(next - this.pixelRatio) > 0.01) {
       this.pixelRatio = next;
       this.resize();
@@ -271,11 +343,19 @@ export class Experience {
     org.add(this.motes.material.uniforms.uBright, 'value', 0, 3, 0.01).name('foreground motes');
     org.add({ count: this.jellyfish.count }, 'count').name('jellyfish (reload: ?quality=)').disable();
 
-    const pal = gui.addFolder('Palette');
-    const hex = (c: THREE.Color) => '#' + c.getHexString();
-    pal.addColor({ cyan: hex(u.uCyan.value) }, 'cyan').onChange((v: string) => u.uCyan.value.set(v));
-    pal.addColor({ blue: hex(u.uBlue.value) }, 'blue').onChange((v: string) => u.uBlue.value.set(v));
-    pal.addColor({ violet: hex(u.uViolet.value) }, 'violet').onChange((v: string) => u.uViolet.value.set(v));
+    const zones = gui.addFolder('Coloured waters');
+    zones.add(u.uZoneLength, 'value', 40, 400, 5).name('zone length');
+    zones.add({ jump: () => this.rig.addImpulse(CONFIG.camera.maxBoost) }, 'jump').name('rush to the next water');
+    CONFIG.zones.forEach((z, i) => {
+      const f = zones.addFolder(z.name);
+      const hex = (c: THREE.Color) => '#' + c.getHexString(THREE.SRGBColorSpace);
+      (['uZoneA', 'uZoneB', 'uZoneC'] as const).forEach((key, k) => {
+        const c = u[key].value[i];
+        f.addColor({ v: hex(c) }, 'v').name(['primary', 'secondary', 'accent'][k]).onChange((v: string) => c.set(v));
+      });
+      f.add(u.uZoneScale.value as unknown as Record<string, number>, String(i), 0.4, 2, 0.05).name('size');
+      f.close();
+    });
 
     const inter = gui.addFolder('Interaction');
     inter.add(CONFIG.interaction, 'radius', 0.05, 0.8, 0.01);

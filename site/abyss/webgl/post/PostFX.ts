@@ -45,10 +45,12 @@ const AtmosphereShader = {
     uSunDir: { value: new THREE.Vector3(0.18, 1, -0.42).normalize() },
     uCyan: { value: new THREE.Color(CONFIG.colors.cyan) },
     uBlue: { value: new THREE.Color(CONFIG.colors.blue) },
+    uTint: { value: new THREE.Color(CONFIG.colors.cyan) },
   },
   vertexShader: quadVertex,
   fragmentShader: /* glsl */ `
     uniform sampler2D tDiffuse;
+    uniform vec3 uTint;
     uniform mat4 uInvProj;
     uniform mat4 uCamWorld;
     uniform float uTime;
@@ -68,8 +70,9 @@ const AtmosphereShader = {
 
       // depth scatter: the water column glows faintly towards the surface
       float up = rd.y * 0.5 + 0.5;
-      vec3 water = mix(uBlue * 0.35, uBlue * 0.8 + uCyan * 0.25, smoothstep(0.35, 1.0, up));
-      col += water * uScatter * (0.25 + up * up * 1.6) * 0.12;
+      // the water itself carries the colour of the current zone
+      vec3 water = mix(uBlue * 0.3 + uTint * 0.12, uTint * 0.7 + uBlue * 0.2, smoothstep(0.35, 1.0, up));
+      col += water * uScatter * (0.3 + up * up * 1.6) * 0.14;
 
       // light shafts radiating down from the surface
       float facing = dot(rd, uSunDir);
@@ -81,7 +84,7 @@ const AtmosphereShader = {
       shafts = pow(shafts, 1.4) * (0.5 + 0.5 * noise1(ang * 3.0 + t * 0.015 + 4.0));
       float reach = smoothstep(-0.15, 0.85, facing) * (1.0 - smoothstep(0.93, 1.0, facing) * 0.6);
       float flicker = 0.85 + 0.15 * noise1(t * 0.35 + ang * 3.0);
-      col += mix(uBlue, uCyan, 0.45) * shafts * reach * flicker * uRays * (1.0 + uProgress * 0.5);
+      col += mix(uTint, uCyan, 0.3) * shafts * reach * flicker * uRays * (1.0 + uProgress * 0.5);
 
       gl_FragColor = vec4(col, 1.0);
     }
@@ -151,6 +154,8 @@ const FinishShader = {
     uFade: { value: 0 },
     uProgress: { value: 0 },
     uBg: { value: new THREE.Color(CONFIG.colors.background).convertLinearToSRGB() },
+    uBgTint: { value: new THREE.Color(CONFIG.colors.cyan).convertLinearToSRGB() },
+    uSpeed: { value: 0 },
   },
   vertexShader: quadVertex,
   fragmentShader: /* glsl */ `
@@ -163,13 +168,15 @@ const FinishShader = {
     uniform float uFade;
     uniform float uProgress;
     uniform vec3 uBg;
+    uniform vec3 uBgTint;
+    uniform float uSpeed;
     varying vec2 vUv;
     ${hashGLSL}
 
     void main() {
       vec2 c = vUv - 0.5;
       float r2 = dot(c, c);
-      vec2 ca = c * r2 * uChromatic * 4.0 * (1.0 + uProgress * 0.5);
+      vec2 ca = c * r2 * uChromatic * 4.0 * (1.0 + uProgress * 0.5 + uSpeed * 1.4);
       vec3 col;
       col.r = texture2D(tDiffuse, vUv + ca).r;
       col.g = texture2D(tDiffuse, vUv).g;
@@ -178,6 +185,7 @@ const FinishShader = {
 
       // the deep: #02080F, a touch lighter towards the surface, darker below
       vec3 bg = uBg * (0.75 + 0.45 * smoothstep(0.0, 1.0, vUv.y));
+      bg += uBgTint * 0.014 * smoothstep(0.2, 1.0, vUv.y);   // a faint wash of the zone's colour from above
       col = 1.0 - (1.0 - col) * (1.0 - bg);   // screen: exact base colour where the scene is black
 
       vec2 vq = c * vec2(uResolution.x / uResolution.y, 1.0);
@@ -238,7 +246,7 @@ export class PostFX {
     this.finish.uniforms.uResolution.value.set(w, h);
   }
 
-  update(camera: THREE.PerspectiveCamera, time: number, progress: number, fade: number) {
+  update(camera: THREE.PerspectiveCamera, time: number, progress: number, fade: number, speed = 0, tint?: THREE.Color) {
     const p = CONFIG.post;
     const a = this.atmosphere.uniforms;
     a.uInvProj.value.copy(camera.projectionMatrixInverse);
@@ -250,6 +258,11 @@ export class PostFX {
     f.uTime.value = time;
     f.uProgress.value = progress;
     f.uFade.value = fade;
+    f.uSpeed.value = speed;
+    if (tint) {
+      a.uTint.value.copy(tint);
+      f.uBgTint.value.copy(tint).convertLinearToSRGB();
+    }
     this.bloom.strength = p.bloomStrength + progress * p.bloomHover;
     this.bloom.radius = p.bloomRadius + progress * 0.12;
   }

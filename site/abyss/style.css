@@ -3,6 +3,7 @@
   --cyan: #65ddeb;
   --blue: #5478c9;
   --violet: #9690d8;
+  --accent: #65ddeb; /* follows the coloured water the camera is in */
   --text: #edf4f5;
   --text-dim: rgba(237, 244, 245, 0.72);
   --line: rgba(237, 244, 245, 0.34);
@@ -51,7 +52,7 @@ button {
 }
 
 :focus-visible {
-  outline: 1px solid var(--cyan);
+  outline: 1px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -101,7 +102,8 @@ button {
   line-height: 1;
 }
 .wordmark__dot {
-  color: var(--cyan);
+  color: var(--accent);
+  transition: color 1.6s ease;
   letter-spacing: 0;
 }
 
@@ -159,7 +161,7 @@ button {
   transform: translateY(-1px);
   box-shadow:
     0 0 0 1px rgba(237, 244, 245, 0.4),
-    0 10px 40px -8px rgba(101, 221, 235, 0.35);
+    0 10px 40px -8px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 /* hero */
@@ -232,7 +234,7 @@ button {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(101, 221, 235, 0.16), rgba(101, 221, 235, 0) 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
   opacity: 0;
   transform: scale(0.6);
   transition:
@@ -275,7 +277,7 @@ button {
 }
 .explore:hover .explore__track,
 .explore.is-active .explore__track {
-  stroke: rgba(237, 244, 245, 0.6);
+  stroke: color-mix(in srgb, var(--accent) 55%, var(--text));
 }
 .explore:hover .explore__arrow,
 .explore.is-active .explore__arrow {

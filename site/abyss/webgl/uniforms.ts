@@ -3,6 +3,8 @@ import { CONFIG } from '../config';
 
 const lin = (hex: string) => new THREE.Color(hex); // THREE.Color stores linear values
 
+export const ZONE_COUNT = CONFIG.zones.length;
+
 /** Uniform objects shared by reference across every organism material. */
 export function createSharedUniforms() {
   const C = CONFIG;
@@ -43,6 +45,15 @@ export function createSharedUniforms() {
     uCyan: { value: lin(C.colors.cyan) },
     uBlue: { value: lin(C.colors.blue) },
     uViolet: { value: lin(C.colors.violet) },
+
+    // coloured waters (see CONFIG.zones)
+    uZoneLength: { value: C.zoneLength },
+    uZoneA: { value: C.zones.map((z) => lin(z.colors[0])) },
+    uZoneB: { value: C.zones.map((z) => lin(z.colors[1])) },
+    uZoneC: { value: C.zones.map((z) => lin(z.colors[2])) },
+    uZoneW: { value: C.zones.map((z) => new THREE.Vector4(...z.weights)) },
+    uZoneScale: { value: C.zones.map((z) => z.scale) },
+    uHero: { value: 0 },
 
     // lens
     uFocus: { value: C.post.focusDistance },

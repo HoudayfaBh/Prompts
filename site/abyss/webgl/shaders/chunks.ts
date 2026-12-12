@@ -1,4 +1,5 @@
 import { pathGLSL } from '../world';
+import { ZONE_COUNT } from '../uniforms';
 
 /* -------------------------------------------------------------------------- */
 /*  Shared GLSL. Jellyfish meshes and the particles they dissolve into use     */
@@ -45,6 +46,15 @@ uniform vec3 uCyan;
 uniform vec3 uBlue;
 uniform vec3 uViolet;
 uniform float uGlow;
+
+#define ZONES ${ZONE_COUNT}
+uniform float uZoneLength;
+uniform vec3 uZoneA[ZONES];
+uniform vec3 uZoneB[ZONES];
+uniform vec3 uZoneC[ZONES];
+uniform vec4 uZoneW[ZONES];
+uniform float uZoneScale[ZONES];
+uniform float uHero;
 `;
 
 export const noiseGLSL = /* glsl */ `
@@ -80,6 +90,11 @@ float dissolveKey(float kind, float a, float b, float seed, float spread) {
   float n = vnoise(q) * 0.8 + vnoise(q * 3.1 + 7.0) * 0.2;
   return clamp(n * 0.58 + hash11(seed * 91.7) * 0.17 + spread * 0.25, 0.0, 1.0);
 }
+/* soft rainbow, for the diffracting comb rows of ctenophores */
+vec3 rainbow(float h) {
+  vec3 c = 0.5 + 0.5 * cos(TAU * (h + vec3(0.0, 0.33, 0.67)));
+  return mix(vec3(dot(c, vec3(0.3, 0.5, 0.2))), c, 0.8);
+}
 float localProgress(float key) {
   return smoothstep(key * 0.6, key * 0.6 + 0.4, uProgress);
 }
@@ -100,6 +115,37 @@ float emergence(float d, float window, float behind, float seed) {
   return e * intro;
 }
 float fogFactor(float depth) { return exp(-depth * uFogDensity); }
+
+/* ---- coloured waters ------------------------------------------------------
+   Zones follow one another along the path and blend over the last third of
+   each, so the next colour is always glowing further down the tunnel. */
+struct Zone { vec3 a; vec3 b; vec3 c; vec4 w; float scale; };
+Zone zoneAt(float s) {
+  float z = s / uZoneLength;
+  float fz = floor(z);
+  int i = int(mod(fz, float(ZONES)));
+  int n = int(mod(fz + 1.0, float(ZONES)));
+  float t = smoothstep(0.62, 1.0, z - fz);
+  Zone o;
+  o.a = mix(uZoneA[i], uZoneA[n], t);
+  o.b = mix(uZoneB[i], uZoneB[n], t);
+  o.c = mix(uZoneC[i], uZoneC[n], t);
+  o.w = mix(uZoneW[i], uZoneW[n], t);
+  o.scale = mix(uZoneScale[i], uZoneScale[n], t);
+  return o;
+}
+/* each organism wears one of its zone's three colours */
+vec3 zoneSlot(Zone z, float r) { return r < 0.56 ? z.a : (r < 0.85 ? z.b : z.c); }
+
+mat3 rotation(float yaw, float tx, float tz) {
+  float cy = cos(yaw), sy = sin(yaw);
+  float cx = cos(tx), sx = sin(tx);
+  float cz = cos(tz), sz = sin(tz);
+  mat3 ry = mat3(cy, 0.0, -sy, 0.0, 1.0, 0.0, sy, 0.0, cy);
+  mat3 rx = mat3(1.0, 0.0, 0.0, 0.0, cx, sx, 0.0, -sx, cx);
+  mat3 rz = mat3(cz, sz, 0.0, -sz, cz, 0.0, 0.0, 0.0, 1.0);
+  return ry * rz * rx;
+}
 float nearFade(float depth) { return smoothstep(0.3, 2.8, depth); }
 
 /* soft, slow 3D flow used for currents and plankton suspension */
@@ -155,7 +201,7 @@ export const jellyGLSL = /* glsl */ `
 attribute vec4 aInst;   // offset.xy around the path, base depth z0, scale
 attribute vec4 aMotion; // seed, pulse frequency, pulse phase, yaw
 attribute vec4 aShape;  // bell height, bell opening (phi max), tentacle length, species (0 moon, 1 bell, 2 comb)
-attribute vec4 aLook;   // tilt x, tilt z, violet accent, brightness
+attribute vec4 aLook;   // tilt x, tilt z, colour slot, brightness
 
 struct Jelly {
   vec3 center;
@@ -165,17 +211,10 @@ struct Jelly {
   float emerge;
   float c;
   float seed;
+  vec3 rim;     // the organism's own colour
+  vec3 body;    // a second hue for the translucent bell
+  vec3 accent;  // canals, gonads, oral arms
 };
-
-mat3 rotation(float yaw, float tx, float tz) {
-  float cy = cos(yaw), sy = sin(yaw);
-  float cx = cos(tx), sx = sin(tx);
-  float cz = cos(tz), sz = sin(tz);
-  mat3 ry = mat3(cy, 0.0, -sy, 0.0, 1.0, 0.0, sy, 0.0, cy);
-  mat3 rx = mat3(1.0, 0.0, 0.0, 0.0, cx, sx, 0.0, -sx, cx);
-  mat3 rz = mat3(cz, sz, 0.0, -sz, cz, 0.0, 0.0, 0.0, 1.0);
-  return ry * rz * rx;
-}
 
 /* bell contraction: a quick squeeze followed by a long, slow relaxation */
 float pulseAt(float t, vec2 pulse) {
@@ -191,6 +230,15 @@ Jelly jellyInstance() {
   j.seed = aMotion.x;
   j.d = aheadOf(aInst.z, uWindow, uBehind);
   j.emerge = emergence(j.d, uWindow, uBehind, j.seed);
+
+  // the water it lives in decides its colours, how common it is and its size
+  Zone zn = zoneAt(uTravel + j.d);
+  float w = aShape.w < 0.5 ? zn.w.x : (aShape.w < 1.5 ? zn.w.y : zn.w.z);
+  float r = hash11(j.seed * 71.3) * 0.94 + 0.03;
+  j.emerge *= mix(smoothstep(r - 0.05, r + 0.05, w), 1.0, uHero);
+  j.rim = zoneSlot(zn, aLook.z);
+  j.body = mix(zn.b, j.rim, aLook.z < 0.56 ? 0.35 : 0.6);
+  j.accent = aLook.z < 0.85 ? zn.c : zn.a;
   float t = uTime;
   j.c = pulseAt(t, aMotion.yz);
 
@@ -200,7 +248,7 @@ Jelly jellyInstance() {
     aLook.x + sway,
     aLook.y + sin(t * 0.17 + j.seed * 9.0) * 0.1
   );
-  j.scale = aInst.w * mix(0.3, 1.0, j.emerge);
+  j.scale = aInst.w * mix(0.3, 1.0, j.emerge) * mix(zn.scale, 1.0, uHero);
 
   // a stroke lifts the bell, then it glides and sinks back while relaxing
   float ph = fract(t * aMotion.y + aMotion.z);

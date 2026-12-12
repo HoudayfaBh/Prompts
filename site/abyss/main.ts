@@ -44,6 +44,7 @@ async function boot() {
         ui.setProgress(p);
         audio.setTransform(p);
       },
+      onZoneColor: (hex) => ui.setAccent(hex),
       onContextLost: () => fallback('WebGL context lost'),
     });
     ui.bindExplore((on) => experience.setHover(on));

@@ -50,6 +50,21 @@ URL flags: `?debug` opens a live tuning panel · `?quality=low|medium|high` forc
 - **Depth of field.** Point sprites grow into soft bokeh discs away from the focus
   distance, out-of-focus organisms lose detail, and a lens pass blurs the frame
   edges and the bottom foreground.
+- **Coloured waters.** The path is cut into zones (`CONFIG.zones`, each
+  `zoneLength` long): Cyan drift → Violet bloom → Ember deep → Emerald veil,
+  then it loops. Each zone has three colours (rim / body / accent), weights for
+  which creatures appear (moon, bell, comb, siphonophore) and a size scale. The
+  shader blends into the next zone over the last 38% of each one, so you always
+  see the next colour glowing ahead. Plankton, the scatter, the light rays, the
+  background wash and the CSS `--accent` (wordmark dot, button glow) follow the
+  zone around the camera.
+- **Siphonophores** (`objects/Siphonophores.ts`): bead chains, coiled or
+  undulating, with pulses of light running down them. **Giants**: a second
+  Jellyfish instance with a window as long as the whole loop, so two huge
+  landmark jellies pass the sides in every zone.
+- **Speed.** Scrolling widens the field of view (`camera.speedFov`) and
+  raises the chromatic aberration, so a fast scroll reads as a rush.
+  Tune everything live with `?debug` → "Coloured waters".
 
 ## Audio
 

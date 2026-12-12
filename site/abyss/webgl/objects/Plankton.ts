@@ -44,8 +44,10 @@ void main() {
   vBokeh = bokeh;
 
   float twinkle = 0.55 + 0.45 * sin(uTime * (0.5 + aRnd.y * 1.9) + aRnd.y * 40.0);
-  vec3 tint = mix(uCyan, uBlue, smoothstep(0.2, 0.9, aRnd.x));
-  tint = mix(tint, uViolet, step(0.93, aRnd.x));
+  // plankton takes the colours of the water it drifts in
+  Zone zn = zoneAt(uTravel + d);
+  vec3 tint = mix(zn.a, zn.b, smoothstep(0.25, 0.9, aRnd.x));
+  tint = mix(tint, zn.c, step(0.9, aRnd.x));
   float mask = mix(1.0, centerMask(clip), uMaskAmount);
   vColor = tint * uBright * twinkle * energy * emerge * fogFactor(depth) * nearFade(depth) * mask
          * (1.0 + f.z * uProxGlow * 1.2) * (1.0 + uProgress * uTransformGlow * 0.6);

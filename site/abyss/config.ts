@@ -14,12 +14,29 @@ export const CONFIG = {
     text: '#EDF4F5',
   },
 
+  /**
+   * The journey passes through coloured waters. Each zone has three
+   * bioluminescent colours (primary, secondary, accent), how common each
+   * creature is there (moon, bell, comb jelly, siphonophore; 0..1) and a size
+   * multiplier. Zones blend into one another, and repeat after the last one.
+   */
+  zoneLength: 120,
+  zones: [
+    { name: 'Cyan drift', colors: ['#65DDEB', '#8C82F0', '#FF8FBF'], weights: [1, 1, 0.9, 0.5], scale: 1 },
+    { name: 'Violet bloom', colors: ['#B48CFF', '#FF6FB4', '#65DDEB'], weights: [0.5, 0.75, 1, 1], scale: 0.95 },
+    { name: 'Ember deep', colors: ['#FFB25C', '#FF6E5E', '#6FE3D6'], weights: [0.4, 1, 0.45, 0.55], scale: 1.3 },
+    { name: 'Emerald veil', colors: ['#6CF0A8', '#3FC4DC', '#EDF27A'], weights: [1, 0.55, 1, 0.8], scale: 0.85 },
+  ] as { name: string; colors: [string, string, string]; weights: [number, number, number, number]; scale: number }[],
+
   /** Counts at the `high` tier; other tiers scale them by `densityScale`. */
   density: {
     jellyfish: 2600,
     plankton: 46000,
     motes: 260, // large, out-of-focus foreground specks
     dustPerJelly: 72, // particles each organism dissolves into on hover
+    siphonophores: 300, // long glowing chains
+    siphonophoreBeads: 60,
+    giantsPerZone: 2, // landmark jellies near the route
   },
 
   /** The world is an endless tube wrapped around a winding path. */
@@ -72,10 +89,11 @@ export const CONFIG = {
     near: 0.1,
     far: 420,
     speed: 3.1, // units / second when idle
-    damping: 1.6, // how quickly speed follows its target
-    wheelStrength: 0.018, // wheel delta → speed impulse
-    boostDecay: 1.15, // how fast wheel/touch boosts fade
-    maxBoost: 26,
+    damping: 3.2, // how quickly speed follows its target
+    wheelStrength: 0.032, // wheel delta → speed impulse
+    boostDecay: 0.85, // how fast wheel/touch boosts fade
+    maxBoost: 34,
+    speedFov: 7, // degrees the view widens at full scroll speed
     lookAhead: 16,
     tiltYaw: 0.11, // radians of cursor-driven tilt
     tiltPitch: 0.075,
@@ -154,7 +172,7 @@ export const QUALITY: Record<Tier, Omit<QualitySettings, 'tier'>> = {
   high: {
     densityScale: 1,
     particleScale: 1,
-    maxPixelRatio: 2,
+    maxPixelRatio: 1.5, // the scene is soft by design; the type is HTML and stays sharp
     minPixelRatio: 1,
     bellSegments: [24, 12],
     tentacles: 10,

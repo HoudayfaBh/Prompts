@@ -8,7 +8,7 @@ import { jellyGLSL, noiseGLSL, spriteFragment, uniformsGLSL, worldGLSL } from '.
 /*  Population                                                                 */
 /* -------------------------------------------------------------------------- */
 
-interface Population {
+export interface Population {
   count: number;
   inst: Float32Array; // offset.xy, z0, scale
   motion: Float32Array; // seed, pulse freq, pulse phase, yaw
@@ -109,11 +109,43 @@ function buildPopulation(count: number): Population {
       [
         THREE.MathUtils.clamp(gaussian(rand) * tilt, -1.2, 1.2),
         THREE.MathUtils.clamp(gaussian(rand) * tilt, -1.2, 1.2),
-        Math.pow(rand(), 2.4),
+        rand(), // colour slot within the zone's palette
         0.55 + rand() * 0.75,
       ],
       o,
     );
+  }
+  return { count, inst, motion, shape, look };
+}
+
+/**
+ * Landmark jellies: a few giants per zone, placed near the route so each
+ * coloured water has its own encounter. Their window is one full cycle of
+ * zones, so every giant always appears in the same water.
+ */
+export function buildGiants(perZone: number, behind: number): Population {
+  const rand = mulberry32(5150);
+  const zones = CONFIG.zones.length;
+  const L = CONFIG.zoneLength;
+  const count = perZone * zones;
+  const inst = new Float32Array(count * 4);
+  const motion = new Float32Array(count * 4);
+  const shape = new Float32Array(count * 4);
+  const look = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    const zone = Math.floor(i / perZone);
+    const k = i % perZone;
+    const side = (zone + k) % 2 === 0 ? 1 : -1;
+    const a = (side > 0 ? 0 : Math.PI) + side * (-0.15 - rand() * 0.45); // a little below the horizon
+    const r = 8.5 + rand() * 4;
+    // spread the encounters through the pure part of the zone
+    const z = zone * L + L * (0.12 + 0.42 * k + rand() * 0.12) + behind;
+    const bell = rand() < 0.7;
+    const o = i * 4;
+    inst.set([Math.cos(a) * r, Math.sin(a) * r * 0.82, z, 2.4 + rand() * 1.3], o);
+    motion.set([rand(), 0.2 + rand() * 0.1, rand(), rand() * Math.PI * 2], o);
+    shape.set(bell ? [0.85 + rand() * 0.2, 1.3, 2.8 + rand() * 1.2, 1] : [0.42, 1.45, 0.65, 0], o);
+    look.set([gaussian(rand) * 0.18, gaussian(rand) * 0.18, k === 0 ? 0.3 : 0.7, 1.05], o);
   }
   return { count, inst, motion, shape, look };
 }
@@ -197,6 +229,9 @@ varying float vCoc;
 varying float vSide;
 varying float vWidthAlpha;
 varying vec4 vLook;   // accent, species, seed, spread
+varying vec3 vRim;
+varying vec3 vBody;
+varying vec3 vAccent;
 
 void hide() { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }
 
@@ -262,6 +297,9 @@ void main() {
   vCoc = clamp((abs(depth - uFocus) - uFocusRange * 0.3) / uFocusRange, 0.0, 1.0);
   vAtten = j.emerge * fogFactor(depth) * nearFade(depth) * centerMask(cClip) * aLook.w;
   vLook = vec4(aLook.z, aShape.w, j.seed, screenSpread(cClip));
+  vRim = j.rim;
+  vBody = j.body;
+  vAccent = j.accent;
 }
 `;
 
@@ -283,12 +321,14 @@ varying float vCoc;
 varying float vSide;
 varying float vWidthAlpha;
 varying vec4 vLook;
+varying vec3 vRim;
+varying vec3 vBody;
+varying vec3 vAccent;
 
 void main() {
   float kind = vJ.x;
   float a = vJ.y;
   float b = vJ.z;
-  float accent = vLook.x;
   float species = vLook.y;
   float seed = vLook.z;
 
@@ -314,8 +354,9 @@ void main() {
       // ctenophore: comb rows refracting travelling, iridescent light
       float rows = pow(abs(cos(th * 4.0)), 60.0) * smoothstep(0.04, 0.2, b) * smoothstep(0.97, 0.8, b);
       float wave = pow(max(0.5 + 0.5 * sin(b * 20.0 - t * 4.2 + seed * 30.0 + th), 0.0), 2.0);
-      vec3 irid = mix(uCyan, uViolet, 0.5 + 0.5 * sin(b * 6.0 - t * 1.3 + th * 2.0 + seed * 9.0));
-      col = mix(uBlue, uCyan, 0.35) * (uBody * 0.6 + fres * uRim * 0.6) + irid * rows * (0.06 + wave * 0.8) * soft;
+      // real comb plates diffract light into travelling rainbows
+      vec3 irid = rainbow(b * 1.4 - t * 0.35 + th * 0.16 + seed * 3.0);
+      col = mix(vBody, vRim, 0.35) * (uBody * 0.6 + fres * uRim * 0.6) + irid * rows * (0.08 + wave * 0.95) * soft;
     } else {
       float margin = smoothstep(0.8, 1.0, b) * uMargin;
       float travel = 0.4 + 0.6 * pow(max(0.5 + 0.5 * sin(b * 9.0 - t * 1.8 + seed * 20.0), 0.0), 3.0);
@@ -326,11 +367,11 @@ void main() {
         float lobe = 0.5 + 0.5 * cos(th * 4.0);
         gonad = smoothstep(0.075, 0.0, abs(b - 0.27 - 0.1 * lobe)) * smoothstep(0.15, 0.7, lobe);
       }
-      vec3 body = mix(uBlue, uCyan, 0.3 + 0.45 * fres);
+      vec3 body = mix(vBody, vRim, 0.3 + 0.45 * fres);
       col = body * (uBody + fres * uRim)
-          + uCyan * margin * travel
-          + mix(uCyan, uViolet, accent) * canals * 0.3 * travel * soft
-          + mix(uViolet, uCyan, 0.25) * gonad * 0.32 * soft;
+          + vRim * margin * travel
+          + mix(vRim, vAccent, 0.6) * canals * 0.3 * travel * soft
+          + vAccent * gonad * 0.34 * soft;
     }
     col *= faceDim;
   } else {
@@ -339,10 +380,10 @@ void main() {
     if (kind < 1.5) {
       // nematocyst beads sparkle along the tentacles
       float beads = pow(max(0.5 + 0.5 * sin(b * 78.0 - t * 2.3 + seed * 40.0 + a * 31.0), 0.0), 10.0) * soft;
-      col = mix(uCyan, uBlue, b * 0.75) * across * fade * uTentacleGlow * (0.5 + beads * 1.3);
+      col = mix(vRim, vBody, b * 0.75) * across * fade * uTentacleGlow * (0.5 + beads * 1.3);
     } else {
       float frill = 0.55 + 0.45 * sin(b * 26.0 + vSide * 2.2 - t * 0.7 + a * 12.0);
-      col = mix(uViolet, uBlue, 0.35 + 0.35 * sin(b * 3.0 + seed * 5.0)) * sqrt(max(across, 0.0)) * fade * uTentacleGlow * 0.7 * frill;
+      col = mix(vAccent, vBody, 0.35 + 0.35 * sin(b * 3.0 + seed * 5.0)) * sqrt(max(across, 0.0)) * fade * uTentacleGlow * 0.7 * frill;
     }
     col *= vWidthAlpha;
   }
@@ -406,8 +447,8 @@ void main() {
 
   float twinkle = 0.7 + 0.3 * sin(uTime * (0.8 + aRnd.y * 2.0) + aRnd.z * 50.0);
   float spark = 1.0 + (1.0 - e) * 2.5;   // freshly released motes flare
-  vec3 tint = mix(uCyan, uBlue, aRnd.y * 0.65);
-  tint = mix(tint, uViolet, step(0.86, aRnd.z) * 0.8 + aLook.z * 0.3);
+  vec3 tint = mix(j.rim, j.body, aRnd.y * 0.65);
+  tint = mix(tint, j.accent, step(0.86, aRnd.z) * 0.8);
   float glow = uGlow * (1.0 + uTransformGlow) * (1.0 + f.z * uProxGlow);
   vColor = tint * 1.6 * lp * spark * twinkle * energy * glow
          * j.emerge * fogFactor(depth) * nearFade(depth) * centerMask(clip) * aLook.w;
@@ -422,10 +463,20 @@ export class Jellyfish {
   readonly dust: THREE.Points;
   readonly count: number;
 
-  constructor(uniforms: SharedUniforms, quality: QualitySettings) {
-    const count = Math.round(CONFIG.density.jellyfish * quality.densityScale);
+  constructor(
+    uniforms: SharedUniforms,
+    quality: QualitySettings,
+    opts: { population?: Population; window?: number; dustPer?: number; hero?: boolean } = {},
+  ) {
+    const pop = opts.population ?? buildPopulation(Math.round(CONFIG.density.jellyfish * quality.densityScale));
+    const count = pop.count;
     this.count = count;
-    const pop = buildPopulation(count);
+    // giants keep their own window (one cycle of zones) and ignore zone rarity
+    const local: Record<string, THREE.IUniform> = {
+      ...(uniforms as unknown as Record<string, THREE.IUniform>),
+      ...(opts.window ? { uWindow: { value: opts.window } } : {}),
+      ...(opts.hero ? { uHero: { value: 1 } } : {}),
+    };
 
     const attrs = {
       aInst: new THREE.InstancedBufferAttribute(pop.inst, 4),
@@ -444,7 +495,7 @@ export class Jellyfish {
     geo.instanceCount = count;
 
     const material = new THREE.ShaderMaterial({
-      uniforms: uniforms as unknown as Record<string, THREE.IUniform>,
+      uniforms: local,
       vertexShader: organismVertex,
       fragmentShader: organismFragment,
       transparent: true,
@@ -457,7 +508,7 @@ export class Jellyfish {
     this.mesh.frustumCulled = false;
 
     // --- the particles every organism can dissolve into ---------------------
-    const per = Math.round(CONFIG.density.dustPerJelly * (0.55 + 0.45 * quality.particleScale));
+    const per = opts.dustPer ?? Math.round(CONFIG.density.dustPerJelly * (0.55 + 0.45 * quality.particleScale));
     const dGeo = new THREE.InstancedBufferGeometry();
     const dPos = new Float32Array(per * 3);
     const dRnd = new Float32Array(per * 4);
@@ -492,10 +543,7 @@ export class Jellyfish {
     dGeo.instanceCount = count;
 
     const dustMaterial = new THREE.ShaderMaterial({
-      uniforms: {
-        ...(uniforms as unknown as Record<string, THREE.IUniform>),
-        uDustSize: { value: 0.05 },
-      },
+      uniforms: { ...local, uDustSize: { value: 0.05 } },
       vertexShader: dustVertex,
       fragmentShader: spriteFragment,
       transparent: true,

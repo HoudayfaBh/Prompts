@@ -116,6 +116,11 @@ export class Interface {
     }
   }
 
+  /** The colour of the water the camera is in tints a few small accents. */
+  setAccent(hex: string) {
+    document.documentElement.style.setProperty('--accent', hex);
+  }
+
   /** Mirror the transformation progress on the button ring. */
   setProgress(p: number) {
     if (Math.abs(p - this.lastProgress) < 0.002) return;
