@@ -62,7 +62,7 @@ export class Experience {
   constructor(container: HTMLElement, readonly quality: Quality, private events: ExperienceEvents) {
     this.renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false });
     this.renderer.toneMapping = THREE.NoToneMapping;
-    this.renderer.setClearColor(0x3a3b3d, 1);
+    this.renderer.setClearColor(0x30343a, 1);
     this.dpr = Math.min(window.devicePixelRatio || 1, quality === 'high' ? 1.75 : quality === 'medium' ? 1.3 : 1);
     this.renderer.setPixelRatio(this.dpr);
     container.appendChild(this.renderer.domElement);
@@ -87,14 +87,14 @@ export class Experience {
     this.room = new Room(this.quality === 'high' ? 0.5 : this.quality === 'medium' ? 0.36 : 0.25);
     scene.add(this.room.group);
 
-    this.keyLight = new THREE.DirectionalLight(0xfff8f0, 2.1);
+    this.keyLight = new THREE.DirectionalLight(0xffeedd, 2.15);
     this.keyLight.position.set(CONFIG.room.oculus.x + 1, 9, CONFIG.room.oculus.z + 1.5);
     this.keyLight.target.position.set(0, 1.7, 0);
     scene.add(this.keyLight, this.keyLight.target);
-    const fill = new THREE.DirectionalLight(0xe8eef5, 0.55);
+    const fill = new THREE.DirectionalLight(0xd5e0f2, 0.6);
     fill.position.set(-4, 2.5, 8);
     scene.add(fill);
-    scene.add(new THREE.HemisphereLight(0xdfe2e6, 0x55565a, 0.35));
+    scene.add(new THREE.HemisphereLight(0xd8e0ec, 0x5a5550, 0.35));
     this.focusLight = new THREE.SpotLight(0xffffff, 0, 0, 0.32, 1, 2);
     this.focusLight.position.set(0.8, 4, 3);
     this.focusLight.target = this.focusLightTarget;
@@ -113,7 +113,8 @@ export class Experience {
     this.archive.setProducts(CATALOG.solar, this.models);
     scene.add(this.archive.group);
 
-    this.ghost = new GhostText(11, 2.9);
+    const g = CONFIG.palette.ghost;
+    this.ghost = new GhostText(11, 2.9, new THREE.Color(g[0], g[1], g[2]));
     this.ghost.group.position.set(0, 3.5, -2.9);
     scene.add(this.ghost.group);
 

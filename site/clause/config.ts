@@ -56,7 +56,23 @@ export const CONFIG = {
     pillar: { x: 6.1, z: -0.6, r: 1.25 },
   },
 
-  accent: '#d4ff3a',
+  accent: '#ff8f50',
+
+  /**
+   * Colour mood: warm late-afternoon light through the oculus, cool slate
+   * shadows and haze. Values are linear multipliers (1 = neutral).
+   */
+  palette: {
+    sun: [1.08, 0.97, 0.83],       // skylight, light pool, lit concrete
+    shade: [0.86, 0.93, 1.06],     // bounce light, ceiling, shadow side
+    concrete: [0.41, 0.4, 0.392],  // wall albedo (floor is a touch lighter)
+    fog: [0.08, 0.093, 0.116],     // room haze
+    ghost: [0.085, 0.095, 0.118],  // the big background words
+    gradeShadows: [0.95, 0.985, 1.065],
+    gradeHighlights: [1.04, 1.0, 0.95],
+    /** sRGB 0–255; must equal --loader in style.css and index.html */
+    loader: [35, 38, 43],
+  },
 } as const;
 
 export type Quality = 'low' | 'medium' | 'high';

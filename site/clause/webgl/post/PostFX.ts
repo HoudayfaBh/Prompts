@@ -141,7 +141,9 @@ const FinalShader = {
     uVignette: { value: CONFIG.post.vignette },
     uAberration: { value: CONFIG.post.aberration },
     uFade: { value: 1 },
-    uFadeColor: { value: new THREE.Vector3(43 / 255, 44 / 255, 46 / 255) }, // = loader background
+    uFadeColor: { value: new THREE.Vector3(...CONFIG.palette.loader.map((c) => c / 255)) }, // = loader background
+    uGradeLo: { value: new THREE.Vector3(...CONFIG.palette.gradeShadows) },
+    uGradeHi: { value: new THREE.Vector3(...CONFIG.palette.gradeHighlights) },
     uAspect: { value: 1 },
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
@@ -154,10 +156,12 @@ const FinalShader = {
     uniform float uAberration;
     uniform float uFade;
     uniform vec3 uFadeColor;
+    uniform vec3 uGradeLo;
+    uniform vec3 uGradeHi;
     uniform float uAspect;
     varying vec2 vUv;
 
-    // Khronos PBR Neutral: keeps product colours (the lime) honest.
+    // Khronos PBR Neutral: keeps product colours (and the accent) honest.
     vec3 neutral(vec3 color) {
       const float startCompression = 0.8 - 0.04;
       const float desaturation = 0.15;
@@ -187,6 +191,9 @@ const FinalShader = {
       col.b = texture2D(tDiffuse, vUv - off).b;
       col *= uExposure;
       col = neutral(col);
+      // split tone: cool slate shadows, warm highlights
+      float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col *= mix(uGradeLo, uGradeHi, smoothstep(0.02, 0.55, lum));
       col *= 1.0 - uVignette * smoothstep(0.15, 0.95, r2);
       col = toSRGB(clamp(col, 0.0, 1.0));
       float n = rand(vUv * 1000.0 + fract(uTime * 7.3)) - 0.5;

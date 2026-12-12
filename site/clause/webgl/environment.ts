@@ -24,9 +24,9 @@ export function buildEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
         varying vec3 vDir;
         void main() {
           float y = vDir.y;
-          vec3 floorC = vec3(0.42, 0.42, 0.43);
-          vec3 wallC = vec3(0.3, 0.305, 0.31);
-          vec3 ceilC = vec3(0.07, 0.072, 0.075);
+          vec3 floorC = vec3(0.43, 0.415, 0.4);
+          vec3 wallC = vec3(0.285, 0.3, 0.325);
+          vec3 ceilC = vec3(0.064, 0.072, 0.086);
           vec3 c = y < 0.0 ? mix(wallC, floorC, smoothstep(0.0, -0.35, y)) : mix(wallC, ceilC, smoothstep(0.05, 0.5, y));
           gl_FragColor = vec4(c, 1.0);
         }`,
@@ -34,7 +34,9 @@ export function buildEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   );
   scene.add(dome);
 
-  const bright = (v: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v * 0.985), side: THREE.DoubleSide });
+  const sun = CONFIG.palette.sun;
+  const bright = (v: number, warm = true) =>
+    new THREE.MeshBasicMaterial({ color: warm ? new THREE.Color(v * sun[0], v * sun[1], v * sun[2]) : new THREE.Color(v * 0.94, v * 0.98, v * 1.05), side: THREE.DoubleSide });
 
   // oculus
   const oc = new THREE.Mesh(new THREE.CircleGeometry(4.5, 48), bright(7));
@@ -52,11 +54,11 @@ export function buildEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   }
 
   // gallery strip lights (front + top) for crisp linear highlights
-  const strip1 = new THREE.Mesh(new THREE.PlaneGeometry(26, 0.5), bright(4.5));
+  const strip1 = new THREE.Mesh(new THREE.PlaneGeometry(26, 0.5), bright(4.5, false));
   strip1.position.set(0, 7, 12);
   strip1.lookAt(0, 0, 0);
   scene.add(strip1);
-  const strip2 = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 18), bright(2.4));
+  const strip2 = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 18), bright(2.4, false));
   strip2.position.set(-13, 4, 4);
   strip2.lookAt(0, 0, 0);
   scene.add(strip2);

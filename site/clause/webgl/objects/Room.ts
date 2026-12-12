@@ -3,6 +3,14 @@ import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { CONFIG } from '../../config';
 import { NOISE, FOG } from '../shaders/noise';
 
+const PAL = CONFIG.palette;
+const v3 = (a: readonly number[]) => new THREE.Vector3(a[0], a[1], a[2]);
+export const lightUniforms = {
+  uSun: { value: v3(PAL.sun) },
+  uShade: { value: v3(PAL.shade) },
+  uAlbedo: { value: v3(PAL.concrete) },
+};
+
 /**
  * The rotunda: board-formed concrete walls with tie holes, a ceiling with an
  * off-centre oculus, a light shaft, drifting dust, a column, and a polished
@@ -18,7 +26,7 @@ const OCULUS = new THREE.Vector3(R.oculus.x, ROOM_HEIGHT, R.oculus.z);
 const POOL = new THREE.Vector4(R.oculus.x + 1.1, R.oculus.z + 2.6, 3.4, 2.4);
 
 export const fogUniforms = {
-  uFogColor: { value: new THREE.Color(0.105, 0.108, 0.112) },
+  uFogColor: { value: new THREE.Color(PAL.fog[0], PAL.fog[1], PAL.fog[2]) },
   uFogDensity: { value: 0.045 },
 };
 
@@ -41,6 +49,9 @@ uniform vec3 uRoomC;
 uniform float uRoomR;
 uniform vec3 uPillar;      // x, z, radius
 uniform vec4 uPool;
+uniform vec3 uSun;
+uniform vec3 uShade;
+uniform vec3 uAlbedo;
 varying vec3 vW;
 varying vec3 vN;
 ${NOISE}
@@ -52,7 +63,7 @@ void main() {
   float mid = fbm3(p * 2.3);
   float fine = vnoise(p * 26.0);
   float tone = 0.78 + big * 0.34 + (mid - 0.5) * 0.14 + (fine - 0.5) * 0.06;
-  vec3 base = vec3(0.4, 0.402, 0.408) * tone;
+  vec3 base = uAlbedo * tone;
 
   if (uKind < 1.5) {
     // Board-formed panels mapped on the cylinder (arc length × height).
@@ -91,7 +102,7 @@ void main() {
       ao *= mix(0.65, 1.0, smoothstep(0.0, 0.7, p.y));
     }
   }
-  vec3 col = base * (bounce + direct) * ao;
+  vec3 col = base * (bounce * uShade + direct * uSun) * ao;
   col = applyFog(col, length(p - cameraPosition));
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -115,6 +126,8 @@ uniform vec3 uRoomC;
 uniform float uRoomR;
 uniform vec3 uPillar;
 uniform float uReflect;
+uniform vec3 uSun;
+uniform vec3 uShade;
 varying vec4 vUv;
 varying vec3 vW;
 ${NOISE}
@@ -125,7 +138,7 @@ void main() {
   float mid = fbm3(vec3(p.xz * 1.7, 3.0));
   float fine = vnoise(vec3(p.xz * 34.0, 1.0));
   float tone = 0.8 + big * 0.3 + (mid - 0.5) * 0.16 + (fine - 0.5) * 0.07;
-  vec3 alb = vec3(0.5, 0.5, 0.505) * tone;
+  vec3 alb = vec3(0.5, 0.496, 0.49) * tone;
   vec2 g = (p.xz + vec2(0.0, 1.6)) / 3.2;
   vec2 f = abs(fract(g) - 0.5);
   alb *= 1.0 - max(smoothstep(0.495, 0.5, f.x), smoothstep(0.495, 0.5, f.y)) * 0.28;
@@ -136,7 +149,7 @@ void main() {
   float edge = smoothstep(uRoomR, uRoomR - 5.0, rc);
   float pd = length(p.xz - uPillar.xy) - uPillar.z;
   float pao = smoothstep(0.0, 1.4, pd);
-  float light = (0.16 + 0.2 * edge + pool * 0.95) * mix(0.45, 1.0, pao);
+  vec3 light = ((0.16 + 0.2 * edge) * uShade + pool * 0.95 * uSun) * mix(0.45, 1.0, pao);
   vec3 col = alb * light;
 
   vec3 V = normalize(cameraPosition - p);
@@ -238,6 +251,7 @@ export class Room {
       uPillar: { value: pillar },
       uPool: { value: POOL },
       ...fogUniforms,
+      ...lightUniforms,
     };
     const concrete = (kind: number, side: THREE.Side) =>
       new THREE.ShaderMaterial({
@@ -275,19 +289,20 @@ export class Room {
           varying vec3 vW;
           uniform float uBase;
           uniform float uTop;
+          uniform vec3 uSun;
           ${NOISE}
           void main() {
             float k = clamp((vW.y - uBase) / uTop, 0.0, 1.0);
             float n = 0.85 + 0.3 * fbm3(vW * 1.4);
-            gl_FragColor = vec4(vec3(mix(0.55, 2.6, k * k)) * n, 1.0);
+            gl_FragColor = vec4(vec3(mix(0.55, 2.6, k * k)) * n * uSun, 1.0);
           }`,
-        uniforms: { uBase: { value: ROOM_HEIGHT }, uTop: { value: wellH } },
+        uniforms: { uBase: { value: ROOM_HEIGHT }, uTop: { value: wellH }, uSun: lightUniforms.uSun },
         side: THREE.BackSide,
       }),
     );
     well.position.set(OCULUS.x, ROOM_HEIGHT + wellH / 2, OCULUS.z);
     this.group.add(well);
-    const sky = new THREE.Mesh(new THREE.CircleGeometry(R.oculus.r, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(4.2, 4.2, 4.1), side: THREE.DoubleSide, fog: false }));
+    const sky = new THREE.Mesh(new THREE.CircleGeometry(R.oculus.r, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(4.2 * PAL.sun[0], 4.2 * PAL.sun[1], 4.2 * PAL.sun[2]), side: THREE.DoubleSide, fog: false }));
     sky.rotation.x = Math.PI / 2;
     sky.position.set(OCULUS.x, ROOM_HEIGHT + wellH, OCULUS.z);
     this.group.add(sky);
@@ -298,7 +313,7 @@ export class Room {
     this.group.add(col);
 
     // Window slits on the far wall
-    const slitMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.05, 1.05, 1.03), fog: true });
+    const slitMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.05 * PAL.sun[0], 1.05 * PAL.sun[1], 1.05 * PAL.sun[2]), fog: true });
     for (let i = 0; i < 7; i++) {
       const a = THREE.MathUtils.degToRad(-158 + i * 3.2);
       const r = R.radius - 0.03;
@@ -321,6 +336,8 @@ export class Room {
       uPillar: { value: pillar },
       uFogColor: fogUniforms.uFogColor,
       uFogDensity: fogUniforms.uFogDensity,
+      uSun: lightUniforms.uSun,
+      uShade: lightUniforms.uShade,
     };
     this.floor = new Reflector(new THREE.CircleGeometry(R.radius + 0.2, 96), {
       textureWidth: 512,
@@ -336,6 +353,8 @@ export class Room {
     const fm = this.floor.material as THREE.ShaderMaterial;
     fm.uniforms.uFogColor = fogUniforms.uFogColor;
     fm.uniforms.uFogDensity = fogUniforms.uFogDensity;
+    fm.uniforms.uSun = lightUniforms.uSun;
+    fm.uniforms.uShade = lightUniforms.uShade;
     this.group.add(this.floor);
 
     // Light shaft from the oculus to the floor pool
