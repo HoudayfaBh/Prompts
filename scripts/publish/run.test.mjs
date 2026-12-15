@@ -140,3 +140,13 @@ test('with no design named, it says how to use it', async () => {
   assert.match(out, /--all/);
   assert.match(out, /--dry-run/);
 });
+
+test('a fault in the kit on one design is reported, and the others still go', async () => {
+  const { code, out, sent } = await command(['pigment', 'chronos'], {
+    send: async (design) => { if (design.slug === 'pigment') throw new TypeError('boom'); return { state: 'draft', link: 'y' }; },
+  });
+  assert.equal(code, 1);
+  assert.equal(sent.length, 2);
+  assert.match(out, /pigment: not sent\. The kit failed on it: boom/);
+  assert.match(out, /chronos: arrived as a Draft/);
+});

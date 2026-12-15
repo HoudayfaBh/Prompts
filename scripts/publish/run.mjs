@@ -1,14 +1,10 @@
 // The publish command: which designs to send, the settings to send them
 // with, and what became of each. See scripts/publish.mjs.
-import { relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import * as cat from '../../catalog/designs.mjs';
 import { slugs } from '../../heroes.mjs';
 import { gather as gatherDesign } from './gather.mjs';
+import { shown, size } from './paths.mjs';
 import { send as sendDesign } from './send.mjs';
-
-const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const shown = (path) => relative(ROOT, path).replaceAll('\\', '/');
 
 const USAGE = `Sends designs to Promptinspo, where each arrives as a Draft (or as an update
 waiting for approval, if it is already published there).
@@ -26,11 +22,10 @@ const SETTINGS = `Write them in .env.promptinspo, at the root of this repository
 
 An Admin makes the key at <site>/admin/keys; it is shown once.`;
 
-const size = (bytes) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** Runs the command and returns its exit code. */
-export async function run(args, { env, gather = gatherDesign, send = sendDesign, print = console.log, wait }) {
+export async function run(args, { env = {}, gather = gatherDesign, send = sendDesign, print = console.log } = {}) {
   const dryRun = args.includes('--dry-run');
   const all = args.includes('--all');
   const unknown = args.filter((a) => a.startsWith('-') && !['--dry-run', '--all', '--help', '-h'].includes(a));
@@ -91,19 +86,20 @@ export async function run(args, { env, gather = gatherDesign, send = sendDesign,
       continue;
     }
     try {
-      const result = await send(design, { site, key, say: (m) => print(`${slug}: ${m}`), ...(wait ? { wait } : {}) });
+      const result = await send(design, { site, key, say: (m) => print(`${slug}: ${m}`) });
       if (result.state === 'update-waiting') {
-        print(`${slug}: an update waits over the ${result.existing.state} design ${result.existing.name}. Nothing public changes until an Admin approves it: ${result.link}`);
+        const over = result.existing ? `the ${result.existing.state} design ${result.existing.name}` : 'the design already there';
+        print(`${slug}: an update waits over ${over}. Nothing public changes until an Admin approves it: ${result.link}`);
         sent.push({ slug, what: 'update waiting' });
       } else {
         print(`${slug}: arrived as a Draft${result.replacedDraft ? ', in place of the Draft sent before' : ''}. Check it and publish it in the admin: ${result.link}`);
         sent.push({ slug, what: 'Draft' });
       }
     } catch (err) {
-      if (err?.stop === undefined) throw err;
-      print(`${slug}: not sent. ${err.message}`);
-      failed.push({ slug, why: err.message.split('\n')[0] });
-      if (err.stop) {
+      const message = err?.stop === undefined ? `The kit failed on it: ${err?.message ?? err}` : err.message;
+      print(`${slug}: not sent. ${message}`);
+      failed.push({ slug, why: message.split('\n')[0] });
+      if (err?.stop) {
         stopped = order.slice(i + 1).filter((s) => !cat.hidden.includes(s));
         break;
       }
@@ -113,7 +109,8 @@ export async function run(args, { env, gather = gatherDesign, send = sendDesign,
   if (order.length > 1 || dryRun) {
     print('');
     print(`${dryRun ? 'Would send' : 'Sent'}: ${sent.length}${sent.length ? ` (${sent.map((s) => (dryRun ? s.slug : `${s.slug}, ${s.what}`)).join('; ')})` : ''}`);
-    print(`Skipped: ${skipped.length}${skipped.length ? ` (${skipped.map((s) => s.slug).join(', ')}: hidden in catalog/designs.mjs)` : ''}`);
+    print(`Skipped: ${skipped.length}`);
+    for (const s of skipped) print(`  ${s.slug}: ${s.why}`);
     print(`${dryRun ? 'Would fail' : 'Failed'}: ${failed.length}`);
     for (const f of failed) print(`  ${f.slug}: ${f.why}`);
     if (stopped?.length) print(`Not tried: ${stopped.length} (${stopped.join(', ')})`);

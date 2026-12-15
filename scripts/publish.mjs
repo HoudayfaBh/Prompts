@@ -14,6 +14,5 @@ import { run } from './publish/run.mjs';
 
 const file = new URL('../.env.promptinspo', import.meta.url);
 const env = existsSync(file) ? parseEnv(readFileSync(file, 'utf8')) : {};
-for (const name of ['PROMPTINSPO_SITE', 'PROMPTINSPO_KEY']) if (process.env[name]) env[name] = process.env[name];
 
 process.exitCode = await run(process.argv.slice(2), { env });

@@ -194,3 +194,10 @@ test('a short Prompt goes, with a note that it needs 1,280 characters to be publ
   design.details.prompt = 'A short prompt.';
   assert.ok(check(design).notes.some((n) => /1,280/.test(n)));
 });
+
+test('a Preview picture whose size cannot be read is a problem', () => {
+  const design = fine();
+  design.files.push({ role: 'preview-mp4', contentType: 'video/mp4', byteSize: 100, path: 'site/public/previews/demo.mp4' });
+  design.files.push({ role: 'preview-picture', contentType: 'image/webp', byteSize: 100, path: 'site/public/previews/demo.webp' });
+  assert.match(check(design).problems[0], /previews\/demo\.webp/);
+});

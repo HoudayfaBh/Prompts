@@ -4,30 +4,25 @@
 // both widths, the Preview if there is one, the Source code zipped as the
 // library zips it, and its Backgrounds from backgrounds.json.
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { backgrounds, catalog, sourceZip } from '../../catalog/plugin.mjs';
 import * as cat from '../../catalog/designs.mjs';
 import { slugs } from '../../heroes.mjs';
+import { MB, at, shown } from './paths.mjs';
 import { pictureSize } from './pictures.mjs';
 
-const at = (p) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
-const ROOT = at('');
-/** A path as the designer sees it: from the repository's root, with forward slashes. */
-const shown = (path) => relative(ROOT, path).replaceAll('\\', '/');
-
-const MB = 1024 * 1024;
 const limits = { picture: 10 * MB, video: 25 * MB, sourceCode: 300 * MB };
 const kinds = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', avif: 'image/avif', mp4: 'video/mp4', webm: 'video/webm', zip: 'application/zip' };
 const kindOf = (path) => kinds[path.split('.').pop().toLowerCase()];
 const PLACEHOLDER = 'Prompt coming soon';
+/** The Cover's two widths: role, file under site/public/covers/, size in pixels. */
+const covers = (slug) => [['cover', `${slug}.webp`, 1600, 1000], ['cover-small', `${slug}-800.webp`, 800, 500]];
 
 let listing;
 /** The library's designs by slug, read once: catalog() reads every design's code. */
 const listed = () => (listing ??= new Map(catalog().map((d) => [d.slug, d])));
 
-/** Names a page writes as entities, as the characters they stand for. */
-const text = (s) => s
+/** Text a page writes with entities (&amp;), as the characters they stand for. */
+const decodeEntities = (s) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
   .replace(/&(amp|lt|gt|quot|apos|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'" })[e])
@@ -78,8 +73,8 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
   const promptFile = at(`catalog/prompts/${slug}.md`);
   const details = {
     slug,
-    name: text(d.name),
-    description: text(d.description),
+    name: decodeEntities(d.name),
+    description: decodeEntities(d.description),
     themeColor: sixDigits(d.color),
     type: d.type,
     industry: d.industry,
@@ -92,7 +87,7 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
 
   const problems = [];
   const files = [];
-  for (const [role, name] of [['cover', `${slug}.webp`], ['cover-small', `${slug}-800.webp`]]) {
+  for (const [role, name] of covers(slug)) {
     const path = at(`site/public/covers/${name}`);
     if (existsSync(path)) files.push(pictureFile(role, path));
   }
@@ -104,6 +99,10 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
     if (existsSync(poster)) files.push(pictureFile('preview-picture', poster));
   } else if (existsSync(preview('webm'))) {
     problems.push(`${shown(preview('webm'))} needs ${shown(preview('mp4'))} beside it: Promptinspo takes a WebM only with the MP4.`);
+  }
+  const notes = [];
+  if (!existsSync(preview('mp4')) && existsSync(preview('webp'))) {
+    notes.push(`${shown(preview('webp'))} goes only with ${shown(preview('mp4'))}, which is missing: the Cover stands in for the Preview.`);
   }
   try {
     files.push(file('source-code', sourceZip(slug, zipDir)));
@@ -132,10 +131,10 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
     return { name: b.name, files: [pictureFile('background-preview', thumb), file(role, original, size)] };
   }).filter(Boolean);
 
-  const design = { slug, details, files, backgrounds: plates, problems, notes: [] };
+  const design = { slug, details, files, backgrounds: plates, problems, notes };
   const checked = check(design);
   design.problems = [...problems, ...checked.problems];
-  design.notes = checked.notes;
+  design.notes = [...checked.notes, ...notes];
   if (!cat.designs[slug]) {
     design.notes.push(`catalog/designs.mjs has no entry for ${slug}: it goes as the library shows it, a ${details.access === 'free' ? 'Free' : 'Premium'} ${details.type} page about ${details.industry}.`);
   }
@@ -168,16 +167,19 @@ export function check(design) {
     notes.push(`The Prompt is ${d.prompt.length} characters: it arrives, but a Design needs 1,280 or more to be published. Lengthen catalog/prompts/${slug}.md and send it again.`);
   }
 
-  const has = (role) => files.find((f) => f.role === role);
-  for (const [role, name, width, height] of [['cover', `${slug}.webp`, 1600, 1000], ['cover-small', `${slug}-800.webp`, 800, 500]]) {
-    const f = has(role);
+  const fileFor = (role) => files.find((f) => f.role === role);
+  for (const [role, name, width, height] of covers(slug)) {
+    const f = fileFor(role);
     if (!f) problems.push(`There is no Cover at site/public/covers/${name}. Make the Covers with npm run covers -- ${slug} (with npm run dev running).`);
     else if (f.width !== width || f.height !== height) {
       problems.push(`site/public/covers/${name} is ${f.width ?? '?'}×${f.height ?? '?'}; it must be ${width}×${height}. Make the Covers again with npm run covers -- ${slug}.`);
     }
   }
-  if (!has('source-code') && !design.problems?.some((p) => p.includes('Source code'))) problems.push('There is no Source code zip.');
-  if (!has('preview-mp4')) notes.push(`No Preview video (site/public/previews/${slug}.mp4): the Cover stands in for it.`);
+  const poster = fileFor('preview-picture');
+  if (poster && (!poster.width || !poster.height)) {
+    problems.push(`The size in pixels of ${shown(poster.path)} could not be read: give the Preview a WebP, PNG or JPEG picture.`);
+  }
+  if (!fileFor('preview-mp4')) notes.push(`No Preview video (site/public/previews/${slug}.mp4): the Cover stands in for it.`);
 
   const tooLarge = (f, where = '') => {
     const limit = f.role === 'source-code' ? limits.sourceCode : f.contentType?.startsWith('video/') ? limits.video : limits.picture;

@@ -227,3 +227,43 @@ test('an address with no publishing door says to check the site address', async 
     return true;
   });
 });
+
+test('a connection lost on the way is tried again, the confirm included', async () => {
+  let dropped = 0;
+  const fake = door();
+  const fetch = async (url, init) => {
+    if (String(url).endsWith('/confirm') && dropped++ === 0) throw new TypeError('fetch failed', { cause: { code: 'ECONNRESET' } });
+    return fake.fetch(url, init);
+  };
+  const result = await send(design(), { site: SITE, key: KEY, fetch, wait: async () => {} });
+  assert.equal(result.state, 'draft');
+});
+
+test('a limit answer without a readable wait waits a minute, and an endless one stops', async () => {
+  const waited = [];
+  const fake = door({ interrupt: () => new Response('busy', { status: 429, headers: { 'Retry-After': 'Wed, 21 Oct 2026 07:28:00 GMT' } }) });
+  await assert.rejects(send(design(), options(fake, { wait: async (s) => { waited.push(s); } })), (err) => {
+    assert.equal(err.stop, true);
+    assert.match(err.message, /too many/);
+    return true;
+  });
+  assert.equal(waited.length, 10);
+  assert.ok(waited.every((s) => s === 60));
+});
+
+test('an answer naming a file it was not sent is refused plainly', async () => {
+  const fake = door({ interrupt: (call) => (call.url.endsWith('/uploads')
+    ? json(201, { uploadId: 'u9', files: [{ role: 'preview-mp4', method: 'PUT', url: 'https://store.test/u9/0/preview-mp4', headers: {} }] })
+    : null) });
+  await assert.rejects(send(design(), options(fake)), (err) => {
+    assert.equal(err.stop, false);
+    assert.match(err.message, /did not send/);
+    return true;
+  });
+});
+
+test('an update waiting without the Design named still links to the updates waiting', async () => {
+  const fake = door({ interrupt: (call) => (call.url.endsWith('/confirm') ? json(200, { state: 'update-waiting', slug: 'demo' }) : null) });
+  const result = await send(design(), options(fake));
+  assert.equal(result.link, `${SITE}/admin?state=update-waiting`);
+});
