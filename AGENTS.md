@@ -9,7 +9,7 @@
    - one or more designs: `node scripts/publish.mjs pigment` (several: `node scripts/publish.mjs pigment linea`)
    - "publish all" or "publish everything": `node scripts/publish.mjs --all`
    - "check", "what would be sent", "dry run": add `--dry-run`. It sends nothing and needs no network.
-3. The kit needs the network to reach Promptinspo and its store. In Codex, whose sandbox blocks the network, ask for network access for this command when you run it.
+3. The kit needs the network to reach Promptinspo and its store, and writes the Source code zip under `node_modules/.cache`. In Codex, whose sandbox blocks the network, run it with network access and write access to this repository: ask for them when you run it.
 4. Tell him what the kit printed for each design, in plain words:
    - **arrived as a Draft**: it waits in Promptinspo's admin; he checks it there and presses Publish. Give him the link it printed.
    - **an update waits**: the design was already on Promptinspo; nothing public changes until an Admin approves the update at the link printed.
