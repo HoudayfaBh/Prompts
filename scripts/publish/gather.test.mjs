@@ -1,0 +1,196 @@
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import * as cat from '../../catalog/designs.mjs';
+import { check, gather, requestBody } from './gather.mjs';
+
+const at = (p) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
+const page = (slug) => readFileSync(at(`site/${slug}/index.html`), 'utf8');
+const listedBackgrounds = (slug) => JSON.parse(readFileSync(at('catalog/backgrounds.json'), 'utf8')).filter((b) => b.design === slug);
+const role = (design, r) => design.files.find((f) => f.role === r);
+
+test('a design is gathered from its page, designs.mjs, colors.json and its Prompt', () => {
+  const design = gather('pigment');
+  assert.deepEqual(design.problems, []);
+  const d = design.details;
+  assert.equal(d.slug, 'pigment');
+  assert.equal(d.name, page('pigment').match(/<title>([^<]*)</)[1].split(' — ')[0]);
+  assert.equal(d.description, page('pigment').match(/name="description" content="([^"]*)"/)[1]);
+  assert.match(d.themeColor, /^#[0-9a-f]{6}$/);
+  assert.equal(d.type, cat.designs.pigment.type);
+  assert.equal(d.industry, cat.designs.pigment.industry);
+  assert.deepEqual(d.styles, cat.designs.pigment.styles);
+  assert.equal(d.access, cat.designs.pigment.access === 'free' ? 'free' : 'premium');
+  assert.deepEqual(d.colors, JSON.parse(readFileSync(at('catalog/colors.json'), 'utf8')).designs.pigment);
+  assert.ok(d.builtWith.includes('TypeScript') && d.builtWith.includes('Vite'));
+  assert.equal(d.prompt, readFileSync(at('catalog/prompts/pigment.md'), 'utf8').replace(/\r\n/g, '\n'));
+});
+
+test('a page’s escaped characters are sent as the characters they stand for', () => {
+  const design = gather('mono');
+  assert.ok(!design.details.name.includes('&amp;'));
+  assert.ok(!design.details.description.includes('&amp;'));
+});
+
+test('the Cover goes at both widths, with the Source code zipped as the library zips it', () => {
+  const design = gather('pigment');
+  const cover = role(design, 'cover');
+  assert.deepEqual([cover.width, cover.height, cover.contentType], [1600, 1000, 'image/webp']);
+  assert.equal(cover.byteSize, statSync(at('site/public/covers/pigment.webp')).size);
+  const small = role(design, 'cover-small');
+  assert.deepEqual([small.width, small.height], [800, 500]);
+  const zip = role(design, 'source-code');
+  assert.equal(zip.contentType, 'application/zip');
+  assert.equal(zip.byteSize, statSync(zip.path).size);
+  assert.equal(readFileSync(zip.path).toString('latin1', 0, 2), 'PK');
+});
+
+test('without a Preview video, no Preview is sent and the Cover stands in', () => {
+  if (existsSync(at('site/public/previews/pigment.mp4'))) return;
+  const design = gather('pigment');
+  assert.ok(!design.files.some((f) => f.role.startsWith('preview-')));
+  assert.ok(design.notes.some((n) => n.includes('Cover stands in')));
+});
+
+test('a Preview video is sent with the Cover as its picture when there is no poster', () => {
+  const slug = 'cartographia';
+  const folder = at('site/public/previews');
+  const video = at(`site/public/previews/${slug}.mp4`);
+  if (existsSync(video) || existsSync(at(`site/public/previews/${slug}.webp`))) return;
+  const made = !existsSync(folder);
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(video, Buffer.alloc(1234));
+  try {
+    const design = gather(slug);
+    assert.equal(role(design, 'preview-mp4').byteSize, 1234);
+    assert.equal(role(design, 'preview-picture').path, role(design, 'cover').path);
+    assert.deepEqual([role(design, 'preview-picture').width, role(design, 'preview-picture').height], [1600, 1000]);
+  } finally {
+    rmSync(made ? folder : video, { recursive: true });
+  }
+});
+
+test('the Backgrounds from backgrounds.json go with it, in order', () => {
+  const design = gather('pigment');
+  const listed = listedBackgrounds('pigment');
+  assert.deepEqual(design.backgrounds.map((b) => b.name), listed.map((b) => b.name));
+  for (const [i, b] of design.backgrounds.entries()) {
+    const preview = b.files.find((f) => f.role === 'background-preview');
+    assert.equal(preview.path, at(`site/public/${listed[i].thumb}`));
+    assert.ok(preview.width > 0 && preview.height > 0);
+    const picture = b.files.find((f) => f.role === 'background-picture');
+    assert.equal(picture.path, at(`site/public/${listed[i].src}`));
+    assert.deepEqual([picture.width, picture.height], [listed[i].w, listed[i].h]);
+  }
+});
+
+test('a film Background goes as a film with its size in pixels', () => {
+  const film = listedBackgrounds('solitude').find((b) => b.kind === 'video');
+  if (!film) return;
+  const design = gather('solitude');
+  const sent = design.backgrounds.find((b) => b.name === film.name).files.find((f) => f.role === 'background-film');
+  assert.equal(sent.contentType, 'video/mp4');
+  assert.deepEqual([sent.width, sent.height], [film.w, film.h]);
+});
+
+test('a hidden design is skipped', () => {
+  const design = gather(cat.hidden[0]);
+  assert.match(design.skipped, /hidden in catalog\/designs\.mjs/);
+});
+
+test('an unknown design is named, with the nearest real one', () => {
+  const design = gather('pigmnt');
+  assert.match(design.problems[0], /no design called "pigmnt"/i);
+  assert.match(design.problems[0], /pigment/);
+});
+
+test('the request carries what the reference asks for, and no local paths', () => {
+  const body = requestBody(gather('pigment'));
+  assert.deepEqual(Object.keys(body), ['for', 'details', 'files', 'backgrounds']);
+  assert.equal(body.for, 'design');
+  assert.ok(!JSON.stringify(body).includes(at('')));
+  assert.ok(!JSON.stringify(body).includes(at('').replaceAll('\\', '\\\\')));
+});
+
+/** A design as gather makes it, all in order, to break one rule at a time. */
+const fine = () => ({
+  slug: 'demo',
+  details: {
+    slug: 'demo', name: 'DEMO', description: 'A demo.', themeColor: '#112233', type: 'landing', industry: 'culture',
+    styles: [], colors: [], builtWith: ['TypeScript'], access: 'premium', prompt: 'x'.repeat(2000),
+  },
+  files: [
+    { role: 'cover', contentType: 'image/webp', byteSize: 100, width: 1600, height: 1000, path: 'site/public/covers/demo.webp' },
+    { role: 'cover-small', contentType: 'image/webp', byteSize: 50, width: 800, height: 500, path: 'site/public/covers/demo-800.webp' },
+    { role: 'source-code', contentType: 'application/zip', byteSize: 1000, path: 'demo.zip' },
+  ],
+  backgrounds: [],
+});
+
+test('a design in order has no problems', () => {
+  assert.deepEqual(check(fine()).problems, []);
+});
+
+test('a description over 400 characters is a problem that says where to shorten it', () => {
+  const design = fine();
+  design.details.description = 'x'.repeat(401);
+  const [problem] = check(design).problems;
+  assert.match(problem, /401 characters/);
+  assert.match(problem, /at most 400/);
+  assert.match(problem, /site\/demo\/index\.html/);
+});
+
+test('a name too long, or empty, is a problem', () => {
+  const design = fine();
+  design.details.name = 'x'.repeat(81);
+  assert.match(check(design).problems[0], /<title>/);
+  design.details.name = '';
+  assert.match(check(design).problems[0], /<title>/);
+});
+
+test('a Cover at the wrong size is a problem that says how to make it again', () => {
+  const design = fine();
+  design.files[0].width = 1440;
+  const [problem] = check(design).problems;
+  assert.match(problem, /1440×1000/);
+  assert.match(problem, /npm run covers -- demo/);
+});
+
+test('a missing Cover is a problem', () => {
+  const design = fine();
+  design.files.splice(0, 1);
+  assert.match(check(design).problems[0], /covers\/demo\.webp/);
+});
+
+test('a file over its limit is a problem', () => {
+  const design = fine();
+  design.files[2].byteSize = 301 * 1024 * 1024;
+  assert.match(check(design).problems[0], /at most 300 MB/);
+});
+
+test('more than 20 Backgrounds, or a Background name too long, is a problem', () => {
+  const design = fine();
+  const background = (name) => ({ name, files: [
+    { role: 'background-preview', contentType: 'image/webp', byteSize: 10, width: 900, height: 500, path: 'p.webp' },
+    { role: 'background-picture', contentType: 'image/webp', byteSize: 10, width: 1800, height: 1000, path: 'q.webp' },
+  ] });
+  design.backgrounds = Array.from({ length: 21 }, (_, i) => background(`Plate ${i}`));
+  assert.match(check(design).problems[0], /21 Backgrounds/);
+  design.backgrounds = [background('x'.repeat(61))];
+  assert.match(check(design).problems[0], /backgrounds\.json/);
+});
+
+test('a placeholder Prompt goes, with a note that it cannot be published yet', () => {
+  const design = fine();
+  design.details.prompt = 'Prompt coming soon. This is a placeholder.';
+  const { problems, notes } = check(design);
+  assert.deepEqual(problems, []);
+  assert.ok(notes.some((n) => /placeholder/.test(n) && /cannot be published/.test(n)));
+});
+
+test('a short Prompt goes, with a note that it needs 1,280 characters to be published', () => {
+  const design = fine();
+  design.details.prompt = 'A short prompt.';
+  assert.ok(check(design).notes.some((n) => /1,280/.test(n)));
+});
