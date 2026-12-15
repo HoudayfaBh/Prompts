@@ -9,10 +9,8 @@
   --y: -400px;
   --lamp: 0px;
   --base: 0.13;
-  /* As tall as leaves room for the first two rows of cards, titles included,
-     under it (cards are a quarter of the width at 16:10, plus their titles
-     and the bar), between a floor that still holds the words and 330px. */
-  --bh: clamp(360px, calc(100dvh - 246px - (100vw - 2 * var(--gutter) - 42px) * 0.3125), 410px);
+  /* The band's height on wide screens: 400px, the user's pick (2026-12-15). */
+  --bh: 400px;
   position: relative;
   height: var(--bh);
   margin-top: 4px;

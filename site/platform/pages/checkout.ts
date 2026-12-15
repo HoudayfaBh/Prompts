@@ -26,7 +26,7 @@ function render() {
       <img class="logo-glass" src="${root}brand/logo-glass.png" alt="">
       <h1 class="display">You already have Premium${s.term === 'life' ? ' for life' : ''}</h1>
       <p>Everything it opens is yours. Change or cancel your plan from your account.</p>
-      <div class="actions"><a class="btn btn-primary btn-lg" href="${root}"><span>Explore the library</span></a><a class="btn btn-glass btn-lg" href="${root}account/#membership">Manage membership</a></div>
+      <div class="actions"><a class="btn btn-primary btn-lg" href="${root}"><span>Explore the library</span></a><a class="btn btn-glass btn-lg" href="${root}account/">Manage membership</a></div>
     </div>`;
     return;
   }
@@ -183,7 +183,7 @@ function done() {
     <p>Every prompt and the full source code of every design are yours${term === 'life' ? ', and every design we add from now on' : ''}. A receipt is on its way to ${esc(session()?.email ?? 'your inbox')}.</p>
     <div class="actions">
       ${design ? `<a class="btn btn-primary btn-lg" href="${root}?d=${design.slug}"><span>Back to ${esc(design.name)}</span></a>` : `<a class="btn btn-primary btn-lg" href="${root}"><span>Explore the library</span></a>`}
-      <a class="btn btn-glass btn-lg" href="${root}account/#membership">Your membership</a>
+      <a class="btn btn-glass btn-lg" href="${root}account/">Your membership</a>
     </div>
   </div>`));
   scrollTo({ top: 0 });

@@ -348,81 +348,87 @@
 
 /* ---------- Account ---------- */
 
-.acct-head { display: flex; align-items: center; gap: 20px; padding-top: clamp(32px, 5vw, 64px); padding-bottom: 28px; flex-wrap: wrap; }
-.acct-head .avatar { --size: 72px; font-size: 26px; }
-.acct-head h1 { font-size: clamp(28px, 3vw, 40px); font-weight: 580; letter-spacing: -0.035em; line-height: 1.05; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.acct-head p { color: var(--muted); font-size: 14px; margin-top: 4px; }
-.acct-tabs { margin-bottom: 28px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.acct-tabs::-webkit-scrollbar { display: none; }
-.acct-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.acct-grid > .wide { grid-column: 1 / -1; }
-@media (max-width: 900px) { .acct-grid { grid-template-columns: 1fr; } }
-.box { padding: clamp(20px, 2.2vw, 28px); }
-.box h2 { font-size: 16px; font-weight: 580; margin-bottom: 4px; }
-.box > .muted { font-size: 14px; }
-.box .row-between { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.membership-card {
+/* One calm column, like a settings screen: who you are, your membership,
+   then grouped rows (two lines each, one button on the right). Every edit
+   opens a small dialog, so the page itself stays short. */
+.acct { max-width: 960px; margin-inline: auto; padding-top: clamp(28px, 4.5vw, 64px); }
+
+.acct-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-bottom: 28px; }
+.acct-head .avatar { --size: 60px; font-size: 21px; }
+.acct-head .who { flex: 1 1 auto; min-width: 0; }
+.acct-head h1 { font-size: clamp(30px, 3.4vw, 44px); }
+.acct-head p { color: var(--muted); font-size: 13.5px; margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-tabs { flex: none; }
+.acct-tabs .count { margin-left: 2px; }
+
+.acct-body { display: grid; gap: 28px; }
+
+/* The membership: the page's one lit card. */
+.acct-plan {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   display: grid;
-  gap: 22px;
+  gap: 18px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: var(--r-lg);
   background:
-    radial-gradient(80% 90% at 100% 0%, rgba(107, 200, 217, 0.16), transparent 70%),
-    radial-gradient(60% 80% at 0% 100%, rgba(74, 174, 203, 0.12), transparent 70%),
+    radial-gradient(70% 120% at 100% 0%, rgba(107, 200, 217, 0.17), transparent 70%),
+    radial-gradient(60% 90% at 0% 110%, rgba(48, 140, 177, 0.14), transparent 70%),
     linear-gradient(180deg, #10171c, #0c1216);
-  box-shadow: inset 0 0 0 1px rgba(166, 226, 228, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(166, 226, 228, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.membership-card .mark-bg { position: absolute; right: -24px; bottom: -40px; width: 150px; opacity: 0.12; z-index: -1; transform: rotate(-10deg); }
-.membership-card .plan-line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.membership-card .plan-line strong { font-size: 40px; font-weight: 580; letter-spacing: -0.045em; line-height: 1; }
-.membership-card .plan-line span { color: var(--muted); }
-.membership-card .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
-.membership-card .facts div { display: grid; gap: 3px; }
-.membership-card .facts dt { font-size: 12.5px; color: var(--muted); }
-.membership-card .facts dd { font-size: 15px; font-weight: 520; font-variant-numeric: tabular-nums; }
-.membership-card .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r); font-size: 13.5px; background: rgba(255, 154, 118, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 154, 118, 0.25); color: #ffd8c9; }
-.notice svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
-@media (max-width: 560px) { .membership-card .facts { grid-template-columns: 1fr 1fr; } }
+.acct-plan.is-free { background: radial-gradient(70% 120% at 100% 0%, rgba(107, 200, 217, 0.12), transparent 70%), var(--panel); box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 rgba(255, 255, 255, 0.025); }
+.acct-plan .mark-bg { position: absolute; right: -18px; bottom: -46px; width: 132px; opacity: 0.1; z-index: -1; transform: rotate(-10deg); pointer-events: none; }
+.acct-plan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.acct-plan-main { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; }
+.acct-plan-name { display: flex; align-items: center; gap: 10px; font-size: clamp(30px, 3vw, 38px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.acct-plan-name .pro-gem { width: 24px; height: 24px; }
+.acct-plan-sub { margin-top: 10px; color: var(--text-2); font-size: 14px; font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.acct-plan-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.acct-plan .notice { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border-radius: var(--r); font-size: 13.5px; background: rgba(166, 226, 228, 0.07); box-shadow: inset 0 0 0 1px rgba(166, 226, 228, 0.16); color: var(--text-2); }
+.acct-plan .notice svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--ice); }
 
-.pm { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
-.pm .cardmark { width: 48px; height: 32px; border-radius: 6px; display: grid; place-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: #fff; background: linear-gradient(135deg, #164a70, #25779f); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15); }
-.pm strong { font-weight: 540; font-size: 14.5px; font-variant-numeric: tabular-nums; }
-.pm span { display: block; font-size: 13px; color: var(--muted); }
-.pm .btn { margin-left: auto; }
+/* Grouped rows. */
+.set-group h2 { font-size: 12.5px; font-weight: 540; color: var(--muted); margin: 0 0 10px 4px; }
+.set-list { display: grid; padding: 0 18px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; padding: 12px 0; }
+.set-row + .set-row { border-top: 1px solid var(--line); }
+.set-row .t { display: grid; gap: 2px; min-width: 0; }
+.set-row strong { font-size: 14px; font-weight: 540; }
+.set-row span { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.set-row .btn { flex: none; }
 
-.rows { display: grid; margin-top: 14px; }
-.rows .r { display: grid; grid-template-columns: 1fr auto auto auto; gap: 18px; align-items: center; padding: 11px 14px; font-size: 13.5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.rows .r .st { font-size: 11.5px; font-weight: 600; color: var(--mint); }
-.rows .r a { color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
-.rows .r a:hover { color: var(--text); }
-.rows .r a svg { width: 15px; height: 15px; }
+/* Saved designs: a category filter, then three cards a row. */
+.saved { display: grid; gap: 18px; }
+.saved-bar { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.saved-bar::-webkit-scrollbar { display: none; }
+.saved-kinds { flex: none; }
+.saved-kinds .count { margin-left: 2px; }
+.acct .grid { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 14px; }
+@media (max-width: 900px) { .acct .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.acct .empty { padding: 64px 20px; }
 
-.seat { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
-.seat .avatar { --size: 30px; font-size: 11.5px; }
-.seat .who { display: grid; }
-.seat .who span { font-size: 12.5px; color: var(--muted); }
-.seat .role { margin-left: auto; }
-.invite { display: flex; gap: 8px; margin-top: 14px; }
-.invite .input { height: 42px; }
+/* Invoices, in their dialog. */
+.invoices { display: grid; }
+.invoices .r { display: grid; grid-template-columns: 1fr auto auto; gap: 18px; align-items: center; padding: 12px 0; font-size: 13.5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.invoices .r + .r { border-top: 1px solid var(--line); }
+.invoices .r a { color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.invoices .r a:hover { color: var(--text); }
+.invoices .r a svg { width: 15px; height: 15px; }
 
-.upsell { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; }
-@media (max-width: 700px) { .upsell { grid-template-columns: 1fr; } }
-
-.activity { display: grid; }
-.activity .a { display: grid; grid-template-columns: 88px 1fr auto; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
-.activity .a:first-child { border-top: 0; }
-.activity img { width: 88px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; }
-.activity strong { font-weight: 560; font-size: 14.5px; }
-.activity span { display: block; font-size: 13px; color: var(--muted); }
-
-.settings { display: grid; gap: 16px; max-width: 720px; }
-.settings form { display: grid; gap: 14px; }
-.settings .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 560px) { .settings .two { grid-template-columns: 1fr; } }
-.settings .actions { display: flex; justify-content: flex-end; gap: 8px; }
-.danger { box-shadow: inset 0 0 0 1px rgba(255, 107, 125, 0.22); }
+@media (max-width: 640px) {
+  .acct-head { gap: 14px; }
+  .acct-head .avatar { --size: 48px; font-size: 17px; }
+  .acct-tabs { width: 100%; }
+  .acct-tabs button { flex: 1; }
+  .acct-plan-actions { width: 100%; }
+  .acct-plan-actions .btn { flex: 1; }
+  .set-list { padding: 0 14px; }
+  .acct .grid { grid-template-columns: 1fr; }
+  /* The category row scrolls sideways to the screen edge, fading out. */
+  .saved-bar { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter) 32px; mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+}
 
 .gate { max-width: 520px; margin: clamp(40px, 8vw, 100px) auto 0; text-align: center; display: grid; justify-items: center; gap: 14px; padding: 40px 28px; }
 .gate .logo-glass { width: 56px; margin-bottom: 8px; filter: drop-shadow(0 12px 30px rgba(48, 140, 177, 0.5)); }

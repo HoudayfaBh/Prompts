@@ -1,29 +1,27 @@
-// Account: membership and billing, saved designs, activity, settings.
+// Account: one calm column. Who you are, your membership, then grouped rows
+// (billing, profile, sign out). Every change opens a small dialog, so the
+// page stays short. Saved designs are the second view (#saved).
 import * as api from '../api';
-import { card } from '../card';
-import { bySlug, coverUrl, formatDate, root, type Design } from '../catalog';
+import { card, frostGem } from '../card';
+import { bySlug, catalog, formatDate, root, type Design } from '../catalog';
 import { money, plans, terms } from '../plans';
-import { activity, initials, isPro, planName, savedList, session, type Session } from '../session';
-import { initShell, useDesign } from '../shell';
+import { initials, isPro, savedList, session, type Session } from '../session';
+import { initShell } from '../shell';
 import { $, busy, el, esc, icon, mark, modal, rules, segmented, toast, validate } from '../ui';
 import '../library.css';
 import '../pages.css';
 
 initShell();
 
-type Tab = 'membership' | 'saved' | 'activity' | 'settings';
-const TABS: Record<Tab, string> = { membership: 'Membership', saved: 'Saved', activity: 'Activity', settings: 'Settings' };
+type View = 'account' | 'saved';
 const main = $('[data-account-page]');
 const aura = main.querySelector('.aura')!;
-let tab: Tab = (location.hash.slice(1) as Tab) in TABS ? (location.hash.slice(1) as Tab) : 'membership';
+const viewOf = (hash: string): View => (hash.slice(1) === 'saved' ? 'saved' : 'account');
+let view: View = viewOf(location.hash);
+/** The category the saved designs are filtered by ('all' or a type key). */
+let kind = 'all';
 
-const ago = (iso: string) => {
-  const s = (Date.now() - Date.parse(iso)) / 1000;
-  if (s < 60) return 'Just now';
-  if (s < 3600) return `${Math.round(s / 60)} min ago`;
-  if (s < 86400) return `${Math.round(s / 3600)} h ago`;
-  return formatDate(iso.slice(0, 10));
-};
+const firstName = (s: Session) => s.name.trim().split(/\s+/)[0] || 'there';
 
 function invoices(s: Session) {
   if (!s.subscribed || !s.term) return [];
@@ -38,115 +36,104 @@ function invoices(s: Session) {
   return out;
 }
 
+const row = (title: string, value: string, button: string) =>
+  `<div class="set-row"><div class="t"><strong>${title}</strong><span>${value}</span></div>${button}</div>`;
+
 function render() {
   const s = session();
   if (!s) {
     main.replaceChildren(aura, el(`<section class="panel gate">
       <img class="logo-glass" src="${root}brand/logo-glass.png" alt="">
-      <h1 class="display h2">Your account lives here</h1>
-      <p class="muted">Sign in to see your membership, the designs you've saved and everything you've copied.</p>
+      <h1 class="display h2">Your <em>account</em></h1>
+      <p class="muted">Sign in to manage your membership and see the designs you've saved.</p>
       <div class="actions"><a class="btn btn-primary btn-lg" href="${root}signin/?next=account"><span>Sign in</span></a><a class="btn btn-glass btn-lg" href="${root}signup/?next=account">Create an account</a></div>
     </section>`));
     return;
   }
-  main.replaceChildren(aura, el(`<div>
+  const n = savedList().filter((x) => bySlug.has(x)).length;
+  main.replaceChildren(aura, el(`<div class="acct">
     <header class="acct-head">
-      <span class="avatar${isPro() ? ' is-pro' : ''}">${esc(initials(s))}</span>
-      <div>
-        <h1>${esc(s.name)} <span class="badge ${isPro() ? 'badge-pro' : 'badge-quiet'}">${planName(s.plan)}</span></h1>
+      <span class="avatar${isPro() ? ' is-pro' : ''}" aria-hidden="true">${esc(initials(s))}</span>
+      <div class="who">
+        <h1 class="display">Hi, <em>${esc(firstName(s))}</em></h1>
         <p>${esc(s.email)} · Member since ${formatDate(s.since)}</p>
       </div>
+      <div class="segmented acct-tabs" role="tablist" aria-label="Account">
+        <button type="button" role="tab" data-view="account" aria-selected="${view === 'account'}">Account</button>
+        <button type="button" role="tab" data-view="saved" aria-selected="${view === 'saved'}">Saved${n ? ` <span class="count">${n}</span>` : ''}</button>
+      </div>
     </header>
-    <div class="segmented acct-tabs" role="tablist" aria-label="Account">
-      ${(Object.keys(TABS) as Tab[]).map((t) => `<button type="button" role="tab" data-tab="${t}" aria-selected="${t === tab}">${TABS[t]}</button>`).join('')}
-    </div>
-    <div data-pane></div>
+    <div class="acct-body" data-body></div>
   </div>`));
   const seg = $('.acct-tabs', main);
   const place = segmented(seg);
   seg.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]');
-    if (!b) return;
-    tab = b.dataset.tab as Tab;
-    history.replaceState(null, '', `#${tab}`);
-    seg.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-view]');
+    if (!b || b.dataset.view === view) return;
+    view = b.dataset.view as View;
+    history.replaceState(null, '', view === 'saved' ? '#saved' : location.pathname + location.search);
+    seg.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     place();
-    pane();
+    body();
   });
-  pane();
+  body();
 }
 
-function pane() {
+function body() {
   const s = session()!;
-  const box = $('[data-pane]', main);
-  if (tab === 'membership') box.replaceChildren(membership(s));
-  if (tab === 'saved') box.replaceChildren(saved());
-  if (tab === 'activity') box.replaceChildren(activityPane());
-  if (tab === 'settings') box.replaceChildren(settings(s));
+  $('[data-body]', main).replaceChildren(...(view === 'saved' ? [saved()] : account(s)));
 }
 
-/* ---------- Membership ---------- */
+/* ---------- Account ---------- */
+
+function account(s: Session) {
+  return [membership(s), ...(isPro() ? [billing(s)] : []), profile(s), leave(s)];
+}
 
 function membership(s: Session) {
   if (!isPro()) {
-    const p = plans.pro;
-    return el(`<div class="acct-grid">
-      <section class="panel box membership-card wide">
-        ${mark('mark-bg')}
-        <div class="upsell">
-          <div>
-            <span class="label">You're on Free</span>
-            <h2 class="display h2" style="margin:12px 0 10px">Open every prompt.</h2>
-            <p class="muted" style="max-width:46ch">Premium opens the prompt and full source code of every design in the library, for 3 months from ${money(terms.quarter.price)}, or for good from ${money(terms.life.price)}.</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary btn-lg" href="${root}checkout/?term=life"><span>Upgrade to Premium</span></a><a class="btn btn-glass btn-lg" href="${root}pricing/">Compare plans</a></div>
+    const node = el(`<section class="acct-plan is-free" aria-label="Membership">
+      <div class="acct-plan-top"><span class="label">Membership</span></div>
+      <div class="acct-plan-main">
+        <div>
+          <div class="acct-plan-name">Free</div>
+          <p class="acct-plan-sub">Prompt and code of the free designs. Premium opens every one, from ${money(terms.quarter.price)}.</p>
         </div>
-        <ul class="ticks" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding-top:20px;border-top:1px solid var(--line)">${p.features.map((f) => `<li>${icon.check}<span>${esc(f)}</span></li>`).join('')}</ul>
-      </section>
-      <section class="panel box"><h2>What Free includes</h2><ul class="ticks" style="margin-top:14px">${plans.free.features.map((f) => `<li>${icon.check}<span>${esc(f)}</span></li>`).join('')}</ul></section>
-      <section class="panel box"><h2>Free designs</h2><p class="muted">Their prompt and code are already yours.</p><a class="btn btn-glass btn-sm" style="margin-top:16px" href="${root}?access=free">See free designs</a></section>
-    </div>`);
+        <div class="acct-plan-actions">
+          <a class="btn btn-primary" href="${root}checkout/?term=life"><span>Upgrade to Premium</span></a>
+          <a class="btn btn-quiet" href="${root}pricing/">Compare plans</a>
+        </div>
+      </div>
+    </section>`);
+    return node;
   }
   const p = plans[s.plan];
   const t = terms[s.term ?? 'year'];
   const life = t.id === 'life';
   const ending = !!s.cancelAt;
-  const node = el(`<div class="acct-grid">
-    <section class="panel box membership-card">
-      ${mark('mark-bg')}
-      <div class="row-between"><span class="label">Your plan</span>${ending ? '<span class="badge badge-ending">Ending</span>' : '<span class="badge badge-live">Active</span>'}</div>
-      <div class="plan-line"><strong>${p.name}</strong><span>${life ? `Lifetime · paid ${money(t.price)} once` : `${money(t.price)} ${t.id === 'year' ? 'a year' : 'every 3 months'}`}</span></div>
-      ${ending ? `<div class="notice">${icon.lock}<span>Your plan ends on ${formatDate(s.cancelAt!)}. Until then, everything stays open.</span></div>` : ''}
-      <dl class="facts">
-        <div><dt>Term</dt><dd>${esc(t.name)}</dd></div>
-        <div><dt>${ending ? 'Ends' : 'Renews'}</dt><dd>${life ? 'Never' : s.renews ? formatDate(ending ? s.cancelAt! : s.renews) : '—'}</dd></div>
-        <div><dt>Since</dt><dd>${s.subscribed ? formatDate(s.subscribed) : '—'}</dd></div>
-      </dl>
-      <div class="actions">
-        ${life ? `<a class="btn btn-glass" href="${root}">Explore the library</a>`
-          : ending ? '<button class="btn btn-primary" type="button" data-resume><span>Keep my plan</span></button>' : `<a class="btn btn-glass" href="${root}pricing/">Change plan</a>`}
-        ${life || ending ? '' : '<button class="btn btn-quiet" type="button" data-cancel>Cancel plan</button>'}
+  const price = life ? `${money(t.price)}, paid once` : `${money(t.price)} ${t.id === 'year' ? 'a year' : 'every 3 months'}`;
+  const when = life ? 'Never renews' : ending ? `Ends ${formatDate(s.cancelAt!)}` : s.renews ? `Renews ${formatDate(s.renews)}` : '';
+  const node = el(`<section class="acct-plan" aria-label="Membership">
+    ${mark('mark-bg')}
+    <div class="acct-plan-top"><span class="label">Membership</span>${ending ? '<span class="badge badge-ending">Ending</span>' : '<span class="badge badge-live">Active</span>'}</div>
+    <div class="acct-plan-main">
+      <div>
+        <div class="acct-plan-name">${frostGem()}${p.name}</div>
+        <p class="acct-plan-sub">${esc(t.name)} · ${price}${when ? ` · ${when}` : ''}</p>
       </div>
-    </section>
-    <section class="panel box">
-      <h2>Payment method</h2>
-      <p class="muted">${life ? 'Used for your one payment.' : 'Charged on each renewal.'}</p>
-      <div class="pm">
-        <span class="cardmark">${esc((s.card?.brand ?? 'Card').toUpperCase().slice(0, 4))}</span>
-        <div><strong>${s.card?.last4 ? `•••• ${esc(s.card.last4)}` : esc(s.card?.brand ?? 'Card')}</strong><span>${s.card?.exp ? `Expires ${esc(s.card.exp)}` : 'Wallet'}</span></div>
-        <button class="btn btn-glass btn-sm" type="button" data-card>Update</button>
+      <div class="acct-plan-actions">
+        ${life ? '' : ending
+          ? '<button class="btn btn-primary" type="button" data-resume><span>Keep my plan</span></button>'
+          : `<a class="btn btn-glass" href="${root}pricing/">Change plan</a><button class="btn btn-quiet" type="button" data-cancel>Cancel plan</button>`}
       </div>
-    </section>
-    <section class="panel box wide">
-      <h2>Invoices</h2>
-      <div class="rows">${invoices(s).map((i) => `<div class="r"><span>${formatDate(i.date)}</span><span>${money(i.amount)}</span><span class="st">Paid</span><a href="#" data-invoice>${icon.download}PDF</a></div>`).join('') || '<p class="muted" style="padding-top:12px">No invoices yet.</p>'}</div>
-    </section>
-  </div>`);
+    </div>
+    ${ending ? `<div class="notice">${icon.lock}<span>Everything stays open until ${formatDate(s.cancelAt!)}.</span></div>` : ''}
+  </section>`);
 
   node.querySelector('[data-cancel]')?.addEventListener('click', () => {
     const m = modal(`
       <h2>Cancel ${p.name}?</h2>
-      <p class="sub">You'll keep everything ${p.name} opens until ${formatDate(s.renews!)}. After that, prompts and code of Premium designs lock again; your saved designs stay.</p>
+      <p class="sub">You keep everything ${p.name} opens until ${formatDate(s.renews!)}. After that, prompts and code of Premium designs lock again; your saved designs stay.</p>
       <div style="display:grid;gap:10px">
         <button class="btn btn-light btn-lg btn-block" type="button" data-close>Keep ${p.name}</button>
         <button class="btn btn-danger btn-lg btn-block" type="button" data-confirm>Cancel at period end</button>
@@ -161,9 +148,102 @@ function membership(s: Session) {
     await busy(e.currentTarget as HTMLElement, api.resumeSubscription());
     toast(`${p.name} will renew as usual`);
   });
-  node.querySelector('[data-card]')?.addEventListener('click', () => updateCard());
-  node.querySelectorAll('[data-invoice]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast('Invoices download once billing is connected', icon.download); }));
   return node;
+}
+
+function billing(s: Session) {
+  const life = s.term === 'life';
+  const list = invoices(s);
+  const last = list[0];
+  const cardLine = s.card?.last4 ? `${esc(s.card.brand)} ending ${esc(s.card.last4)}${s.card.exp ? ` · Expires ${esc(s.card.exp)}` : ''}` : esc(s.card?.brand ?? 'Wallet');
+  const node = el(`<section class="set-group">
+    <h2>Billing</h2>
+    <div class="set-list panel">
+      ${life ? '' : row('Payment method', cardLine, '<button class="btn btn-glass btn-sm" type="button" data-card>Update</button>')}
+      ${row('Invoices', last ? `Last paid ${formatDate(last.date)} · ${money(last.amount)}` : 'None yet', last ? '<button class="btn btn-glass btn-sm" type="button" data-invoices>View</button>' : '')}
+    </div>
+  </section>`);
+  node.querySelector('[data-card]')?.addEventListener('click', () => updateCard());
+  node.querySelector('[data-invoices]')?.addEventListener('click', () => {
+    const m = modal(`
+      <h2>Invoices</h2>
+      <p class="sub">Every payment for your membership.</p>
+      <div class="invoices">${list.map((i) => `<div class="r"><span>${formatDate(i.date)}</span><span>${money(i.amount)}</span><a href="#" data-pdf>${icon.download}PDF</a></div>`).join('')}</div>`, { label: 'Invoices' });
+    m.box.querySelectorAll('[data-pdf]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast('Invoices download once billing is connected', icon.download); }));
+  });
+  return node;
+}
+
+function profile(s: Session) {
+  const node = el(`<section class="set-group">
+    <h2>Profile</h2>
+    <div class="set-list panel">
+      ${row('Name', esc(s.name), '<button class="btn btn-glass btn-sm" type="button" data-edit="name">Edit</button>')}
+      ${row('Email', esc(s.email), '<button class="btn btn-glass btn-sm" type="button" data-edit="email">Edit</button>')}
+      ${row('Password', 'Used to sign in with your email', '<button class="btn btn-glass btn-sm" type="button" data-password>Change</button>')}
+    </div>
+  </section>`);
+  node.querySelectorAll<HTMLElement>('[data-edit]').forEach((b) => b.addEventListener('click', () => editField(b.dataset.edit as 'name' | 'email', s)));
+  node.querySelector('[data-password]')!.addEventListener('click', () => changePassword());
+  return node;
+}
+
+function leave(s: Session) {
+  const locked = isPro() && !s.cancelAt && s.term !== 'life';
+  const node = el(`<section class="set-group">
+    <div class="set-list panel">
+      ${row('Sign out', 'On this device', '<button class="btn btn-glass btn-sm" type="button" data-signout>Sign out</button>')}
+      ${row('Delete account', locked ? 'Cancel your plan first' : 'Removes your account and saved designs', `<button class="btn btn-danger btn-sm" type="button" data-delete${locked ? ' disabled' : ''}>Delete</button>`)}
+    </div>
+  </section>`);
+  node.querySelector('[data-signout]')!.addEventListener('click', async (e) => {
+    await busy(e.currentTarget as HTMLElement, api.signOut());
+    location.href = root;
+  });
+  node.querySelector('[data-delete]')!.addEventListener('click', () => deleteAccount());
+  return node;
+}
+
+/* ---------- Dialogs ---------- */
+
+function editField(which: 'name' | 'email', s: Session) {
+  const name = which === 'name';
+  const m = modal(`
+    <h2>${name ? 'Your name' : 'Your email'}</h2>
+    <p class="sub">${name ? 'Shown on your account and invoices.' : 'Where receipts go, and what you sign in with.'}</p>
+    <form class="form-stack" novalidate>
+      <div class="field"><label for="e-v">${name ? 'Name' : 'Email'}</label><input class="input" id="e-v" name="v" ${name ? 'autocomplete="name"' : 'type="email" autocomplete="email"'} value="${esc(name ? s.name : s.email)}"></div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit"><span>Save</span></button>
+    </form>`, { label: name ? 'Edit name' : 'Edit email' });
+  m.box.querySelector('form')!.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target as HTMLFormElement;
+    const v = validate(f, { v: name ? rules.required('Name') : rules.email });
+    if (!v) return;
+    await busy(f.querySelector<HTMLElement>('[type=submit]'), api.updateProfile(name ? { name: v.v } : { email: v.v }));
+    m.close();
+    toast(name ? 'Name saved' : 'Email saved');
+  });
+}
+
+function changePassword() {
+  const m = modal(`
+    <h2>Change password</h2>
+    <p class="sub">Use at least 8 characters.</p>
+    <form class="form-stack" novalidate>
+      <div class="field"><label for="p-cur">Current password</label><input class="input" id="p-cur" name="current" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="p-new">New password</label><input class="input" id="p-new" name="next" type="password" autocomplete="new-password"></div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit"><span>Update password</span></button>
+    </form>`, { label: 'Change password' });
+  m.box.querySelector('form')!.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target as HTMLFormElement;
+    const v = validate(f, { current: rules.required('Current password'), next: rules.password });
+    if (!v) return;
+    await busy(f.querySelector<HTMLElement>('[type=submit]'), api.changePassword(v.current, v.next));
+    m.close();
+    toast('Password updated');
+  });
 }
 
 function updateCard() {
@@ -198,126 +278,73 @@ function updateCard() {
   });
 }
 
+function deleteAccount() {
+  const m = modal(`
+    <h2>Delete your account?</h2>
+    <p class="sub">Your account and saved designs are removed for good. Type <strong style="color:var(--text)">DELETE</strong> to confirm.</p>
+    <form class="form-stack" novalidate>
+      <div class="field"><input class="input" name="confirm" autocomplete="off" aria-label="Type DELETE to confirm"></div>
+      <button class="btn btn-danger btn-lg btn-block" type="submit">Delete account</button>
+    </form>`, { label: 'Delete account' });
+  m.box.querySelector('form')!.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target as HTMLFormElement;
+    const v = validate(f, { confirm: (x) => (x === 'DELETE' ? null : 'Type DELETE in capitals.') });
+    if (!v) return;
+    await busy(f.querySelector<HTMLElement>('[type=submit]'), api.deleteAccount());
+    m.close();
+    location.href = root;
+  });
+}
+
 /* ---------- Saved ---------- */
 
 function saved() {
   const list = savedList().map((slug) => bySlug.get(slug)).filter(Boolean) as Design[];
   if (!list.length) {
-    return el(`<div class="empty panel" style="padding:70px 20px">
+    return el(`<div class="empty panel">
       <span class="orb" aria-hidden="true"></span>
       <h3>Nothing saved yet</h3>
-      <p>Tap the heart on any design and it gathers here, on every device you sign in on.</p>
+      <p>Tap the heart on any design and it gathers here.</p>
       <a class="btn btn-glass" href="${root}">Browse the library</a>
     </div>`);
   }
-  const ul = el('<ul class="grid" style="margin-top:0"></ul>');
-  ul.append(...list.map((d) => card(d)));
-  return ul;
-}
-
-addEventListener('pi:saved', () => { if (tab === 'saved' && session()) pane(); });
-
-/* ---------- Activity ---------- */
-
-function activityPane() {
-  const list = activity().filter((a) => bySlug.has(a.slug));
-  if (!list.length) {
-    return el(`<div class="empty panel" style="padding:70px 20px">
-      <span class="orb" aria-hidden="true"></span>
-      <h3>No activity yet</h3>
-      <p>Prompts you copy and code you download are listed here, so you can find them again.</p>
-      <a class="btn btn-glass" href="${root}">Browse the library</a>
-    </div>`);
-  }
-  const node = el(`<section class="panel box"><div class="activity">${list.map((a) => {
-    const d = bySlug.get(a.slug)!;
-    return `<div class="a">
-      <a href="${root}?d=${d.slug}"><img src="${coverUrl(d)}" alt=""></a>
-      <div><strong>${esc(d.name)}</strong><span>${a.kind === 'prompt' ? 'Copied the prompt' : 'Downloaded the code'} · ${ago(a.at)}</span></div>
-      <button class="btn btn-glass btn-sm" type="button" data-again="${a.slug}:${a.kind}">${a.kind === 'prompt' ? `${icon.copy}<span>Copy again</span>` : `${icon.download}<span>Download</span>`}</button>
-    </div>`;
-  }).join('')}</div></section>`);
-  node.addEventListener('click', async (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-again]');
-    if (!b) return;
-    const [slug, kind] = b.dataset.again!.split(':');
-    await useDesign(bySlug.get(slug)!, kind as 'prompt' | 'code', b);
-  });
-  return node;
-}
-
-/* ---------- Settings ---------- */
-
-function settings(s: Session) {
-  const node = el(`<div class="settings">
-    <section class="panel box">
-      <h2>Profile</h2>
-      <form data-profile novalidate style="margin-top:16px">
-        <div class="two">
-          <div class="field"><label for="s-name">Name</label><input class="input" id="s-name" name="name" value="${esc(s.name)}" autocomplete="name"></div>
-          <div class="field"><label for="s-email">Email</label><input class="input" id="s-email" name="email" type="email" value="${esc(s.email)}" autocomplete="email"></div>
-        </div>
-        <div class="actions"><button class="btn btn-light" type="submit">Save changes</button></div>
-      </form>
-    </section>
-    <section class="panel box">
-      <h2>Password</h2>
-      <form data-password novalidate style="margin-top:16px">
-        <div class="two">
-          <div class="field"><label for="s-cur">Current password</label><input class="input" id="s-cur" name="current" type="password" autocomplete="current-password"></div>
-          <div class="field"><label for="s-new">New password</label><input class="input" id="s-new" name="next" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
-        </div>
-        <div class="actions"><button class="btn btn-light" type="submit">Update password</button></div>
-      </form>
-    </section>
-    <section class="panel box danger">
-      <div class="row-between">
-        <div><h2>Delete account</h2><p class="muted">Removes your account, saved designs and activity. ${isPro() ? 'Cancel your plan first.' : 'This can’t be undone.'}</p></div>
-        <button class="btn btn-danger" type="button" data-delete ${isPro() && !s.cancelAt ? 'disabled' : ''}>Delete account</button>
+  // Only the categories something was saved in, in the library's order.
+  const kinds = Object.keys(catalog.types).filter((t) => list.some((d) => d.type === t));
+  if (!kinds.includes(kind)) kind = 'all';
+  const count = (k: string) => (k === 'all' ? list.length : list.filter((d) => d.type === k).length);
+  const node = el(`<div class="saved">
+    <div class="saved-bar">
+      <div class="segmented saved-kinds" role="group" aria-label="Category">
+        ${['all', ...kinds].map((k) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${k === 'all' ? 'All' : esc(catalog.types[k])} <span class="count">${count(k)}</span></button>`).join('')}
       </div>
-    </section>
+    </div>
+    <ul class="grid"></ul>
   </div>`);
-  node.querySelector('[data-profile]')!.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = e.target as HTMLFormElement;
-    const v = validate(f, { name: rules.required('Name'), email: rules.email });
-    if (!v) return;
-    await busy(f.querySelector<HTMLElement>('[type=submit]'), api.updateProfile(v));
-    toast('Profile saved');
-  });
-  node.querySelector('[data-password]')!.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = e.target as HTMLFormElement;
-    const v = validate(f, { current: rules.required('Current password'), next: rules.password });
-    if (!v) return;
-    await busy(f.querySelector<HTMLElement>('[type=submit]'), api.changePassword(v.current, v.next));
-    f.reset();
-    toast('Password updated');
-  });
-  node.querySelector('[data-delete]')!.addEventListener('click', () => {
-    const m = modal(`
-      <h2>Delete your account?</h2>
-      <p class="sub">Your account, saved designs and activity are removed for good. Type <strong style="color:var(--text)">DELETE</strong> to confirm.</p>
-      <form class="form-stack" novalidate>
-        <div class="field"><input class="input" name="confirm" autocomplete="off" aria-label="Type DELETE to confirm"></div>
-        <button class="btn btn-danger btn-lg btn-block" type="submit">Delete account</button>
-      </form>`, { label: 'Delete account' });
-    m.box.querySelector('form')!.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const f = e.target as HTMLFormElement;
-      const v = validate(f, { confirm: (x) => (x === 'DELETE' ? null : 'Type DELETE in capitals.') });
-      if (!v) return;
-      await busy(f.querySelector<HTMLElement>('[type=submit]'), api.deleteAccount());
-      m.close();
-      location.href = root;
+  const ul = $('.grid', node);
+  const fill = () => ul.replaceChildren(...list.filter((d) => kind === 'all' || d.type === kind)
+    .map((d) => card(d, { sizes: '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 310px' })));
+  fill();
+  const seg = $('.saved-kinds', node);
+  requestAnimationFrame(() => {
+    const place = segmented(seg);
+    seg.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-kind]');
+      if (!b || b.dataset.kind === kind) return;
+      kind = b.dataset.kind!;
+      seg.querySelectorAll('[data-kind]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      place();
+      fill();
     });
   });
   return node;
 }
 
+addEventListener('pi:saved', () => { if (session()) render(); });
+
 render();
 addEventListener('pi:session', render);
 addEventListener('hashchange', () => {
-  const t = location.hash.slice(1) as Tab;
-  if (t in TABS && t !== tab) { tab = t; render(); }
+  const v = viewOf(location.hash);
+  if (v !== view) { view = v; render(); }
 });

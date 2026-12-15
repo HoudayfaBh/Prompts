@@ -33,15 +33,14 @@ function renderAccount() {
   slot.innerHTML = `
     ${isPro() ? '' : `<a class="btn btn-primary btn-sm hide-sm" href="${root}pricing/">${gem()}<span>Get Premium</span></a>`}
     <div class="account-menu">
-      <button type="button" aria-haspopup="menu" aria-expanded="false" data-avatar>
-        <span class="plan-tag">${planName(s.plan)}</span>
+      <span class="plan-tag">${planName(s.plan)}</span>
+      <button class="avatar-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" data-avatar>
         <span class="avatar${isPro() ? ' is-pro' : ''}">${esc(initials(s))}</span>
       </button>
       <div class="dropdown" role="menu">
         <div class="who"><strong>${esc(s.name)}</strong><span>${esc(s.email)}</span></div>
         <a role="menuitem" href="${root}account/">${icon.user}Account</a>
         <a role="menuitem" href="${root}account/#saved">${icon.heart}Saved designs</a>
-        <a role="menuitem" href="${root}account/#membership">${icon.card}Membership</a>
         ${isPro() ? '' : `<a role="menuitem" href="${root}pricing/">${frostGem()}Upgrade to Premium</a>`}
         <hr>
         <button role="menuitem" type="button" data-signout>${icon.logout}Sign out</button>

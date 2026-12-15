@@ -13,7 +13,7 @@ $('[data-offer]').innerHTML = `<span class="pct">−${off(life)}%</span><span>La
 
 function cta(t: TermInfo) {
   const s = session();
-  if (s?.plan === 'pro' && s.term === t.id) return `<a class="btn btn-glass btn-lg btn-block" href="${root}account/#membership">Manage plan</a>`;
+  if (s?.plan === 'pro' && s.term === t.id) return `<a class="btn btn-glass btn-lg btn-block" href="${root}account/">Manage plan</a>`;
   if (s?.term === 'life') return `<a class="btn btn-glass btn-lg btn-block" href="${root}">You have Lifetime</a>`;
   return `<a class="btn ${t.badge ? 'btn-primary' : 'btn-light'} btn-lg btn-block" href="${checkoutUrl(t.id)}"><span>${esc(t.cta)}</span></a>`;
 }

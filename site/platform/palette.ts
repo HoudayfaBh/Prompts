@@ -1,13 +1,18 @@
-// Colour trials, one link each: ?palette=sunset (cream, peach, teal) and
-// ?palette=pastel (blush, lilac, aqua, lime). The meadow still, the fireflies,
-// the headline's lit word, the light buttons and the pricing light take the
-// palette (palettes.css, meadow.ts); the choice rides along on every link
-// inside the site. Without the parameter the site is as it always is.
+// The site's palette. Pastel (blush, lilac, aqua, lime, with white light) is
+// the main one since 2026-12-15: every platform page is written with
+// <html data-palette="pastel"> and the pastel meadow still, so it is there
+// from the first paint. Other palettes, one link each: ?palette=azure (the
+// logo's aqua and cerulean, '' below, the earlier main look) and
+// ?palette=sunset (cream, peach, teal). The meadow still, the fireflies, the
+// headline's lit word, the light buttons and the pricing light take the
+// palette (palettes.css, meadow.ts); an asked-for palette rides along on
+// every link inside the site.
 export type Palette = '' | 'sunset' | 'pastel';
 
+const MAIN: Palette = 'pastel';
 const NAMES: Palette[] = ['sunset', 'pastel'];
-const asked = new URLSearchParams(location.search).get('palette') as Palette;
-export const palette: Palette = NAMES.includes(asked) ? asked : '';
+const asked = new URLSearchParams(location.search).get('palette');
+export const palette: Palette = asked === 'azure' ? '' : NAMES.includes(asked as Palette) ? (asked as Palette) : MAIN;
 
 /** The meadow still for the palette in use. */
 export const meadowFile = () => (palette ? `meadow-${palette}.webp` : 'meadow.webp');
@@ -20,9 +25,10 @@ export const fireflyTint = (): [number[], number[], number[]] => {
 };
 
 export function initPalette() {
-  if (!palette) return;
   const html = document.documentElement;
-  html.dataset.palette = palette;
+  if (palette) html.dataset.palette = palette; else delete html.dataset.palette;
+  // The main palette is already in the page; only an asked-for one needs more.
+  if (!asked || palette === MAIN) return;
   // The banner stills from the first paint.
   const still = (root: string) => `url(${root}banners/${meadowFile()})`;
   const root = html.dataset.root || './';
@@ -33,8 +39,8 @@ export function initPalette() {
     const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
     if (!a || a.origin !== location.origin || a.target === '_blank') return;
     const u = new URL(a.href);
-    if (u.searchParams.get('palette') === palette) return;
-    u.searchParams.set('palette', palette);
+    if (u.searchParams.get('palette') === asked) return;
+    u.searchParams.set('palette', asked);
     a.href = u.toString();
   };
   for (const ev of ['pointerdown', 'focusin', 'click', 'auxclick']) document.addEventListener(ev, keep, true);
