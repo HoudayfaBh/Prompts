@@ -108,11 +108,15 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
   try {
     files.push(file('source-code', sourceZip(slug, zipDir)));
   } catch (err) {
-    problems.push(err.code === 'ENOENT' && /spawn/.test(err.syscall)
+    const spawned = /spawn/.test(err.syscall ?? '');
+    const refused = ['EPERM', 'EACCES', 'EROFS'].includes(err.code);
+    problems.push(spawned && err.code === 'ENOENT'
       ? 'The Source code could not be zipped: the zip command was not found. It comes with macOS; elsewhere, install zip.'
-      : ['EPERM', 'EACCES', 'EROFS'].includes(err.code)
-        ? 'The Source code could not be zipped: writing in node_modules/.cache was refused. The kit needs to write in this repository; in a sandbox (such as Codex\'s), allow writing here and network access for this command.'
-        : `The Source code could not be zipped: ${err.message.split('\n')[0]}`);
+      : spawned && refused
+        ? `The Source code could not be zipped: running the zip command was refused (${err.code}). In a sandbox (such as Codex's), allow this command to run zip, write in this repository and use the network.`
+        : refused
+          ? `The Source code could not be zipped: writing in node_modules/.cache was refused (${err.code}). In a sandbox (such as Codex's), allow this command to write in this repository and use the network.`
+          : `The Source code could not be zipped: ${err.message.split('\n')[0]}`);
   }
 
   const plates = backgrounds().filter((b) => b.design === slug).map((b) => {
