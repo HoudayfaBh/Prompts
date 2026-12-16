@@ -20,4 +20,13 @@ Sending a design again is safe: a Draft is replaced, and a published design gets
 
 The site's address and the Publishing key are in `.env.promptinspo` (`PROMPTINSPO_SITE`, `PROMPTINSPO_KEY`), which git ignores. Leave the key out of everything you print, write or commit. If the kit says the file or the key is missing or refused, say so; an Admin makes a new key in Promptinspo's admin, at `/admin/keys`.
 
+## Adding a Prompt or a Preview video to a design
+
+The kit always sends the whole design, so to add or change one part, put it in its place and publish the design again:
+
+- **A Prompt** ("add this prompt to pigment", "here is the prompt for pigment"): write the Prompt the user gives into `catalog/prompts/<slug>.md`, replacing what is there (often the "Prompt coming soon" placeholder), then run `node scripts/publish.mjs <slug>`. Promptinspo publishes a design only with a real Prompt of 1,280 characters or more.
+- **A Preview video** ("add this video to pigment"): copy it to `site/public/previews/<slug>.mp4` (MP4, at most 25 MB), then publish. Optional, beside it: `<slug>.webm`, the same clip as WebM, sent only with the MP4; and `<slug>.webp`, the picture shown before the video plays (without it, the Cover is used).
+
+Keep the video in the repository: a design sent without its video loses the Preview on Promptinspo.
+
 The kit's tests: `npm test`.
