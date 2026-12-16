@@ -132,12 +132,14 @@ test('a design in order has no problems', () => {
   assert.deepEqual(check(fine()).problems, []);
 });
 
-test('a description over 400 characters is a problem that says where to shorten it', () => {
+test('a description of 700 characters is fine; over that, a problem that says where to shorten it', () => {
   const design = fine();
-  design.details.description = 'x'.repeat(401);
+  design.details.description = 'x'.repeat(700);
+  assert.deepEqual(check(design).problems, []);
+  design.details.description = 'x'.repeat(701);
   const [problem] = check(design).problems;
-  assert.match(problem, /401 characters/);
-  assert.match(problem, /at most 400/);
+  assert.match(problem, /701 characters/);
+  assert.match(problem, /at most 700/);
   assert.match(problem, /site\/demo\/index\.html/);
 });
 

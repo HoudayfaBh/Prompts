@@ -151,8 +151,8 @@ export function check(design) {
   if (d.name.length < 1 || d.name.length > 80) {
     problems.push(`The name "${d.name}" is ${d.name.length} characters; Promptinspo takes 1 to 80. It is the <title> of ${page}, up to " — ".`);
   }
-  if (d.description.length > 400) {
-    problems.push(`The description is ${d.description.length} characters; Promptinspo takes at most 400. Shorten <meta name="description"> in ${page}.`);
+  if (d.description.length > 700) {
+    problems.push(`The description is ${d.description.length} characters; Promptinspo takes at most 700. Shorten <meta name="description"> in ${page}.`);
   }
   if (!/^#[0-9a-f]{6}$/.test(d.themeColor)) {
     problems.push(`The theme colour "${d.themeColor}" is not a colour like #1d2c7a. Fix <meta name="theme-color"> in ${page}.`);
