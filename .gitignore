@@ -14,3 +14,6 @@ dist/
 /art/*/sound/*.mp3
 /art/solitude/unused/
 /art/singularity/v1/
+
+# Reference videos and images the designs are based on: kept locally, never shipped.
+/inspiration/
