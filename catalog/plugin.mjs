@@ -71,9 +71,16 @@ const listed = () => heroes().filter((h) => !cat.hidden.includes(h.slug));
 export function catalog() {
   const today = new Date().toISOString().slice(0, 10);
   const colors = colorData().designs;
+  // Match exact spelling even on case-insensitive Macs. Keep slug-based drops
+  // working alongside the collection named after the websites.
+  const dir = at('site/public/previews');
+  const videos = new Set(existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.mp4')) : []);
   return listed().map((h, i) => {
     const m = cat.designs[h.slug] ?? { type: 'landing', industry: 'culture', styles: [], access: 'pro', rank: 100 + i, added: today };
-    const preview = ['mp4', 'webm'].filter((ext) => existsSync(at(`site/public/previews/${h.slug}.${ext}`)));
+    const title = h.slug === 'lull' ? 'Lull' : h.name.replaceAll('&amp;', '&');
+    const mp4 = [h.slug, title].map((s) => s + '.mp4').find((f) => videos.has(f)) ?? null;
+    const preview = mp4 ? ['mp4'] : [];
+    if (existsSync(at(`site/public/previews/${h.slug}.webm`))) preview.push('webm');
     const promptFile = at(`catalog/prompts/${h.slug}.md`);
     const prompt = existsSync(promptFile) ? readFileSync(promptFile, 'utf8') : '';
     return {
@@ -82,6 +89,7 @@ export function catalog() {
       cover: existsSync(at(`site/public/covers/${h.slug}.webp`)),
       poster: existsSync(at(`site/public/previews/${h.slug}.webp`)) ? `previews/${h.slug}.webp` : null,
       preview,
+      mp4,
       prompt: prompt ? { words: wordCount(prompt), lead: prompt.split('\n').slice(0, 10).join('\n').slice(0, 640) } : null,
       stack: stack(h.slug),
       colors: colors[h.slug] ?? [],

@@ -2,8 +2,7 @@
 // scroll-through video, or its picture until it has one), the prompt and the
 // code. The URL is ?d=<slug>, so a design can be linked to directly.
 //
-// A video is picked up from site/public/previews/<slug>.mp4 or .webm (and a
-// poster from <slug>.webp); it plays muted and loops, like Motion Sites.
+// The catalog resolves the preview filename and optional poster.
 import { card, gem, save } from './card';
 import {
   LIVE_LINKS, ambient, ambientNow, coverUrl, designs as all, formatDate, industryLabel, liveUrl, posterUrl, previewSources, related, root,

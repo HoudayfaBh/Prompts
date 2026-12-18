@@ -4,6 +4,7 @@
 // both widths, the Preview if there is one, the Source code zipped as the
 // library zips it, and its Backgrounds from backgrounds.json.
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { backgrounds, catalog, sourceZip } from '../../catalog/plugin.mjs';
 import * as cat from '../../catalog/designs.mjs';
 import { slugs } from '../../heroes.mjs';
@@ -91,7 +92,7 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
     const path = at(`site/public/covers/${name}`);
     if (existsSync(path)) files.push(pictureFile(role, path));
   }
-  const preview = (ext) => at(`site/public/previews/${slug}.${ext}`);
+  const preview = (ext) => join(at('site/public/previews'), ext === 'mp4' && d.mp4 ? d.mp4 : `${slug}.${ext}`);
   if (existsSync(preview('mp4'))) {
     files.push(file('preview-mp4', preview('mp4')));
     if (existsSync(preview('webm'))) files.push(file('preview-webm', preview('webm')));

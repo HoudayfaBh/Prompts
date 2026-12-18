@@ -18,6 +18,7 @@ export interface Design {
   cover: boolean;
   poster: string | null;
   preview: string[];
+  mp4: string | null;
   prompt: { words: number; lead: string } | null;
   stack: string[];
   colors: string[];
@@ -70,7 +71,10 @@ export const coverUrl = (d: Design, size: 800 | 1600 = 800) =>
   d.cover ? `${root}covers/${d.slug}${size === 800 ? '-800' : ''}.webp` : '';
 export const posterUrl = (d: Design) => (d.poster ? root + d.poster : coverUrl(d, 1600));
 export const coverSrcset = (d: Design) => (d.cover ? `${root}covers/${d.slug}-800.webp 800w, ${root}covers/${d.slug}.webp 1600w` : '');
-export const previewSources = (d: Design) => d.preview.map((ext) => ({ src: `${root}previews/${d.slug}.${ext}`, type: `video/${ext}` }));
+export const previewSources = (d: Design) => d.preview.map((ext) => {
+  const file = ext === 'mp4' && d.mp4 ? d.mp4 : `${d.slug}.${ext}`;
+  return { src: `${root}previews/${encodeURIComponent(file)}`, type: `video/${ext}` };
+});
 export const liveUrl = (d: Design) => `${root}${d.slug}/`;
 /** For now (while the team reviews every design): "Open live" links on cards
  *  and in the viewer. Set to false to take them all away again. */

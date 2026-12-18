@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview speed · Prompt Inspo</title>
+<link rel="icon" href="/brand/favicon.svg">
+<style>
+@font-face{font-family:Familjen;src:url('/fonts/familjen-grotesk.woff2')}
+*{box-sizing:border-box}
+body{margin:0;color:#f4f4f5;background:#101012;font:16px Familjen,system-ui,sans-serif;color-scheme:dark}
+main{width:min(100%,1600px);margin:auto;height:100dvh;padding:14px 24px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
+header,footer,.group,.brand{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between}
+.brand{font-size:19px;letter-spacing:-.6px}
+.brand img{width:26px;height:26px}
+.brand span{color:#99999f;font-size:15px;letter-spacing:-.2px;border-left:1px solid #444;padding-left:12px}
+button,select{font:inherit;cursor:pointer;background:#232326;border:0;border-radius:8px;color:inherit;height:36px;padding:0 12px}
+button:hover,select:hover{background:#36363b}
+select{width:200px}
+button{display:grid;place-items:center}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#rates{background:#232326;border-radius:10px;padding:3px;gap:2px}
+#rates button{height:32px;font-size:15px;color:#c3c3ca;padding:0 10px}
+#rates [aria-pressed=true]{color:#111;background:#e4ffab}
+video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
+footer{gap:15px}
+footer button{padding:0 9px}
+output{font:13px ui-monospace,monospace;white-space:nowrap;color:#c2c2cb}
+#seek{flex:1;min-width:40px;accent-color:#e4ffab;cursor:pointer}
+#status{position:fixed;inset:47% auto auto 50%;transform:translateX(-50%);background:#222;padding:16px;border-radius:8px}
+[hidden]{display:none}
+@media(max-width:1250px){.brand{display:none}}
+@media(max-width:1010px){header{flex-direction:column}.group{justify-content:center}}
+@media(max-width:680px){
+  main{padding:10px;gap:8px;grid-template-columns:minmax(0,1fr)}
+  #design{width:min(200px,calc(100vw - 130px))}
+  #rates{display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,400px)}
+  #rates button{font-size:14px;padding:0 3px}
+  footer{gap:6px}output{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img src="/brand/favicon.svg" alt="">Prompt Inspo <span>Preview speed</span></div>
+  <div class="group">
+    <button id="prev" aria-label="Previous preview"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+    <select id="design" aria-label="Website"></select>
+    <button id="next" aria-label="Next preview"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+  <div id="rates" class="group" role="group" aria-label="Playback speed"></div>
+</header>
+<video muted playsinline loop aria-label="Website preview"></video>
+<div id="status" role="status" hidden></div>
+<footer>
+  <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg></button>
+  <button id="back" aria-label="Replay previous five seconds" title="Back five seconds"><svg viewBox="0 0 24 24"><path d="M4 4v5h5M4 9a9 9 0 1 1 0 7"/><path d="M14 9h-4v3h2a2 2 0 0 1 0 4h-2"/></svg></button>
+  <input type="range" min="0" max="1" value="0" step="any" id="seek" aria-label="Video position">
+  <output>0.0 / 0.0 s</output>
+  <button id="expand" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</footer>
+</main>
+<script type="module">
+import catalog from 'virtual:catalog'
+const $ = s => document.querySelector(s)
+const video = $('video'), select = $('#design'), seek = $('#seek')
+const query = new URLSearchParams(location.search)
+const clips = catalog.designs.filter(d => d.preview.includes('mp4') && !catalog.todo.includes(d.slug))
+const rates = [1, 1.05, 1.10, 1.15, 1.20, 1.25, 1.35, 1.50, 1.75, 2]
+let rate = rates.includes(Number(query.get('speed'))) ? Number(query.get('speed')) : 1
+for (const clip of clips) select.add(new Option(clip.name, clip.slug))
+select.value = clips.some(c => c.slug === query.get('site')) ? query.get('site') : 'unwritten'
+function syncRate() {
+  video.defaultPlaybackRate = video.playbackRate = rate
+  for (const [i, button] of [...$('#rates').children].entries()) button.setAttribute('aria-pressed', rates[i] === rate)
+  history.replaceState(null, '', '?site=' + select.value + '&speed=' + rate)
+  update()
+}
+for (const speed of rates) {
+  const button = document.createElement('button')
+  button.textContent = speed === 1 ? 'Original' : speed + '×'
+  button.onclick = () => { rate = speed; syncRate() }
+  $('#rates').append(button)
+}
+function update() {
+  const duration = video.duration || 0
+  seek.value = duration ? video.currentTime / duration : 0
+  $('output').textContent = (video.currentTime / rate).toFixed(1) + ' / ' + (duration / rate).toFixed(1) + ' s'
+}
+function start() {
+  video.play().catch(e => {
+    if (e.name !== 'AbortError') $('#play').focus()
+  })
+}
+function load() {
+  $('#status').hidden = true
+  video.src = '/previews/' + encodeURIComponent(clips[select.selectedIndex].mp4)
+  document.title = select.selectedOptions[0].text + ' · Preview speed'
+  syncRate()
+  start()
+}
+function move(n) {
+  select.selectedIndex = (select.selectedIndex + n + clips.length) % clips.length
+  load()
+}
+function toggle() { video.paused ? start() : video.pause() }
+video.onloadedmetadata = syncRate
+video.onerror = () => { $('#status').textContent = 'Could not load this preview.'; $('#status').hidden = false }
+video.onplay = video.onpause = () => {
+  $('#play').setAttribute('aria-label', video.paused ? 'Play' : 'Pause')
+  $('#play path').setAttribute('d', video.paused ? 'M7 4 20 12 7 20Z' : 'M8 5v14m8-14v14')
+}
+select.onchange = load
+$('#prev').onclick = () => move(-1)
+$('#next').onclick = () => move(1)
+video.onclick = $('#play').onclick = toggle
+$('#back').onclick = () => { video.currentTime = Math.max(0, video.currentTime - 5) }
+$('#expand').onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen()
+  else if ($('main').requestFullscreen) $('main').requestFullscreen()
+  else video.webkitEnterFullscreen?.()
+}
+seek.oninput = () => { if (video.duration) video.currentTime = seek.value * video.duration }
+video.ontimeupdate = update
+load()
+</script>
+</body>
+</html>

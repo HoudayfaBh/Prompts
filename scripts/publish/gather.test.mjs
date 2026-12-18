@@ -46,9 +46,13 @@ test('the Cover goes at both widths, with the Source code zipped as the library 
   assert.equal(readFileSync(zip.path).toString('latin1', 0, 2), 'PK');
 });
 
-test('without a Preview video, no Preview is sent and the Cover stands in', () => {
-  if (existsSync(at('site/public/previews/pigment.mp4'))) return;
+test('the website-named Preview is gathered, or the Cover stands in when missing', () => {
   const design = gather('pigment');
+  const filename = ['pigment.mp4', 'PIGMENT.mp4'].find((name) => existsSync(at('site/public/previews/' + name)));
+  if (filename) {
+    assert.equal(role(design, 'preview-mp4').byteSize, statSync(at('site/public/previews/' + filename)).size);
+    return;
+  }
   assert.ok(!design.files.some((f) => f.role.startsWith('preview-')));
   assert.ok(design.notes.some((n) => n.includes('Cover stands in')));
 });
@@ -57,7 +61,7 @@ test('a Preview video is sent with the Cover as its picture when there is no pos
   const slug = 'cartographia';
   const folder = at('site/public/previews');
   const video = at(`site/public/previews/${slug}.mp4`);
-  if (existsSync(video) || existsSync(at(`site/public/previews/${slug}.webp`))) return;
+  if (existsSync(video) || existsSync(at('site/public/previews/Cartographia.mp4')) || existsSync(at(`site/public/previews/${slug}.webp`))) return;
   const made = !existsSync(folder);
   mkdirSync(folder, { recursive: true });
   writeFileSync(video, Buffer.alloc(1234));
