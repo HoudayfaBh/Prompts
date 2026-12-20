@@ -5,6 +5,7 @@ import { slugs } from '../../heroes.mjs';
 import { gather as gatherDesign } from './gather.mjs';
 import { shown, size } from './paths.mjs';
 import { send as sendDesign } from './send.mjs';
+import { smallCopies } from './videos.mjs';
 
 const USAGE = `Sends designs to Promptinspo, where each arrives as a Draft (or as an update
 waiting for approval, if it is already published there).
@@ -66,7 +67,7 @@ export async function run(args, { env = {}, gather = gatherDesign, send = sendDe
   const failed = [];
   let stopped = null;
   for (const [i, slug] of order.entries()) {
-    const design = gather(slug);
+    const design = gather(slug, { videos: (path) => smallCopies(path, { say: (m) => print(`${slug}: ${m}`) }) });
     if (design.skipped) {
       skipped.push({ slug, why: design.skipped });
       print(`${slug}: skipped, ${design.skipped}`);

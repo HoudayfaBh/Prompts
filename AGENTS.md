@@ -29,4 +29,6 @@ The kit always sends the whole design, so to add or change one part, put it in i
 
 Keep the video in the repository: a design sent without its video loses the Preview on Promptinspo.
 
+Put the best recording there and leave the compressing to the kit. Before it sends a video, the kit makes two lighter copies that look the same: one at full size, and one 960 pixels wide for the library's cards, which play by themselves. This takes several minutes the first time for each video, so let the command run; the copies are then kept in `node_modules/.cache` and the originals are never changed. It uses the ffmpeg that `npm install` brings: if the kit says ffmpeg is missing, run `npm install` and publish again.
+
 The kit's tests: `npm test`.

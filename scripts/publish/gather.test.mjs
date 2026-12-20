@@ -75,6 +75,24 @@ test('a Preview video is sent with the Cover as its picture when there is no pos
   }
 });
 
+test('a Preview video is sent as its small copies, the card’s with its size', (t) => {
+  const filename = ['pigment.mp4', 'PIGMENT.mp4'].find((name) => existsSync(at('site/public/previews/' + name)));
+  if (!filename) return t.skip('pigment has no video');
+  // Any two files of known sizes stand in for the copies.
+  const [full, card] = [at('package.json'), at('README.md')];
+  const copies = { full: { path: full, width: 1440, height: 900 }, card: { path: card, width: 960, height: 600 } };
+  const design = gather('pigment', { videos: () => copies });
+  assert.equal(role(design, 'preview-mp4').byteSize, statSync(full).size);
+  assert.equal(role(design, 'preview-card').byteSize, statSync(card).size);
+  assert.deepEqual([role(design, 'preview-card').width, role(design, 'preview-card').height], [960, 600]);
+});
+
+test('a design whose small copies cannot be made is not sent', (t) => {
+  const { files, problems } = gather('pigment', { videos: () => { throw new Error('ffmpeg is missing: run npm install in this repository'); } });
+  if (!files.some((f) => f.role === 'preview-mp4')) return t.skip('pigment has no video');
+  assert.ok(problems.some((p) => p.includes('npm install')));
+});
+
 test('the Backgrounds from backgrounds.json go with it, in order', () => {
   const design = gather('pigment');
   const listed = listedBackgrounds('pigment');

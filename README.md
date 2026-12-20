@@ -102,7 +102,7 @@ Work on one project: `npm run dev -w ronin`.
 
 ## Send a design to Promptinspo
 
-`node scripts/publish.mjs <folder>` sends a design to Promptinspo, where it arrives as a Draft to check and publish in the admin (or as an update waiting for approval, if it is already there). It gathers everything itself: the details from the page, `catalog/designs.mjs` and `catalog/colors.json`, the prompt, both covers, the preview video if there is one, the source code zipped as the library zips it, and the backgrounds from `catalog/backgrounds.json`. `--all` sends every listed design; `--dry-run` shows what would be sent and sends nothing.
+`node scripts/publish.mjs <folder>` sends a design to Promptinspo, where it arrives as a Draft to check and publish in the admin (or as an update waiting for approval, if it is already there). It gathers everything itself: the details from the page, `catalog/designs.mjs` and `catalog/colors.json`, the prompt, both covers, the preview video if there is one, the source code zipped as the library zips it, and the backgrounds from `catalog/backgrounds.json`. `--all` sends every listed design; `--dry-run` shows what would be sent and sends nothing. The first time it meets a preview video, it makes lighter copies that look the same (`scripts/publish/videos.mjs`), which takes several minutes; run `npm install` first, which brings ffmpeg.
 
 It reads the site's address and your Publishing key from `.env.promptinspo` (git ignores it):
 

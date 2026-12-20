@@ -61,9 +61,10 @@ function nearest(name) {
 /**
  * One design, ready to send: { slug, details, files, backgrounds, problems, notes },
  * or { slug, skipped } for a hidden design. `problems` would be refused;
- * `notes` are worth knowing but do not stop it.
+ * `notes` are worth knowing but do not stop it. `videos` makes the small copies
+ * of its Preview video (smallCopies in videos.mjs); without it, the original goes alone.
  */
-export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publish') } = {}) {
+export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publish'), videos = () => ({}) } = {}) {
   if (cat.hidden.includes(slug)) return { slug, skipped: 'it is hidden in catalog/designs.mjs' };
   const d = listed().get(slug);
   if (!d) {
@@ -94,7 +95,14 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
   }
   const preview = (ext) => join(at('site/public/previews'), ext === 'mp4' && d.mp4 ? d.mp4 : `${slug}.${ext}`);
   if (existsSync(preview('mp4'))) {
-    files.push(file('preview-mp4', preview('mp4')));
+    let copies = {};
+    try {
+      copies = videos(preview('mp4'));
+    } catch (err) {
+      problems.push(`The small copies of ${shown(preview('mp4'))} could not be made: ${err.message.split('\n')[0]}.`);
+    }
+    files.push(file('preview-mp4', copies.full?.path ?? preview('mp4')));
+    if (copies.card) files.push(file('preview-card', copies.card.path, { width: copies.card.width, height: copies.card.height }));
     if (existsSync(preview('webm'))) files.push(file('preview-webm', preview('webm')));
     const poster = existsSync(preview('webp')) ? preview('webp') : at(`site/public/covers/${slug}.webp`);
     if (existsSync(poster)) files.push(pictureFile('preview-picture', poster));
