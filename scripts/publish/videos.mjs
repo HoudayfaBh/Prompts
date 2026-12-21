@@ -3,13 +3,16 @@
 // it by themselves. Each is as light as it can be while nobody can tell it from
 // the original: the lightest setting whose worst moments still pass is kept,
 // and a copy that is not clearly smaller is not used. A card then gets the loop
-// cut from the original as it is. Made once for each video, then kept in
-// node_modules/.cache. The originals are never changed.
+// cut from the original as it is. What goes as it was filmed, whole or cut,
+// is sent with the note that lets a browser play it on after a wait
+// (plays-on.mjs). Made once for each video, then kept in node_modules/.cache.
+// The originals are never changed.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { at } from './paths.mjs';
+import { playsOn } from './plays-on.mjs';
 
 /** A copy is used only if it is at most this share of what it was made from. */
 const CLEARLY_SMALLER = 0.9;
@@ -26,14 +29,20 @@ const FULL = { settings: [23, 21, 19, 17], passes: { mean: 95, worst: 93 }, part
  */
 const CARD = { from: 2, seconds: 10, wholeUpTo: 15, width: 960, shownAt: 704, settings: [21, 19, 17], passes: { mean: 95, worst: 90 } };
 
+/** The loop cut from the original as it is. */
+const LOOP = 'loop.mp4';
+
 /** Whether a copy with these scores looks the same as the original. */
 const passes = (score, bar) => score.mean >= bar.mean && score.worst >= bar.worst;
 /** Both sides even, as H.264 needs. */
 const sized = ({ width, height }, w) => ({ width: w, height: w === width ? height : 2 * Math.round((height * w) / width / 2) });
 
+/** How a video that goes as it was filmed is made to play on: changed when plays-on.mjs writes something else. */
+const FILMED = { playsOn: 1 };
+
 /**
  * { full, card }: each { path, width, height }, or null where the original
- * serves better. Throws if the video cannot be read or the tools are missing.
+ * serves better as it is. Throws if the video cannot be read or the tools are missing.
  */
 export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptinspo/videos'), tools = ffmpegTools(), say = () => {} } = {}) {
   const original = readFileSync(path);
@@ -42,9 +51,9 @@ export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptins
     if (!video) say('making the small copies of its video (a few minutes, once for each video)');
     return (video ??= { ...tools.measure(path), bytes: original.length });
   };
-  /** What `make` answers, kept until the video or its recipe changes. */
-  const once = (recipe, make) => {
-    const id = createHash('sha256').update(original).update(JSON.stringify([recipe, CLEARLY_SMALLER])).digest('hex').slice(0, 20);
+  /** What `make` answers for these bytes, kept until they or the recipe change. */
+  const kept = (bytes, recipe, make) => {
+    const id = createHash('sha256').update(bytes).update(JSON.stringify([recipe, CLEARLY_SMALLER])).digest('hex').slice(0, 20);
     const dir = join(cacheDir, id);
     const listing = join(dir, 'copy.json');
     const named = (copy) => copy && { path: join(dir, copy.name), width: copy.width, height: copy.height };
@@ -53,15 +62,33 @@ export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptins
       if (!kept || existsSync(kept.path)) return kept;
     }
     mkdirSync(dir, { recursive: true });
-    const copy = make(dir, measured());
+    const copy = make(dir);
     // Written last and in one step: a run cut short starts over.
     writeFileSync(`${listing}.part`, JSON.stringify(copy));
     renameSync(`${listing}.part`, listing);
     return named(copy);
   };
+  const once = (recipe, make) => kept(original, recipe, (dir) => make(dir, measured()));
+  /** The video in `bytes`, as filmed, playing on after a wait; null where it does already, or cannot be made to. */
+  const filmed = (bytes, size) =>
+    kept(bytes, FILMED, (dir) => {
+      let noted;
+      try {
+        noted = playsOn(bytes);
+      } catch (err) {
+        say(`its video goes as it was filmed, and may freeze while it loads: ${err.message}`);
+        return null;
+      }
+      if (noted === bytes) return null;
+      writeFileSync(join(dir, 'filmed.mp4'), noted);
+      return { name: 'filmed.mp4', ...size() };
+    });
+  const full = once(FULL, (dir, whole) => fullCopy(path, whole, dir, tools));
+  const card = once(CARD, (dir, whole) => cardLoop(path, whole, dir, tools));
+  const sizeOf = ({ width, height }) => ({ width, height });
   return {
-    full: once(FULL, (dir, whole) => fullCopy(path, whole, dir, tools)),
-    card: once(CARD, (dir, whole) => cardLoop(path, whole, dir, tools)),
+    full: full ?? filmed(original, () => sizeOf(measured())),
+    card: card?.path.endsWith(LOOP) ? (filmed(readFileSync(card.path), () => sizeOf(card)) ?? card) : card,
   };
 }
 
@@ -94,7 +121,7 @@ function fullCopy(path, { width, height, seconds, bytes }, dir, tools) {
 /** The card's loop, or null where the whole video is short and no copy is worth it. */
 function cardLoop(path, { width, height, seconds, bytes }, dir, tools) {
   const isCut = seconds > CARD.wholeUpTo;
-  const loop = isCut ? join(dir, 'loop.mp4') : path;
+  const loop = isCut ? join(dir, LOOP) : path;
   if (isCut) tools.cut(path, loop, { start: CARD.from, seconds: CARD.seconds });
   const loopBytes = isCut ? statSync(loop).size : bytes;
   if (width > CARD.width) {
@@ -107,7 +134,7 @@ function cardLoop(path, { width, height, seconds, bytes }, dir, tools) {
       if (passes(tools.score(loop, copy, sized({ width, height }, CARD.shownAt)), CARD.passes)) return { name, ...size };
     }
   }
-  return isCut ? { name: 'loop.mp4', width, height } : null;
+  return isCut ? { name: LOOP, width, height } : null;
 }
 
 /** The same work done by ffmpeg, which npm install brings (ffmpeg-static). */

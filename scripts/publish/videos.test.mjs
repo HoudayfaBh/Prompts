@@ -1,20 +1,23 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { recording } from './plays-on.fixture.mjs';
+import { playsOn } from './plays-on.mjs';
 import { smallCopies } from './videos.mjs';
 
 /**
  * A 1000-byte video of 20 seconds, and tools that cut a 600-byte loop from it and make copies of the sizes and
  * scores given by width and setting. `onParts` is the score on its short parts,
- * when it differs from the whole copy's.
+ * when it differs from the whole copy's. `filmed` is what the video and its loop hold: nothing a player
+ * could read, unless given.
  */
-function given(t, copies, { seconds = 20 } = {}) {
+function given(t, copies, { seconds = 20, filmed = { video: Buffer.alloc(1000), loop: Buffer.alloc(600) } } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'promptinspo-videos-'));
   t.after(() => rmSync(dir, { recursive: true }));
   const video = join(dir, 'pigment.mp4');
-  writeFileSync(video, Buffer.alloc(1000));
+  writeFileSync(video, filmed.video);
   const whole = [];
   const parts = [];
   const cuts = [];
@@ -23,7 +26,7 @@ function given(t, copies, { seconds = 20 } = {}) {
     measure: () => ({ width: 1440, height: 900, seconds }),
     cut(_, to, part) {
       cuts.push(part);
-      writeFileSync(to, Buffer.alloc(600));
+      writeFileSync(to, filmed.loop);
     },
     encode(_, to, { width, height, part }) {
       if (part) parts.push(part);
@@ -36,7 +39,8 @@ function given(t, copies, { seconds = 20 } = {}) {
       return { mean: value, worst: value };
     },
   };
-  return { whole, parts, cuts, run: () => smallCopies(video, { cacheDir: join(dir, 'cache'), tools }) };
+  const said = [];
+  return { video, whole, parts, cuts, said, run: () => smallCopies(video, { cacheDir: join(dir, 'cache'), tools, say: (m) => said.push(m) }) };
 }
 const good = 98;
 const poor = 80;
@@ -104,6 +108,27 @@ test('when no setting looks the same, the original is kept, and the card gets it
   assert.equal(long.full, null);
   assert.match(long.card.path, /loop\.mp4$/);
   assert.deepEqual(given(t, copies, { seconds: 9 }).run(), { full: null, card: null });
+});
+
+test('a video and a loop that go as they were filmed are sent playing on after a wait', (t) => {
+  const copies = { ...Object.fromEntries([23, 21, 19, 17].map((s) => [`full-${s}`, { bytes: 100, score: poor }])), ...poorCards };
+  // Two recordings of different lengths, so that each is told from the other.
+  const filmed = { video: Buffer.concat([recording(), Buffer.alloc(400)]), loop: recording() };
+  const { video, run } = given(t, copies, { filmed });
+  const { full, card } = run();
+  assert.deepEqual(readFileSync(full.path), playsOn(filmed.video));
+  assert.deepEqual(readFileSync(card.path), playsOn(filmed.loop));
+  assert.deepEqual([full.width, full.height, card.width, card.height], [1440, 900, 1440, 900]);
+  assert.deepEqual(readFileSync(video), filmed.video, 'the original is not changed');
+  assert.deepEqual(run(), { full, card });
+});
+
+test('a video that cannot be made to play on goes as it was filmed, and the designer is told', (t) => {
+  const { said, run } = given(t, { ...Object.fromEntries([23, 21, 19, 17].map((s) => [`full-${s}`, { bytes: 100, score: poor }])), ...poorCards });
+  const { full, card } = run();
+  assert.equal(full, null);
+  assert.match(card.path, /loop\.mp4$/);
+  assert.equal(said.filter((m) => /goes as it was filmed/.test(m)).length, 2);
 });
 
 test('a video’s copies are made once', (t) => {
