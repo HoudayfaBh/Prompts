@@ -24,7 +24,7 @@ const FULL = { settings: [23, 21, 19, 17], passes: { mean: 95, worst: 93 }, part
  * and shows its first screen. A video no longer than `wholeUpTo` loops whole.
  * It is scored at `shownAt`, about as wide as a card is on a sharp laptop.
  */
-const CARD = { from: 2, seconds: 12, wholeUpTo: 15, width: 960, shownAt: 704, settings: [21, 19, 17], passes: { mean: 95, worst: 90 } };
+const CARD = { from: 2, seconds: 10, wholeUpTo: 15, width: 960, shownAt: 704, settings: [21, 19, 17], passes: { mean: 95, worst: 90 } };
 
 /** Whether a copy with these scores looks the same as the original. */
 const passes = (score, bar) => score.mean >= bar.mean && score.worst >= bar.worst;

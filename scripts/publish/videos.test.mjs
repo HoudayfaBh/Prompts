@@ -74,10 +74,10 @@ test('the parts are inside the video, and a short video is tried whole', (t) => 
   assert.deepEqual(short.parts, []);
 });
 
-test('a card loops twelve seconds of the video, once its first screen is in', (t) => {
+test('a card loops ten seconds of the video, once its first screen is in', (t) => {
   const { cuts, run } = given(t, { 'full-23': { bytes: 300, score: good }, 'card-21': { bytes: 100, score: good } });
   run();
-  assert.deepEqual(cuts, [{ start: 2, seconds: 12 }]);
+  assert.deepEqual(cuts, [{ start: 2, seconds: 10 }]);
 });
 
 test('a video of fifteen seconds or less loops whole', (t) => {
