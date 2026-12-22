@@ -137,3 +137,10 @@ test('a video’s copies are made once', (t) => {
   assert.deepEqual(run(), first);
   assert.equal(whole.length, 2);
 });
+
+test('the designer is told of the minutes of work once, and not when nothing is left to make', (t) => {
+  const { said, run } = given(t, { 'full-23': { bytes: 300, score: good }, 'card-21': { bytes: 100, score: good } });
+  run();
+  run();
+  assert.equal(said.filter((m) => /a few minutes/.test(m)).length, 1);
+});

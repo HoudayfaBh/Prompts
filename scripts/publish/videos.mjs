@@ -47,9 +47,12 @@ const FILMED = { playsOn: 1 };
 export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptinspo/videos'), tools = ffmpegTools(), say = () => {} } = {}) {
   const original = readFileSync(path);
   let video;
-  const measured = () => {
-    if (!video) say('making the small copies of its video (a few minutes, once for each video)');
-    return (video ??= { ...tools.measure(path), bytes: original.length });
+  const measured = () => (video ??= { ...tools.measure(path), bytes: original.length });
+  let told = false;
+  /** Said once, and only before work that takes minutes. */
+  const tell = () => {
+    if (!told) say('making the small copies of its video (a few minutes, once for each video)');
+    told = true;
   };
   /** What `make` answers for these bytes, kept until they or the recipe change. */
   const kept = (bytes, recipe, make) => {
@@ -68,7 +71,7 @@ export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptins
     renameSync(`${listing}.part`, listing);
     return named(copy);
   };
-  const once = (recipe, make) => kept(original, recipe, (dir) => make(dir, measured()));
+  const once = (recipe, make) => kept(original, recipe, (dir) => (tell(), make(dir, measured())));
   /** The video in `bytes`, as filmed, playing on after a wait; null where it does already, or cannot be made to. */
   const filmed = (bytes, size) =>
     kept(bytes, FILMED, (dir) => {
