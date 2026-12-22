@@ -1,0 +1,27 @@
+{
+ "dough": {
+  "n": 93,
+  "aspect": 1.7685185185185186,
+  "keyed": true
+ },
+ "sauce": {
+  "n": 121,
+  "aspect": 1.7712962962962964,
+  "keyed": true
+ },
+ "cheese": {
+  "n": 121,
+  "aspect": 1.7712962962962964,
+  "keyed": true
+ },
+ "fire": {
+  "n": 121,
+  "aspect": 1.7685185185185186,
+  "keyed": false
+ },
+ "slice": {
+  "n": 121,
+  "aspect": 1.7685185185185186,
+  "keyed": true
+ }
+}

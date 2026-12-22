@@ -1,0 +1,22 @@
+{
+ "lift": {
+  "n": 121,
+  "aspect": 1.8817733990147782,
+  "keyed": true
+ },
+ "pour": {
+  "n": 121,
+  "aspect": 1.7685185185185186,
+  "keyed": true
+ },
+ "noodles": {
+  "n": 121,
+  "aspect": 1.7685185185185186,
+  "keyed": true
+ },
+ "tops": {
+  "n": 121,
+  "aspect": 1.7685185185185186,
+  "keyed": true
+ }
+}
