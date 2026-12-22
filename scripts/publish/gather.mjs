@@ -103,6 +103,7 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
     }
     files.push(file('preview-mp4', copies.full?.path ?? preview('mp4')));
     if (copies.card) files.push(file('preview-card', copies.card.path, { width: copies.card.width, height: copies.card.height }));
+    if (copies.small) files.push(file('preview-card-small', copies.small.path, { width: copies.small.width, height: copies.small.height }));
     if (existsSync(preview('webm'))) files.push(file('preview-webm', preview('webm')));
     const poster = existsSync(preview('webp')) ? preview('webp') : at(`site/public/covers/${slug}.webp`);
     if (existsSync(poster)) files.push(pictureFile('preview-picture', poster));

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -11,17 +11,19 @@ import { smallCopies } from './videos.mjs';
  * A 1000-byte video of 20 seconds, and tools that cut a 600-byte loop from it and make copies of the sizes and
  * scores given by width and setting. `onParts` is the score on its short parts,
  * when it differs from the whole copy's. `filmed` is what the video and its loop hold: nothing a player
- * could read, unless given.
+ * could read, unless given. No copy for small cards looks the same, unless given.
  */
 function given(t, copies, { seconds = 20, filmed = { video: Buffer.alloc(1000), loop: Buffer.alloc(600) } } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'promptinspo-videos-'));
   t.after(() => rmSync(dir, { recursive: true }));
   const video = join(dir, 'pigment.mp4');
   writeFileSync(video, filmed.video);
+  copies = { ...Object.fromEntries([21, 19, 17, 15].map((s) => [`small-${s}`, { bytes: 50, score: poor }])), ...copies };
   const whole = [];
+  const smalls = [];
   const parts = [];
   const cuts = [];
-  const name = (path) => path.match(/(full|card)-\d+/)[0];
+  const name = (path) => path.match(/(full|card|small)-\d+/)[0];
   const tools = {
     measure: () => ({ width: 1440, height: 900, seconds }),
     cut(_, to, part) {
@@ -30,7 +32,7 @@ function given(t, copies, { seconds = 20, filmed = { video: Buffer.alloc(1000), 
     },
     encode(_, to, { width, height, part }) {
       if (part) parts.push(part);
-      else whole.push(`${name(to)} ${width}x${height}`);
+      else (name(to).startsWith('small') ? smalls : whole).push(`${name(to)} ${width}x${height}`);
       writeFileSync(to, Buffer.alloc(copies[name(to)].bytes));
     },
     score(_, copy, { part }) {
@@ -40,7 +42,7 @@ function given(t, copies, { seconds = 20, filmed = { video: Buffer.alloc(1000), 
     },
   };
   const said = [];
-  return { video, whole, parts, cuts, said, run: () => smallCopies(video, { cacheDir: join(dir, 'cache'), tools, say: (m) => said.push(m) }) };
+  return { video, whole, smalls, parts, cuts, said, run: () => smallCopies(video, { cacheDir: join(dir, 'cache'), tools, say: (m) => said.push(m) }) };
 }
 const good = 98;
 const poor = 80;
@@ -78,10 +80,10 @@ test('the parts are inside the video, and a short video is tried whole', (t) => 
   assert.deepEqual(short.parts, []);
 });
 
-test('a card loops ten seconds of the video, once its first screen is in', (t) => {
+test('a card loops ten seconds of the video, once its first screen is in, and a small card the same ten', (t) => {
   const { cuts, run } = given(t, { 'full-23': { bytes: 300, score: good }, 'card-21': { bytes: 100, score: good } });
   run();
-  assert.deepEqual(cuts, [{ start: 2, seconds: 10 }]);
+  assert.deepEqual(cuts, [{ start: 2, seconds: 10 }, { start: 2, seconds: 10 }]);
 });
 
 test('a video of fifteen seconds or less loops whole', (t) => {
@@ -107,7 +109,36 @@ test('when no setting looks the same, the original is kept, and the card gets it
   const long = given(t, copies).run();
   assert.equal(long.full, null);
   assert.match(long.card.path, /loop\.mp4$/);
-  assert.deepEqual(given(t, copies, { seconds: 9 }).run(), { full: null, card: null });
+  assert.deepEqual(given(t, copies, { seconds: 9 }).run(), { full: null, card: null, small: null });
+});
+
+test('a small card gets the loop 480 wide: the lightest copy that looks the same at that size', (t) => {
+  const { smalls, run } = given(t, {
+    'full-23': { bytes: 300, score: good }, 'card-21': { bytes: 100, score: good },
+    'small-21': { bytes: 30, score: poor }, 'small-19': { bytes: 40, score: good },
+  });
+  const { card, small } = run();
+  assert.match(card.path, /card-21\.mp4$/);
+  assert.match(small.path, /small-19\.mp4$/);
+  assert.deepEqual([small.width, small.height], [480, 300]);
+  assert.deepEqual(smalls, ['small-21 480x300', 'small-19 480x300']);
+  assert.deepEqual(readdirSync(join(small.path, '..')).sort(), ['copy.json', 'small-19.mp4'], 'what was tried is not kept');
+});
+
+test('no loop for small cards is sent when none looks the same, or when it is not clearly smaller than what the card plays', (t) => {
+  const copies = { 'full-23': { bytes: 300, score: good }, 'card-21': { bytes: 100, score: good } };
+  assert.equal(given(t, copies).run().small, null);
+  assert.equal(given(t, { ...copies, 'small-21': { bytes: 95, score: good } }).run().small, null);
+  assert.match(given(t, { ...copies, 'small-21': { bytes: 90, score: good } }).run().small.path, /small-21\.mp4$/);
+});
+
+test('a short video whose card plays it as it was filmed can still bring a loop for small cards', (t) => {
+  const copies = { ...Object.fromEntries([23, 21, 19, 17].map((s) => [`full-${s}`, { bytes: 100, score: poor }])), ...poorCards, 'small-21': { bytes: 200, score: good } };
+  const { cuts, run } = given(t, copies, { seconds: 9 });
+  const { full, card, small } = run();
+  assert.deepEqual([full, card], [null, null]);
+  assert.match(small.path, /small-21\.mp4$/);
+  assert.deepEqual(cuts, []);
 });
 
 test('a video and a loop that go as they were filmed are sent playing on after a wait', (t) => {
@@ -120,7 +151,7 @@ test('a video and a loop that go as they were filmed are sent playing on after a
   assert.deepEqual(readFileSync(card.path), playsOn(filmed.loop));
   assert.deepEqual([full.width, full.height, card.width, card.height], [1440, 900, 1440, 900]);
   assert.deepEqual(readFileSync(video), filmed.video, 'the original is not changed');
-  assert.deepEqual(run(), { full, card });
+  assert.deepEqual(run(), { full, card, small: null });
 });
 
 test('a video that cannot be made to play on goes as it was filmed, and the designer is told', (t) => {
@@ -132,10 +163,10 @@ test('a video that cannot be made to play on goes as it was filmed, and the desi
 });
 
 test('a video’s copies are made once', (t) => {
-  const { whole, run } = given(t, { 'full-23': { bytes: 300, score: good }, 'card-21': { bytes: 100, score: good } });
+  const { whole, smalls, run } = given(t, { 'full-23': { bytes: 300, score: good }, 'card-21': { bytes: 100, score: good }, 'small-21': { bytes: 30, score: good } });
   const first = run();
   assert.deepEqual(run(), first);
-  assert.equal(whole.length, 2);
+  assert.deepEqual([whole.length, smalls.length], [2, 1]);
 });
 
 test('the designer is told of the minutes of work once, and not when nothing is left to make', (t) => {

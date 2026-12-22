@@ -3,10 +3,11 @@
 // it by themselves. Each is as light as it can be while nobody can tell it from
 // the original: the lightest setting whose worst moments still pass is kept,
 // and a copy that is not clearly smaller is not used. A card then gets the loop
-// cut from the original as it is. What goes as it was filmed, whole or cut,
-// is sent with the note that lets a browser play it on after a wait
-// (plays-on.mjs). Made once for each video, then kept in node_modules/.cache.
-// The originals are never changed.
+// cut from the original as it is. The loop is made a second time with fewer
+// pixels, for the cards of ordinary screens, which show no more than it has.
+// What goes as it was filmed, whole or cut, is sent with the note that lets a
+// browser play it on after a wait (plays-on.mjs). Made once for each video,
+// then kept in node_modules/.cache. The originals are never changed.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -28,6 +29,13 @@ const FULL = { settings: [23, 21, 19, 17], passes: { mean: 95, worst: 93 }, part
  * It is scored at `shownAt`, about as wide as a card is on a sharp laptop.
  */
 const CARD = { from: 2, seconds: 10, wholeUpTo: 15, width: 960, shownAt: 704, settings: [21, 19, 17], passes: { mean: 95, worst: 90 } };
+/**
+ * The card's loop again for small cards: on an ordinary screen a card shows it
+ * no wider than `width` of the screen's own pixels, and Promptinspo plays it
+ * only there. It is scored at that size. `loop` is which part of the video
+ * it holds: the card's.
+ */
+const SMALL = { width: 480, settings: [21, 19, 17, 15], passes: { mean: 95, worst: 90 }, loop: { from: CARD.from, seconds: CARD.seconds, wholeUpTo: CARD.wholeUpTo } };
 
 /** The loop cut from the original as it is. */
 const LOOP = 'loop.mp4';
@@ -41,8 +49,9 @@ const sized = ({ width, height }, w) => ({ width: w, height: w === width ? heigh
 const FILMED = { playsOn: 1 };
 
 /**
- * { full, card }: each { path, width, height }, or null where the original
- * serves better as it is. Throws if the video cannot be read or the tools are missing.
+ * { full, card, small }: each { path, width, height }, or null where the original
+ * serves better as it is (for `small`: where the card plays what it would
+ * without it). Throws if the video cannot be read or the tools are missing.
  */
 export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptinspo/videos'), tools = ffmpegTools(), say = () => {} } = {}) {
   const original = readFileSync(path);
@@ -88,11 +97,15 @@ export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptins
     });
   const full = once(FULL, (dir, whole) => fullCopy(path, whole, dir, tools));
   const card = once(CARD, (dir, whole) => cardLoop(path, whole, dir, tools));
+  const small = once(SMALL, (dir, whole) => smallLoop(path, whole, dir, tools));
   const sizeOf = ({ width, height }) => ({ width, height });
-  return {
+  const sent = {
     full: full ?? filmed(original, () => sizeOf(measured())),
     card: card?.path.endsWith(LOOP) ? (filmed(readFileSync(card.path), () => sizeOf(card)) ?? card) : card,
   };
+  /** What a card plays without the small loop. */
+  const otherwise = statSync((sent.card ?? sent.full)?.path ?? path).size;
+  return { ...sent, small: small && statSync(small.path).size <= otherwise * CLEARLY_SMALLER ? small : null };
 }
 
 /** The whole video at its own size, or null where no copy is worth it. */
@@ -138,6 +151,29 @@ function cardLoop(path, { width, height, seconds, bytes }, dir, tools) {
     }
   }
   return isCut ? { name: LOOP, width, height } : null;
+}
+
+/** The loop for small cards: the lightest copy that looks the same at its size, or null where none does. */
+function smallLoop(path, { width, height, seconds }, dir, tools) {
+  if (width <= SMALL.width) return null;
+  const isCut = seconds > SMALL.loop.wholeUpTo;
+  const loop = isCut ? join(dir, LOOP) : path;
+  if (isCut) tools.cut(path, loop, { start: SMALL.loop.from, seconds: SMALL.loop.seconds });
+  const size = sized({ width, height }, SMALL.width);
+  let made = null;
+  for (const setting of SMALL.settings) {
+    const name = `small-${setting}.mp4`;
+    const copy = join(dir, name);
+    tools.encode(loop, copy, { ...size, setting });
+    if (passes(tools.score(loop, copy, size), SMALL.passes)) {
+      made = { name, ...size };
+      break;
+    }
+    rmSync(copy);
+  }
+  // Only the copy is sent: the cut it was made from is not kept a second time.
+  if (isCut) rmSync(loop);
+  return made;
 }
 
 /** The same work done by ffmpeg, which npm install brings (ffmpeg-static). */
