@@ -10,7 +10,7 @@ import { smallCopies } from './videos.mjs';
 /**
  * A 1000-byte video, 1440 by 900, and tools that make copies of the sizes and scores given by name: `full-23`
  * is the whole video at setting 23, `card-21 at 2` the card's loop at setting 21 made twice as fast, `small-19 at
- * 1` the loop for small cards at the speed filmed. `onParts` is the score on its short parts, when it differs
+ * 1` the loop for small cards at the speed filmed, `phone-21 at 2` the loop for phones. `onParts` is the score on its short parts, when it differs
  * from the whole copy's; a loop of only the video's start weighs its share of the whole loop. `filmed` is what the video holds: nothing a player could read, unless given. No loop
  * looks the same unless given.
  */
@@ -22,7 +22,7 @@ function given(t, copies, { seconds = 20, width = 1440, filmed = Buffer.alloc(10
   const made = [];
   const scored = [];
   const parts = [];
-  const name = (path, speed) => `${path.match(/(full|card|small)-\d+/)[0]}${speed === undefined ? '' : ` at ${speed}`}`;
+  const name = (path, speed) => `${path.match(/(full|card|small|phone)-\d+/)[0]}${speed === undefined ? '' : ` at ${speed}`}`;
   const copyOf = (path, speed) => copies[name(path, speed)] ?? { bytes: 50, score: poor };
   const tools = {
     measure: () => ({ width, height: (width * 5) / 8, seconds }),
@@ -48,6 +48,8 @@ function given(t, copies, { seconds = 20, width = 1440, filmed = Buffer.alloc(10
 const bytesOf = (...copies) => copies.map((copy) => copy && statSync(copy.path).size);
 /** The loops' bytes, speed by speed: [card, small]. */
 const loopBytes = ({ loops }) => Object.fromEntries(loops.map(({ speed, card, small }) => [speed, bytesOf(card, small)]));
+/** The bytes of the loops for phones, speed by speed. */
+const phoneBytes = ({ loops }) => Object.fromEntries(loops.map(({ speed, phone }) => [speed, bytesOf(phone)[0]]));
 const good = 98;
 const poor = 80;
 /** No setting for the whole video passes. */
@@ -125,22 +127,39 @@ test('once a loop is no lighter than the video, heavier settings are not tried',
   assert.deepEqual(made.filter((copy) => copy.startsWith('card') && copy.includes('at 2')), ['card-21 at 2 960x600', 'card-19 at 2 960x600']);
 });
 
-test('a loop heavier than a card should bring in holds only the start of the video: as much as fits', (t) => {
-  const { made, scored, run } = given(t, { ...poorFull, 'card-21 at 2': { bytes: 16_000_000, score: good }, 'small-21 at 2': { bytes: 3_000_000, score: good } }, { seconds: 40, filmed: Buffer.alloc(30_000_000) });
-  const [card, small] = loopBytes(run())[2];
-  assert.equal(card, 7_600_000, 'the first 19 of its 40 seconds: a little under 8 MB');
-  assert.equal(small, 3_000_000, 'the loop for small cards is under its 4 MB whole');
-  assert.deepEqual(made.filter((copy) => copy.startsWith('card') && copy.includes('at 2')), ['card-21 at 2 960x600', 'card-21 at 2 960x600 first 19s']);
-  assert.ok(scored.includes('card-21 at 2 704x440 first 19s'), 'it is judged against the same seconds of the video');
+test('a loop holds the whole video however heavy; where that is too heavy for a phone, a loop for phones holds its start: as much as fits', (t) => {
+  const heavy = { bytes: 24_000_000, score: good };
+  const { made, scored, run } = given(t, { ...poorFull, 'card-21 at 2': heavy, 'phone-21 at 2': heavy, 'small-21 at 2': { bytes: 3_000_000, score: good } }, { seconds: 40, filmed: Buffer.alloc(30_000_000) });
+  const copies = run();
+  assert.deepEqual(loopBytes(copies)[2], [24_000_000, 3_000_000], 'both of the card\'s loops are whole');
+  assert.equal(phoneBytes(copies)[2], 15_300_000, 'the first 25.5 of its 40 seconds: a little under 16 MB');
+  assert.deepEqual(made.filter((copy) => copy.startsWith('phone') && copy.includes('at 2')), ['phone-21 at 2 960x600', 'phone-21 at 2 960x600 first 25.5s']);
+  assert.ok(scored.includes('phone-21 at 2 704x440 first 25.5s'), 'it is judged against the same seconds of the video');
 });
 
-test('where only a heavier setting looks the same, the loop holds fewer seconds, and never fewer than four of playing', (t) => {
-  const heavy = { ...poorFull, 'card-21 at 2': { bytes: 16_000_000, score: poor }, 'card-19 at 2': { bytes: 20_000_000, score: good } };
+test('no loop for phones is made where a phone\'s card brings in little enough without it', (t) => {
+  const light = given(t, { ...poorFull, 'card-21 at 2': { bytes: 15_000_000, score: good } }, { seconds: 40, filmed: Buffer.alloc(30_000_000) });
+  assert.equal(phoneBytes(light.run())[2], null, 'the whole loop is under 16 MB');
+  const short = given(t, { 'full-23': { bytes: 300, score: good } });
+  assert.deepEqual(phoneBytes(short.run()), { 1: null, 1.5: null, 2: null }, 'with no loop, the video itself is');
+  assert.deepEqual([...light.made.filter((copy) => copy.includes('at 2')), ...short.made].filter((copy) => copy.startsWith('phone')), []);
+});
+
+test('a video too heavy for a phone, with no loop for its cards, still has one for phones', (t) => {
+  const { run } = given(t, { ...poorFull, 'phone-21 at 2': { bytes: 20_000_000, score: good } }, { seconds: 40, filmed: Buffer.alloc(30_000_000) });
+  const copies = run();
+  assert.equal(loopBytes(copies)[2][0], null);
+  assert.equal(phoneBytes(copies)[2], 15_500_000, 'the first 31 of its 40 seconds');
+});
+
+test('where only a heavier setting looks the same, the loop for phones holds fewer seconds, and never fewer than four of playing', (t) => {
+  const whole = { 'card-21 at 2': { bytes: 24_000_000, score: good } };
+  const heavy = { ...poorFull, ...whole, 'phone-21 at 2': { bytes: 24_000_000, score: poor }, 'phone-19 at 2': { bytes: 30_000_000, score: good } };
   const { made, run } = given(t, heavy, { seconds: 40, filmed: Buffer.alloc(30_000_000) });
-  assert.equal(loopBytes(run())[2][0], 7_750_000);
-  assert.deepEqual(made.filter((copy) => copy.startsWith('card') && copy.includes('at 2')).slice(1), ['card-21 at 2 960x600 first 19s', 'card-19 at 2 960x600 first 19s', 'card-19 at 2 960x600 first 15.5s']);
-  const tooHeavy = given(t, { ...poorFull, 'card-21 at 2': { bytes: 80_000_000, score: good } }, { seconds: 20, filmed: Buffer.alloc(30_000_000) });
-  assert.equal(loopBytes(tooHeavy.run())[2][0], null, 'under 8 MB it would hold 1.5 seconds: the card plays the video itself');
+  assert.equal(phoneBytes(run())[2], 15_375_000);
+  assert.deepEqual(made.filter((copy) => copy.startsWith('phone') && copy.includes('at 2')).slice(1), ['phone-21 at 2 960x600 first 25.5s', 'phone-19 at 2 960x600 first 25.5s', 'phone-19 at 2 960x600 first 20.5s']);
+  const tooHeavy = given(t, { ...poorFull, ...whole, 'phone-21 at 2': { bytes: 160_000_000, score: good } }, { seconds: 20, filmed: Buffer.alloc(30_000_000) });
+  assert.equal(phoneBytes(tooHeavy.run())[2], null, 'under 16 MB it would hold 1.5 seconds: a phone plays what any card does');
 });
 
 test('no loop for small cards is sent when none looks the same, or when it is not clearly smaller than what the card plays at that speed', (t) => {

@@ -102,11 +102,13 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
       problems.push(`The small copies of ${shown(preview('mp4'))} could not be made: ${err.message.split('\n')[0]}.`);
     }
     files.push(file('preview-mp4', copies.full?.path ?? preview('mp4')));
-    // A card's loops: one for each speed it may play at (100 as filmed), and each again for small cards.
-    for (const { speed, card, small } of copies.loops ?? []) {
+    // A card's loops: one for each speed it may play at (100 as filmed), each again for small cards, and for
+    // phones where the whole loop is too heavy for them.
+    for (const { speed, card, small, phone } of copies.loops ?? []) {
       const role = `preview-loop-${Math.round(speed * 100)}`;
       if (card) files.push(file(role, card.path, { width: card.width, height: card.height }));
       if (small) files.push(file(`${role}-small`, small.path, { width: small.width, height: small.height }));
+      if (phone) files.push(file(`${role}-phone`, phone.path, { width: phone.width, height: phone.height }));
     }
     if (existsSync(preview('webm'))) files.push(file('preview-webm', preview('webm')));
     const poster = existsSync(preview('webp')) ? preview('webp') : at(`site/public/covers/${slug}.webp`);

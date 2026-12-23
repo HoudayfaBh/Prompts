@@ -4,12 +4,14 @@
 // it from the original: the lightest setting whose worst moments still pass is
 // kept, and a copy that is not clearly smaller is not used. A loop is made for
 // each speed a card may play at: as filmed, one and a half times and twice as
-// fast. A loop holds the whole video unless that would weigh more than a card
-// should bring in: then it holds as much of the video, from its start, as fits. Promptinspo's Admin picks one speed for every card, and a card brings in
-// only that speed's file. Each loop is made a second time with fewer pixels, for
-// the cards of ordinary screens, which show no more than it has. Where no loop
-// for a speed looks the same and is clearly lighter than the video, none is
-// sent, and the card plays the video itself that fast.
+// fast. A loop holds the whole video. Promptinspo's Admin picks one speed for
+// every card, and a card brings in only that speed's file. Each loop is made a
+// second time with fewer pixels, for the cards of ordinary screens, which show
+// no more than it has. Where no loop for a speed looks the same and is clearly
+// lighter than the video, none is sent, and the card plays the video itself
+// that fast. Where that would have a phone bring in more than a phone's line
+// should carry, a third loop is made for phones: as much of the video, from its
+// start, as fits. Promptinspo plays it on phones only.
 // What goes as it was filmed is sent with the note that lets a browser play it
 // on after a wait (plays-on.mjs). Made once for each video, then kept in
 // node_modules/.cache. The originals are never changed.
@@ -38,20 +40,22 @@ const SPEEDS = [1, 1.5, 2];
  * The card's loop, `width` wide. It is scored at `shownAt`, about as wide as a
  * card is on a sharp laptop.
  */
-const CARD = { name: 'card', width: 960, shownAt: 704, settings: [21, 19, 17, 15, 13], passes: { mean: 95, worst: 90 }, atMost: 8_000_000 };
+const CARD = { name: 'card', width: 960, shownAt: 704, settings: [21, 19, 17, 15, 13], passes: { mean: 95, worst: 90 } };
 /**
  * The card's loop again for small cards: on an ordinary screen a card shows it
  * no wider than `width` of the screen's own pixels, and Promptinspo plays it
  * only there. It is scored at that size. Its settings go finer than the card's: a few busy videos look the same
  * only then, and without this loop an ordinary screen's card would bring in the whole video.
  */
-const SMALL = { name: 'small', width: 480, shownAt: 480, settings: [21, 19, 17, 15, 13, 11], passes: { mean: 95, worst: 90 }, atMost: 4_000_000 };
+const SMALL = { name: 'small', width: 480, shownAt: 480, settings: [21, 19, 17, 15, 13, 11], passes: { mean: 95, worst: 90 } };
 /**
- * A loop weighs `atMost` bytes at the most: measured on the library's first screen (2026-12-23), whole loops of
- * its busiest videos made a 15 Mbps line take 24 seconds to set every card moving, where it took 8.5. A heavier
- * one is cut shorter from its end, to a little under what would fit, and never to less than this many seconds
- * of playing.
+ * The loop for phones, made only where a phone's card would otherwise bring in more than `atMost` bytes: the
+ * card's whole loop, or the video itself where it has none. Promptinspo cannot tell what line a phone is on,
+ * so every phone counts as on mobile data. It holds the start of the video: it is cut shorter from its end, to a
+ * little under what fits, and never to less than SHORTEST seconds of playing. Its size and its bar are the
+ * card's, since a phone's screen is sharp.
  */
+const PHONE = { ...CARD, name: 'phone', atMost: 16_000_000 };
 const SHORTEST = 4;
 const UNDER = 0.97;
 
@@ -65,8 +69,9 @@ const FILMED = { playsOn: 1 };
 
 /**
  * { full, loops }. `full` is { path, width, height }, or null where the original serves better as it is.
- * `loops` has one { speed, card, small } for each speed, each of the two { path, width, height } or null:
- * `card` where the card plays the video itself that fast, `small` where the card plays what it would without it.
+ * `loops` has one { speed, card, small, phone } for each speed, each of the three { path, width, height } or
+ * null: `card` where the card plays the video itself that fast, `small` and `phone` where the card plays what
+ * it would without them.
  * Throws if the video cannot be read or the tools are missing.
  */
 export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptinspo/videos'), tools = ffmpegTools(), say = () => {} } = {}) {
@@ -121,7 +126,9 @@ export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptins
   const loops = SPEEDS.map((speed) => {
     const made = (size) => once({ ...size, loop: { speed, shortest: SHORTEST, under: UNDER } }, (dir, whole) => loop(path, whole, dir, tools, size, speed));
     const card = worthIt(made(CARD), whole);
-    return { speed, card, small: worthIt(made(SMALL), card ? bytesOf(card) : whole) };
+    /** What a card brings in where it shows more pixels than the small loop has, as a phone's does. */
+    const sharp = card ? bytesOf(card) : whole;
+    return { speed, card, small: worthIt(made(SMALL), sharp), phone: sharp > PHONE.atMost ? worthIt(made(PHONE), sharp) : null };
   });
   return { full: sent, loops };
 }
@@ -153,13 +160,14 @@ function fullCopy(path, { width, height, seconds, bytes }, dir, tools) {
 }
 
 /**
- * The video as a loop of one `size` (CARD or SMALL) at `speed`: the lightest copy that looks the same as the
- * video played that fast, at the size a card shows it. It holds the whole video, or, where that would weigh more
- * than the size allows, its start: as many seconds as fit, fewer again at each heavier setting. Null where no
- * copy looks the same, where the video is no wider than the loop would be and plays as filmed, or where the
- * whole loop is no lighter than the video, since heavier settings only make it larger.
+ * The video as a loop of one `size` (CARD, SMALL or PHONE) at `speed`: the lightest copy that looks the same as
+ * the video played that fast, at the size a card shows it. It holds the whole video, or, where the size has an
+ * `atMost` and that would weigh more, its start: as many seconds as fit, fewer again at each heavier setting.
+ * Null where no copy looks the same, where the video is no wider than the loop would be and plays as filmed, or
+ * where the whole loop is no lighter than the video, since heavier settings only make it larger.
  */
 function loop(path, { width, height, seconds, bytes }, dir, tools, size, speed) {
+  const atMost = size.atMost ?? Infinity;
   if (width <= size.width && (speed === 1 || size === SMALL)) return null;
   const made = sized({ width, height }, Math.min(width, size.width));
   const shown = sized({ width, height }, Math.min(width, size.shownAt));
@@ -172,7 +180,7 @@ function loop(path, { width, height, seconds, bytes }, dir, tools, size, speed) 
       const part = held < seconds ? { start: 0, seconds: held } : undefined;
       tools.encode(path, copy, { ...made, setting, speed, part });
       const weighs = statSync(copy).size;
-      if (weighs <= size.atMost) {
+      if (weighs <= atMost) {
         const lighter = part || weighs <= bytes * CLEARLY_SMALLER;
         if (lighter && passes(tools.score(path, copy, { ...shown, speed, part }), size.passes)) return { name, ...made };
         // What was tried is not kept.
@@ -182,7 +190,7 @@ function loop(path, { width, height, seconds, bytes }, dir, tools, size, speed) 
       }
       rmSync(copy);
       // To the half second, and at least half a second shorter.
-      held = Math.min(held - 0.5, Math.floor(((held * size.atMost) / weighs) * UNDER * 2) / 2);
+      held = Math.min(held - 0.5, Math.floor(((held * atMost) / weighs) * UNDER * 2) / 2);
       if (held < SHORTEST * speed) return null;
     }
   }
