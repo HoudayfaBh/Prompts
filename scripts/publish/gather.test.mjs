@@ -75,20 +75,22 @@ test('a Preview video is sent with the Cover as its picture when there is no pos
   }
 });
 
-test('a Preview video is sent as its small copies, the cards’ with their sizes', (t) => {
+test('a Preview video is sent as its small copies: the whole video, and the cards’ loops for each speed with their sizes', (t) => {
   const filename = ['pigment.mp4', 'PIGMENT.mp4'].find((name) => existsSync(at('site/public/previews/' + name)));
   if (!filename) return t.skip('pigment has no video');
-  // Any two files of known sizes stand in for the copies.
+  // Any files of known sizes stand in for the copies.
   const [full, card, small] = [at('package.json'), at('README.md'), at('AGENTS.md')];
-  const copies = { full: { path: full, width: 1440, height: 900 }, card: { path: card, width: 960, height: 600 }, small: { path: small, width: 480, height: 300 } };
+  const loop = { card: { path: card, width: 960, height: 600 }, small: { path: small, width: 480, height: 300 } };
+  // As filmed no loop is worth sending; at one and a half times only the card's.
+  const copies = { full: { path: full, width: 1440, height: 900 }, loops: [{ speed: 1, card: null, small: null }, { speed: 1.5, ...loop, small: null }, { speed: 2, ...loop }] };
   const design = gather('pigment', { videos: () => copies });
   assert.equal(role(design, 'preview-mp4').byteSize, statSync(full).size);
-  assert.equal(role(design, 'preview-card').byteSize, statSync(card).size);
-  assert.deepEqual([role(design, 'preview-card').width, role(design, 'preview-card').height], [960, 600]);
-  assert.equal(role(design, 'preview-card-small').byteSize, statSync(small).size);
-  assert.deepEqual([role(design, 'preview-card-small').width, role(design, 'preview-card-small').height], [480, 300]);
-  const without = gather('pigment', { videos: () => ({ ...copies, small: null }) });
-  assert.equal(role(without, 'preview-card-small'), undefined);
+  assert.equal(role(design, 'preview-loop-200').byteSize, statSync(card).size);
+  assert.deepEqual([role(design, 'preview-loop-200').width, role(design, 'preview-loop-200').height], [960, 600]);
+  assert.equal(role(design, 'preview-loop-200-small').byteSize, statSync(small).size);
+  assert.deepEqual([role(design, 'preview-loop-200-small').width, role(design, 'preview-loop-200-small').height], [480, 300]);
+  assert.equal(role(design, 'preview-loop-150').byteSize, statSync(card).size);
+  for (const none of ['preview-loop-150-small', 'preview-loop-100', 'preview-loop-100-small', 'preview-card', 'preview-card-small']) assert.equal(role(design, none), undefined);
 });
 
 test('a design whose small copies cannot be made is not sent', (t) => {

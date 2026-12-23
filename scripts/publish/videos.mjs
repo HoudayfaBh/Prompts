@@ -1,16 +1,18 @@
 // The small copies of a Preview video, made before it is sent: the whole video
-// at its full size, and a short loop of it for the library's cards, which play
-// it by themselves. Each is as light as it can be while nobody can tell it from
-// the original: the lightest setting whose worst moments still pass is kept,
-// and a copy that is not clearly smaller is not used. The loop runs faster than
-// the video was filmed, so a card shows more of it in the same seconds, and it
-// is made a second time with fewer pixels, for the cards of ordinary screens,
-// which show no more than it has. A video whose loops cannot be made faster
-// keeps them at the speed filmed; a card then gets the loop cut from the
-// original as it is, where no copy of it is worth sending.
-// What goes as it was filmed, whole or cut, is sent with the note that lets a
-// browser play it on after a wait (plays-on.mjs). Made once for each video,
-// then kept in node_modules/.cache. The originals are never changed.
+// at its full size, and the whole of it again as loops for the library's cards,
+// which play by themselves. Each is as light as it can be while nobody can tell
+// it from the original: the lightest setting whose worst moments still pass is
+// kept, and a copy that is not clearly smaller is not used. A loop is made for
+// each speed a card may play at: as filmed, one and a half times and twice as
+// fast. A loop holds the whole video unless that would weigh more than a card
+// should bring in: then it holds as much of the video, from its start, as fits. Promptinspo's Admin picks one speed for every card, and a card brings in
+// only that speed's file. Each loop is made a second time with fewer pixels, for
+// the cards of ordinary screens, which show no more than it has. Where no loop
+// for a speed looks the same and is clearly lighter than the video, none is
+// sent, and the card plays the video itself that fast.
+// What goes as it was filmed is sent with the note that lets a browser play it
+// on after a wait (plays-on.mjs). Made once for each video, then kept in
+// node_modules/.cache. The originals are never changed.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -27,28 +29,31 @@ const CLEARLY_SMALLER = 0.9;
  */
 const FULL = { settings: [23, 21, 19, 17], passes: { mean: 95, worst: 93 }, parts: { seconds: 2, at: [0.15, 0.5, 0.85] } };
 /**
- * What a card loops: `seconds` of playing, at `speed` times the speed the video
- * was filmed at, so that it holds that many times as much of it: at 1.5, two
- * pictures of every three. It starts `from` seconds in, when the page has come
- * in and shows its first screen. A video no longer than `wholeUpTo` loops whole.
+ * The speeds a card's loops are made for, 1 as the video was filmed. A faster loop holds more of the video in
+ * the same seconds: at 1.5, two pictures of every three; at 2, every second one. It has as many pictures a
+ * second as the video.
  */
-const LOOPS = { from: 2, seconds: 10, speed: 1.5, wholeUpTo: 15 };
-/** The speed a video was filmed at: what its loops keep where they cannot be made faster. */
-const AS_FILMED = 1;
+const SPEEDS = [1, 1.5, 2];
 /**
  * The card's loop, `width` wide. It is scored at `shownAt`, about as wide as a
  * card is on a sharp laptop.
  */
-const CARD = { width: 960, shownAt: 704, settings: [21, 19, 17], passes: { mean: 95, worst: 90 } };
+const CARD = { name: 'card', width: 960, shownAt: 704, settings: [21, 19, 17, 15, 13], passes: { mean: 95, worst: 90 }, atMost: 8_000_000 };
 /**
  * The card's loop again for small cards: on an ordinary screen a card shows it
  * no wider than `width` of the screen's own pixels, and Promptinspo plays it
- * only there. It is scored at that size.
+ * only there. It is scored at that size. Its settings go finer than the card's: a few busy videos look the same
+ * only then, and without this loop an ordinary screen's card would bring in the whole video.
  */
-const SMALL = { width: 480, settings: [21, 19, 17, 15], passes: { mean: 95, worst: 90 } };
-
-/** The piece of the original a loop holds, cut as it is. */
-const CUT = 'loop.mp4';
+const SMALL = { name: 'small', width: 480, shownAt: 480, settings: [21, 19, 17, 15, 13, 11], passes: { mean: 95, worst: 90 }, atMost: 4_000_000 };
+/**
+ * A loop weighs `atMost` bytes at the most: measured on the library's first screen (2026-12-23), whole loops of
+ * its busiest videos made a 15 Mbps line take 24 seconds to set every card moving, where it took 8.5. A heavier
+ * one is cut shorter from its end, to a little under what would fit, and never to less than this many seconds
+ * of playing.
+ */
+const SHORTEST = 4;
+const UNDER = 0.97;
 
 /** Whether a copy with these scores looks the same as the original. */
 const passes = (score, bar) => score.mean >= bar.mean && score.worst >= bar.worst;
@@ -59,9 +64,10 @@ const sized = ({ width, height }, w) => ({ width: w, height: w === width ? heigh
 const FILMED = { playsOn: 1 };
 
 /**
- * { full, card, small }: each { path, width, height }, or null where the original
- * serves better as it is (for `small`: where the card plays what it would
- * without it). Throws if the video cannot be read or the tools are missing.
+ * { full, loops }. `full` is { path, width, height }, or null where the original serves better as it is.
+ * `loops` has one { speed, card, small } for each speed, each of the two { path, width, height } or null:
+ * `card` where the card plays the video itself that fast, `small` where the card plays what it would without it.
+ * Throws if the video cannot be read or the tools are missing.
  */
 export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptinspo/videos'), tools = ffmpegTools(), say = () => {} } = {}) {
   const original = readFileSync(path);
@@ -70,7 +76,7 @@ export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptins
   let told = false;
   /** Said once, and only before work that takes minutes. */
   const tell = () => {
-    if (!told) say('making the small copies of its video (a few minutes, once for each video)');
+    if (!told) say('making the small copies of its video (several minutes, once for each video)');
     told = true;
   };
   /** What `make` answers for these bytes, kept until they or the recipe change. */
@@ -106,21 +112,18 @@ export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptins
       return { name: 'filmed.mp4', ...size() };
     });
   const full = once(FULL, (dir, whole) => fullCopy(path, whole, dir, tools));
-  const cardAt = (speed, loop = { ...LOOPS, speed }) => once({ ...CARD, loop }, (dir, whole) => cardLoop(path, whole, dir, tools, loop));
-  const smallAt = (speed, loop = { ...LOOPS, speed }) => once({ ...SMALL, loop }, (dir, whole) => smallLoop(path, whole, dir, tools, loop));
-  // Both loops go at one speed, so that a card plays a video alike on every screen: faster where the card's loop
-  // can be, unless a loop for small cards can be made only at the speed filmed.
-  let card = cardAt(LOOPS.speed);
-  let small = card && smallAt(LOOPS.speed);
-  if (!card || (!small && smallAt(AS_FILMED))) [card, small] = [cardAt(AS_FILMED), smallAt(AS_FILMED)];
   const sizeOf = ({ width, height }) => ({ width, height });
-  const sent = {
-    full: full ?? filmed(original, () => sizeOf(measured())),
-    card: card?.path.endsWith(CUT) ? (filmed(readFileSync(card.path), () => sizeOf(card)) ?? card) : card,
-  };
-  /** What a card plays without the small loop. */
-  const otherwise = statSync((sent.card ?? sent.full)?.path ?? path).size;
-  return { ...sent, small: small && statSync(small.path).size <= otherwise * CLEARLY_SMALLER ? small : null };
+  const sent = full ?? filmed(original, () => sizeOf(measured()));
+  const bytesOf = (copy) => statSync(copy.path).size;
+  /** A copy, if it is clearly smaller than `otherwise`: what the card plays without it. */
+  const worthIt = (copy, otherwise) => (copy && bytesOf(copy) <= otherwise * CLEARLY_SMALLER ? copy : null);
+  const whole = sent ? bytesOf(sent) : original.length;
+  const loops = SPEEDS.map((speed) => {
+    const made = (size) => once({ ...size, loop: { speed, shortest: SHORTEST, under: UNDER } }, (dir, whole) => loop(path, whole, dir, tools, size, speed));
+    const card = worthIt(made(CARD), whole);
+    return { speed, card, small: worthIt(made(SMALL), card ? bytesOf(card) : whole) };
+  });
+  return { full: sent, loops };
 }
 
 /** The whole video at its own size, or null where no copy is worth it. */
@@ -150,59 +153,40 @@ function fullCopy(path, { width, height, seconds, bytes }, dir, tools) {
 }
 
 /**
- * The card's loop as `loop` says: the lightest copy that looks the same as the piece it holds, played at the
- * loop's speed, and is clearly smaller than it. Where there is none: at the speed filmed, the piece as it is
- * (null where that is the whole video); faster, null, since pictures have to be left out.
+ * The video as a loop of one `size` (CARD or SMALL) at `speed`: the lightest copy that looks the same as the
+ * video played that fast, at the size a card shows it. It holds the whole video, or, where that would weigh more
+ * than the size allows, its start: as many seconds as fit, fewer again at each heavier setting. Null where no
+ * copy looks the same, where the video is no wider than the loop would be and plays as filmed, or where the
+ * whole loop is no lighter than the video, since heavier settings only make it larger.
  */
-function cardLoop(path, { width, height, seconds, bytes }, dir, tools, loop) {
-  const isCut = seconds > loop.wholeUpTo;
-  const piece = isCut ? join(dir, CUT) : path;
-  if (isCut) tools.cut(path, piece, { start: loop.from, seconds: loop.seconds * loop.speed });
-  const pieceBytes = isCut ? statSync(piece).size : bytes;
-  const faster = loop.speed !== AS_FILMED;
-  if (width > CARD.width || faster) {
-    const size = sized({ width, height }, Math.min(width, CARD.width));
-    for (const setting of CARD.settings) {
-      const name = `card-${setting}.mp4`;
-      const copy = join(dir, name);
-      tools.encode(piece, copy, { ...size, setting, speed: loop.speed });
-      const fits = statSync(copy).size <= pieceBytes * CLEARLY_SMALLER;
-      if (fits && passes(tools.score(piece, copy, { ...sized({ width, height }, CARD.shownAt), speed: loop.speed }), CARD.passes)) {
-        // Only the copy is sent: the piece it was made from is not kept a second time.
-        if (isCut) rmSync(piece);
-        return { name, ...size };
+function loop(path, { width, height, seconds, bytes }, dir, tools, size, speed) {
+  if (width <= size.width && (speed === 1 || size === SMALL)) return null;
+  const made = sized({ width, height }, Math.min(width, size.width));
+  const shown = sized({ width, height }, Math.min(width, size.shownAt));
+  /** How many seconds of the video the loop holds. */
+  let held = seconds;
+  for (const setting of size.settings) {
+    const name = `${size.name}-${setting}.mp4`;
+    const copy = join(dir, name);
+    for (;;) {
+      const part = held < seconds ? { start: 0, seconds: held } : undefined;
+      tools.encode(path, copy, { ...made, setting, speed, part });
+      const weighs = statSync(copy).size;
+      if (weighs <= size.atMost) {
+        const lighter = part || weighs <= bytes * CLEARLY_SMALLER;
+        if (lighter && passes(tools.score(path, copy, { ...shown, speed, part }), size.passes)) return { name, ...made };
+        // What was tried is not kept.
+        rmSync(copy);
+        if (!lighter) return null;
+        break;
       }
       rmSync(copy);
-      // Heavier settings only make it larger.
-      if (!fits) break;
+      // To the half second, and at least half a second shorter.
+      held = Math.min(held - 0.5, Math.floor(((held * size.atMost) / weighs) * UNDER * 2) / 2);
+      if (held < SHORTEST * speed) return null;
     }
   }
-  if (!faster) return isCut ? { name: CUT, width, height } : null;
-  if (isCut) rmSync(piece);
   return null;
-}
-
-/** The loop for small cards as `loop` says: the lightest copy that looks the same at its size, or null where none does. */
-function smallLoop(path, { width, height, seconds }, dir, tools, loop) {
-  if (width <= SMALL.width) return null;
-  const isCut = seconds > loop.wholeUpTo;
-  const piece = isCut ? join(dir, CUT) : path;
-  if (isCut) tools.cut(path, piece, { start: loop.from, seconds: loop.seconds * loop.speed });
-  const size = sized({ width, height }, SMALL.width);
-  let made = null;
-  for (const setting of SMALL.settings) {
-    const name = `small-${setting}.mp4`;
-    const copy = join(dir, name);
-    tools.encode(piece, copy, { ...size, setting, speed: loop.speed });
-    if (passes(tools.score(piece, copy, { ...size, speed: loop.speed }), SMALL.passes)) {
-      made = { name, ...size };
-      break;
-    }
-    rmSync(copy);
-  }
-  // Only the copy is sent: the piece it was made from is not kept a second time.
-  if (isCut) rmSync(piece);
-  return made;
 }
 
 /** The same work done by ffmpeg, which npm install brings (ffmpeg-static). */
@@ -220,8 +204,8 @@ function ffmpegTools() {
   };
   // The recordings use the full range of brightness; it is kept as it is.
   const scaled = (w, h) => `scale=${w}:${h}:flags=lanczos:out_range=pc,format=yuv420p`;
-  /** `speed` times as fast, with as many pictures a second as it was filmed with: those between are left out. */
-  const faster = (speed) => (speed === AS_FILMED ? '' : `setpts=PTS/${speed},fps=source_fps,`);
+  /** A loop: `speed` times as fast, with as many pictures a second as it was filmed with: those between are left out. */
+  const faster = (speed) => (speed === undefined ? '' : `setpts=PTS/${speed},fps=source_fps,`);
   /** Reads the whole video, or only a part of it. */
   const reads = (path, part) => [...(part ? ['-ss', String(part.start), '-t', String(part.seconds)] : []), '-i', path];
   return {
@@ -233,16 +217,12 @@ function ffmpegTools() {
       if (!size || !length) throw new Error('the video could not be read');
       return { width: Number(size[1]), height: Number(size[2]), seconds: length[1] * 3600 + length[2] * 60 + Number(length[3]) };
     },
-    encode(from, to, { width, height, setting, part, speed = AS_FILMED }) {
+    encode(from, to, { width, height, setting, part, speed }) {
       must(['-v', 'error', '-y', ...reads(from, part), '-an', '-vf', `${faster(speed)}${scaled(width, height)}`, '-c:v', 'libx264', '-preset', 'slower', '-crf', String(setting),
         '-color_range', 'pc', '-movflags', '+faststart', to]);
     },
-    /** A piece of the video, untouched. It starts at the last full picture up to `start`; the recordings have one every two seconds. */
-    cut(from, to, part) {
-      must(['-v', 'error', '-y', ...reads(from, part), '-an', '-c', 'copy', '-avoid_negative_ts', 'make_zero', '-movflags', '+faststart', to]);
-    },
-    /** Scored against what it was made from (or the part of it) played at the copy's `speed`, both shown at the size given. */
-    score(original, copy, { width, height, part, speed = AS_FILMED }) {
+    /** Scored against what it was made from (or the part of it), played at the loop's `speed` if it is one, both shown at the size given. */
+    score(original, copy, { width, height, part, speed }) {
       const dir = join(copy, '..');
       const log = `${copy.slice(dir.length + 1)}.json`;
       const same = `${scaled(width, height)},settb=AVTB,setpts=PTS-STARTPTS`;

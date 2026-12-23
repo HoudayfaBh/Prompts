@@ -131,7 +131,7 @@ function describe(design, print) {
   print(`  styles: ${d.styles.join(', ') || 'none'} · colours: ${d.colors.join(', ') || 'none'} · built with: ${d.builtWith.join(', ') || 'nothing found'}`);
   print(`  Prompt: ${d.prompt.trim() ? `${d.prompt.length.toLocaleString('en')} characters` : 'none'} (catalog/prompts/${design.slug}.md)`);
   const line = (...parts) => parts.filter(Boolean).join('  ');
-  for (const f of design.files) print(`  ${f.role.padEnd(19)}${line(fileName(f), dims(f), size(f.byteSize))}`);
+  for (const f of design.files) print(`  ${f.role.padEnd(24)}${line(fileName(f), dims(f), size(f.byteSize))}`);
   print(`  ${plural(design.backgrounds.length, 'Background')}`);
   for (const [i, b] of design.backgrounds.entries()) {
     print(`    ${i + 1}. "${b.name}"`);
