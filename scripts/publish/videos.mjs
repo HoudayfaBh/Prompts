@@ -12,6 +12,11 @@
 // that fast. Where that would have a phone bring in more than a phone's line
 // should carry, a third loop is made for phones: as much of the video, from its
 // start, as fits. Promptinspo plays it on phones only.
+// An opened design plays the whole video at its full size, at one of the same
+// three speeds. As filmed that is the video sent; for each faster speed one more
+// file is made at full size, so that a faster video asks no more of a line, nor
+// of a computer, than it must. Where none is clearly lighter than the video, the
+// opened design plays the video itself that fast.
 // What goes as it was filmed is sent with the note that lets a browser play it
 // on after a wait (plays-on.mjs). Made once for each video, then kept in
 // node_modules/.cache. The originals are never changed.
@@ -31,7 +36,13 @@ const CLEARLY_SMALLER = 0.9;
  */
 const FULL = { settings: [23, 21, 19, 17], passes: { mean: 95, worst: 93 }, parts: { seconds: 2, at: [0.15, 0.5, 0.85] } };
 /**
- * The speeds a card's loops are made for, 1 as the video was filmed. A faster loop holds more of the video in
+ * What an opened design plays at a speed faster than filmed: the whole video at its full size and to the same
+ * bar, judged against the video played that fast. With fewer pictures to hold it is far lighter than the video,
+ * so its settings go finer: a busy video looks the same only then.
+ */
+const OPENED = { ...FULL, settings: [...FULL.settings, 15, 13] };
+/**
+ * The speeds the copies are made for, 1 as the video was filmed. A faster copy holds more of the video in
  * the same seconds: at 1.5, two pictures of every three; at 2, every second one. It has as many pictures a
  * second as the video.
  */
@@ -68,7 +79,9 @@ const sized = ({ width, height }, w) => ({ width: w, height: w === width ? heigh
 const FILMED = { playsOn: 1 };
 
 /**
- * { full, loops }. `full` is { path, width, height }, or null where the original serves better as it is.
+ * { full, opened, loops }. `full` is { path, width, height }, or null where the original serves better as it is.
+ * `opened` has one { speed, video } for each speed faster than filmed: `video` is what an opened design plays at
+ * it, { path, width, height }, or null where it plays the video itself that fast.
  * `loops` has one { speed, card, small, phone } for each speed, each of the three { path, width, height } or
  * null: `card` where the card plays the video itself that fast, `small` and `phone` where the card plays what
  * it would without them.
@@ -116,13 +129,17 @@ export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptins
       writeFileSync(join(dir, 'filmed.mp4'), noted);
       return { name: 'filmed.mp4', ...size() };
     });
-  const full = once(FULL, (dir, whole) => fullCopy(path, whole, dir, tools));
+  const full = once(FULL, (dir, whole) => fullCopy(path, whole, dir, tools, FULL));
   const sizeOf = ({ width, height }) => ({ width, height });
   const sent = full ?? filmed(original, () => sizeOf(measured()));
   const bytesOf = (copy) => statSync(copy.path).size;
   /** A copy, if it is clearly smaller than `otherwise`: what the card plays without it. */
   const worthIt = (copy, otherwise) => (copy && bytesOf(copy) <= otherwise * CLEARLY_SMALLER ? copy : null);
   const whole = sent ? bytesOf(sent) : original.length;
+  const opened = SPEEDS.filter((speed) => speed > 1).map((speed) => ({
+    speed,
+    video: worthIt(once({ ...OPENED, opened: speed }, (dir, whole) => fullCopy(path, whole, dir, tools, OPENED, speed)), whole),
+  }));
   const loops = SPEEDS.map((speed) => {
     const made = (size) => once({ ...size, loop: { speed, shortest: SHORTEST, under: UNDER } }, (dir, whole) => loop(path, whole, dir, tools, size, speed));
     const card = worthIt(made(CARD), whole);
@@ -130,22 +147,23 @@ export function smallCopies(path, { cacheDir = at('node_modules/.cache/promptins
     const sharp = card ? bytesOf(card) : whole;
     return { speed, card, small: worthIt(made(SMALL), sharp), phone: sharp > PHONE.atMost ? worthIt(made(PHONE), sharp) : null };
   });
-  return { full: sent, loops };
+  return { full: sent, opened, loops };
 }
 
-/** The whole video at its own size, or null where no copy is worth it. */
-function fullCopy(path, { width, height, seconds, bytes }, dir, tools) {
-  const { settings, parts: tried } = FULL;
-  const size = { width, height };
-  const parts = seconds > 2 * tried.seconds * tried.at.length
-    ? tried.at.map((share) => ({ start: Math.round(seconds * share - tried.seconds / 2), seconds: tried.seconds }))
+/** The whole video at its own size, made to play at `speed` if one is given, or null where no copy is worth it. */
+function fullCopy(path, { width, height, seconds, bytes }, dir, tools, { settings, passes: bar, parts: tried }, speed) {
+  const size = { width, height, speed };
+  // Each part plays as long at any speed.
+  const lasts = tried.seconds * (speed ?? 1);
+  const parts = seconds > 2 * lasts * tried.at.length
+    ? tried.at.map((share) => ({ start: Math.round(seconds * share - lasts / 2), seconds: lasts }))
     : [];
   const passesOnPart = (setting) => (part, i) => {
     const copy = join(dir, `full-${setting}-part${i + 1}.mp4`);
     tools.encode(path, copy, { ...size, setting, part });
     const score = tools.score(path, copy, { ...size, part });
     rmSync(copy);
-    return passes(score, FULL.passes);
+    return passes(score, bar);
   };
   for (const setting of settings) {
     if (!parts.every(passesOnPart(setting))) continue;
@@ -154,7 +172,7 @@ function fullCopy(path, { width, height, seconds, bytes }, dir, tools) {
     tools.encode(path, copy, { ...size, setting });
     // Heavier settings only make it larger: the original serves better.
     if (statSync(copy).size > bytes * CLEARLY_SMALLER) break;
-    if (passes(tools.score(path, copy, size), FULL.passes)) return { name, ...size };
+    if (passes(tools.score(path, copy, size), bar)) return { name, width, height };
   }
   return null;
 }
@@ -212,7 +230,7 @@ function ffmpegTools() {
   };
   // The recordings use the full range of brightness; it is kept as it is.
   const scaled = (w, h) => `scale=${w}:${h}:flags=lanczos:out_range=pc,format=yuv420p`;
-  /** A loop: `speed` times as fast, with as many pictures a second as it was filmed with: those between are left out. */
+  /** A loop, or an opened design's faster video: `speed` times as fast, with as many pictures a second as it was filmed with: those between are left out. */
   const faster = (speed) => (speed === undefined ? '' : `setpts=PTS/${speed},fps=source_fps,`);
   /** Reads the whole video, or only a part of it. */
   const reads = (path, part) => [...(part ? ['-ss', String(part.start), '-t', String(part.seconds)] : []), '-i', path];
@@ -229,7 +247,7 @@ function ffmpegTools() {
       must(['-v', 'error', '-y', ...reads(from, part), '-an', '-vf', `${faster(speed)}${scaled(width, height)}`, '-c:v', 'libx264', '-preset', 'slower', '-crf', String(setting),
         '-color_range', 'pc', '-movflags', '+faststart', to]);
     },
-    /** Scored against what it was made from (or the part of it), played at the loop's `speed` if it is one, both shown at the size given. */
+    /** Scored against what it was made from (or the part of it), played at the copy's `speed` if it has one, both shown at the size given. */
     score(original, copy, { width, height, part, speed }) {
       const dir = join(copy, '..');
       const log = `${copy.slice(dir.length + 1)}.json`;

@@ -10,7 +10,8 @@ import { smallCopies } from './videos.mjs';
 /**
  * A 1000-byte video, 1440 by 900, and tools that make copies of the sizes and scores given by name: `full-23`
  * is the whole video at setting 23, `card-21 at 2` the card's loop at setting 21 made twice as fast, `small-19 at
- * 1` the loop for small cards at the speed filmed, `phone-21 at 2` the loop for phones. `onParts` is the score on its short parts, when it differs
+ * 1` the loop for small cards at the speed filmed, `phone-21 at 2` the loop for phones, `opened-23 at 2` the whole
+ * video at its full size made twice as fast. `onParts` is the score on its short parts, when it differs
  * from the whole copy's; a loop of only the video's start weighs its share of the whole loop. `filmed` is what the video holds: nothing a player could read, unless given. No loop
  * looks the same unless given.
  */
@@ -22,32 +23,38 @@ function given(t, copies, { seconds = 20, width = 1440, filmed = Buffer.alloc(10
   const made = [];
   const scored = [];
   const parts = [];
-  const name = (path, speed) => `${path.match(/(full|card|small|phone)-\d+/)[0]}${speed === undefined ? '' : ` at ${speed}`}`;
+  const openedParts = [];
+  const ofPart = (path) => /-part\d/.test(path);
+  const name = (path, speed) => {
+    const setting = path.match(/(full|card|small|phone)-\d+/)[0];
+    return speed === undefined ? setting : `${setting.replace('full', 'opened')} at ${speed}`;
+  };
   const copyOf = (path, speed) => copies[name(path, speed)] ?? { bytes: 50, score: poor };
   const tools = {
     measure: () => ({ width, height: (width * 5) / 8, seconds }),
     encode(_, to, { width, height, part, speed }) {
       // A loop of the video's start weighs its share of the whole loop.
       const loopOf = speed !== undefined && part ? part.seconds / seconds : 1;
-      if (part && speed === undefined) parts.push(part);
+      if (ofPart(to)) (speed === undefined ? parts : openedParts).push(part);
       else made.push(`${name(to, speed)} ${width}x${height}${part ? ` first ${part.seconds}s` : ''}`);
       writeFileSync(to, Buffer.alloc(Math.round(copyOf(to, speed).bytes * loopOf)));
     },
     score(_, copy, { width, height, part, speed }) {
       const { score, onParts = score } = copyOf(copy, speed);
-      if (!part || speed !== undefined) scored.push(`${name(copy, speed)} ${width}x${height}${part ? ` first ${part.seconds}s` : ''}`);
-      if (part && speed !== undefined) return { mean: score, worst: score };
-      const value = part ? onParts : score;
+      if (!ofPart(copy)) scored.push(`${name(copy, speed)} ${width}x${height}${part ? ` first ${part.seconds}s` : ''}`);
+      const value = ofPart(copy) ? onParts : score;
       return { mean: value, worst: value };
     },
   };
   const said = [];
-  return { video, made, scored, parts, said, run: () => smallCopies(video, { cacheDir: join(dir, 'cache'), tools, say: (m) => said.push(m) }) };
+  return { video, made, scored, parts, openedParts, said, run: () => smallCopies(video, { cacheDir: join(dir, 'cache'), tools, say: (m) => said.push(m) }) };
 }
 /** How many bytes each copy holds. */
 const bytesOf = (...copies) => copies.map((copy) => copy && statSync(copy.path).size);
 /** The loops' bytes, speed by speed: [card, small]. */
 const loopBytes = ({ loops }) => Object.fromEntries(loops.map(({ speed, card, small }) => [speed, bytesOf(card, small)]));
+/** The bytes of what an opened design plays at each faster speed. */
+const openedBytes = ({ opened }) => Object.fromEntries(opened.map(({ speed, video }) => [speed, bytesOf(video)[0]]));
 /** The bytes of the loops for phones, speed by speed. */
 const phoneBytes = ({ loops }) => Object.fromEntries(loops.map(({ speed, phone }) => [speed, bytesOf(phone)[0]]));
 const good = 98;
@@ -82,6 +89,39 @@ test('the parts are inside the video, and a short video is tried whole', (t) => 
   assert.deepEqual(short.parts, []);
 });
 
+test('an opened design gets the whole video at its full size for each speed faster than filmed', (t) => {
+  const { made, scored, run } = given(t, {
+    'full-23': { bytes: 600, score: good },
+    'opened-23 at 1.5': { bytes: 400, score: good },
+    'opened-23 at 2': { bytes: 200, score: poor }, 'opened-21 at 2': { bytes: 300, score: good },
+  }, { seconds: 40 });
+  const copies = run();
+  assert.deepEqual(openedBytes(copies), { 1.5: 400, 2: 300 });
+  assert.deepEqual([copies.opened[1].video.width, copies.opened[1].video.height], [1440, 900]);
+  assert.deepEqual(made.filter((copy) => copy.startsWith('opened')), ['opened-23 at 1.5 1440x900', 'opened-21 at 2 1440x900']);
+  assert.deepEqual(scored.filter((copy) => copy.startsWith('opened')), made.filter((copy) => copy.startsWith('opened')), 'judged at its full size, against the video played that fast');
+});
+
+test('its settings go finer than those of the video as filmed', (t) => {
+  assert.deepEqual(openedBytes(given(t, { ...poorFull, 'opened-13 at 2': { bytes: 700, score: good } }).run()), { 1.5: null, 2: 700 });
+});
+
+test('an opened design plays the video itself where no faster file looks the same, or is clearly lighter than it', (t) => {
+  const { run } = given(t, {
+    'full-23': { bytes: 300, score: good },
+    // Lighter than the recording, and not than the copy of it that is sent.
+    'opened-23 at 1.5': { bytes: 280, score: good },
+  });
+  assert.deepEqual(openedBytes(run()), { 1.5: null, 2: null });
+});
+
+test('a faster file is first tried on parts that play as long as those of the video as filmed', (t) => {
+  const { openedParts, run } = given(t, { 'full-23': { bytes: 600, score: good }, 'opened-23 at 1.5': { bytes: 400, score: good }, 'opened-23 at 2': { bytes: 300, score: good } }, { seconds: 40 });
+  run();
+  assert.deepEqual(openedParts.map((part) => part.seconds), [3, 3, 3, 4, 4, 4]);
+  assert.ok(openedParts.every((part) => part.start >= 0 && part.start + part.seconds <= 40));
+});
+
 test('a card gets the whole video as a loop for each speed, as filmed, one and a half times and twice as fast, and a small card the same', (t) => {
   const { made, run } = given(t, {
     'full-23': { bytes: 600, score: good },
@@ -95,7 +135,7 @@ test('a card gets the whole video as a loop for each speed, as filmed, one and a
   assert.deepEqual(loopBytes(copies), { 1: [300, 90], 1.5: [250, 70], 2: [200, 60] });
   const { card, small } = copies.loops[2];
   assert.deepEqual([card.width, card.height, small.width, small.height], [960, 600, 480, 300]);
-  assert.deepEqual(made.filter((copy) => !copy.startsWith('full')), [
+  assert.deepEqual(made.filter((copy) => !/^(full|opened)/.test(copy)), [
     'card-21 at 1 960x600', 'small-21 at 1 480x300',
     'card-21 at 1.5 960x600', 'small-21 at 1.5 480x300',
     'card-21 at 2 960x600', 'card-19 at 2 960x600', 'small-21 at 2 480x300', 'small-19 at 2 480x300',

@@ -75,7 +75,7 @@ test('a Preview video is sent with the Cover as its picture when there is no pos
   }
 });
 
-test('a Preview video is sent as its small copies: the whole video, and the cards’ loops for each speed with their sizes', (t) => {
+test('a Preview video is sent as its small copies: the whole video, the faster ones for an opened design, and the cards’ loops for each speed with their sizes', (t) => {
   const filename = ['pigment.mp4', 'PIGMENT.mp4'].find((name) => existsSync(at('site/public/previews/' + name)));
   if (!filename) return t.skip('pigment has no video');
   // Any files of known sizes stand in for the copies.
@@ -83,9 +83,12 @@ test('a Preview video is sent as its small copies: the whole video, and the card
   const loop = { card: { path: card, width: 960, height: 600 }, small: { path: small, width: 480, height: 300 } };
   // As filmed no loop is worth sending; at one and a half times only the card's.
   // Twice as fast, the whole loop is too heavy for a phone, which has one of its own.
-  const copies = { full: { path: full, width: 1440, height: 900 }, loops: [{ speed: 1, card: null, small: null, phone: null }, { speed: 1.5, ...loop, small: null, phone: null }, { speed: 2, ...loop, phone: { path: full, width: 960, height: 600 } }] };
+  // An opened design has a file twice as fast, and none worth sending at one and a half times.
+  const opened = [{ speed: 1.5, video: null }, { speed: 2, video: { path: card, width: 1440, height: 900 } }];
+  const copies = { full: { path: full, width: 1440, height: 900 }, opened, loops: [{ speed: 1, card: null, small: null, phone: null }, { speed: 1.5, ...loop, small: null, phone: null }, { speed: 2, ...loop, phone: { path: full, width: 960, height: 600 } }] };
   const design = gather('pigment', { videos: () => copies });
   assert.equal(role(design, 'preview-mp4').byteSize, statSync(full).size);
+  assert.equal(role(design, 'preview-mp4-200').byteSize, statSync(card).size);
   assert.equal(role(design, 'preview-loop-200').byteSize, statSync(card).size);
   assert.deepEqual([role(design, 'preview-loop-200').width, role(design, 'preview-loop-200').height], [960, 600]);
   assert.equal(role(design, 'preview-loop-200-small').byteSize, statSync(small).size);
@@ -93,7 +96,7 @@ test('a Preview video is sent as its small copies: the whole video, and the card
   assert.equal(role(design, 'preview-loop-150').byteSize, statSync(card).size);
   assert.equal(role(design, 'preview-loop-200-phone').byteSize, statSync(full).size);
   assert.deepEqual([role(design, 'preview-loop-200-phone').width, role(design, 'preview-loop-200-phone').height], [960, 600]);
-  for (const none of ['preview-loop-150-phone', 'preview-loop-100-phone', 'preview-loop-150-small', 'preview-loop-100', 'preview-loop-100-small', 'preview-card', 'preview-card-small']) assert.equal(role(design, none), undefined);
+  for (const none of ['preview-mp4-150', 'preview-loop-150-phone', 'preview-loop-100-phone', 'preview-loop-150-small', 'preview-loop-100', 'preview-loop-100-small', 'preview-card', 'preview-card-small']) assert.equal(role(design, none), undefined);
 });
 
 test('a design whose small copies cannot be made is not sent', (t) => {

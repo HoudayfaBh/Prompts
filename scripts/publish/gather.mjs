@@ -102,6 +102,10 @@ export function gather(slug, { zipDir = at('node_modules/.cache/promptinspo/publ
       problems.push(`The small copies of ${shown(preview('mp4'))} could not be made: ${err.message.split('\n')[0]}.`);
     }
     files.push(file('preview-mp4', copies.full?.path ?? preview('mp4')));
+    // What an opened design plays where the admin picks a faster speed (200 is twice as fast as filmed).
+    for (const { speed, video } of copies.opened ?? []) {
+      if (video) files.push(file(`preview-mp4-${Math.round(speed * 100)}`, video.path));
+    }
     // A card's loops: one for each speed it may play at (100 as filmed), each again for small cards, and for
     // phones where the whole loop is too heavy for them.
     for (const { speed, card, small, phone } of copies.loops ?? []) {
