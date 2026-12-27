@@ -60,10 +60,11 @@ const LEN = 10.9;                  // pinned screens in the instrument track
 const track = $('#instrument');
 track.style.height = `${(LEN + 1) * 100}vh`;
 $('#formats').style.height = '420vh';
-let vh = innerHeight, vw = innerWidth;
+// the canvas's own height: on a phone it stays the same whether the address bar shows or not
+let vh = canvas.clientHeight, vw = innerWidth;
 const L = { instr: 1, field: 0, spec: 0, order: 0, orderLen: 2.3, foot: 0 };
 function measure() {
-  vh = innerHeight; vw = innerWidth;
+  vh = canvas.clientHeight; vw = innerWidth;
   const top = (el: HTMLElement) => el.getBoundingClientRect().top + scrollY;
   L.instr = top(track) / vh; L.field = top($('#formats')) / vh; L.spec = top($('#spec')) / vh; L.order = top($('#order')) / vh; L.foot = top($('.foot')) / vh;
   L.orderLen = $('#order').offsetHeight / vh;

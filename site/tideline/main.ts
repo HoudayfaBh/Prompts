@@ -110,7 +110,8 @@ const solids = [...heroBirds];
 const photosOnly = [arch];
 
 // ---------------------------------------------------------------- layout
-let W = innerWidth, H = innerHeight, narrow = W < 760;
+// H is the canvas's own height: on a phone it stays the same whether the address bar shows or not
+let W = innerWidth, H = canvas.clientHeight, narrow = W < 760;
 const L = {
   wm: { x: 0, y: 0, w: 0, h: 0 }, rest: 0, P: 5,
   arch: { x: 0, w: 0, h: 0, y: 0 }, card: { w: 0, h: 0, xs: [0, 0, 0, 0] },
@@ -126,7 +127,7 @@ function lodFor(m: M, t: THREE.Texture, rectW: number) {
 }
 
 function layout() {
-  W = innerWidth; H = innerHeight; narrow = W < 760;
+  W = innerWidth; H = canvas.clientHeight; narrow = W < 760;
   L.P = narrow ? 4 : W > 2000 ? 6 : 5;
   shared.uP.value = L.P; shared.uB.value = narrow ? 2 : 2.5;
   shared.uView.value.set(W, H); shared.uDpr.value = dpr();

@@ -57,7 +57,7 @@ const nameIn = (k: number) => {
 
 // ---------------------------------------------------------------- load
 let world: World, post: Post, lenis: Lenis | null = null;
-let vh = innerHeight, vw = innerWidth;
+let vh = canvas.clientHeight, vw = innerWidth;
 const state = { open: -1, hover: -1, current: -1, part: '', ground: '', down: null as null | { x: number; y: number; t: number }, moved: false, flying: 0, knows: false };
 
 async function boot() {
@@ -103,7 +103,8 @@ async function boot() {
 }
 
 function size() {
-  const w = innerWidth, h = innerHeight;
+  // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+  const w = innerWidth, h = canvas.clientHeight;
   // phones change height when the bar hides: follow the width, not every pixel of height
   if (!world || w !== vw || Math.abs(h - vh) > 120 || !track.style.height) { vh = h; vw = w; track.style.height = `${(S_TOTAL + 1) * vh}px`; }
   let pr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 1.75);

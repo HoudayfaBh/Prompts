@@ -23,7 +23,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 ol, ul { list-style: none; }
 
-#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100%; display: block; }
 .spacer { width: 1px; pointer-events: none; }
 .x { position: fixed; left: 0; top: 0; will-change: transform, opacity; pointer-events: none; }
 .x a, .x button { pointer-events: auto; }

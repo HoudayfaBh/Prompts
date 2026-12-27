@@ -146,7 +146,8 @@ let contactIn = false, contactT = 0;
 
 // ---------- layout ----------
 const layout = () => {
-  W = innerWidth; H = innerHeight;
+  // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+  W = innerWidth; H = fanPin.clientHeight;
   off.hero = top(hero); off.heroH = hero.offsetHeight;
   off.fan = top(fanSec); off.work = top(workSec); off.ap = top(apSec); off.contact = top(contact);
   mobile.resize(hero.clientWidth, hero.clientHeight);

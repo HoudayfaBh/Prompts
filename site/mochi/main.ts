@@ -55,7 +55,8 @@ renderer.autoClear = false;
 const DPR = Math.min(devicePixelRatio, lite ? 1.5 : 2);
 renderer.setPixelRatio(DPR);
 const cam = new THREE.Camera();
-let W = innerWidth, H = innerHeight;
+// SCR is one screen of scroll: 100vh, which stays the same while a phone's address bar comes and goes. H is the height one sees.
+let W = innerWidth, H = innerHeight, SCR = H;
 const RES = new THREE.Vector2(W, H);
 const portrait = () => W < H;
 
@@ -551,7 +552,7 @@ const lenis = calm ? null : new Lenis({ lerp: 0.1, wheelMultiplier: 0.9 });
 type Jump = { from: number; fromQ: number; to: number; at: number; endQ: number; fly: number; landed: boolean };
 let jump: Jump | null = null;
 const JUMP_MS = 2400;
-const pageY = (i: number, q: number) => (START[i] + DWELL[i] * q) * H + 2;
+const pageY = (i: number, q: number) => (START[i] + DWELL[i] * q) * SCR + 2;
 const glide = (y: number, duration: number) => {
   if (lenis) lenis.scrollTo(y, { duration, easing: ease });
   else scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
@@ -559,7 +560,7 @@ const glide = (y: number, duration: number) => {
 const go = (i: number, q = 0, fly = -1) => {
   if (jump) return;
   if (i === current || calm) { glide(pageY(i, q), 1.6); return; }
-  const s = (lenis ? lenis.scroll : scrollY) / H;
+  const s = (lenis ? lenis.scroll : scrollY) / SCR;
   jump = { from: current, fromQ: (s - START[current]) / DWELL[current], to: i, at: performance.now(), endQ: q, fly, landed: false };
   if (fly >= 0) { flyHide.hero = fly; flyHide.chap = fly; U(flyer).uTex.value = wholes[fly]; }
   lenis?.stop();
@@ -574,7 +575,8 @@ const resize = () => {
   renderer.setSize(W, H, false);
   const b = renderer.getDrawingBufferSize(new THREE.Vector2());
   sheetRT.setSize(b.x, b.y);
-  track.style.height = `${(END + 1) * H}px`;
+  track.style.height = `${(END + 1) * 100}vh`;
+  SCR = track.getBoundingClientRect().height / (END + 1);
   pages.forEach((p) => p.layout());
 };
 resize();
@@ -597,7 +599,7 @@ const tick = (now: number) => {
   }
   if (jump) jp = (now - jump.at) / JUMP_MS;
   lenis?.raf(now);
-  const s = (lenis ? lenis.scroll : scrollY) / H;
+  const s = (lenis ? lenis.scroll : scrollY) / SCR;
   ptr.sx += ((ptr.in ? ptr.x / W : 0.5) - ptr.sx) * Math.min(1, dt * 3); ptr.sy += ((ptr.in ? ptr.y / H : 0.5) - ptr.sy) * Math.min(1, dt * 3);
 
   // which pages are on screen
@@ -608,7 +610,7 @@ const tick = (now: number) => {
     if (s < START[i + 1]) { leave = i; enter = i + 1; t = (s - a) / TR; cur = -1; break; }
   }
   if (jump) { leave = jump.from; enter = jump.to; t = ease(jp); cur = -1; }
-  const after = cur === N - 1 && !jump ? Math.max(0, s - END) : 0; // the box page scrolling away to the footer
+  const after = cur === N - 1 && !jump ? Math.max(0, 1 - (END + 1 - s) * SCR / H) : 0; // the box page scrolling away to the footer
   const vis = new Set(cur >= 0 ? [cur] : [leave, enter]);
   current = cur >= 0 ? cur : t > 0.5 ? enter : leave;
 

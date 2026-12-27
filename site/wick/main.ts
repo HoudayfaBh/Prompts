@@ -371,7 +371,8 @@ const match = (() => {
 let s = 1, ox = 0, oy = 0, vw = 1, vh = 1, dirty = true;
 let pan = 0, panTo = 0, panMax = 0;
 function frame() {
-  vw = innerWidth; vh = innerHeight;
+  // the canvas's own box: it follows the window, also while a phone's address bar comes and goes
+  vw = innerWidth; vh = canvas.clientHeight;
   renderer.setSize(vw, vh, false);
   s = Math.max(vw / W, vh / H);
   panMax = Math.max(0, (2400 - 260 - vw / s) / 2);

@@ -47,12 +47,13 @@ const TOTAL = NAMES.length + 2;
 
 // ---------------------------------------------------------------- scroll
 const spacer = $('.spacer');
-let W = innerWidth, H = innerHeight;
+// H is the canvas's own height: on a phone it stays the same whether the address bar shows or not
+let W = innerWidth, H = canvas.clientHeight;
 const lenis = touch || still ? null : new Lenis({ lerp: 0.075, wheelMultiplier: 0.7, anchors: false });
 const go = (S: number) => { const y = S * H; lenis ? lenis.scrollTo(y, { duration: 2.4 }) : scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' }); };
 for (const a of $$<HTMLAnchorElement>('[data-go]')) a.addEventListener('click', (e) => { e.preventDefault(); go(+a.dataset.go!); });
 function resize() {
-  W = innerWidth; H = innerHeight;
+  W = innerWidth; H = canvas.clientHeight;
   gl.resize(W, H, Math.min(devicePixelRatio || 1, lite ? 1.5 : 2));
   spacer.style.height = `${(END + 1) * H}px`;
   buildWheel(); placeHeaps();

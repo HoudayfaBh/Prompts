@@ -80,7 +80,7 @@ canvas.gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block
 .pill i { width: 28px; height: 28px; border-radius: 50%; background: var(--coral); color: var(--ink); display: grid; place-items: center; font-style: normal; transition: transform .45s var(--ease); }
 .pill:hover i { transform: translateX(3px) rotate(-45deg); }
 
-main { position: relative; z-index: 1; }
+main { position: relative; z-index: 1; overflow-x: clip; }   /* the wordmark at the end widens past a phone's screen: it may not widen the page */
 
 /* ---------- hero ---------- */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; }

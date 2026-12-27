@@ -162,7 +162,7 @@ svg { display: block; }
 
 /* ---------------------------------------------------------------- inside */
 .inside { position: relative; height: 380vh; z-index: 1; }
-.pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.pin { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
 .says { position: absolute; left: calc(var(--pad) * 2); top: 50%; transform: translateY(-50%); width: min(560px, 38vw); height: 60vh; }
 .say { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
 .say h2 {

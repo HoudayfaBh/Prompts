@@ -105,10 +105,11 @@ const veil = $('.veil'), veilCount = $('.veil-count');
 const story = $('#story');
 const sections = $$('[data-k]');
 
-let W = innerWidth, H = innerHeight, narrow = W < 760;
+// H is the canvas's own height: on a phone it stays the same whether the address bar shows or not
+let W = innerWidth, H = canvas.clientHeight, narrow = W < 760;
 let wordH = 0;
 function layout() {
-  W = innerWidth; H = innerHeight; narrow = W < 760;
+  W = innerWidth; H = canvas.clientHeight; narrow = W < 760;
   S.resize(W, H);
   story.style.height = `${(TOTAL + 1) * H}px`;
   lenis?.resize();

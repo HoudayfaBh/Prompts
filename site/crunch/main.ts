@@ -334,7 +334,7 @@ function doPop(i: number) {
 }
 
 // ------------------------------------------------------- screen mapping --
-let W = innerWidth, Hh = innerHeight;
+let W = canvas.clientWidth, Hh = canvas.clientHeight;
 const visH = () => 2 * CAM_Z * Math.tan((FOV / 2) * Math.PI / 180);
 const tmpV = new THREE.Vector3();
 function toScreen(rigP: THREE.Vector3) {
@@ -777,7 +777,8 @@ const themeMeta = document.querySelector('meta[name="theme-color"]') as HTMLMeta
 let themeNow = '';
 
 function resize() {
-  W = innerWidth; Hh = innerHeight;
+  // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+  W = canvas.clientWidth; Hh = canvas.clientHeight;
   renderer.setSize(W, Hh, false);
   camera.aspect = W / Hh; camera.updateProjectionMatrix();
   const fd = Math.min(devicePixelRatio, 1.5);

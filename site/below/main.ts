@@ -54,7 +54,8 @@ let W = innerWidth, H = innerHeight;
 let narrow = W < 760;
 const look = new THREE.Vector3();
 function layout() {
-  W = innerWidth; H = innerHeight; narrow = W < 760;
+  // the canvas's own height: on a phone it stays a little taller than the window while the address bar shows
+  W = innerWidth; H = canvas.clientHeight; narrow = W < 760;
   R.resize(W, H);
   LOG.resize(W, H);
   const gut = Math.max(16, Math.min(36, W * 0.022));

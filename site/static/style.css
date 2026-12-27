@@ -12,6 +12,7 @@
   --scan: 'Workbench', 'Geist Mono', monospace;
   --pad: clamp(16px, 2vw, 30px);
   --vh: 1vh;
+  --bar: calc(100vh - 100svh);   /* what a phone's address bar covers while it shows: 0 on a desktop */
 }
 * { box-sizing: border-box; margin: 0; }
 html { overflow-x: clip; }
@@ -49,7 +50,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 
 /* section pins */
 section { position: relative; }
-.pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 
 /* ---------- 01 the noise ---------- */
 .s1 { height: 220vh; z-index: 1; }
@@ -69,13 +70,13 @@ section { position: relative; }
 .s1 .lead { position: absolute; left: var(--pad); top: 96px; z-index: 3; will-change: opacity; }
 .s1 .aside { margin-top: 14px; font-size: 12px; line-height: 1.55; }
 .say {
-  position: absolute; left: var(--pad); bottom: calc(9vh + 58px); z-index: 3;
+  position: absolute; left: var(--pad); bottom: calc(9vh + 58px + var(--bar)); z-index: 3;
   font: 400 clamp(46px, 7vw, 128px)/.9 var(--hand); letter-spacing: -.005em;
 }
 .say span { display: block; width: max-content; }
 .say .l2 { background: var(--k); color: var(--y); padding: .02em .16em .08em; margin-left: -.16em; transform: rotate(-1.6deg); transform-origin: 0 50%; }
 .tape {
-  position: absolute; left: -4vw; right: -4vw; bottom: 5vh; height: 46px; z-index: 3;
+  position: absolute; left: -4vw; right: -4vw; bottom: calc(5vh + var(--bar)); height: 46px; z-index: 3;
   background: var(--k); transform: rotate(-1.4deg); overflow: hidden;
   display: flex; align-items: center;
 }
@@ -154,7 +155,7 @@ section { position: relative; }
 .spark { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; background: #FBFFD6; border-radius: 50%; opacity: 0; will-change: transform, opacity; box-shadow: 0 0 40px 18px rgba(227, 255, 31, .55); }
 .quiet { position: absolute; inset: 0; clip-path: circle(0 at 50% 50%); visibility: hidden; }
 .quiet img { width: 100%; height: 100%; object-fit: cover; }
-.end { position: absolute; right: var(--pad); bottom: 9vh; font: 400 clamp(50px, 7.4vw, 140px)/.92 var(--hand); display: flex; flex-direction: column; align-items: flex-end; }
+.end { position: absolute; right: var(--pad); bottom: calc(9vh + var(--bar)); font: 400 clamp(50px, 7.4vw, 140px)/.92 var(--hand); display: flex; flex-direction: column; align-items: flex-end; }
 .end span { display: block; width: max-content; background: var(--k); color: var(--y); padding: .0em .16em .08em; will-change: transform, opacity; }
 .end span + span { margin-right: .4em; }
 
@@ -171,7 +172,7 @@ section { position: relative; }
 @media (max-width: 760px), (pointer: coarse) {
   .bar .nav { display: none; }
   .mark { top: 40%; }
-  .say { bottom: calc(7vh + 52px); }
+  .say { bottom: calc(7vh + 52px + var(--bar)); }
   .tape { height: 38px; }
   .tape .run { font-size: 17px; }
   .pole { right: -18vw; height: 110vh; bottom: -30vh; }
@@ -182,7 +183,6 @@ section { position: relative; }
   .knob { left: 50%; top: 64%; width: 62vw; }
   .cue .desk { display: none; }
   .cue .tap { display: inline; }
-  .end { bottom: 9vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tape .run { animation: none; }

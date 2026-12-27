@@ -159,7 +159,8 @@ let stageTop = 0, workTop = 0, workH = 0, procTop = 0, contactTop = 0;
 let friezeTop = 0, s0 = 1, s1 = 1, k1 = 0;
 let mqW = 1;
 function layout() {
-  vw = document.documentElement.clientWidth; vh = innerHeight;
+  // the pinned screens keep the height a phone has with its address bar showing: draw the pictures for that height
+  vw = document.documentElement.clientWidth; vh = $('.pin', stage).clientHeight;
   stage.style.height = `${(END + 1) * vh}px`;
   work.style.height = `${(WEND + 1) * vh}px`;
   proc.style.height = `${(PEND + 1) * vh}px`;

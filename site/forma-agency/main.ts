@@ -111,7 +111,8 @@ let coverCrop = { x: 0, y: 0, w: 2688, h: 1520 };
 const iw = 2688, ih = 1520;
 const rest = prints.map((_, k) => ({ x: [0, -2.6, 2.2, -1.4, 1.2][k], y: [0, 1.4, -1.2, 0.9, -0.6][k], r: [-2.4, 3.1, -1.6, 2.6, -0.7][k] }));
 function layout() {
-  vw = document.documentElement.clientWidth; vh = innerHeight;
+  // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+  vw = document.documentElement.clientWidth; vh = stagePin.clientHeight;
   stage.style.height = `${(END + 2) * vh}px`;
   work.style.height = `${(WEND + 2) * vh}px`;
   appr.style.height = `${(AEND + 2) * vh}px`;

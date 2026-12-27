@@ -59,7 +59,7 @@ function slide(items: HTMLElement[], P: number, gate = true) {
 }
 
 // ---------- layout ----------
-let W = innerWidth, VH = innerHeight;
+let W = innerWidth, VH = canvas.clientHeight;
 let stageTop = 0, stageTravel = 1, procTop = 0, procTravel = 1, contactTop = 0, markTop = 0, markH = 0;
 let frames: { top: number; left: number; w: number; h: number; plane?: Plane; hover: number; hT: number; mx: number; my: number; tmx: number; tmy: number }[] = [];
 let mbands: HTMLElement[] = [];
@@ -104,7 +104,8 @@ function buildMark() {
 }
 
 function layout() {
-  W = innerWidth; VH = innerHeight;
+  // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+  W = innerWidth; VH = canvas.clientHeight;
   buildMark();
   stageTop = docTop(stage);
   stageTravel = stage.offsetHeight - VH;

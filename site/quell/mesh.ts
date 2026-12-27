@@ -144,7 +144,7 @@ export class Mesh {
 
   resize() {
     if (!this.ok) return;
-    const w = Math.round(innerWidth * this.dpr), h = Math.round(innerHeight * this.dpr);
+    const w = Math.round(innerWidth * this.dpr), h = Math.round(this.canvas.clientHeight * this.dpr);
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
   }
 
@@ -164,6 +164,7 @@ export class Mesh {
     if (!this.ok) return;
     const gl = this.gl, d = this.dpr;
     const W = this.canvas.width, H = this.canvas.height;
+    const tall = this.canvas.clientHeight; // not innerHeight: on a phone the canvas is taller than the window while the address bar shows
     gl.viewport(0, 0, W, H);
     gl.disable(gl.SCISSOR_TEST);
     gl.clearColor(0, 0, 0, 0);
@@ -174,8 +175,8 @@ export class Mesh {
     for (const v of this.views) {
       if (v.alpha <= 0.002) continue;
       const r = v.el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight || r.width < 2 || r.height < 2) continue;
-      const x = r.left * d, y = (innerHeight - r.bottom) * d, w = r.width * d, h = r.height * d;
+      if (r.bottom < 0 || r.top > tall || r.width < 2 || r.height < 2) continue;
+      const x = r.left * d, y = (tall - r.bottom) * d, w = r.width * d, h = r.height * d;
       const sx = Math.max(0, Math.floor(x)), sy = Math.max(0, Math.floor(y));
       const ex = Math.min(W, Math.ceil(x + w)), ey = Math.min(H, Math.ceil(y + h));
       if (ex <= sx || ey <= sy) continue;

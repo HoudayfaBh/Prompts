@@ -6,7 +6,7 @@ import { bySlug, featured, me, projects } from './content';
 import { blend, pose, type Pose } from './fish';
 import { Ground, HOUSE } from './ground';
 import { Lead } from './lead';
-import { Path, PERCH } from './path';
+import { high, Path, PERCH } from './path';
 import { reveal, scrub, split } from './type';
 import { $, $$, calm, clamp, cover, damp, lite, mix, ss, touch } from './util';
 import { Water } from './water';
@@ -193,7 +193,8 @@ function tone() {
 // ---------- size, pointer ----------
 let h1: { c: HTMLElement; x: number; y: number; k: number }[] = [];
 function size() {
-  vw = innerWidth; vh = innerHeight; ground.resize(vw, vh); water?.resize(vw, vh); path.measure();
+  // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+  vw = innerWidth; vh = high(); ground.resize(vw, vh); water?.resize(vw, vh); path.measure();
   h1 = $$('.hero h1 .c').map((c) => { const r = c.getBoundingClientRect(); return { c, x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2, k: -1 }; });
 }
 let rw = 0; addEventListener('resize', () => { if (touch && innerWidth === rw) return; rw = innerWidth; size(); });

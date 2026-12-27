@@ -4,6 +4,9 @@ import { $, clamp, lite, ss } from './util';
 type Key = { y: number; p: Pose | (() => Pose) };
 const top = (el: Element) => el.getBoundingClientRect().top + scrollY;
 
+/** The height of the drawing behind the page: a phone's screen with its address bar hidden. */
+export const high = () => $('#ground').clientHeight;
+
 /** Its two places beside the projects: right and left. */
 export const PERCH = [pose({ x: .865, y: .80, z: -1.5, size: .38, yaw: .5, face: -1 }), pose({ x: .135, y: .22, z: -1.5, size: .38, yaw: .5, face: 1 })];
 
@@ -11,14 +14,14 @@ export const PERCH = [pose({ x: .865, y: .80, z: -1.5, size: .38, yaw: .5, face:
 export class Path {
   private keys: Key[] = [];
   measure() {
-    const V = innerHeight, small = innerWidth < 861, k: Key[] = [];
+    const V = high(), small = innerWidth < 861, k: Key[] = [];
     const add = (y: number, p: Partial<Pose> | (() => Pose)) => k.push({ y, p: typeof p === 'function' ? p : pose(p) });
     const about = top($('#about')), bento = top($('#about .bento')), ap = top($('#approach')), W = top($('#work')), ix = top($('#index')), vow = top($('.vow')), sv = top($('#services')), ct = top($('#contact')), end = document.documentElement.scrollHeight - V;
 
     if (lite) {                                                   // the moments that matter, and off screen between them
       add(0, { x: .56, y: .47, size: 1.12, yaw: .42 }); add(V * .62, { x: 1.6, y: .34, size: .8, face: 1 }); add(V * .9, { x: 2.2, y: .3, size: .6 });
       const t = $('.tank'), m = top(t) + t.offsetHeight / 2 - V / 2;
-      const inT = () => { const r = t.getBoundingClientRect(); return pose({ x: (r.left + r.width * .54) / innerWidth, y: (r.top + r.height * .57) / innerHeight, size: Math.min((r.width * .74) / innerHeight, (r.height * .78) / innerHeight, .56) / Path.scale(), yaw: .45 }); };
+      const inT = () => { const r = t.getBoundingClientRect(), H = high(); return pose({ x: (r.left + r.width * .54) / innerWidth, y: (r.top + r.height * .57) / H, size: Math.min((r.width * .74) / H, (r.height * .78) / H, .56) / Path.scale(), yaw: .45 }); };
       add(vow - V * 1.3, { x: .9, y: -2.4, size: .8 }); add(vow - V * .75, { x: .7, y: -1, size: 1.3, pitch: -.7 }); add(vow + V * .3, { x: .54, y: .48, size: 1.5, pitch: -.2, yaw: .42 }); add(vow + V * 1.1, { x: .48, y: .52, size: 1.5, pitch: -.25, yaw: .5 }); add(vow + V * 1.8, { x: .2, y: 1.4, size: 1.3, pitch: -.8 });
       add(m - V * .75, { x: 1.5, y: .6, size: .6 }); add(m - V * .32, inT); add(m + V * .32, inT); add(m + V * .7, { x: 1.5, y: .3, size: .6, face: 1 });
       add(end - V * .75, { x: 1.5, y: .7, size: .8 }); add(end, { x: .56, y: .5, size: 1.08, yaw: .36, flare: 1.05 });
@@ -56,7 +59,7 @@ export class Path {
     add(vow + V * 2.0, { x: .45, y: 2.1, size: 1.1, face: 1 }); add(sv - V * .42, { x: 1.7, y: 2.2, size: .6, face: -1 }); // round, out of sight
     add(sv - V * .30, { x: 1.4, y: .9, size: .5, face: -1 });
     const tank = $('.tank');
-    const inTank = () => { const r = tank.getBoundingClientRect(); return pose({ x: (r.left + r.width * .54) / innerWidth, y: (r.top + r.height * .57) / innerHeight, size: Math.min((r.width * .74) / innerHeight, (r.height * .78) / innerHeight, .56) / Path.scale(), yaw: .45, face: -1, flare: 1 }); };
+    const inTank = () => { const r = tank.getBoundingClientRect(), H = high(); return pose({ x: (r.left + r.width * .54) / innerWidth, y: (r.top + r.height * .57) / H, size: Math.min((r.width * .74) / H, (r.height * .78) / H, .56) / Path.scale(), yaw: .45, face: -1, flare: 1 }); };
     const mid = top(tank) + tank.offsetHeight / 2 - V / 2;
     add(mid - V * .30, inTank); add(mid + V * .30, inTank);
     const c2 = top($('.code')) + $('.code').offsetHeight - V * .25;
@@ -68,7 +71,7 @@ export class Path {
     this.keys = k.sort((a, b) => a.y - b.y);
   }
   /** On narrow screens the fish is measured against the width instead. */
-  static scale() { return clamp((innerWidth / innerHeight) / 1.45, .36, 1); }
+  static scale() { return clamp((innerWidth / high()) / 1.45, .36, 1); }
   at(y: number): Pose {
     const K = this.keys, get = (i: number) => { const p = K[i].p; return typeof p === 'function' ? p() : p; };
     let i = 0; while (i < K.length - 2 && K[i + 1].y <= y) i++;

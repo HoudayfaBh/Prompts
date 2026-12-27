@@ -79,7 +79,8 @@ export class Stage {
   resize() {
     const { gl } = this;
     this.dpr = Math.min(devicePixelRatio || 1, this.maxDpr);
-    this.W = innerWidth; this.H = innerHeight;
+    // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+    this.W = innerWidth; this.H = this.canvas.clientHeight;
     const w = Math.round(this.W * this.dpr), h = Math.round(this.H * this.dpr);
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
     if (w !== this.tw || h !== this.th) {

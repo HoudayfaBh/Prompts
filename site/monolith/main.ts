@@ -113,6 +113,8 @@ const CRANE: Pose = { eye: V(0, 170, -930), target: V(0, 0, -1070), fov: 40, sx:
 async function start() {
   const [lightA, lightB, mat, nor, manBack, manWalk] = await Promise.all([load('light-a.webp'), load('light-b.webp'), load('mat.webp', true), load('nor.webp', true), load('man-back.webp'), load('man-walk.webp'), document.fonts.load('700 100px Jost')]);
   const canvas = $<HTMLCanvasElement>('#gl');
+  // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+  const high = () => canvas.clientHeight;
   const view = new View(canvas, { lightA, lightB, mat, nor, men: [manBack, manWalk] }, lite);
   const men: Man[] = [
     { kind: 0, x: 0.7, z: 418 }, { kind: 1, x: -0.4, z: 150 }, { kind: 0, x: 0.5, z: 39 },
@@ -126,7 +128,7 @@ async function start() {
   let fov0 = 45, z0 = 640, yaw0 = 0, dOf = (_: number) => 0, svOf = (_: number) => 0;
   const D_END = routeAtZ(-1068);
   function compose() {
-    const W = innerWidth, H = innerHeight, aspect = W / H;
+    const W = innerWidth, H = high(), aspect = W / H;
     fov0 = 45;
     const tanV = Math.tan(fov0 * RAD / 2), tanH = tanV * aspect;
     const span = 0.88, x0 = -span, perUnit = (2 * span) / UNITS;                 // the word across the screen, in half-screens
@@ -159,7 +161,7 @@ async function start() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lenis = lite || calm ? null : new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.85 });
   const scrollTo = (sv: number, seconds = 1.6, now = false) => {
-    const y = sv * innerHeight;
+    const y = sv * high();
     if (lenis) lenis.scrollTo(y, now ? { immediate: true, force: true } : { duration: seconds, easing: ease, force: true });
     else scrollTo_(y, now);
   };
@@ -201,12 +203,12 @@ async function start() {
     return { eye, target: eye.clone().addScaledVector(fwd, 80), fov, sx: 0, sy: 0, z: P.z, exposure, d };
   }
   function planPose(): Pose {
-    const aspect = innerWidth / innerHeight, tall = aspect < 1, size = tall ? Math.max(840, 150 / aspect) : Math.max(250, 700 / aspect);
+    const aspect = innerWidth / high(), tall = aspect < 1, size = tall ? Math.max(840, 150 / aspect) : Math.max(250, 700 / aspect);
     return { eye: FIELD.clone().addScaledVector(tall ? PLAN.tall : PLAN.wide, size / Math.tan(PLAN.fov * RAD / 2)), target: FIELD.clone(), fov: PLAN.fov, sx: 0, sy: tall ? -0.34 : -0.1 };
   }
   /** The photographer's frame is 16:9. The screen shows a part of it: all of its width on a wide screen, all of its height on a tall one. */
   function heroPose(k: number, v = viewAt): Pose & { window: THREE.Vector4 } {
-    const w = WORKS[k].views[v] ?? WORKS[k].views[0], a = innerWidth / innerHeight, A = 16 / 9, eye = V(...w.eye), target = V(...w.look);
+    const w = WORKS[k].views[v] ?? WORKS[k].views[0], a = innerWidth / high(), A = 16 / 9, eye = V(...w.eye), target = V(...w.look);
     if (a >= A) { const f = A / a; return { eye, target, fov: 2 * Math.atan(Math.tan(w.fov * RAD / 2) * f) / RAD, sx: 0, sy: 0, window: new THREE.Vector4(0, (1 - f) / 2, 1, f) }; }
     const f = a / A, u0 = clamp((w.at ?? 0.64) - f / 2, 0, 1 - f), mid = (0.5 - u0) / f;      // keep the building in view
     return { eye, target, fov: w.fov, sx: -(mid * 2 - 1), sy: 0, window: new THREE.Vector4(u0, 0, f, 1) };
@@ -362,14 +364,14 @@ async function start() {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hit = V();
   const aimAt = () => {
     if (px < 0 || mode === 'open' || busy) return -1;
-    ndc.set((px / innerWidth) * 2 - 1, 1 - (py / innerHeight) * 2);
+    ndc.set((px / innerWidth) * 2 - 1, 1 - (py / high()) * 2);
     ray.setFromCamera(ndc, view.camera);
     let best = -1, near = 1e9;
     TARGETS.forEach((boxes, w) => { for (const b of boxes) { if (!b.containsPoint(view.camera.position) && ray.ray.intersectBox(b, hit)) { const d = hit.distanceTo(view.camera.position); if (d < near) { near = d; best = w - 1; } } } });
     return near < (planGo > 0.5 ? 1e9 : 640) ? best : -1;
   };
   if (!touch) {
-    addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1; });
+    addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / high()) * 2 - 1; });
     document.documentElement.addEventListener('pointerleave', () => { px = py = -1; mx = my = 0; });
   }
   canvas.addEventListener('click', (e) => {
@@ -398,8 +400,8 @@ async function start() {
   function frame(ms: number) {
     const t = ms / 1000, dt = Math.min(0.05, t - last || 0.016); last = t;
     lenis?.raf(ms);
-    view.resize(innerWidth, innerHeight, devicePixelRatio);
-    sv = Number.isNaN(dbg.sv) ? scrollY / innerHeight : dbg.sv;
+    view.resize(innerWidth, high(), devicePixelRatio);
+    sv = Number.isNaN(dbg.sv) ? scrollY / high() : dbg.sv;
     if (arrive < 1) arrive = Math.min(1, arrive + dt / 2.6);
     lookX = damp(lookX, mode === 'open' ? 0 : -mx, 3, dt); lookY = damp(lookY, mode === 'open' ? 0 : -my, 3, dt);
 
@@ -463,7 +465,7 @@ async function start() {
     put(says.end, endIn, (1 - outQuart(endIn)) * 46); says.end.classList.toggle('live', endIn > 0.9);
 
     // name tags: on the walk, the work you are at, the one after it and the one the hand is on; in the plan, all six
-    const W = innerWidth, H = innerHeight, cam = view.camera;
+    const W = innerWidth, H = high(), cam = view.camera;
     let nearest = -1, nearD = 190, next = -1;
     WORKS.forEach((w, k) => { const d = Math.abs(walk.z - w.z); if (d < nearD) { nearD = d; nearest = k; } });
     for (let k = 0; k < WORKS.length && next < 0; k++) if (k !== nearest && WORKS[k].z < walk.z - 30) next = k;
@@ -505,7 +507,7 @@ async function start() {
 
   addEventListener('resize', () => { compose(); layStrip(); });
   compose(); layStrip();
-  view.resize(innerWidth, innerHeight, devicePixelRatio);
+  view.resize(innerWidth, high(), devicePixelRatio);
   apply(walkPose(0)); view.fade = 0; view.render(0);          // compile everything before the page is shown
   // What a frame really costs here (rAF intervals cannot say: browsers cap them). A machine that needs longer gets a smaller picture from the start.
   if (!lite) {
@@ -514,7 +516,7 @@ async function start() {
     frameMs();
     const ms = frameMs();
     view.quality = query.has('q') ? +query.get('q')! : ms > 14 ? 0.68 : ms > 8.5 ? 0.84 : 1;
-    view.resize(innerWidth, innerHeight, devicePixelRatio);
+    view.resize(innerWidth, high(), devicePixelRatio);
   }
   requestAnimationFrame(() => requestAnimationFrame(() => { body.classList.remove('loading'); requestAnimationFrame(frame); }));
   Object.assign(window as unknown as Record<string, unknown>, { ready: true, monolith: { open, close, look: (v: number) => look(opened, v), view, scrollTo, dbg, svAt: (z: number) => svOf(routeAtZ(z)), state: () => ({ sv, mode, opened, hover, reveal, plan: planGo, z: pose.eye.z }) } });

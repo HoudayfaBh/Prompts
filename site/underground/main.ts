@@ -181,7 +181,8 @@ function layout() {
   const w = innerWidth;
   if (touch && w === lastW) return;       // the URL bar hiding must not rebuild the page
   lastW = w;
-  W = w; H = innerHeight;
+  // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+  W = w; H = st.canvas.clientHeight;
   narrow = W < 760;
   st.resize(W, H);
   PW = Math.max(W, H * 1.55) * 1.03;

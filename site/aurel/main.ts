@@ -65,12 +65,13 @@ const worldCam = new THREE.Camera();
 const flock = new Flock(pagesTex, lite);
 
 // ---------------------------------------------------------------- layout & scroll
-let W = innerWidth, H = innerHeight, L: Layout = layout(W / H), cam = camera(L);
+// H is the canvas's own height: on a phone it stays the same whether the address bar shows or not
+let W = innerWidth, H = canvas.clientHeight, L: Layout = layout(W / H), cam = camera(L);
 const spacer = $('.spacer');
 const doors = $$('.doors li');
 
 function resize() {
-  W = innerWidth; H = innerHeight;
+  W = innerWidth; H = canvas.clientHeight;
   L = layout(W / H); cam = camera(L);
   renderer.setPixelRatio(dpr()); renderer.setSize(W, H, false);
   world.setLayout(L, W * dpr(), H * dpr());

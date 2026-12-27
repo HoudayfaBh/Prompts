@@ -61,7 +61,8 @@ function placeCamera(px = 0, py = 0) {
 }
 
 function resize() {
-  const w = innerWidth, h = innerHeight;
+  // the canvas's own height: on a phone it stays a little taller than the window while the address bar shows
+  const w = innerWidth, h = canvas.clientHeight;
   R.resize(w, h);
   L = layout(w, h);
   if (R.bust) placeCamera(par.x, par.y);

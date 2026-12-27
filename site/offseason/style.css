@@ -33,6 +33,8 @@ body {
   font-variant-numeric: lining-nums;
   overflow-x: clip;
 }
+/* the slab's smear is far wider than the page: without this a phone takes the page for that wide */
+main { overflow-x: clip; }
 /* paper: faint fibres and a centre fold */
 body::before {
   content: '';

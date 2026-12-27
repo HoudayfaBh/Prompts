@@ -285,7 +285,7 @@ function intent(): string {
 }
 
 // ———————————————————————————————————————————— the score
-let S = 0, prevS = 0, T = 0, W = innerWidth, H = innerHeight;
+let S = 0, prevS = 0, T = 0, W = innerWidth, H = canvas.clientHeight;
 let farX = .1, midX = .3, polesX = 0, tz = 0, speed = 0;
 const loaded = { done: false };
 
@@ -750,7 +750,7 @@ function tick(dt: number) {
 
 // ———————————————————————————————————————————— size
 function resize() {
-  W = innerWidth; H = innerHeight;
+  W = innerWidth; H = canvas.clientHeight;
   if (Math.abs(innerHeight - unit) > 120 || !touch) unit = innerHeight;
   setTrack();
   st.resize();

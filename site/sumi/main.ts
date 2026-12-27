@@ -54,7 +54,7 @@ const T: Tex = {};
 keys.forEach((k, i) => { T[k] = tex(bms[i]); });
 
 // ---------------------------------------------------------------- layout, world, scroll
-let W = innerWidth, Hp = innerHeight, A = W / Hp;
+let W = innerWidth, Hp = canvas.clientHeight, A = W / Hp;
 let L: Layout = layout(A);
 let world = new World(T, L, lite);
 let fin = world.finalView(A);
@@ -67,7 +67,7 @@ function rebuild() {
   renderer.compile(world.scene, world.camera);
 }
 function resize() {
-  W = innerWidth; Hp = innerHeight;
+  W = innerWidth; Hp = canvas.clientHeight; // the canvas's own box: it follows the window, also while a phone's address bar comes and goes
   const a = W / Hp;
   const changed = Math.abs(a - A) > 0.002;
   A = a;

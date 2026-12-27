@@ -20,7 +20,7 @@ body {
   user-select: none; -webkit-user-select: none;
 }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-canvas.room { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; transition: opacity .6s ease; }
+canvas.room { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; transition: opacity .6s ease; }
 .boot canvas.room { opacity: 0; }
 
 /* ------------------------------------------------------------ header -- */
@@ -55,7 +55,7 @@ canvas.room { position: fixed; inset: 0; width: 100vw; height: 100vh; display: b
 .title, .index {
   position: fixed; z-index: 2;
   left: calc(var(--ox) + 400px * var(--s));
-  bottom: calc(100vh - var(--oy) - 800px * var(--s));
+  bottom: calc(100% - var(--oy) - 800px * var(--s));
   width: calc(560px * var(--s));
 }
 .title { pointer-events: none; transition: opacity .35s ease; }

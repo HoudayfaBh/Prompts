@@ -96,7 +96,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------------------------------------------------------------- footer */
 .foot { position: relative; z-index: 3; min-height: 100vh; background: #1f2bc0; color: #f3efe6; padding: calc(var(--pad) * 3) var(--pad) var(--pad); display: grid; grid-template-rows: 1fr auto auto; gap: 40px; }
-.foot .big { font-family: 'Dela'; font-size: clamp(90px, 19vw, 330px); line-height: .9; letter-spacing: -.03em; align-self: end; display: flex; align-items: baseline; gap: .12em; }
+.foot .big { font-family: 'Dela'; font-size: min(19vw, 330px); line-height: .9; letter-spacing: -.03em; align-self: end; display: flex; align-items: baseline; gap: .12em; }
 .foot .big i { font-style: normal; font-size: .4em; color: #f4a31b; }
 .foot .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--pad); font-family: 'Mincho'; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.35; }
 .foot .fine { font-size: 12px; letter-spacing: .1em; opacity: .7; }

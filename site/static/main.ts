@@ -412,8 +412,11 @@ const s2 = $('.s2'), s3 = $('.s3');
 const pin1 = $('.s1 .pin'), pin2 = $('.s2 .pin');
 const lead = $('.s1 .lead');
 let top2 = 0, top3 = 0, len2 = 1, len3 = 1;
+let laid = '';
 function layout() {
-  W = innerWidth; H = innerHeight;
+  // the stages keep the height a phone has with its address bar hidden: draw for that, and only when it changes
+  if (laid === `${pin1.clientWidth} ${pin1.clientHeight}`) return;
+  W = pin1.clientWidth; H = pin1.clientHeight; laid = `${W} ${H}`;
   layoutMark(); layoutHands(); layoutEdge(); layoutRibbons(); layoutFace(); layoutTape(); layoutLines();
   top2 = s2.offsetTop; top3 = s3.offsetTop;
   len2 = s2.offsetHeight - H; len3 = s3.offsetHeight - H;

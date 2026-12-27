@@ -49,7 +49,7 @@ const thumbs = ALL.map((p, k) => {
 });
 
 let world: World, post: Post, lenis: Lenis | null = null;
-let vh = innerHeight, vw = innerWidth;
+let vh = canvas.clientHeight, vw = innerWidth;
 const state = { zone: '', shown: -1, pending: -1, hover: -1, title: false, out: false, mark: -2, born: 0, lockY: -1, open: -1, dim: 0, busy: false };
 
 async function boot() {
@@ -88,7 +88,8 @@ async function boot() {
 }
 
 function size() {
-  const w = innerWidth, h = innerHeight;
+  // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+  const w = innerWidth, h = canvas.clientHeight;
   if (!track.style.height || w !== vw || Math.abs(h - vh) > 120) { vh = h; vw = w; track.style.height = `${(S_TOTAL + 1) * vh}px`; }
   let pr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 1.75);
   const budget = (lite ? 1.2e6 : 3.2e6) * quality;

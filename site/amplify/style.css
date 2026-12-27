@@ -231,14 +231,14 @@ main { position: relative; }
 
 /* ---------- 3. work ---------- */
 .work { z-index: 3; margin-top: -100vh; height: 240vh; background: var(--ember); color: var(--cream); border-radius: 34px 34px 0 0; }
-.work .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; border-radius: inherit; }
+.work .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; border-radius: inherit; }
 .work-head { position: absolute; left: var(--pad); right: var(--pad); top: 13vh; display: grid; grid-template-columns: 1fr auto; align-items: end; row-gap: 14px; }
 .work-head .kicker { grid-column: 1 / -1; color: var(--tangerine); }
 .work-head h2 { font-size: clamp(36px, 4.6vw, 80px); }
 .work-head h2 em { color: var(--orange); }
 .hint { color: rgba(251, 246, 240, .55); font-size: 14px; }
 .eq {
-  position: absolute; left: var(--pad); right: var(--pad); bottom: 7vh; height: 58vh;
+  position: absolute; left: var(--pad); right: var(--pad); bottom: 7vh; bottom: calc(100vh - 100svh + 7vh); height: 58vh;
   display: flex; gap: clamp(8px, 1vw, 16px);
 }
 .bar-item {

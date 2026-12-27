@@ -146,7 +146,8 @@ async function boot() {
   const docTop = (el: HTMLElement) => { let y = 0, e: HTMLElement | null = el; while (e) { y += e.offsetTop; e = e.offsetParent as HTMLElement | null; } return y; };
 
   function layout() {
-    vw = innerWidth; vh = innerHeight;
+    // the picture is as tall as the screen with the phone's address bar hidden: draw it for its own height
+    vw = innerWidth; vh = heroStage.clientHeight;
     grid.layout();
     stack.setSize(vw, vh);
     for (const w of prWords) w.measure();

@@ -38,6 +38,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--paper); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+/* the turned plates stick out at the sides: without this a phone takes the page for that wide */
+main { overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis-smooth { scroll-behavior: auto !important; }
 body {
