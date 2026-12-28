@@ -155,7 +155,7 @@ const layout = () => {
   rowH = W < 760 ? 62 : Math.round(clamp(H * 0.095, 64, 92));
   bandsH = bandsBox.clientHeight;
   bandsTop = bandsBox.offsetTop;
-  for (const b of bands) { b.style.height = `${bandsH + 40}px`; b.style.setProperty('--rowh', `${rowH}px`); }
+  for (const b of bands) { b.style.height = `${bandsH + bandsTop + 40}px`; b.style.setProperty('--rowh', `${rowH}px`); }
 };
 let lay = 0;
 new ResizeObserver(() => { cancelAnimationFrame(lay); lay = requestAnimationFrame(layout); }).observe(document.body);
