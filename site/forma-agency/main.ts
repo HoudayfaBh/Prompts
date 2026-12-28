@@ -33,7 +33,7 @@ const css = getComputedStyle(document.documentElement);
 const v = (n: string) => css.getPropertyValue(n).trim();
 const B: Brand = {
   ivory: v('--ivory'), paper: v('--paper'), pista: v('--pista'), pistaD: v('--pista-d'), orange: v('--orange'), ink: v('--ink'),
-  serif: v('--serif'), sans: v('--sans'), name: $('.logo').childNodes[0].textContent!.trim(),
+  display: v('--display'), sans: v('--sans'), name: $('.logo').childNodes[0].textContent!.trim(),
 };
 
 for (const img of $$<HTMLImageElement>('img[data-src]')) { img.decoding = 'async'; img.src = pic(img.dataset.src!); }
@@ -53,6 +53,12 @@ const workShade = $('.shade', work), apprShade = $('.shade', appr);
 const nav = $('.nav');
 const hero = $('.hero');
 const heroLines = $$('.hero-title .ln > span'), heroSide = $('.hero-side'), heroFoot = $('.hero-foot');
+// the figure cut out of the hero photograph (its box in hero pixels, from art/forma-agency/figure.py)
+const fig = $<HTMLImageElement>('.hero-fig'), figClip = $('.fig-clip');
+const FX = 1306, FY = 0, FW = 1308, FH = 1520;
+const FR = 2574;   // the figure's own right edge
+fig.decoding = 'async';
+fig.src = `${base}fig.webp`;
 const mqTrack = $('.mq-track'), marquee = $('.marquee');
 const prKick = $('.pr-kick'), prNames = $$('.pr-names li'), prN = $$('.pr-n b'), prCount = $('.pr-count');
 const prints = $$('.print'), dims = prints.map((p) => $('.dim', p));
@@ -105,7 +111,7 @@ let stageTop = 0, workTop = 0, apprTop = 0, contactTop = 0;
 let mqW = 1, pageW = 500;
 type Pic = { w: number; h: number; x: number; y: number };
 let fit: Pic = { w: 1, h: 1, x: 0, y: 0 }, restPic: Pic = { w: 1, h: 1, x: 0, y: 0 };
-let narrow = false, foldC0 = 0, rollR = 34;
+let narrow = false, foldC0 = 0, rollR = 34, figK0 = 1, figReach = 600, figS = 4000;
 const foldN0 = new THREE.Vector2(0.6, -0.8);
 let coverCrop = { x: 0, y: 0, w: 2688, h: 1520 };
 const iw = 2688, ih = 1520;
@@ -122,22 +128,35 @@ function layout() {
   pageW = phone || vw < 760 ? Math.min(vw * 0.86, vh * 0.3 * 1.5) : Math.min(vw * 0.4, vh * 0.375 * 1.5);
   book.resize(vw, vh, Math.round(pageW));
   mqW = (mqTrack.firstElementChild as HTMLElement).offsetWidth;
-  // the photograph under the sheet: at rest zoomed in on its subject inside the peeled corner, then the whole picture
+  // the photograph under the sheet: at rest smaller and set in the bottom right (it need only fill the peeled corner,
+  // the figure crouching inside it and reaching out over the paper); then it grows to fill the screen, framed on him.
   narrow = phone || vw < 760;
   const k0 = Math.max(vw / iw, vh / ih) * 1.02;
   fit = { w: iw * k0, h: ih * k0, x: (vw - iw * k0) / 2, y: (vh - ih * k0) / 2 };
-  const k1 = narrow ? (vh * 0.73) / ih : k0 * 1.3;
-  const tx = narrow ? 0.66 : 0.74, ty = narrow ? 0.66 : 0.6;
-  restPic = { w: iw * k1, h: ih * k1, x: Math.min(0, tx * vw - 0.68 * iw * k1), y: ty * vh - 0.38 * ih * k1 };
-  restPic.x = Math.max(restPic.x, vw - restPic.w);
+  if (narrow) fit.x = clamp(vw * 0.5 - 0.74 * fit.w, vw - fit.w, 0);
+  const k1 = narrow ? (vw * 0.98) / (FR - FX) : k0 * 0.78;
+  restPic = narrow
+    ? { w: iw * k1, h: ih * k1, x: vw - FR * k1 + vw * 0.01, y: vh - ih * k1 + vh * 0.05 }
+    : { w: iw * k1, h: ih * k1, x: vw - FR * k1 - vw * 0.015, y: vh - ih * k1 + 2 };
+  // the cut-out is laid out at the larger of the two sizes and only ever scaled down (stays crisp)
+  figK0 = Math.max(restPic.w, fit.w) / iw;
+  fig.style.width = `${(FW * figK0).toFixed(1)}px`;
   // the peeled corner: a fold line through two screen points, the free side below and to the right
-  const pa = narrow ? [0, 0.88 * vh] : [0.3 * vw, vh];
-  const pb = narrow ? [vw, 0.4 * vh] : [0.98 * vw, 0.12 * vh];
+  const pa = narrow ? [0, 0.92 * vh] : [0.39 * vw, vh];
+  const pb = narrow ? [vw, 0.54 * vh] : [vw, 0.25 * vh];
   const ft = new THREE.Vector2(pb[0] - pa[0], -(pb[1] - pa[1])).normalize();
   foldN0.set(ft.y, -ft.x);
   if (foldN0.y > 0) foldN0.negate();
   foldC0 = foldN0.dot(new THREE.Vector2(pa[0] - vw / 2, vh / 2 - pa[1]));
   rollR = narrow ? 24 : 34;
+  // how far the figure reaches past the fold at rest (its box corners), so the arrival wipe ends just beyond him
+  {
+    const k = restPic.w / iw, x0 = restPic.x + FX * k, y0 = restPic.y + FY * k, x1 = x0 + FW * k, y1 = y0 + FH * k;
+    const d = (sx: number, sy: number) => foldN0.x * (sx - vw / 2) + foldN0.y * (vh / 2 - sy) - foldC0;
+    figReach = Math.max(0, -Math.min(d(x0, y0), d(x1, y0), d(x0, y1), d(x1, y1))) + 140;
+  }
+  figS = Math.ceil(Math.hypot(vw, vh) * 2.2);
+  figClip.style.setProperty('--S', `${figS}px`);
   sheet.size(vw + 6, vh + 6);
   // prints: as tall as the screen allows
   const pw = phone || vw < 760 ? Math.min(vw * 0.5, vh * 0.3) : Math.min(vw * 0.25, vh * 0.43);
@@ -243,6 +262,24 @@ function frameLoop(now: number) {
     const ez = io(seg(rh, 0, ROLL * 0.8));
     const pz: Pic = { w: lerp(restPic.w, fit.w, ez), h: lerp(restPic.h, fit.h, ez), x: lerp(restPic.x, fit.x, ez), y: lerp(restPic.y, fit.y, ez) };
     const sr = [-pz.x / pz.w, 1 - (vh - pz.y) / pz.h, (vw - pz.x) / pz.w, 1 + pz.y / pz.h];
+    // the figure: exactly over its own pixels in the photograph, on top of the paper and the type, with its
+    // shadow on the paper. It comes in as the corner opens and goes once the sheet has rolled off (then the
+    // photograph underneath shows the same pixels).
+    // On arrival he comes out of the page behind the opening roll: a soft edge parallel to the fold, `k` px past it,
+    // travels out over the paper (the mask is static on a turned box; only transforms change, nothing repaints).
+    const kp = pz.w / iw;
+    const fx = pz.x + FX * kp, fy = pz.y + FY * kp;
+    const ip = ready ? (still ? 1 : io(seg((now - t0 - 250) / 1500, 0.3, 1))) : 0;
+    // once he is out, the edge moves well clear (the turned box is 2.2 screen diagonals, so it still covers the screen)
+    const figK = ip >= 1 ? figS * 0.4 : ip * figReach;
+    const ns = { x: fn.x, y: -fn.y };                               // the fold normal on screen (y down)
+    const th = Math.atan2(ns.y, ns.x);
+    const ox = vw / 2 + fn.x * fc - ns.x * (figK + 70), oy = vh / 2 - fn.y * fc - ns.y * (figK + 70);
+    const S2 = figS / 2;
+    set(figClip, `translate3d(${f2(ox)}px,${f2(oy)}px,0) rotate(${th.toFixed(5)}rad) translate3d(0,${-S2}px,0)`);
+    set(fig, `translate3d(0,${S2}px,0) rotate(${(-th).toFixed(5)}rad) translate3d(${f2(fx - ox)}px,${f2(fy - oy)}px,0) scale(${(kp / figK0).toFixed(4)})`);
+    op(figClip, ready ? 1 - seg(er, 0.86, 1) : 0);
+    sheet.figure(fx - vw / 2, vh / 2 - (fy + FH * kp), FW * kp, FH * kp, ready ? 1 : 0, figK);
     const cr = [coverCrop.x / iw, 1 - (coverCrop.y + coverCrop.h) / ih, (coverCrop.x + coverCrop.w) / iw, 1 - coverCrop.y / ih];
     const ts = io(seg(r, A0, A1));
 
@@ -394,15 +431,23 @@ async function start() {
   requestAnimationFrame(frameLoop);
   const copy = readCopy();
   const fonts = Promise.all([
-    document.fonts.load(`620 100px ${B.serif}`),
-    document.fonts.load(`italic 500 100px ${B.serif}`),
-    document.fonts.load(`600 30px ${B.sans}`),
-    document.fonts.load(`450 30px ${B.sans}`),
+    document.fonts.load(`600 100px ${B.display}`),
+    document.fonts.load(`700 30px ${B.sans}`),
+    document.fonts.load(`500 30px ${B.sans}`),
+    document.fonts.load(`400 30px ${B.sans}`),
   ]).catch(() => {});
   const P: Record<string, HTMLImageElement> = {};
   const names = ['hero', ...copy.pages.map((p) => p.pic)];
+  const figLoaded = fig.decode().catch(() => {});
   await Promise.all(names.map((n) => load(n).then((im) => { P[n] = im; }).catch(() => {})));
   await fonts;
+  await figLoaded;
+  if (fig.naturalWidth) {
+    const ft = new THREE.Texture(fig);
+    ft.needsUpdate = true;
+    sheet.setFig(ft);
+    book.renderer.initTexture(ft);
+  }
   // the hero can open as soon as its picture is decoded; the book is drawn right after
   const ht = new THREE.Texture(P.hero);
   ht.colorSpace = THREE.SRGBColorSpace;

@@ -1,5 +1,7 @@
 // The hero: the page is a sheet of paper lying over a photograph. One corner is peeled back into a roll;
 // the cursor lifts it further, and scrolling rolls the whole sheet up and off the top of the screen.
+// The figure in the photograph reaches out over the paper (a cut-out layer in the DOM, above the type);
+// here the paper only receives its shadow.
 // Then the photograph shrinks onto the front of the book. Shares the book's scene and camera (1 unit = 1 CSS px).
 import * as THREE from 'three';
 
@@ -9,6 +11,8 @@ uniform float uC, uR, uThick;
 varying vec2 vUv;
 varying vec3 vN;
 varying vec3 vWorld;
+varying vec2 vFlat;
+varying float vD;
 // paper beyond the fold winds onto a roll that sits on the sheet, coiling towards the viewer
 vec3 P(vec2 uv) {
   vec2 p = (uv - 0.5) * uSize;
@@ -23,6 +27,8 @@ vec3 P(vec2 uv) {
 }
 void main() {
   vUv = uv;
+  vFlat = (uv - 0.5) * uSize;
+  vD = dot(vFlat, uN) - uC;
   vec3 p = P(uv);
   vec2 e = vec2(1.0) / uSize;
   vec3 du = P(uv + vec2(e.x, 0.0)) - P(uv - vec2(e.x, 0.0));
@@ -35,11 +41,21 @@ void main() {
 
 const SHEET_FRAG = /* glsl */ `
 uniform vec3 uFront, uBack, uL;
-uniform sampler2D uGrain;
+uniform sampler2D uGrain, uFig;
 uniform vec2 uSize;
+uniform vec4 uFigBox;   // the figure's rectangle on the sheet: x, y (bottom left), w, h
+uniform float uFigOn, uFigK;   // strength; how far past the fold the figure is let out
 varying vec2 vUv;
 varying vec3 vN;
 varying vec3 vWorld;
+varying vec2 vFlat;
+varying float vD;
+float figA(vec2 off, float blur) {
+  vec2 q = (vFlat - off - uFigBox.xy) / uFigBox.zw;
+  if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) return 0.0;
+  vec2 e = min(q, 1.0 - q) * uFigBox.zw;     // fade the last pixels so the box itself never shows
+  return texture(uFig, q, blur).a * smoothstep(0.0, 24.0, min(e.x, e.y));
+}
 void main() {
   bool front = gl_FrontFacing;
   vec3 n = normalize(vN);
@@ -55,6 +71,12 @@ void main() {
   col += vec3(1.0, 0.97, 0.9) * pow(max(dot(n, h), 0.0), 40.0) * 0.06 * (1.0 - n.z);
   // the underside of the roll catches less light near its contact line
   col *= 1.0 - 0.25 * smoothstep(0.35, 1.0, -n.z * (front ? 0.0 : 1.0));
+  // the figure's shadow on the flat paper: a close soft one and a wide faint one, cast down and to the right
+  if (front && vD <= 0.0 && uFigOn > 0.0) {
+    float sh = 0.16 * figA(vec2(9.0, -11.0), 2.0) + 0.2 * figA(vec2(34.0, -40.0), 4.6);
+    sh *= smoothstep(-uFigK - 70.0, -uFigK, vD);
+    col *= 1.0 - sh * uFigOn * vec3(1.0, 0.94, 1.08);
+  }
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
@@ -114,6 +136,7 @@ export class HeroSheet {
         uSize: { value: new THREE.Vector2(1, 1) }, uN: { value: new THREE.Vector2(0.6, -0.8) },
         uC: { value: 1e4 }, uR: { value: 34 }, uThick: { value: 1.4 },
         uFront: { value: col(opts.front) }, uBack: { value: col(opts.back) }, uL: { value: opts.light }, uGrain: { value: grain },
+        uFig: { value: null }, uFigBox: { value: new THREE.Vector4(0, 0, 1, 1) }, uFigOn: { value: 0 }, uFigK: { value: 1e4 },
       },
     });
     this.sheet = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 180, 112), this.sm);
@@ -132,6 +155,15 @@ export class HeroSheet {
   }
 
   setPhoto(t: THREE.Texture) { this.pm.uniforms.uMap.value = t; }
+
+  /** the cut-out figure (alpha only is used) and where it lies on the sheet, in sheet units, y up */
+  setFig(t: THREE.Texture) { this.sm.uniforms.uFig.value = t; }
+  figure(x: number, y: number, w: number, h: number, on: number, k: number) {
+    const u = this.sm.uniforms;
+    u.uFigBox.value.set(x, y, w, h);
+    u.uFigOn.value = u.uFig.value ? on : 0;
+    u.uFigK.value = k;
+  }
 
   /** fold: unit normal towards the free side, offset along it, roll radius */
   fold(n: THREE.Vector2, c: number, R: number) {

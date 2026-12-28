@@ -1,7 +1,7 @@
 // Draws the book's faces onto canvases, from the brand colours and the <template id="book-copy"> text.
 // Every face is drawn the way it is seen: fronts hang below the binding, backs stand above it.
 
-export type Brand = { ivory: string; paper: string; pista: string; pistaD: string; orange: string; ink: string; serif: string; sans: string; name: string };
+export type Brand = { ivory: string; paper: string; pista: string; pistaD: string; orange: string; ink: string; display: string; sans: string; name: string };
 export type PageCopy = { n: string; name: string; line: string; items: string[]; pic: string; cap: string };
 export type CoverCopy = { title: string; sub: string; vol: string };
 export type Leaf = { front: HTMLCanvasElement; back: HTMLCanvasElement | null; rigid?: boolean };
@@ -70,12 +70,12 @@ export function cover(B: Brand, C: CoverCopy, W: number, H: number, img: HTMLIma
   const x = W * 0.055;
   g.fillStyle = B.ink;
   g.textBaseline = 'alphabetic';
-  const px = fitText(g, B.name, (p) => `640 ${p}px ${B.serif}`, W * 0.4, 15 * u);
+  const px = fitText(g, B.name, (p) => `600 ${p}px ${B.display}`, W * 0.4, 15 * u);
   void px;
   g.fillText(B.name, x, H - 7.4 * u);
   g.textAlign = 'right';
   g.fillStyle = B.orange;
-  g.font = `600 ${2.9 * u}px ${B.sans}`;
+  g.font = `700 ${2.9 * u}px ${B.sans}`;
   g.fillText(`${C.title.toUpperCase()}  ·  ${C.vol.toUpperCase()}`, W - x, H - 15.2 * u);
   g.fillStyle = B.ink;
   g.globalAlpha = 0.7;
@@ -124,22 +124,22 @@ export function text(B: Brand, P: PageCopy, W: number, H: number) {
   g.beginPath(); g.moveTo(mx, 12 * u); g.lineTo(W - mx, 12 * u); g.stroke();
   g.fillStyle = B.ink;
   g.textBaseline = 'top';
-  g.font = `600 ${2.7 * u}px ${B.sans}`;
+  g.font = `700 ${2.7 * u}px ${B.sans}`;
   g.globalAlpha = 0.55;
   g.fillText(`${B.name.toUpperCase()} — PRACTICE`, mx, 6.4 * u);
   g.textAlign = 'right';
   g.fillText(`${P.n} / 03`, W - mx, 6.4 * u);
   g.textAlign = 'left';
   g.globalAlpha = 1;
-  // a large italic number
+  // a large number
   g.fillStyle = B.orange;
   g.textBaseline = 'alphabetic';
-  g.font = `italic 500 ${46 * u}px ${B.serif}`;
-  g.fillText(P.n, mx - 1.2 * u, 66 * u);
+  g.font = `600 ${38 * u}px ${B.display}`;
+  g.fillText(P.n, mx - 1.2 * u, 64 * u);
   // the name, the line, the deliverables
-  const cx = W * 0.44, cw = W - cx - mx;
+  const cx = W * 0.47, cw = W - cx - mx;
   g.fillStyle = B.ink;
-  g.font = `620 ${10.5 * u}px ${B.serif}`;
+  g.font = `600 ${10 * u}px ${B.display}`;
   const words = P.name.split(' ');
   const lines: string[] = [];
   let cur = '';
@@ -150,7 +150,7 @@ export function text(B: Brand, P: PageCopy, W: number, H: number) {
   lines.push(cur);
   let y = 26 * u;
   for (const l of lines) { g.fillText(l, cx, y); y += 10.2 * u; }
-  g.font = `450 ${3.5 * u}px ${B.sans}`;
+  g.font = `400 ${3.5 * u}px ${B.sans}`;
   g.globalAlpha = 0.78;
   y += 1.5 * u;
   const lw: string[] = [];
@@ -163,7 +163,7 @@ export function text(B: Brand, P: PageCopy, W: number, H: number) {
   for (const l of lw) { g.fillText(l, cx, y); y += 5 * u; }
   g.globalAlpha = 1;
   y += 3 * u;
-  g.font = `600 ${3.1 * u}px ${B.sans}`;
+  g.font = `700 ${3.1 * u}px ${B.sans}`;
   for (const it of P.items) {
     g.fillStyle = 'rgba(31,36,25,0.16)';
     g.fillRect(cx, y - 3.6 * u, cw, Math.max(1, u * 0.14));
