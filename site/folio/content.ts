@@ -1,12 +1,12 @@
 // Everything a visitor reads that is likely to change lives here.
 
 export const me = {
-  name: 'Houdayfa',
+  name: 'Mathurin',
   /** CHANGE THIS. The form and every mail link use it. */
   email: 'hello@example.com',
   /** A form service (Formspree, Basin, your own endpoint). Empty: the form opens the visitor's mail app, already filled in. */
   endpoint: '',
-  links: [{ label: 'GitHub', href: 'https://github.com/HoudayfaBh' }],
+  links: [{ label: 'GitHub', href: 'https://github.com/' }],
 };
 
 export type Project = {
