@@ -108,7 +108,7 @@ Work on one project: `npm run dev -w ronin`.
 It reads the site's address and your Publishing key from `.env.promptinspo` (git ignores it):
 
 ```
-PROMPTINSPO_SITE=https://promptinspo.vercel.app
+PROMPTINSPO_SITE=https://promptinspo.com
 PROMPTINSPO_KEY=pik_…
 ```
 

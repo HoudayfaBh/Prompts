@@ -18,7 +18,7 @@ The key and the site's address are read from .env.promptinspo.`;
 
 const SETTINGS = `Write them in .env.promptinspo, at the root of this repository (git ignores it):
 
-  PROMPTINSPO_SITE=https://promptinspo.vercel.app
+  PROMPTINSPO_SITE=https://promptinspo.com
   PROMPTINSPO_KEY=pik_…
 
 An Admin makes the key at <site>/admin/keys; it is shown once.`;
@@ -55,7 +55,7 @@ export async function run(args, { env = {}, gather = gatherDesign, send = sendDe
     try { url = new URL(site); } catch { url = null; }
     const local = url && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
     if (!url || !(url.protocol === 'https:' || (url.protocol === 'http:' && local))) {
-      print(`PROMPTINSPO_SITE in .env.promptinspo must be the site's address starting with https:// (http:// only for this computer), such as https://promptinspo.vercel.app. It is "${site}".`);
+      print(`PROMPTINSPO_SITE in .env.promptinspo must be the site's address starting with https:// (http:// only for this computer), such as https://promptinspo.com. It is "${site}".`);
       return 1;
     }
     print(`Sending to ${site}`);

@@ -18,6 +18,8 @@
 
 Sending a design again is safe: a Draft is replaced, and a published design gets a fresh update waiting.
 
+The site is https://promptinspo.com (its admin: https://promptinspo.com/admin). Older notes name it `https://promptinspo.vercel.app`: read those links with the new start.
+
 The site's address and the Publishing key are in `.env.promptinspo` (`PROMPTINSPO_SITE`, `PROMPTINSPO_KEY`), which git ignores. Leave the key out of everything you print, write or commit. If the kit says the file or the key is missing or refused, say so; an Admin makes a new key in Promptinspo's admin, at `/admin/keys`.
 
 ## Adding a Prompt or a Preview video to a design
@@ -32,3 +34,9 @@ Keep the video in the repository: a design sent without its video loses the Prev
 Put the best recording there and leave the compressing to the kit. Before it sends a video, the kit makes lighter copies that look the same: the whole video at full size, that again for each faster speed an opened design may play at (one and a half times and twice as fast), and the whole video as loops for the library's cards, which play by themselves. A card shows the whole recording, from its first second to its last. Phones are the exception: where the whole loop would weigh more than 16 MB, the kit makes one more loop for phones, which shows the recording from its start for as long as fits in that weight, and Promptinspo plays it on phones only. The loops are made for three speeds: as filmed, one and a half times as fast, and twice as fast. Promptinspo's admin picks one speed for every card (twice as fast unless changed), and a card brings in only that speed's file. Each loop is made at two sizes: 960 pixels wide, and 480 pixels wide for the cards of ordinary screens, which show no more pixels than that; Promptinspo plays the smaller one only there. So one video is sent with up to nine loops, and up to two faster copies at full size, which an opened design plays where the admin picks that speed for opened designs. A loop is sent only where it looks the same as the recording played that fast and is clearly lighter than it; where none is, the card plays the recording itself at that speed, which looks the same and loads more. The two faster copies follow the same rule for an opened design. Where a full-size copy would not be clearly lighter, the recording goes as it was filmed, with a note written into its header so that browsers play it on after waiting for more of it (`scripts/publish/plays-on.mjs`); no picture is changed. So record what a card should show, with the best of it first: every second plays on a computer's card, a longer or busier recording makes heavier loops, which start later on a slow line, and on a phone a long or busy one is cut off where its loop reaches that weight. This takes ten to fifteen minutes the first time for each video, so let the command run; the copies are then kept in `node_modules/.cache` and the originals are never changed. It uses the ffmpeg that `npm install` brings: if the kit says ffmpeg is missing, run `npm install` and publish again.
 
 The kit's tests: `npm test`.
+
+## The address of files that Prompts link to
+
+Every file link in a Prompt starts with `https://assets.promptinspo.com`, as in `https://assets.promptinspo.com/pop/mango-5.webp`. It replaced the bucket's `https://pub-….r2.dev` address on 2026-12-29, in every Prompt here and on the live site; folders and file names stayed the same.
+
+`node scripts/prompts/finish.mjs <slug>` fills these links in from `backup/media.json`, and `backup/upload.mjs` records new files under the same start (`R2_PUBLIC_BASE_URL` in `.env.local`). Keep the `r2.dev` address switched on in Cloudflare: Prompts copied before the change still load from it.
