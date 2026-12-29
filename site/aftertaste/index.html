@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AFTERTASTE — Chocolate that stays a while</title>
+  <meta name="description" content="AFTERTASTE is a small chocolate maker that hands every wrapper to a different artist. Twelve bars lie around the headline as real objects: throw them, stir them, line them up. Pull a bar's tear strip and the paper comes away under your hand, the foil folds down and the chocolate slides out. The thirteenth wrapper is blank, and yours to draw.">
+  <meta name="theme-color" content="#f3d9d2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e5281f'/%3E%3Cpath d='M8 4h16v24H8z' fill='%23fff4ea'/%3E%3Cpath d='M5 8h22v5H5z' fill='%232a100b'/%3E%3C/svg%3E">
+  <link rel="preload" href="./fonts/radio-canada-big.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="boot mute" data-mode="table">
+  <script>document.fonts.load('600 40px "Radio Canada Big"').finally(() => document.body.classList.remove('mute'));</script>
+  <div class="flood" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero" aria-label="Aftertaste">
+      <h1><span class="ln"><span>A little <i class="slot" role="img" aria-label="honeycomb"></i> goes</span></span> <span class="ln"><span>a long way.</span></span></h1>
+      <p class="line" aria-live="polite"><span>Twelve chocolate bars, wrapped by twelve artists. And a blank one, for you.</span></p>
+      <button class="tear tidy" type="button"><span>Tidy up</span></button>
+    </section>
+
+    <section class="wall" aria-label="The collection" inert>
+      <div class="cell"><h2>All thirteen, by <span role="button" tabindex="0" data-sort="hue" aria-pressed="true">colour</span>, <span role="button" tabindex="0" data-sort="cocoa" aria-pressed="false">cocoa</span> or <span role="button" tabindex="0" data-sort="minutes" aria-pressed="false">how long they stay</span>.</h2><button class="tear mess" type="button"><span>Mess it up</span></button></div>
+      <div class="tags" aria-hidden="true"></div>
+    </section>
+
+    <section class="one" aria-label="One bar" inert>
+      <div class="name"><h2></h2><p class="by"></p></div>
+      <div class="say">
+        <div class="paper"><p class="made"></p>
+          <div class="draw" hidden><p>Pick a pencil and draw on the paper. It goes back on the table with the others.</p><div class="pencils" role="radiogroup" aria-label="Pencils"></div><button class="again" type="button">Start again</button></div></div>
+        <div class="taste"><p class="n"></p><p class="n"></p><p class="n"></p><p class="inside"></p></div>
+        <button class="tear add" type="button"><span></span></button>
+      </div>
+      <button class="tug" type="button"><span>Pull the tab</span><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8c9-5 20-5 36 0m-7-5.500L37.500 8 30 13.500"/></svg></button>
+    </section>
+
+    <section class="pack" aria-label="Your box" inert>
+      <div class="tray" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="sum"><h2></h2><p></p><button class="tear send" type="button"><span></span></button></div>
+    </section>
+  </main>
+
+  <canvas aria-hidden="true"></canvas>
+
+  <header class="over">
+    <button class="logo" type="button" aria-label="Aftertaste, back to the table"></button>
+    <button class="back" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M19 8H2m6.500-6.500L2 8l6.500 6.500"/></svg><span>Back to the table</span></button>
+    <button class="boxed" type="button"><span>Your box</span><b>0</b></button>
+  </header>
+  <nav class="list" aria-label="The thirteen bars"></nav>
+  <noscript><p class="nojs">Aftertaste needs JavaScript to lay its table.</p></noscript>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

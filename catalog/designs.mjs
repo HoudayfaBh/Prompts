@@ -135,4 +135,5 @@ export const designs = {
   velo:         { type: 'website', industry: 'studio',    styles: ['3d', 'photo', 'scroll', 'cursor'], access: 'pro', rank: 76, added: '2026-12-09' },
   hollis:       { type: 'website', industry: 'product',   styles: ['photo', 'scroll', 'editorial'], access: 'pro', rank: 77, added: '2026-12-09' },
   lull:         { type: 'website', industry: 'product',   styles: ['photo', 'scroll', 'cursor'], access: 'pro', rank: 79, added: '2026-12-09' },
+  aftertaste:   { type: 'website', industry: 'product', styles: ['3d', 'illustration', 'photo', 'cursor'], access: 'pro', rank: 92, added: '2026-12-25' },
 };

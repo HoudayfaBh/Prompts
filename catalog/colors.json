@@ -72,6 +72,10 @@
   "afterhours": [
    "black"
   ],
+  "aftertaste": [
+   "white",
+   "red"
+  ],
   "altitude": [
    "white",
    "orange"

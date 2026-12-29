@@ -90,6 +90,7 @@ Work on one project: `npm run dev -w ronin`.
 | [velo](site/velo) | VELO |
 | [hollis](site/hollis) | HOLLIS |
 | [lull](site/lull) | LULL |
+| [aftertaste](site/aftertaste) | AFTERTASTE |
 
 ## Add a hero
 
