@@ -1,132 +1,81 @@
-"""Backgrounds: the picture and film plates the designs are built on.
+"""Backgrounds: the scenes of the heroes that work alone behind a hero section.
 
-Writes small previews to site/public/plates/ and the list the platform
-reads to catalog/backgrounds.json. Only flat images and videos: no 3D maps,
-textures, cut-outs or masks. Run from the repo root: python3 scripts/backgrounds.py
+scripts/backgrounds/list.mjs says which. scripts/backgrounds/film.mjs films the ones that move
+and scripts/backgrounds/shoot.mjs photographs the others, from the running heroes, without
+their texts and buttons. This writes them for the site, in site/public/plates/: the picture
+(16:9, up to 3840x2160) and a small one for the wall, and of a film the loop itself and a small
+one for the wall; and the list the platform reads, catalog/backgrounds.json. From the repo root:
+
+    npm run dev                          (in another window)
+    node scripts/backgrounds/film.mjs    (only the scenes without a film yet)
+    node scripts/backgrounds/shoot.mjs   (only the scenes without a picture yet)
+    python3 scripts/backgrounds.py       (add --check to write nothing, only say what is missing)
 """
-import json, os, re, subprocess
-from PIL import Image
+import json, os, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image, ImageStat
 
-FF = '/Applications/Screen Studio.app/Contents/Resources/app.asar.unpacked/bin/ffmpeg-darwin-arm64'
 PUB = 'site/public'
 OUT = f'{PUB}/plates'
+SHOTS = 'node_modules/.cache/promptinspo/backgrounds'
+FULL, SMALL = (3840, 2160), (960, 540)
 
-# design: [(file under site/public/<design>/, name)], in order. Only pictures
-# that fill a hero or a whole section; no tiles, inline pictures, shop photos,
-# texture layers or 3D maps.
-PICKS = {
-    'aurel': [
-        ('dusk.webp', 'Dusk lake'),
-        ('night.webp', 'Night sky'),
-        ('dawn.webp', 'Dawn mist'),
-    ],
-    'calea': [
-        ('hero.webp', 'Pool house'),
-        ('terrace.webp', 'Terrace'),
-        ('dusk.webp', 'Pool at dusk'),
-    ],
-    'chronos': [
-        ('worn.webp', 'On the wrist'),
-    ],
-    'forma': [
-        ('wall.webp', 'Blue garden'),
-    ],
-    'hive': [
-        ('hero.mp4', 'Ant at work'),
-        ('bridge.webp', 'Ant bridge'),
-    ],
-    'linea': [
-        ('dawn.webp', 'Alpine dawn'),
-        ('north-lake.webp', 'Alpine lake'),
-    ],
-    'musashi': [
-        ('near.jpg', 'Ink mountains'),
-    ],
-    'passage': [
-        ('img/hall.webp', 'Grand hall'),
-        ('img/border.webp', 'Border crossing'),
-        ('img/viaduct.webp', 'Viaduct'),
-        ('img/arrival.webp', 'Riviera station'),
-        ('img/harbour.webp', 'Harbour sunset'),
-    ],
-    'pigment': [
-        ('img/hero.webp', 'The colourman'),
-        ('img/valley.webp', 'Valley'),
-        ('img/cave.webp', 'Cave hands'),
-        ('img/furnace.webp', 'Furnace'),
-        ('img/macro.webp', 'Lapis'),
-    ],
-    'singularity': [
-        ('script.webp', 'Equations'),
-    ],
-    'solitude': [
-        ('drift.mp4', 'Lantern field'),
-        ('leave.mp4', 'Open door'),
-        ('wander.mp4', 'Falling star'),
-        ('remember.mp4', 'Lake house'),
-        ('see.mp4', 'Light rift'),
-        ('return.mp4', 'Homecoming'),
-        ('garden.webp', 'Night garden'),
-    ],
-    'sumi': [
-        ('storm.webp', 'Ink storm'),
-        ('red.webp', 'Red ink'),
-    ],
-    'terra': [
-        ('poster.webp', 'Canyon house'),
-    ],
-    'tideline': [
-        ('hero.webp', 'Cliff house'),
-    ],
-    'verdant': [
-        ('garden.webp', 'Water garden'),
-        ('river.webp', 'River steps'),
-        ('roof.webp', 'Roof walk'),
-        ('quarry.webp', 'Quarry walk'),
-        ('winter.webp', 'Winter garden'),
-    ],
-}
+scenes = json.loads(subprocess.run(['node', 'scripts/backgrounds/list.mjs'], capture_output=True, text=True, check=True).stdout)
+# A film's picture is its first frame, so that nothing jumps when it starts to play.
+source = lambda b: f"{SHOTS}/{b['id']}.png" if 'film' in b or 'file' not in b else f"{PUB}/{b['file']}"
+films = lambda b: [f"{SHOTS}/films/{b['id']}{k}.mp4" for k in ('', '-s')] if 'film' in b else []
 
-def thumb(img, dest):
-    img = img.convert('RGB')
-    img.thumbnail((900, 900), Image.LANCZOS)
-    img.save(dest, 'WEBP', quality=78, method=6)
-    return img.size
+unfilmed = [b['id'] for b in scenes if not all(map(os.path.exists, films(b)))]
+if unfilmed:
+    sys.exit(f"No film yet for {', '.join(unfilmed)}: run node scripts/backgrounds/film.mjs")
+missing = [b['id'] for b in scenes if not os.path.exists(source(b))]
+if missing:
+    sys.exit(f"No picture yet for {', '.join(missing)}: run node scripts/backgrounds/shoot.mjs")
+if '--check' in sys.argv:
+    sys.exit()
+
+def wide(img, crop):
+    """The largest 16:9 piece: the sides trimmed equally, or the top and bottom at `crop`."""
+    w, h = img.size
+    if w * 9 > h * 16:
+        n = h * 16 // 9
+        return img.crop(((w - n) // 2, 0, (w - n) // 2 + n, h))
+    n = w * 9 // 16
+    top = round((h - n) * crop)
+    return img.crop((0, top, w, top + n))
+
+def make(b):
+    full, small = f"plates/{b['id']}.webp", f"plates/{b['id']}-s.webp"
+    src = source(b)
+    made = [f'{PUB}/{full}', f'{PUB}/{small}']
+    newest = max(os.path.getmtime(src), os.path.getmtime('scripts/backgrounds/list.mjs') if src.startswith(PUB) else 0)
+    img = None
+    if not all(os.path.exists(m) and os.path.getmtime(m) >= newest for m in made):
+        img = wide(Image.open(src).convert('RGB'), b.get('crop', 0.5))
+        if img.width > FULL[0]: img = img.resize(FULL, Image.LANCZOS)
+        img.save(made[0], 'WEBP', quality=90, method=4)
+        img.resize(SMALL, Image.LANCZOS).save(made[1], 'WEBP', quality=80, method=6)
+    w, h = Image.open(made[0]).size
+    light = ImageStat.Stat(Image.open(made[1]).convert('L')).mean[0] > 118
+    item = {
+        'design': b['design'], 'kind': 'image', 'name': b['name'], 'src': full, 'thumb': small,
+        'w': w, 'h': h, 'kb': os.path.getsize(made[0]) // 1024,
+        'tags': ['light' if light else 'dark', *b['tags']],
+    }
+    if 'film' in b:
+        # The film is what is downloaded; its picture (`still`) stands in for it while it loads.
+        clip = [f"plates/{b['id']}.mp4", f"plates/{b['id']}-s.mp4"]
+        for f, to in zip(films(b), clip):
+            if not os.path.exists(f'{PUB}/{to}') or os.path.getmtime(f'{PUB}/{to}') < os.path.getmtime(f): shutil.copyfile(f, f'{PUB}/{to}')
+        item |= {'kind': 'video', 'src': clip[0], 'still': full, 'loop': clip[1], 'kb': os.path.getsize(f'{PUB}/{clip[0]}') // 1024}
+    return item
 
 os.makedirs(OUT, exist_ok=True)
-items = []
-for design, files in PICKS.items():
-    for f, title in files:
-        src = f'{PUB}/{design}/{f}'
-        assert os.path.exists(src), src
-        name = re.sub(r'\.\w+$', '', f).replace('/', '-')
-        t = f'{OUT}/{design}-{name}.webp'
-        if f.endswith('.mp4'):
-            still = src[:-4] + '.webp'
-            if os.path.exists(still):
-                img = Image.open(still)
-            else:
-                frame = f'{OUT}/.frame.png'
-                subprocess.run([FF, '-nostdin', '-loglevel', 'error', '-y', '-ss', '1', '-i', src, '-frames:v', '1', frame], check=True)
-                img = Image.open(frame)
-            probe = subprocess.run([FF, '-nostdin', '-hide_banner', '-i', src], capture_output=True, text=True).stderr
-            w, h = map(int, re.search(r'Video:.*?, (\d{3,5})x(\d{3,5})', probe).groups())
-            thumb(img, t)
-            if os.path.exists(f'{OUT}/.frame.png'): os.remove(f'{OUT}/.frame.png')
-            kind = 'video'
-        else:
-            img = Image.open(src)
-            w, h = img.size
-            thumb(img, t)
-            kind = 'image'
-        items.append({
-            'design': design, 'kind': kind, 'name': title,
-            'src': f'{design}/{f}', 'thumb': f'plates/{design}-{name}.webp',
-            'w': w, 'h': h, 'kb': os.path.getsize(src) // 1024,
-        })
+with ThreadPoolExecutor(6) as pool:
+    items = list(pool.map(make, scenes))
 
-keep = {os.path.basename(i['thumb']) for i in items}
+keep = {os.path.basename(i[k]) for i in items for k in ('src', 'thumb', 'still', 'loop') if k in i}
 for f in os.listdir(OUT):
-    if f.endswith('.webp') and f not in keep: os.remove(f'{OUT}/{f}')
+    if f.endswith(('.webp', '.mp4')) and f not in keep: os.remove(f'{OUT}/{f}')
 json.dump(items, open('catalog/backgrounds.json', 'w'), indent=1)
-print(len(items), 'backgrounds,', sum(i['kind'] == 'video' for i in items), 'videos')
+print(f"{len(items)} backgrounds ({sum(i['kind'] == 'video' for i in items)} films), {sum(i['kb'] for i in items) / 1024:.0f} MB in full; heaviest {max(items, key=lambda i: i['kb'])['src']}")

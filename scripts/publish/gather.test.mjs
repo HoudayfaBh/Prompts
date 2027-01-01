@@ -113,9 +113,9 @@ test('the Backgrounds from backgrounds.json go with it, in order', () => {
     const preview = b.files.find((f) => f.role === 'background-preview');
     assert.equal(preview.path, at(`site/public/${listed[i].thumb}`));
     assert.ok(preview.width > 0 && preview.height > 0);
-    const picture = b.files.find((f) => f.role === 'background-picture');
-    assert.equal(picture.path, at(`site/public/${listed[i].src}`));
-    assert.deepEqual([picture.width, picture.height], [listed[i].w, listed[i].h]);
+    const original = b.files.find((f) => f.role === (listed[i].kind === 'video' ? 'background-film' : 'background-picture'));
+    assert.equal(original.path, at(`site/public/${listed[i].src}`));
+    assert.deepEqual([original.width, original.height], [listed[i].w, listed[i].h]);
   }
 });
 

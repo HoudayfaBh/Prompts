@@ -86,6 +86,7 @@ export function catalog() {
     return {
       ...h,
       ...m,
+      name: h.name.replaceAll('&amp;', '&'), // plain text: the pages escape it
       cover: existsSync(at(`site/public/covers/${h.slug}.webp`)),
       poster: existsSync(at(`site/public/previews/${h.slug}.webp`)) ? `previews/${h.slug}.webp` : null,
       preview,

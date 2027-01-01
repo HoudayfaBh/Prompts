@@ -40,16 +40,21 @@ export interface Catalog {
 /** A colour of the colour filter. */
 export interface Swatch { key: string; name: string; hex: string }
 
-/** A picture or film plate from a design, for the Backgrounds page. */
+/** A scene of a design that works alone behind a hero, for the Backgrounds page. */
 export interface Background {
   design: string;
   kind: 'image' | 'video';
   name: string;
   src: string;
   thumb: string;
+  /** Of a video: its first frame, full size, and the small loop the wall plays. */
+  still?: string;
+  loop?: string;
   w: number;
   h: number;
   kb: number;
+  /** dark or light (measured), and what it shows: see scripts/backgrounds/list.mjs. */
+  tags: string[];
 }
 
 export const catalog = data as Catalog;

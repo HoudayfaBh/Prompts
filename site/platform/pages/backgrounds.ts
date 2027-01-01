@@ -1,19 +1,24 @@
-// Backgrounds: every picture and film plate from the designs, in one wall.
+// Backgrounds: the scenes of the designs that work alone behind a hero, in one wall.
 // Anyone can look; downloading follows the design's own access (free with an
 // account, or Premium).
 import { bySlug, catalog, root, type Background, type Design } from '../catalog';
 import { frostGem, gem } from '../card';
 import { canUse, session } from '../session';
 import { authModal, initShell, upgradeModal } from '../shell';
-import { $, $$, el, esc, finePointer, icon, segmented, toast } from '../ui';
+import { $, $$, el, esc, icon, segmented, toast } from '../ui';
 import '../backgrounds.css';
 
 initShell();
 
-type Kind = 'all' | 'image' | 'video';
 const all = catalog.backgrounds;
-const KINDS: Record<Kind, string> = { all: 'All', image: 'Images', video: 'Videos' };
-let kind: Kind = (['image', 'video'] as const).find((k) => k === new URLSearchParams(location.search).get('show')) ?? 'all';
+const has = (b: Background, k: string) => k === 'all' || (k === 'video' ? b.kind === 'video' : b.tags.includes(k));
+/** The filters, in order; one that would show nothing is left out. */
+const KINDS = Object.fromEntries(Object.entries({
+  all: 'All', video: 'Animated', dark: 'Dark', light: 'Light', abstract: 'Abstract', nature: 'Nature', space: 'Space',
+  places: 'Places', figures: 'Figures', illustrated: 'Illustrated',
+}).filter(([k]) => all.some((b) => has(b, k))));
+const asked = new URLSearchParams(location.search).get('show') ?? 'all';
+let kind = asked in KINDS ? asked : 'all';
 let shown: Background[] = [];
 
 const gridEl = $('[data-bg-grid]');
@@ -40,6 +45,23 @@ async function download(b: Background) {
 
 /* ---------- The wall ---------- */
 
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** The videos of the tiles in sight play, as small loops; the others wait. */
+const playing = new IntersectionObserver((seen) => {
+  for (const { target, isIntersecting } of seen) {
+    let v = target.querySelector('video');
+    if (!isIntersecting) { v?.pause(); continue; }
+    if (!v) {
+      const b = shown[+target.querySelector<HTMLElement>('[data-open]')!.dataset.open!];
+      v = el<HTMLVideoElement>(`<video muted loop playsinline preload="auto" aria-hidden="true" src="${root}${b.loop}"></video>`);
+      v.muted = true; // the attribute alone does not count for a video made by script
+      v.addEventListener('playing', () => v!.classList.add('ready'), { once: true });
+      target.querySelector('img')!.after(v);
+    }
+    v.play().catch(() => {});
+  }
+}, { rootMargin: '15% 0px' });
+
 const tile = (b: Background, i: number) => {
   const d = design(b);
   const li = el<HTMLLIElement>(`<li class="bg-tile${b.kind === 'video' ? ' is-video' : ''}" style="--r:${b.w / b.h}">
@@ -55,23 +77,13 @@ const tile = (b: Background, i: number) => {
   const img = li.querySelector('img')!;
   const loaded = () => img.classList.add('loaded');
   if (img.complete && img.naturalWidth) loaded(); else img.addEventListener('load', loaded, { once: true });
-  if (b.kind === 'video' && finePointer()) {
-    let v: HTMLVideoElement | null = null;
-    li.addEventListener('pointerenter', () => {
-      if (!v) {
-        v = el<HTMLVideoElement>(`<video muted loop playsinline preload="auto" aria-hidden="true" src="${root}${b.src}"></video>`);
-        v.addEventListener('playing', () => v!.classList.add('ready'));
-        img.after(v);
-      }
-      v.play().catch(() => {});
-    });
-    li.addEventListener('pointerleave', () => { v?.pause(); });
-  }
+  if (b.loop && !calm) playing.observe(li);
   return li;
 };
 
 function draw() {
-  shown = all.filter((b) => kind === 'all' || b.kind === kind);
+  shown = all.filter((b) => has(b, kind));
+  playing.disconnect();
   gridEl.replaceChildren(...shown.map(tile));
   $$<HTMLElement>('[data-k]', kindsEl).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.k === kind)));
   place();
@@ -80,13 +92,13 @@ function draw() {
   history.replaceState(null, '', url);
 }
 
-kindsEl.innerHTML = (Object.keys(KINDS) as Kind[]).map((k) =>
-  `<button type="button" role="tab" data-k="${k}" aria-selected="false">${KINDS[k]}<span class="count">${all.filter((b) => k === 'all' || b.kind === k).length}</span></button>`).join('');
+kindsEl.innerHTML = Object.keys(KINDS).map((k) =>
+  `<button type="button" role="tab" data-k="${k}" aria-selected="false">${KINDS[k]}<span class="count">${all.filter((b) => has(b, k)).length}</span></button>`).join('');
 const place = segmented(kindsEl);
 kindsEl.addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('[data-k]');
   if (!b || b.dataset.k === kind) return;
-  kind = b.dataset.k as Kind;
+  kind = b.dataset.k!;
   draw();
 });
 
@@ -121,11 +133,13 @@ function show(i: number) {
   const d = design(b);
   const stage = $('[data-stage]', box);
   if (!box.classList.contains('open')) {
+    playing.disconnect(); // the wall rests while one is open
+    $$<HTMLVideoElement>('video', gridEl).forEach((v) => v.pause());
     box.classList.add('open');
     document.body.classList.add('locked');
   }
   stage.innerHTML = b.kind === 'video'
-    ? `<video src="${root}${b.src}" poster="${root}${b.thumb}" muted loop playsinline autoplay></video>`
+    ? `<video src="${root}${b.src}" poster="${root}${b.still ?? b.thumb}" muted loop playsinline autoplay></video>`
     : `<img src="${root}${b.thumb}" alt="${esc(b.name)}">`;
   fit();
   if (b.kind === 'image') {
@@ -159,6 +173,7 @@ const hide = () => {
   box.classList.remove('open');
   document.body.classList.remove('locked');
   box.querySelector('video')?.pause();
+  if (!calm) $$('.is-video', gridEl).forEach((li) => playing.observe(li));
 };
 box.addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
