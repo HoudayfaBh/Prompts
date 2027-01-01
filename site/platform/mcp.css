@@ -1,0 +1,237 @@
+/* The MCP page: the meadow band with the connect box in it, the five requests
+   with their picture, and the rules. */
+
+/* ---------- Band and connect box ---------- */
+
+.mcp-page .mcp-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
+  align-items: center;
+  gap: clamp(20px, 3vw, 56px);
+  min-height: 410px;
+  padding-right: calc(var(--gutter) + 17px);
+}
+.mcp-page .mcp-band .band-copy { max-width: none; padding-right: 0; }
+.mcp-page .mcp-band .band-copy > p { max-width: 46ch; }
+
+.connect {
+  position: relative;
+  z-index: 4;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: rgba(17, 16, 20, 0.9);
+  box-shadow: inset 0 0 0 1px var(--line), 0 30px 70px -34px rgba(0, 0, 0, 0.9);
+}
+.connect-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.connect h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+.connect-body { display: grid; }
+.how { grid-area: 1 / 1; min-width: 0; display: grid; align-content: start; gap: 11px; visibility: hidden; opacity: 0; }
+.how.on { visibility: visible; opacity: 1; transition: opacity 0.3s; }
+.how p { font-size: 13.5px; color: var(--text-2); text-wrap: pretty; }
+.how b { font-weight: 560; color: var(--text); }
+.how p code { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+.cmd { display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 11px 11px 11px 16px; border-radius: 12px; background: #0a0a0b; box-shadow: inset 0 0 0 1px var(--line); }
+.cmd code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+.cmd .btn { flex: none; }
+.connect-foot { padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.mcp-page .lnk { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.mcp-page .lnk:hover { text-decoration-color: currentColor; }
+
+/* The dashes and slashes of a command stay separate signs. */
+.connect code, .ask-note code, .sheet, .project { font-variant-ligatures: none; }
+
+/* ---------- Ask ---------- */
+
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 72px);
+  margin-top: clamp(36px, 4vw, 60px);
+  padding-left: 17px;
+}
+.ask-say { display: flex; flex-direction: column; }
+.ask h2, .rules h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+.ask-lines { flex: 1; display: flex; flex-direction: column; margin-top: 14px; margin-bottom: 38px; border-top: 1px solid var(--line); }
+.ask-lines button {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 14px 0;
+  text-align: left;
+  font-size: clamp(19px, 1.75vw, 27px);
+  font-weight: 560;
+  letter-spacing: -0.026em;
+  line-height: 1.2;
+  color: var(--faint);
+  transition: color 0.35s;
+}
+.ask-lines span { text-wrap: balance; }
+.ask-lines button:hover, .ask-lines button[aria-selected='true'] { color: var(--text); }
+.ask-lines button::before, .ask-lines button::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
+.ask-lines button::after { background: var(--aurora); transform: scaleX(0); transform-origin: 0 50%; }
+.ask-lines button[aria-selected='true']::after { transform: none; }
+.ask.auto .ask-lines button[aria-selected='true']::after { animation: ask-fill var(--hold) linear both paused; }
+.ask.auto.seen .ask-lines button[aria-selected='true']::after { animation-play-state: running; }
+.ask.auto:has(.stage:hover) .ask-lines button::after { animation-play-state: paused !important; }
+@keyframes ask-fill { from { transform: scaleX(0); } }
+
+/* The stage is a hair taller than 16:10, so two rows of 16:10 pictures leave
+   the same gap between them as the two columns do. */
+.stage { position: relative; aspect-ratio: 800 / 504.5; }
+.ask-note { display: flex; justify-content: space-between; align-items: center; gap: 14px; height: 38px; font-size: 13.5px; color: var(--muted); }
+.ask-note code { font-family: var(--mono); font-size: 12px; }
+
+/* Every picture is full size and only moved and scaled: --x, --y are shares of
+   itself, --s its scale. The corners are divided by it, so they stay 12px. */
+.shot {
+  --x: 0%; --y: 0%; --s: 1;
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(12px / var(--s));
+  background: var(--panel);
+  transform-origin: 0 0;
+  transform: translate(var(--x), var(--y)) scale(var(--s));
+  opacity: 0;
+  transition: transform 0.95s var(--ease), border-radius 0.95s var(--ease), opacity 0.4s;
+}
+.shot img, .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shot video { opacity: 0; transition: opacity 0.5s; }
+.shot video.ready { opacity: 1; }
+.shot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; transition: opacity 0.25s; }
+.shot:hover::after { opacity: 0.07; }
+.shot i { position: absolute; top: calc(10px / var(--s)); right: calc(10px / var(--s)); width: calc(28px / var(--s)); height: calc(28px / var(--s)); display: grid; place-items: center; border-radius: 50%; background: rgba(12, 12, 14, 0.72); color: #fff; }
+.shot i svg { width: 54%; height: 54%; }
+
+/* 1: four found. */
+.f0, .f1, .f2, .f3 { --s: 0.4925; }
+.f1, .f3 { --x: 50.75%; }
+.f2, .f3 { --y: 51.65%; }
+.stage[data-step='0'] :is(.f0, .f1, .f2, .f3) { opacity: 1; }
+/* 2, 3: the second one, whole. The others step back where they are. */
+.stage:is([data-step='1'], [data-step='2']) .f1 { --x: 0%; --y: 0.45%; --s: 1; opacity: 1; z-index: 2; }
+.stage:not([data-step='0']) :is(.f0, .f2, .f3) { --s: 0.46; }
+/* 4: it goes in with its files. */
+.stage[data-step='3'] .f1 { --x: 47%; --y: 27%; --s: 0.49; opacity: 1; z-index: 2; }
+.stage[data-step='4'] .f1 { --x: 47%; --y: 27%; --s: 0.46; }
+
+/* 3: the prompt takes the right half; the picture slides over, so its middle
+   stays in view beside it. */
+.shot img, .shot video { transition: transform 0.95s var(--ease), opacity 0.5s; }
+.stage[data-step='2'] .f1 :is(img, video) { transform: translateX(-25%); }
+.sheet {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 0 auto;
+  width: 50%;
+  padding: clamp(16px, 1.9vw, 30px);
+  overflow: hidden;
+  border-radius: 0 12px 12px 0;
+  background: #111013;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: clamp(11.5px, 0.95vw, 14px);
+  line-height: 1.75;
+  pointer-events: none;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.95s var(--ease);
+}
+.sheet::after { content: ''; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(rgba(17, 16, 19, 0), #111013 88%); }
+.sheet-t { margin-bottom: 12px; color: var(--text); font-weight: 500; }
+.stage[data-step='2'] .sheet { clip-path: inset(0); }
+
+/* 4: the project, with the new folder in it. */
+.project {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: clamp(18px, 3.2vw, 52px);
+  border-radius: 12px;
+  background: var(--panel);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.project ul { list-style: none; padding: 0; font-family: var(--mono); font-size: clamp(12px, 1.05vw, 15px); line-height: 2.1; }
+.project li { color: var(--text); }
+.project .old { color: var(--faint); }
+.project .in { padding-left: 2ch; }
+.project .in2 { padding-left: 4ch; color: var(--text-2); }
+.project .dir.new.in { color: var(--azure); }
+.project .new { opacity: 0; transform: translateX(14px); }
+.stage[data-step='3'] .project { opacity: 1; }
+.stage[data-step='3'] .project .new { opacity: 1; transform: none; transition: opacity 0.35s, transform 0.55s var(--ease); }
+.stage[data-step='3'] .project .new:nth-child(4) { transition-delay: 0.35s; }
+.stage[data-step='3'] .project .new:nth-child(5) { transition-delay: 0.45s; }
+.stage[data-step='3'] .project .new:nth-child(6) { transition-delay: 0.52s; }
+.stage[data-step='3'] .project .new:nth-child(7) { transition-delay: 0.59s; }
+.stage[data-step='3'] .project .new:nth-child(8) { transition-delay: 0.66s; }
+.stage[data-step='3'] .project .new:nth-child(9) { transition-delay: 0.73s; }
+.stage[data-step='3'] .project .new:nth-child(10) { transition-delay: 0.8s; }
+
+/* 5: six saved, the last one large. */
+.s0, .s1, .s2, .s3, .s4, .s5 { --s: 0.3; }
+.s0 { aspect-ratio: 1.583; }
+.s1, .s2, .s5 { --x: 67.47%; }
+.s2 { --y: 34.45%; }
+.s3, .s4, .s5 { --y: 68.9%; }
+.s4 { --x: 33.73%; }
+.stage[data-step='4'] :is(.s1, .s2, .s3, .s4, .s5) { --s: 0.3253; opacity: 1; }
+.stage[data-step='4'] .s0 { --s: 0.6627; opacity: 1; }
+.stage:not([data-step='4']) .s0 { --s: 0.63; }
+
+/* ---------- Rules ---------- */
+
+.rules {
+  display: grid;
+  grid-template-columns: 1.1fr repeat(3, 1fr);
+  gap: 20px clamp(24px, 3vw, 52px);
+  margin-top: clamp(52px, 6vw, 88px);
+  padding: 26px 17px 0;
+  border-top: 1px solid var(--line);
+}
+.rules p { font-size: 14px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.rules b { display: block; margin-bottom: 4px; font-weight: 560; color: var(--text); }
+
+/* ---------- Narrower ---------- */
+
+@media (max-width: 1080px) {
+  .mcp-page .mcp-band { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 calc(var(--gutter) + 17px) 30px; }
+  .mcp-page .mcp-band .band-copy { padding-inline: 0; }
+  .rules { grid-template-columns: repeat(3, 1fr); }
+  .rules h2 { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .ask { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-left: 0; }
+  .ask-show { order: -1; }
+  .ask-say { padding-inline: 6px; }
+  .ask-lines { margin-bottom: 0; }
+  .ask-lines button { font-size: 19px; padding: 15px 0; }
+  .rules { grid-template-columns: minmax(0, 1fr); padding-inline: 6px; }
+}
+@media (max-width: 760px) {
+  .mcp-page .mcp-band { padding: 0 var(--gutter) 8px; }
+  .mcp-page .mcp-band .band-copy { padding: 110px 6px 22px; }
+  .connect { padding: 16px; }
+  .connect .segmented { display: flex; width: 100%; }
+  .connect .segmented button { flex: 1; justify-content: center; padding: 0 6px; }
+  .cmd { align-items: flex-end; }
+  .cmd code { font-size: 12px; }
+  .sheet { width: 56%; padding: 14px; font-size: 10.5px; line-height: 1.6; }
+  .project { padding-left: 16px; }
+  .project ul { font-size: 10.5px; line-height: 1.85; }
+  .shot { border-radius: calc(8px / var(--s)); }
+  .shot i { top: calc(6px / var(--s)); right: calc(6px / var(--s)); width: calc(20px / var(--s)); height: calc(20px / var(--s)); }
+  .ask-note { font-size: 12.5px; letter-spacing: -0.01em; }
+  .ask-note code { font-size: 11px; }
+  /* This band is tall here: the shade has to start above the words, not halfway down. */
+  :root[data-palette] .page-band.is-meadow.mcp-band::before { background: linear-gradient(180deg, rgba(20, 16, 34, 0) 4%, rgba(20, 16, 34, 0.62) 20%, rgba(12, 11, 18, 0.72) 46%, var(--bg) 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot, .sheet, .project, .project li { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}

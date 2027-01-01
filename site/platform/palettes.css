@@ -68,7 +68,6 @@
     linear-gradient(180deg, rgba(8, 8, 8, 0) 42%, rgba(8, 8, 8, 0.6) 76%, var(--bg) 100%),
     linear-gradient(90deg, rgba(30, 24, 52, 0.66) 0%, rgba(30, 24, 52, 0.5) 30%, rgba(30, 24, 52, 0.2) 70%);
 }
-:root[data-palette='pastel'] .soon-pill i { background: #d4c7f4; box-shadow: 0 0 10px rgba(212, 199, 244, 0.9); }
 
 /* Phones: the page bands set their words low, over the dark foot. */
 @media (max-width: 760px) {

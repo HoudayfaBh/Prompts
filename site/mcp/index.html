@@ -4,43 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MCP · Promptinspo</title>
-  <meta name="description" content="The Promptinspo library inside your AI editor. Coming soon.">
+  <meta name="description" content="Ask Claude Code, Codex or VS Code for a design in your own words, and bring its prompt and source code into your project.">
   <meta name="theme-color" content="#080808">
   <link rel="icon" href="%root%brand/favicon.svg" type="image/svg+xml">
   <script type="module" src="../platform/pages/mcp.ts"></script>
 </head>
 <body data-page="%page%">
 <!--header-->
-<!-- Placeholder: the MCP server isn't built yet. -->
-<main class="wrap split mcp-page">
-  <section class="page-band is-band is-meadow">
+<main class="wrap mcp-page">
+  <section class="page-band is-band is-meadow mcp-band">
     <!--band-->
     <div class="band-copy">
-      <span class="soon-pill"><i></i>Coming soon</span>
-      <h1 class="display"><span class="l">The library,</span> <span class="l">in your <em>editor</em>.</span></h1>
-      <p>Connect Promptinspo to Claude, Cursor or any MCP client. Search the designs, read a prompt and pull the code into your project without leaving it.</p>
+      <h1 class="display"><span class="l">The library,</span> <span class="l">in your <em>AI tool</em>.</span></h1>
+      <p>Ask for a design in your own words. Your tool finds it, reads its prompt and brings the source code into your project. The MCP comes with Premium, on every plan.</p>
+      <div class="actions" data-top-cta><a class="btn btn-primary btn-lg" href="%root%pricing/"><span>See Premium</span></a></div>
+    </div>
+
+    <div class="connect" id="connect">
+      <div class="connect-head">
+        <h2>Connect your tool</h2>
+        <div class="segmented" role="tablist" aria-label="Your tool" data-tools>
+          <button type="button" role="tab" id="t-claude" aria-controls="p-claude" aria-selected="true">Claude Code</button>
+          <button type="button" role="tab" id="t-codex" aria-controls="p-codex" aria-selected="false" tabindex="-1">Codex</button>
+          <button type="button" role="tab" id="t-vscode" aria-controls="p-vscode" aria-selected="false" tabindex="-1">VS Code</button>
+          <button type="button" role="tab" id="t-other" aria-controls="p-other" aria-selected="false" tabindex="-1">Other</button>
+        </div>
+      </div>
+      <!-- The four share one cell, so the box keeps its height when the tool changes. -->
+      <div class="connect-body">
+        <div class="how on" role="tabpanel" id="p-claude" aria-labelledby="t-claude">
+          <p>Run this in your terminal:</p>
+          <div class="cmd"><code>claude mcp add --transport http --scope user promptinspo https://promptinspo.com/api/mcp</code><button class="btn btn-primary btn-sm" type="button" data-copy><span>Copy</span></button></div>
+          <p>Then type <code>/mcp</code> in Claude Code, choose promptinspo and sign in.</p>
+        </div>
+        <div class="how" role="tabpanel" id="p-codex" aria-labelledby="t-codex">
+          <p>Run this in your terminal:</p>
+          <div class="cmd"><code>codex mcp add promptinspo --url https://promptinspo.com/api/mcp</code><button class="btn btn-primary btn-sm" type="button" data-copy><span>Copy</span></button></div>
+          <p>Your browser opens to sign in. If it doesn't, run <code>codex mcp login promptinspo</code>.</p>
+        </div>
+        <div class="how" role="tabpanel" id="p-vscode" aria-labelledby="t-vscode">
+          <p><a class="lnk" href="vscode:mcp/install?%7B%22name%22%3A%22promptinspo%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fpromptinspo.com%2Fapi%2Fmcp%22%7D">Add to VS Code</a>, or run <b>MCP: Add Server</b>, choose HTTP and paste:</p>
+          <div class="cmd"><code>https://promptinspo.com/api/mcp</code><button class="btn btn-primary btn-sm" type="button" data-copy><span>Copy</span></button></div>
+          <p>It asks you to sign in when the server starts. If you disconnected it before, first sign out of promptinspo in the Accounts menu, at the bottom left.</p>
+        </div>
+        <div class="how" role="tabpanel" id="p-other" aria-labelledby="t-other">
+          <p>Add a remote MCP server with this address:</p>
+          <div class="cmd"><code>https://promptinspo.com/api/mcp</code><button class="btn btn-primary btn-sm" type="button" data-copy><span>Copy</span></button></div>
+          <p>It may work in any tool that can sign in through a browser. We test Claude Code, Codex and VS Code.</p>
+        </div>
+      </div>
+      <p class="connect-foot">Press Allow in your browser and it's connected. There is no key to paste.</p>
     </div>
   </section>
-  <div class="aura" aria-hidden="true"></div>
-  <div class="intro-col">
-    <div class="reach">
-      <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg><span>Find designs by industry, colour or a few words</span><code>search_designs</code></div>
-      <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2.2"/><path d="M13 7V5.2A1.7 1.7 0 0 0 11.3 3.5H5.2a1.7 1.7 0 0 0-1.7 1.7v6.1A1.7 1.7 0 0 0 5.2 13H7"/></svg><span>Read the prompt behind any design</span><code>get_prompt</code></div>
-      <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4"/></svg><span>Pull its full source code into your project</span><code>get_source</code></div>
+
+  <section class="ask" aria-labelledby="ask-h" data-ask>
+    <div class="ask-say">
+      <h2 id="ask-h">Ask in your own words</h2>
+      <div class="ask-lines" role="tablist" aria-orientation="vertical" aria-labelledby="ask-h" data-lines></div>
     </div>
-  </div>
-  <section class="panel mcp-card">
-    <div class="mc-head"><span class="label">Your MCP config</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-<pre><code><span class="p">{</span>
-  <span class="k">"mcpServers"</span><span class="p">: {</span>
-    <span class="k">"promptinspo"</span><span class="p">: {</span>
-      <span class="k">"url"</span><span class="p">:</span> <span class="s">"https://mcp.promptinspo.com"</span><span class="p">,</span>
-      <span class="k">"headers"</span><span class="p">: {</span> <span class="k">"Authorization"</span><span class="p">:</span> <span class="s">"Bearer ••••••••"</span> <span class="p">}</span>
-    <span class="p">}</span>
-  <span class="p">}</span>
-<span class="p">}</span></code></pre>
-    <p class="mc-note">Included with Premium. We'll let you know the day it opens.</p>
-    <a class="btn btn-primary btn-lg" href="%root%pricing/" style="justify-self:start"><span>Get unlimited access</span></a>
+    <div class="ask-show" role="tabpanel" aria-label="What comes back" data-show>
+      <div class="stage" data-stage data-step="0"></div>
+      <p class="ask-note"><span data-note></span><code data-tool></code></p>
+    </div>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">The same rules as the site</h2>
+    <p><b>Counted once.</b> A Premium design your tool takes counts once in your daily limit, as it does here. Searching and looking never count.</p>
+    <p><b>It only reads.</b> It can't change your saved designs or your account, or buy anything.</p>
+    <p><b>Yours to disconnect.</b> See your Connected tools, and disconnect any of them, in <a class="lnk" href="%root%account/#settings">your settings</a>.</p>
   </section>
 </main>
 <!--footer-->
